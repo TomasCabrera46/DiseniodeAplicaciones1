@@ -1,3 +1,5 @@
+using Domain.ExceptionsDomain;
+
 namespace User.Tests;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Domain;
@@ -17,16 +19,13 @@ public class UserTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
-    public void CreateUser_WithNameEmpty_ThrowException()
+    public void NameEmptyException()
     {
-        // Arrange
+        
         string lastNameExpected = "PerezCabreraDartayete";
-        string emailExpected = "gonzalo@example.com";
-
-        // Act
         User user = new User("", lastNameExpected);
+        var emptyName = "";
+        Assert.ThrowsException<UserException>((Action)(() => user.Name = emptyName));
     }
-
   
 }

@@ -1,12 +1,37 @@
+using System.Text.RegularExpressions;
+using Domain.ExceptionsDomain;
+
 namespace Domain;
  
  public class User
  {
-     public string Name { get; private set; }
+     private String? _name;
+     private static readonly Regex RegexNombreCompleto = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
+     private Match? _matchName;
+     public string? Name
+     {
+         get { return _name; }
+         set
+         {
+             if (value == null)
+                 throw new UserException("The name can not be null");
+                // ValidateName(value);
+                 _name = value;
+         }
+         
+     }
      public string LastName { get; private set; }
      public User(string name, string lastName)
      {
          Name = name;
          LastName = lastName;
      }
+     
+    /* private void ValidateName(String name)
+     {
+         _matchName = RegexNombreCompleto.Match(name);
+        
+         if (name == "") throw new UserException("The name can not be empty");
+         if (!_matchName.Success) throw new UserException("The name can not have numbers");
+     }*/
  }
