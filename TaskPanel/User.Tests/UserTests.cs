@@ -8,10 +8,12 @@ public class UserTests
     public void Createuser()
     {
         string nameExpected = "GonzaloTomasInaki";
+        string lastNameExpected = "PerezCabreraDartayete";
 
-        User user = new User(nameExpected);
+        User user = new User(nameExpected, lastNameExpected);
         
         Assert.AreEqual(nameExpected, user.Name);
+        Assert.AreEqual(lastNameExpected, user.LastName);
     }
 
   
