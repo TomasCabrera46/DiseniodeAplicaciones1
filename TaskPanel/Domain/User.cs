@@ -45,7 +45,7 @@ namespace Domain;
          _matchName = RegexNombreCompleto.Match(name);
         
          if (name == "") throw new UserException("The name can not be empty");
-         //if (!_matchName.Success) throw new UserException("The name can not have numbers");
+         if (!_matchName.Success) throw new UserException("The name can not have numbers");
      }
      private void ValidateLastName(String lastName)
      {
