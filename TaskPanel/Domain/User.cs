@@ -47,11 +47,11 @@ namespace Domain;
          if (name == "") throw new UserException("The name can not be empty");
          if (!_matchName.Success) throw new UserException("The name can not have numbers");
      }
-     /*private void ValidateLastName(String lastName)
+     private void ValidateLastName(String lastName)
      {
          _matchName = RegexNombreCompleto.Match(lastName);
         
          if (lastName == "") throw new UserException("The lastname can not be empty");
          if (!_matchName.Success) throw new UserException("The lastname can not have numbers");
-     }*/
+     }
  }
