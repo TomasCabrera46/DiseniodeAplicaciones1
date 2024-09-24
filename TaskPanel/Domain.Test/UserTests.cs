@@ -30,5 +30,16 @@ public class UserTests
         var emptyName = "";
         Assert.ThrowsException<UserException>((Action)(() => user.Name = emptyName));
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(UserException))]
+    public void LastNameEmptyException()
+    {
+        
+        string NameExpected = "GonzaloTomasInaki";
+        User user = new User(NameExpected, "");
+        var emptyLastName = "";
+        Assert.ThrowsException<UserException>((Action)(() => user.LastName = emptyLastName));
+    }
   
 }

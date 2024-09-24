@@ -6,6 +6,7 @@ namespace Domain;
  public class User
  {
      private String? _name;
+     private String? _lastName;
      private static readonly Regex RegexNombreCompleto = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
      private Match? _matchName;
      public string? Name
@@ -20,7 +21,19 @@ namespace Domain;
          }
          
      }
-     public string LastName { get; private set; }
+
+     public string LastName
+     {
+         get { return _lastName; }
+         set
+         {
+             if (value == null)
+                 throw new UserException("The lastname can not be null");
+             ValidateLastName(value);
+             _lastName = value;
+         }
+     }
+
      public User(string name, string lastName)
      {
          Name = name;
@@ -34,4 +47,11 @@ namespace Domain;
          if (name == "") throw new UserException("The name can not be empty");
          if (!_matchName.Success) throw new UserException("The name can not have numbers");
      }
+     /*private void ValidateLastName(String lastName)
+     {
+         _matchName = RegexNombreCompleto.Match(lastName);
+        
+         if (lastName == "") throw new UserException("The lastname can not be empty");
+         if (!_matchName.Success) throw new UserException("The lastname can not have numbers");
+     }*/
  }
