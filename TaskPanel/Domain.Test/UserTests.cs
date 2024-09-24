@@ -43,5 +43,19 @@ public class UserTests
         Assert.AreEqual("The lastname can not be empty", exception.Message);
 
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(UserException))]
+
+    public void NameNullException()
+    {
+        string lastNameExpected = "PerezCabreraDartayete";
+        String nameComplete = null;
+        
+        User user = new User(nameComplete, lastNameExpected);
+        
+        Assert.ThrowsException<UserException>((() => user.Name = nameComplete));
+
+    }
   
 }

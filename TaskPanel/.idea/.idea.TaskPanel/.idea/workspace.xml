@@ -7,8 +7,6 @@
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Domain.Test/UserTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/UserTests.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/ExceptionsDomain/UserException.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/ExceptionsDomain/UserException.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/User.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/User.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -92,7 +90,7 @@
       <workItem from="1727187874479" duration="218000" />
       <workItem from="1727206625624" duration="123000" />
       <workItem from="1727206794837" duration="262000" />
-      <workItem from="1727207147063" duration="10237000" />
+      <workItem from="1727207147063" duration="10847000" />
     </task>
     <servers />
   </component>
@@ -108,17 +106,17 @@
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Domain.Test/UserTests.cs</url>
-          <line>42</line>
-          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\Domain.Test\UserTests.cs" containingFunctionPresentation="Method 'LastNameEmptyException'">
+          <url>file://$PROJECT_DIR$/Domain/User.cs</url>
+          <line>16</line>
+          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\Domain\User.cs" containingFunctionPresentation="Property 'Name'">
             <startOffsets>
-              <option value="1260" />
+              <option value="417" />
             </startOffsets>
             <endOffsets>
-              <option value="1328" />
+              <option value="435" />
             </endOffsets>
           </properties>
-          <option name="timeStamp" value="6" />
+          <option name="timeStamp" value="7" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
