@@ -57,5 +57,18 @@ public class UserTests
         Assert.ThrowsException<UserException>((() => user.Name = nameComplete));
 
     }
+    [TestMethod]
+    [ExpectedException(typeof(UserException))]
+
+    public void LastNameNullException()
+    {
+        string nameExpected = "GonzaloTomasInaki";
+        String lastNameComplete = null;
+        
+        User user = new User(nameExpected, lastNameComplete);
+        
+        Assert.ThrowsException<UserException>((() => user.LastName = lastNameComplete));
+
+    }
   
 }

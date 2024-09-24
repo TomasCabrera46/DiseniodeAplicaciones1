@@ -27,8 +27,7 @@ namespace Domain;
          get { return _lastName; }
          set
          {
-             if (value == null)
-                 throw new UserException("The lastname can not be null");
+             
              ValidateLastName(value);
              _lastName = value;
          }
