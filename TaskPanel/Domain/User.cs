@@ -52,6 +52,6 @@ namespace Domain;
          _matchName = RegexNombreCompleto.Match(lastName);
         
          if (lastName == "") throw new UserException("The lastname can not be empty");
-         if (!_matchName.Success) throw new UserException("The lastname can not have numbers");
+         //if (!_matchName.Success) throw new UserException("The lastname can not have numbers");
      }
  }

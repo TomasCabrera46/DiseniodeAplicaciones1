@@ -81,7 +81,18 @@ public class UserTests
         User user = new User(nameComplete, lastNameExpected);
         
         Assert.ThrowsException<UserException>((() => user.Name = nameComplete));
-
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(UserException))]
+    public void LastNameWithNumbersException()
+    {
+        string nameExpected = "GonzaloTomasInaki";
+        String lastNameComplete = "1899";
+        
+        User user = new User(nameExpected, lastNameComplete);
+        
+        Assert.ThrowsException<UserException>((() => user.Name = lastNameComplete));
 
     }
 }
