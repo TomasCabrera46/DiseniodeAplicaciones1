@@ -16,5 +16,17 @@ public class UserTests
         Assert.AreEqual(lastNameExpected, user.LastName);
     }
 
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void CreateUser_WithNameEmpty_ThrowException()
+    {
+        // Arrange
+        string lastNameExpected = "PerezCabreraDartayete";
+        string emailExpected = "gonzalo@example.com";
+
+        // Act
+        User user = new User("", lastNameExpected);
+    }
+
   
 }
