@@ -59,7 +59,7 @@ public class UserTests
     }
     [TestMethod]
     [ExpectedException(typeof(UserException))]
-
+    
     public void LastNameNullException()
     {
         string nameExpected = "GonzaloTomasInaki";
@@ -70,5 +70,18 @@ public class UserTests
         Assert.ThrowsException<UserException>((() => user.LastName = lastNameComplete));
 
     }
-  
+    
+    [TestMethod]
+    [ExpectedException(typeof(UserException))]
+    public void NameWithNumbersException()
+    {
+        string lastNameExpected = "PerezCabreraDartayete";
+        String nameComplete = "1899";
+        
+        User user = new User(nameComplete, lastNameExpected);
+        
+        Assert.ThrowsException<UserException>((() => user.Name = nameComplete));
+
+
+    }
 }
