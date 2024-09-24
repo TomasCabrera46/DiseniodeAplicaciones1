@@ -14,7 +14,8 @@ namespace Domain;
          get { return _name; }
          set
          {
-             
+             if (value == null)
+                 throw new UserException("The name can not be null");
              ValidateName(value);
              _name = value;
          }
