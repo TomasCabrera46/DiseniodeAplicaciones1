@@ -3,6 +3,8 @@ using Domain.ExceptionsDomain;
 namespace User.Tests;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Domain;
+using Domain.ExceptionsDomain;
+
 [TestClass]
 public class UserTests
 {
@@ -19,6 +21,7 @@ public class UserTests
     }
 
     [TestMethod]
+    [ExpectedException(typeof(UserException))]
     public void NameEmptyException()
     {
         

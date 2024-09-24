@@ -15,8 +15,8 @@ namespace Domain;
          {
              if (value == null)
                  throw new UserException("The name can not be null");
-                // ValidateName(value);
-                 _name = value;
+             ValidateName(value);
+             _name = value;
          }
          
      }
@@ -27,11 +27,11 @@ namespace Domain;
          LastName = lastName;
      }
      
-    /* private void ValidateName(String name)
+     private void ValidateName(String name)
      {
          _matchName = RegexNombreCompleto.Match(name);
         
          if (name == "") throw new UserException("The name can not be empty");
          if (!_matchName.Success) throw new UserException("The name can not have numbers");
-     }*/
+     }
  }
