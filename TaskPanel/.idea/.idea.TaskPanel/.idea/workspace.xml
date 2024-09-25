@@ -7,7 +7,6 @@
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Domain.Test/UserTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/UserTests.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/User.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/User.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -71,6 +70,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "4727c3dc-f3b4-4733-ab33-2e75b05e36d1.executor": "Debug",
     "6605d8cc-6cc6-458c-bdca-f2e8911debbf.executor": "Debug",
     "69786949-bf3a-499c-a530-3d77510ce074.executor": "Debug",
     "7febb501-e3e4-4a03-b6ae-c97611393581.executor": "Debug",
@@ -131,13 +131,13 @@
           <line>92</line>
           <properties documentPath="C:\Users\gonza\RiderProjects\272016_287003_255957\TaskPanel\Domain\User.cs" containingFunctionPresentation="Property 'Password'">
             <startOffsets>
-              <option value="2745" />
+              <option value="2746" />
             </startOffsets>
             <endOffsets>
-              <option value="2763" />
+              <option value="2764" />
             </endOffsets>
           </properties>
-          <option name="timeStamp" value="2" />
+          <option name="timeStamp" value="4" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

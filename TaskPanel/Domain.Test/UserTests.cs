@@ -183,4 +183,23 @@ public class UserTests
         Assert.ThrowsException<UserException>((() => newUser.DateOfBirth = dateTooOld));
 
     }
+    [TestMethod]
+    [ExpectedException(typeof(UserException))]
+    public void PasswordWithLessThanEigthCaractersExceptionTest()
+    {
+        User newUser = new User();
+        String password = "MaKin@7";
+        newUser.Password = password;
+        Assert.ThrowsException<UserException>((() => newUser.Password = password));
     }
+    
+    /*[TestMethod]
+    [ExpectedException(typeof(UserException))]
+    public void Asignar_Dato_Null_A_Password_Debertia_Tirar_Excepcion()
+    {
+        String password = null;
+        
+        Assert.ThrowsException<UsuarioExcepcion>((() => new Usuario("direccion@dominio.com", "Nombre Apellido", password)));
+
+    }*/
+}
