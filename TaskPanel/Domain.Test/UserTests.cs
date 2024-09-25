@@ -126,7 +126,14 @@ public class UserTests
         var emailExpected = "emailWithoutFormat";
         newUser.EmailAddress = emailExpected;
         Assert.ThrowsException<UserException>(() => newUser.EmailAddress = emailExpected);
-
-
+    }
+    
+    [TestMethod]
+    public void IngresarEmailNullException()
+    {
+        User newUser = new User();
+        String emailExpected = null;
+        newUser.EmailAddress = emailExpected;
+        Assert.ThrowsException<UserException>((() => newUser.EmailAddress = emailExpected));
     }
 }

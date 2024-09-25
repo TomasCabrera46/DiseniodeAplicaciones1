@@ -46,8 +46,8 @@ namespace Domain;
          get { return _email; }
          set
          {
-             if (value == null)
-                 throw new UserException("The email can not be null");
+             //if (value == null)
+               //  throw new UserException("The email can not be null");
              ValidateEmail(value);
              _email = value;
          }
