@@ -59,8 +59,8 @@ namespace Domain;
          get {return (DateTime)_dateOfBirth; }
          set
          {
-             if (value > DateTime.Now)
-                 throw new ArgumentException("The date of birth can not be in the future");
+             //if (value > DateTime.Now)
+               //  throw new ArgumentException("The date of birth can not be in the future");
              if (CalculateAge(value) < 18)
                  throw new ArgumentException("The user most be older than 18 years old");
              if (value < new DateTime(1899, 5, 14))

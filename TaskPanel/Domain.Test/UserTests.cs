@@ -150,4 +150,15 @@ public class UserTests
         Assert.ThrowsException<UserException>((() => newUser.EmailAddress = emailExpected));
     }
     
-}
+    [TestMethod]
+    [ExpectedException(typeof(UserException))]
+    public void DateOfBirthGreaterThanCurrent()
+    {
+        User newUser = new User();
+        DateTime dateFuture = DateTime.Now.AddYears(1); 
+        newUser.DateOfBirth = dateFuture;
+        Assert.ThrowsException<UserException>((() => newUser.DateOfBirth = dateFuture));
+
+        }
+        
+    }
