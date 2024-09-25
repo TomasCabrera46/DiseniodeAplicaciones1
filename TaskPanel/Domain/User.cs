@@ -96,10 +96,10 @@ namespace Domain;
          EmailAddress = emailAddress;
      }
      
-    // public User(String name, String lastName, String emailAddress, DateTime dateOfBirth):this(name,lastName,emailAddress)
-     //{
-       //  DateOfBirth = dateOfBirth;
-     //}
+     public User(String name, String lastName, String emailAddress, DateTime dateOfBirth):this(name,lastName,emailAddress)
+     {
+         DateOfBirth = dateOfBirth;
+     }
      
      // VALIDATES
      private void ValidateName(String name)
