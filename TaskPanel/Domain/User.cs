@@ -64,4 +64,5 @@ namespace Domain;
          if (lastName == "") throw new UserException("The lastname can not be empty");
          if (!_matchName.Success) throw new UserException("The lastname can not have numbers");
      }
+     
  }

@@ -107,4 +107,13 @@ public class UserTests
         Assert.AreEqual(emailExpected, newUser.EmailAddress);
     }
     
+    [TestMethod]
+    public void EmailEmptyExceptionTest()
+    {
+        User newUser = new User();
+        var email = "";
+        Assert.ThrowsException<UserException>(() => newUser.EmailAddress = email);
+
+    }
+    
 }
