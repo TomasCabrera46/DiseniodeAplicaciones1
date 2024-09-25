@@ -7,6 +7,7 @@ namespace Domain;
  {
      private String? _name;
      private String? _lastName;
+     private String? _email;
      private static readonly Regex RegexNombreCompleto = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
      private Match? _matchName;
      public string? Name
@@ -34,12 +35,17 @@ namespace Domain;
          }
      }
 
+     public string EmailAddress { get; private set; }
+     
      public User(string name, string lastName)
      {
          Name = name;
          LastName = lastName;
      }
-     
+     public User(String name, String lastName, String emailAddress):this(name,lastName)
+     {
+         EmailAddress = emailAddress;
+     }
      private void ValidateName(String name)
      {
          _matchName = RegexNombreCompleto.Match(name);
