@@ -13,11 +13,13 @@ public class UserTests
     {
         string nameExpected = "GonzaloTomasInaki";
         string lastNameExpected = "PerezCabreraDartayete";
+        string emailExpected = "perezcabrera@gmail.com";
 
-        User user = new User(nameExpected, lastNameExpected);
+        User user = new User(nameExpected, lastNameExpected, emailExpected);
         
         Assert.AreEqual(nameExpected, user.Name);
         Assert.AreEqual(lastNameExpected, user.LastName);
+        Assert.AreEqual(emailExpected, user.EmailAddress);
     }
 
     [TestMethod]
@@ -95,4 +97,5 @@ public class UserTests
         Assert.ThrowsException<UserException>((() => user.Name = lastNameComplete));
 
     }
+    
 }
