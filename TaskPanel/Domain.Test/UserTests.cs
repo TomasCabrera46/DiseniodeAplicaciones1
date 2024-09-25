@@ -171,5 +171,14 @@ public class UserTests
         Assert.ThrowsException<UserException>((() => newUser.DateOfBirth = dateBirth18Age));
     }   
     
-        
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void BirthDate_MustNotBeTooOld()
+    {
+        User newUser = new User();
+        DateTime dateTooOld = new DateTime(1800, 1, 1); 
+        newUser.DateOfBirth = dateTooOld;
+        Assert.ThrowsException<UserException>((() => newUser.DateOfBirth = dateTooOld));
+
+    }
     }
