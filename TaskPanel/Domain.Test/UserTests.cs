@@ -242,4 +242,15 @@ public class UserTests
         newUser.Password = password;
         Assert.ThrowsException<UserException>((() => newUser.Password = password));
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(UserException))]
+    public void PasswordWithSpacesWithoutEightCaractersExceptionTest()
+    {
+        User newUser = new User();
+        String password = "A r # 2 ";
+        newUser.Password = password;
+        Assert.ThrowsException<UserException>((() => newUser.Password = password));
+        
+    }
 }
