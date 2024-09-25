@@ -9,13 +9,17 @@ namespace Domain;
      private String? _lastName;
      private String? _email;
      private DateTime _dateOfBirth;
+     private String? _password;
      private static readonly Regex RegexName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
      private static readonly Regex RegexLastName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
      private static readonly Regex RegexEmail = new Regex(@"^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$");
+     private static readonly Regex RegexPassword = new Regex(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$.,-])");
      private Match? _matchName;
      private Match? _matchLastName;
      private Match? _matchEmail;
+     private Match? _matchPassword;
      private const int maxCaractersOfEmail = 80;
+     private const int minCaractersOfPassword = 8;
 
      public string? Name
      {
@@ -81,6 +85,18 @@ namespace Domain;
          return age;
      }
      
+     public string Password
+     {
+         get { return _password; }
+         set
+         {
+             if (value == null)
+                 throw new UserException("The password can not be null");
+             ValidatePassword(value);
+             _password = value;
+         }
+     }
+     
 
      public User()
      {
@@ -99,6 +115,11 @@ namespace Domain;
      public User(String name, String lastName, String emailAddress, DateTime dateOfBirth):this(name,lastName,emailAddress)
      {
          DateOfBirth = dateOfBirth;
+     }
+     
+     public User(String name, String lastName, String emailAddress, DateTime dateOfBirth, String password):this(name,lastName,emailAddress,dateOfBirth)
+     {
+         Password = password;
      }
      
      
@@ -124,6 +145,16 @@ namespace Domain;
          if(emailAddress.Length > maxCaractersOfEmail) throw new UserException("The email can't have more than 80 caracters");
          if (emailAddress == "") throw new UserException("The email can't be empty");
          if (!_matchEmail.Success) throw new UserException("Email format, no valid");
+     }
+     private void ValidatePassword(String password)
+     {
+         var passwordWhitoutSpaces = password.Replace(" ", "");
+         if (passwordWhitoutSpaces.Length <= minCaractersOfPassword)
+             throw new UserException("The Password must have a minimum number of 8 caracters");
+
+         _matchPassword = RegexPassword.Match(password);
+         if(!_matchPassword.Success)
+             throw new UserException("The password must contain at least one uppercase letter, one lowercase letter, one digit, and one special character");
      }
 
      

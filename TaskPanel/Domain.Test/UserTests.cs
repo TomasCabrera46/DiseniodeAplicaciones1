@@ -15,7 +15,7 @@ public class UserTests
         string lastNameExpected = "PerezCabreraDartayete";
         string emailExpected = "perezcabrera@gmail.com";
         DateTime birthDateExpected = new DateTime(1980, 12, 31);
-        string passwordExpected = "123456";
+        string passwordExpected = "Gg8-ttttt";
 
         User user = new User(nameExpected, lastNameExpected, emailExpected, birthDateExpected, passwordExpected);
         

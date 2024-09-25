@@ -77,6 +77,7 @@
     "82bbae4a-ec91-46d2-90ff-7b2ee6f24124.executor": "Debug",
     "8d129776-5568-4f63-b4ba-cbb73e6d2c62.executor": "Debug",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "a7329d01-96f5-4273-bb1e-baab75bed843.executor": "Debug",
     "e0f8ace8-5e55-441c-a328-b43b15bcb539.executor": "Debug",
     "efccc9ee-9127-497a-a944-8137a92382fd.executor": "Debug",
     "f2de7770-a7ce-4d42-8c6a-2137ae7918ed.executor": "Debug",
@@ -121,5 +122,24 @@
   <component name="VcsManagerConfiguration">
     <option name="LOCAL_CHANGES_DETAILS_PREVIEW_SHOWN" value="false" />
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Domain/User.cs</url>
+          <line>92</line>
+          <properties documentPath="C:\Users\gonza\RiderProjects\272016_287003_255957\TaskPanel\Domain\User.cs" containingFunctionPresentation="Property 'Password'">
+            <startOffsets>
+              <option value="2745" />
+            </startOffsets>
+            <endOffsets>
+              <option value="2763" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>
