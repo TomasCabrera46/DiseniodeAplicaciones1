@@ -193,13 +193,14 @@ public class UserTests
         Assert.ThrowsException<UserException>((() => newUser.Password = password));
     }
     
-    /*[TestMethod]
+    [TestMethod]
     [ExpectedException(typeof(UserException))]
-    public void Asignar_Dato_Null_A_Password_Debertia_Tirar_Excepcion()
+    public void PasswordNullExceptionTest()
     {
+        User newUser = new User();
         String password = null;
-        
-        Assert.ThrowsException<UsuarioExcepcion>((() => new Usuario("direccion@dominio.com", "Nombre Apellido", password)));
+        newUser.Password = password;
+        Assert.ThrowsException<UserException>((() => newUser.Password = password));
 
-    }*/
+    }
 }
