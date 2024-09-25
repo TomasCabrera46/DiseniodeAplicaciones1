@@ -118,4 +118,15 @@ public class UserTests
 
     }
     
+    [TestMethod]
+    [ExpectedException(typeof(UserException))]
+    public void EmailWithoutFormatFormatoExcepcion()
+    {
+        User newUser = new User();
+        var emailExpected = "emailWithoutFormat";
+        newUser.EmailAddress = emailExpected;
+        Assert.ThrowsException<UserException>(() => newUser.EmailAddress = emailExpected);
+
+
+    }
 }
