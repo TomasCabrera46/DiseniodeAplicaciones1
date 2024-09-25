@@ -61,8 +61,8 @@ namespace Domain;
          {
              if (value > DateTime.Now)
                  throw new UserException("The date of birth can not be in the future");
-             //if (CalculateAge(value) < 18)
-               //  throw new UserException("The user most be older than 18 years old");
+             if (CalculateAge(value) < 18)
+                 throw new UserException("The user most be older than 18 years old");
              if (value < new DateTime(1899, 5, 14))
                  throw new UserException("The date of birth is too old");
 
