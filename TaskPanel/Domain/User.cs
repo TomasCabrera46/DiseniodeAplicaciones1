@@ -149,12 +149,12 @@ namespace Domain;
      private void ValidatePassword(String password)
      {
          var passwordWhitoutSpaces = password.Replace(" ", "");
-         if (passwordWhitoutSpaces.Length <= minCaractersOfPassword)
+         if (passwordWhitoutSpaces.Length < minCaractersOfPassword)
              throw new UserException("The Password must have a minimum number of 8 caracters");
 
          _matchPassword = RegexPassword.Match(password);
-         if(!_matchPassword.Success)
-             throw new UserException("The password must contain at least one uppercase letter, one lowercase letter, one digit, and one special character");
+         //if(!_matchPassword.Success)
+             //throw new UserException("The password must contain at least one uppercase letter, one lowercase letter, one digit, and one special character");
      }
 
      
