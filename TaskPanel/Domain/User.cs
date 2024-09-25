@@ -35,7 +35,8 @@ namespace Domain;
          }
      }
 
-     public string EmailAddress { get; private set; }
+     public string EmailAddress { get; set; }
+
      
      public User(string name, string lastName)
      {

@@ -98,4 +98,13 @@ public class UserTests
 
     }
     
+    [TestMethod]
+    public void CreateUserWhitEmailTest()
+    {
+        User newUser = new User();
+        var emailExpected = "gonzaTomi@gmail.com";
+        newUser.EmailAddress = emailExpected;
+        Assert.AreEqual(emailExpected, newUser.EmailAddress);
+    }
+    
 }
