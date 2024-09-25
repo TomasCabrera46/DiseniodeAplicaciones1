@@ -151,14 +151,25 @@ public class UserTests
     }
     
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
+    [ExpectedException(typeof(UserException))]
     public void DateOfBirthGreaterThanCurrent()
     {
         User newUser = new User();
         DateTime dateFuture = DateTime.Now.AddYears(1); 
         newUser.DateOfBirth = dateFuture;
-        Assert.ThrowsException<ArgumentException>((() => newUser.DateOfBirth = dateFuture));
+        Assert.ThrowsException<UserException>((() => newUser.DateOfBirth = dateFuture));
 
         }
-        
+    
+    [TestMethod]
+    [ExpectedException(typeof(UserException))]
+    public void DateBirth_MustBeOlderOfAge()
+    {
+        User newUser = new User();
+        DateTime dateBirth18Age  = DateTime.Now.AddYears(-15); 
+        newUser.DateOfBirth = dateBirth18Age;
+        Assert.ThrowsException<UserException>((() => newUser.DateOfBirth = dateBirth18Age));
+    }   
+    
+    
     }
