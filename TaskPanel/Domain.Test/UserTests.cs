@@ -15,13 +15,15 @@ public class UserTests
         string lastNameExpected = "PerezCabreraDartayete";
         string emailExpected = "perezcabrera@gmail.com";
         DateTime birthDateExpected = new DateTime(1980, 12, 31);
+        string passwordExpected = "123456";
 
-        User user = new User(nameExpected, lastNameExpected, emailExpected, birthDateExpected);
+        User user = new User(nameExpected, lastNameExpected, emailExpected, birthDateExpected, passwordExpected);
         
         Assert.AreEqual(nameExpected, user.Name);
         Assert.AreEqual(lastNameExpected, user.LastName);
         Assert.AreEqual(emailExpected, user.EmailAddress);
         Assert.AreEqual(birthDateExpected, user.DateOfBirth);
+        Assert.AreEqual(passwordExpected, user.Password);
     }
 
     [TestMethod]

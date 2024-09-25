@@ -101,6 +101,7 @@ namespace Domain;
          DateOfBirth = dateOfBirth;
      }
      
+     
      // VALIDATES
      private void ValidateName(String name)
      {
