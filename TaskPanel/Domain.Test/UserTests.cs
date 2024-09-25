@@ -108,11 +108,13 @@ public class UserTests
     }
     
     [TestMethod]
+    [ExpectedException(typeof(UserException))]
     public void EmailEmptyExceptionTest()
     {
         User newUser = new User();
-        var email = "";
-        Assert.ThrowsException<UserException>(() => newUser.EmailAddress = email);
+        var emailExpected = "";
+        newUser.EmailAddress = emailExpected;
+        Assert.ThrowsException<UserException>(() => newUser.EmailAddress = emailExpected);
 
     }
     

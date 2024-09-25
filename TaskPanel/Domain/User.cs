@@ -8,8 +8,14 @@ namespace Domain;
      private String? _name;
      private String? _lastName;
      private String? _email;
-     private static readonly Regex RegexNombreCompleto = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
+     private static readonly Regex RegexName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
+     private static readonly Regex RegexLastName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
+     private static readonly Regex RegexEmail = new Regex(@"^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$");
      private Match? _matchName;
+     private Match? _matchLastName;
+     private Match? _matchEmail;
+     private const int maxCaractersOfEmail = 80;
+
      public string? Name
      {
          get { return _name; }
@@ -35,7 +41,17 @@ namespace Domain;
          }
      }
 
-     public string EmailAddress { get; set; }
+     public string EmailAddress
+     {
+         get { return _email; }
+         set
+         {
+             if (value == null)
+                 throw new UserException("The email can not be null");
+             ValidateEmail(value);
+             _email = value;
+         }
+     }
 
      public User()
      {
@@ -52,17 +68,26 @@ namespace Domain;
      }
      private void ValidateName(String name)
      {
-         _matchName = RegexNombreCompleto.Match(name);
+         _matchName = RegexName.Match(name);
         
          if (name == "") throw new UserException("The name can not be empty");
          if (!_matchName.Success) throw new UserException("The name can not have numbers");
      }
      private void ValidateLastName(String lastName)
      {
-         _matchName = RegexNombreCompleto.Match(lastName);
+         _matchLastName = RegexLastName.Match(lastName);
         
          if (lastName == "") throw new UserException("The lastname can not be empty");
-         if (!_matchName.Success) throw new UserException("The lastname can not have numbers");
+         if (!_matchLastName.Success) throw new UserException("The lastname can not have numbers");
      }
+     private void ValidateEmail(String emailAddress)
+     {
+         _matchEmail = RegexEmail.Match(emailAddress);
+        
+         if(emailAddress.Length > maxCaractersOfEmail) throw new UserException("The email can't have more than 80 caracters");
+         if (emailAddress == "") throw new UserException("The email can't be empty");
+         if (!_matchEmail.Success) throw new UserException("Email format, no valid");
+     }
+
      
  }
