@@ -37,7 +37,10 @@ namespace Domain;
 
      public string EmailAddress { get; set; }
 
-     
+     public User()
+     {
+         
+     }
      public User(string name, string lastName)
      {
          Name = name;
