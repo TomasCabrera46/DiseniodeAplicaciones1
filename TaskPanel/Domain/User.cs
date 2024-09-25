@@ -84,7 +84,7 @@ namespace Domain;
      {
          _matchEmail = RegexEmail.Match(emailAddress);
         
-         if(emailAddress.Length > maxCaractersOfEmail) throw new UserException("The email can't have more than 80 caracters");
+         //if(emailAddress.Length > maxCaractersOfEmail) throw new UserException("The email can't have more than 80 caracters");
          if (emailAddress == "") throw new UserException("The email can't be empty");
          if (!_matchEmail.Success) throw new UserException("Email format, no valid");
      }

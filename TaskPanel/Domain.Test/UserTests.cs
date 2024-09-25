@@ -120,7 +120,7 @@ public class UserTests
     
     [TestMethod]
     [ExpectedException(typeof(UserException))]
-    public void EmailWithoutFormatExcepcion()
+    public void EmailWithoutFormatException()
     {
         User newUser = new User();
         var emailExpected = "emailWithoutFormat";
@@ -137,4 +137,15 @@ public class UserTests
         newUser.EmailAddress = emailExpected;
         Assert.ThrowsException<UserException>((() => newUser.EmailAddress = emailExpected));
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(UserException))]
+    public void EmailWithMoreThan80CaractersException()
+    {
+        User newUser = new User();
+        String emailExpected = "ochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochenta@gmail.com";
+        newUser.EmailAddress = emailExpected;
+        Assert.ThrowsException<UserException>((() => newUser.EmailAddress = emailExpected));
+    }
+    
 }
