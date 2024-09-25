@@ -90,8 +90,8 @@ namespace Domain;
          get { return _password; }
          set
          {
-             //if (value == null)
-                 //throw new UserException("The password can not be null");
+             if (value == null)
+                 throw new UserException("The password can not be null");
              ValidatePassword(value);
              _password = value;
          }
