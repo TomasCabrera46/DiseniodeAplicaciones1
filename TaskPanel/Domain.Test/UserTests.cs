@@ -185,7 +185,7 @@ public class UserTests
     }
     [TestMethod]
     [ExpectedException(typeof(UserException))]
-    public void PasswordWithLessThanEigthCaractersExceptionTest()
+    public void PasswordWithLessThanEightCaractersExceptionTest()
     {
         User newUser = new User();
         String password = "MaKin@7";
