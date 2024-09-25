@@ -120,7 +120,7 @@ public class UserTests
     
     [TestMethod]
     [ExpectedException(typeof(UserException))]
-    public void EmailWithoutFormatFormatoExcepcion()
+    public void EmailWithoutFormatExcepcion()
     {
         User newUser = new User();
         var emailExpected = "emailWithoutFormat";
@@ -129,7 +129,8 @@ public class UserTests
     }
     
     [TestMethod]
-    public void IngresarEmailNullException()
+    [ExpectedException(typeof(UserException))]
+    public void EmailNullException()
     {
         User newUser = new User();
         String emailExpected = null;
