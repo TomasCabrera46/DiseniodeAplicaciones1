@@ -233,4 +233,13 @@ public class UserTests
         Assert.ThrowsException<UserException>((() => newUser.Password = password));
 
     }
+    [TestMethod]
+    [ExpectedException(typeof(UserException))]
+    public void PasswordWithoutNumberExceptionTest()
+    {
+        User newUser = new User();
+        String password = "Arboles#";
+        newUser.Password = password;
+        Assert.ThrowsException<UserException>((() => newUser.Password = password));
+    }
 }
