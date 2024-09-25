@@ -213,4 +213,14 @@ public class UserTests
         Assert.ThrowsException<UserException>((() => newUser.Password = password));
 
     }
+    [TestMethod]
+    [ExpectedException(typeof(UserException))]
+    public void PasswordWithoutCapitalLetterExceptionTest()
+    {
+        User newUser = new User();
+        String password = "arb0lest";
+        newUser.Password = password;
+        Assert.ThrowsException<UserException>((() => newUser.Password = password));
+
+    }
 }
