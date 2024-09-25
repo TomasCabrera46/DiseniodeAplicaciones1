@@ -8,6 +8,7 @@ namespace Domain;
      private String? _name;
      private String? _lastName;
      private String? _email;
+     private DateTime _dateOfBirth;
      private static readonly Regex RegexName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
      private static readonly Regex RegexLastName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
      private static readonly Regex RegexEmail = new Regex(@"^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$");
@@ -52,6 +53,34 @@ namespace Domain;
              _email = value;
          }
      }
+     
+     public DateTime DateOfBirth
+     {
+         get {return (DateTime)_dateOfBirth; }
+         set
+         {
+             if (value > DateTime.Now)
+                 throw new ArgumentException("The date of birth can not be in the future");
+             if (CalculateAge(value) < 18)
+                 throw new ArgumentException("The user most be older than 18 years old");
+             if (value < new DateTime(1899, 5, 14))
+                 throw new ArgumentException("The date of birth is too old");
+
+             _dateOfBirth = value;
+         }
+     }
+     public int Age => CalculateAge(_dateOfBirth);
+
+     private int CalculateAge(DateTime dateOfBirth)
+     {
+         int age = DateTime.Now.Year - dateOfBirth.Year;
+         if (DateTime.Now.DayOfYear < dateOfBirth.DayOfYear)
+         {
+             age--;
+         }
+         return age;
+     }
+     
 
      public User()
      {
@@ -66,6 +95,13 @@ namespace Domain;
      {
          EmailAddress = emailAddress;
      }
+     
+    // public User(String name, String lastName, String emailAddress, DateTime dateOfBirth):this(name,lastName,emailAddress)
+     //{
+       //  DateOfBirth = dateOfBirth;
+     //}
+     
+     // VALIDATES
      private void ValidateName(String name)
      {
          _matchName = RegexName.Match(name);

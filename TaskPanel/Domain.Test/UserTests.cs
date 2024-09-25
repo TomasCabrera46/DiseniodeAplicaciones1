@@ -14,12 +14,14 @@ public class UserTests
         string nameExpected = "GonzaloTomasInaki";
         string lastNameExpected = "PerezCabreraDartayete";
         string emailExpected = "perezcabrera@gmail.com";
+        DateTime birthDateExpected = new DateTime(1980, 12, 31);
 
-        User user = new User(nameExpected, lastNameExpected, emailExpected);
+        User user = new User(nameExpected, lastNameExpected, emailExpected, birthDateExpected);
         
         Assert.AreEqual(nameExpected, user.Name);
         Assert.AreEqual(lastNameExpected, user.LastName);
         Assert.AreEqual(emailExpected, user.EmailAddress);
+        Assert.AreEqual(birthDateExpected, user.DateOfBirth);
     }
 
     [TestMethod]
