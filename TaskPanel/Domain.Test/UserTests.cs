@@ -163,7 +163,7 @@ public class UserTests
     
     [TestMethod]
     [ExpectedException(typeof(UserException))]
-    public void DateBirth_MustBeOlderOfAge()
+    public void DateBirthMustBeOlderOfAge()
     {
         User newUser = new User();
         DateTime dateBirth18Age  = DateTime.Now.AddYears(-15); 
@@ -172,8 +172,8 @@ public class UserTests
     }   
     
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
-    public void BirthDate_MustNotBeTooOld()
+    [ExpectedException(typeof(UserException))]
+    public void BirthDateMustNotBeTooOld()
     {
         User newUser = new User();
         DateTime dateTooOld = new DateTime(1800, 1, 1); 
