@@ -277,7 +277,20 @@ public class UserTests
     {
         User userNoAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
         User newUser = new User("NewName", "NewLastName", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
-
         userNoAdmin.UnsubscribeUsers(userNoAdmin, newUser);
     }
+    
+    [TestMethod]
+    public void UnsubscribeUsersAdministratorUserDeleteUserCorrectly()
+    {
+        var userAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "Administrador");
+        var userDelete = new User("Name", "NewLastame", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
+        userAdmin.AddUsers(userAdmin, userDelete);
+
+        userAdmin.darBajaUsuarios(userAdmin, userDelete);
+
+        Assert.IsFalse(User.GetListUsers(userAdmin).Contains(userDelete));
+    }
+    
+    
 }
