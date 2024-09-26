@@ -251,6 +251,18 @@ public class UserTests
         String password = "A r # 2 ";
         newUser.Password = password;
         Assert.ThrowsException<UserException>((() => newUser.Password = password));
-        
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(UnauthorizedAccessException))]
+    public void RegisterUserNoAdministratorThrowsException()
+    {
+        // Arrange
+        User userNoAdmin = new User("Name", "LastName", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
+        var newUser = new User("Name", "LastName", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
+
+        // Act & Assert
+        var exception = Assert.ThrowsException<UnauthorizedAccessException>(() => userNoAdmin.darAltaUsuarios(userNoAdmin, newUser));
+        Assert.AreEqual("Only administrators can register users.", exception.Message);
     }
 }

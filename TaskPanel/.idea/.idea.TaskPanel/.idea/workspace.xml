@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="" />
+    <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain.Test/UserTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/UserTests.cs" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -46,27 +49,27 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "4727c3dc-f3b4-4733-ab33-2e75b05e36d1.executor": "Debug",
-    "6605d8cc-6cc6-458c-bdca-f2e8911debbf.executor": "Debug",
-    "69786949-bf3a-499c-a530-3d77510ce074.executor": "Debug",
-    "7febb501-e3e4-4a03-b6ae-c97611393581.executor": "Debug",
-    "82bbae4a-ec91-46d2-90ff-7b2ee6f24124.executor": "Debug",
-    "8d129776-5568-4f63-b4ba-cbb73e6d2c62.executor": "Debug",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "a7329d01-96f5-4273-bb1e-baab75bed843.executor": "Debug",
-    "e0f8ace8-5e55-441c-a328-b43b15bcb539.executor": "Debug",
-    "efccc9ee-9127-497a-a944-8137a92382fd.executor": "Debug",
-    "f2de7770-a7ce-4d42-8c6a-2137ae7918ed.executor": "Debug",
-    "fe277c81-de62-4d75-9e1a-944ac6ea80cc.executor": "Debug",
-    "git-widget-placeholder": "feature/user-tests",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "CodeLensConfigurable",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;4727c3dc-f3b4-4733-ab33-2e75b05e36d1.executor&quot;: &quot;Debug&quot;,
+    &quot;6605d8cc-6cc6-458c-bdca-f2e8911debbf.executor&quot;: &quot;Debug&quot;,
+    &quot;69786949-bf3a-499c-a530-3d77510ce074.executor&quot;: &quot;Debug&quot;,
+    &quot;7febb501-e3e4-4a03-b6ae-c97611393581.executor&quot;: &quot;Debug&quot;,
+    &quot;82bbae4a-ec91-46d2-90ff-7b2ee6f24124.executor&quot;: &quot;Debug&quot;,
+    &quot;8d129776-5568-4f63-b4ba-cbb73e6d2c62.executor&quot;: &quot;Debug&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;a7329d01-96f5-4273-bb1e-baab75bed843.executor&quot;: &quot;Debug&quot;,
+    &quot;e0f8ace8-5e55-441c-a328-b43b15bcb539.executor&quot;: &quot;Debug&quot;,
+    &quot;efccc9ee-9127-497a-a944-8137a92382fd.executor&quot;: &quot;Debug&quot;,
+    &quot;f2de7770-a7ce-4d42-8c6a-2137ae7918ed.executor&quot;: &quot;Debug&quot;,
+    &quot;fe277c81-de62-4d75-9e1a-944ac6ea80cc.executor&quot;: &quot;Debug&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;feature/user-tests&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;CodeLensConfigurable&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
