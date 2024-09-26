@@ -264,8 +264,8 @@ public class UserTests
     [TestMethod]
     public void RegisterUsersAdministratorUserAddUserCorrectly()
     {
-        var userAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "Administrador");
-        var newUser = new User("Name", "NewLastame", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
+        User userAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "Administrador");
+        User newUser = new User("Name", "NewLastame", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
         userAdmin.AddUsers(userAdmin, newUser);
         
         Assert.IsTrue(User.GetListUsers(userAdmin).Contains(newUser));
@@ -283,8 +283,8 @@ public class UserTests
     [TestMethod]
     public void UnsubscribeUsersAdministratorUserDeleteUserCorrectly()
     {
-        var userAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "Administrador");
-        var userDelete = new User("Name", "NewLastame", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
+        User userAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "Administrador");
+        User userDelete = new User("Name", "NewLastame", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
         userAdmin.AddUsers(userAdmin, userDelete);
 
         userAdmin.UnsubscribeUsers(userAdmin, userDelete);
@@ -292,5 +292,14 @@ public class UserTests
         Assert.IsFalse(User.GetListUsers(userAdmin).Contains(userDelete));
     }
     
+    [TestMethod]
+    [ExpectedException(typeof(User))]
+    public void ModifyUsersUserNoAdministratorThrowsException()
+    {
+        User userNoAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
+        User existinguser = new User("NewName", "NewLastName", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
+        
+        userNoAdmin.modificarUsuarios(userNoAdmin, existinguser, "NuevoNombre", "NuevoApellido", "nuevoemail@example.com", new DateTime(1990, 1, 1), "Gg8-tttttA");
+    }
     
 }
