@@ -184,11 +184,17 @@ namespace Domain;
          }
      }
 
-     public void addUsers(User user, User newUser)
+     public void AddUsers(User user, User newUser)
      {
          CheckPermissionsAdmin(user);
          ListUser.Add(newUser);
      }
+     
+     /*public void UnsubscribeUsers(User user, User userADelete)
+     {
+         CheckPermissionsAdmin(user);
+         ListUser.Remove(userADelete);
+     }*/
      
      
  }
