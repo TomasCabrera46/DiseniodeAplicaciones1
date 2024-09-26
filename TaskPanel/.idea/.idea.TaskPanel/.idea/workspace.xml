@@ -7,6 +7,7 @@
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Domain.Test/UserTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/UserTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/User.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/User.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,8 +38,28 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/3642e8b3dbe34d10a587823d6f7323ceeb88/66/ebb2493f/TestContextImplementation.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/3be818c9fa714bfd81bc9709a0e0c21829190/e0/a03de46f/TestResult.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/60e77dfc476b4b69937fe6b73366af4726bb0/12/9576f13c/MSTestExecutor.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/60e77dfc476b4b69937fe6b73366af4726bb0/3f/0611e812/TestMethodRunner.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/60e77dfc476b4b69937fe6b73366af4726bb0/74/757d9ddf/MethodInfoExtensions.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/60e77dfc476b4b69937fe6b73366af4726bb0/85/4dc17c5d/LogMessageListener.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/60e77dfc476b4b69937fe6b73366af4726bb0/a4/efd4bf1b/PlatformServiceProvider.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/60e77dfc476b4b69937fe6b73366af4726bb0/af/c4ed12ae/UnitTestRunner.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/60e77dfc476b4b69937fe6b73366af4726bb0/b3/0ea0058a/TestMethodInfo.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/60e77dfc476b4b69937fe6b73366af4726bb0/dd/4748fa07/ThreadSafeStringWriter.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/60e77dfc476b4b69937fe6b73366af4726bb0/fc/d46de23b/TestExecutionManager.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/ef3dd66cb7df469480c673010598f1bd11778/56/06a7ed7c/TestMethodAttribute.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/ef3dd66cb7df469480c673010598f1bd11778/62/8fb8da63/Assert.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/39882c59da88a786946a40bf675cd7facf94e555372b58ae237ea5fc5d9972e/Stopwatch.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/83a6026a3743d5193ae2ff787c3727607dabf7d04e72a3355252fe116066/Collection.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/874bbdf2aa6d53d0b6c8136eb34dfdba6545f3b183035c4b2ce2aa1845941d/TextWriter.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/8dbfec3de4ecbab763b5f839a0be5a95d760af718a668ecab8f63dc8dd9c5c/StringBuilder.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/a2486b5e044b68e08e1cf9c5b9aa7af81ef4da37de0a0551f713f5374ace/Exception.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/c6ad457575d35dcbff26c9a5e3fb1d92f1d3c55f25ef6ebf475367b5d8/List.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/e84c335cacdfb9cdd67242fb5df4b23db103dd63ed92559eb53095abc712/GC.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/ece19d042fcb2589c621adf9a12382211fd2ae025d72db7fdea91dcb1d897/StringWriter.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/f4708639776589f5ac2739f6fcbfc67343b1f9dac51cc1dbfdb003eef77cc1c/Monitor.CoreCLR.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Domain.Test/UnitTest1.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="ProjectColorInfo">{
@@ -49,27 +70,28 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;4727c3dc-f3b4-4733-ab33-2e75b05e36d1.executor&quot;: &quot;Debug&quot;,
-    &quot;6605d8cc-6cc6-458c-bdca-f2e8911debbf.executor&quot;: &quot;Debug&quot;,
-    &quot;69786949-bf3a-499c-a530-3d77510ce074.executor&quot;: &quot;Debug&quot;,
-    &quot;7febb501-e3e4-4a03-b6ae-c97611393581.executor&quot;: &quot;Debug&quot;,
-    &quot;82bbae4a-ec91-46d2-90ff-7b2ee6f24124.executor&quot;: &quot;Debug&quot;,
-    &quot;8d129776-5568-4f63-b4ba-cbb73e6d2c62.executor&quot;: &quot;Debug&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;a7329d01-96f5-4273-bb1e-baab75bed843.executor&quot;: &quot;Debug&quot;,
-    &quot;e0f8ace8-5e55-441c-a328-b43b15bcb539.executor&quot;: &quot;Debug&quot;,
-    &quot;efccc9ee-9127-497a-a944-8137a92382fd.executor&quot;: &quot;Debug&quot;,
-    &quot;f2de7770-a7ce-4d42-8c6a-2137ae7918ed.executor&quot;: &quot;Debug&quot;,
-    &quot;fe277c81-de62-4d75-9e1a-944ac6ea80cc.executor&quot;: &quot;Debug&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;feature/user-tests&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;CodeLensConfigurable&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "4727c3dc-f3b4-4733-ab33-2e75b05e36d1.executor": "Debug",
+    "6605d8cc-6cc6-458c-bdca-f2e8911debbf.executor": "Debug",
+    "69786949-bf3a-499c-a530-3d77510ce074.executor": "Debug",
+    "7febb501-e3e4-4a03-b6ae-c97611393581.executor": "Debug",
+    "82bbae4a-ec91-46d2-90ff-7b2ee6f24124.executor": "Debug",
+    "8d129776-5568-4f63-b4ba-cbb73e6d2c62.executor": "Debug",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "a7329d01-96f5-4273-bb1e-baab75bed843.executor": "Debug",
+    "e0f8ace8-5e55-441c-a328-b43b15bcb539.executor": "Debug",
+    "efccc9ee-9127-497a-a944-8137a92382fd.executor": "Debug",
+    "f2de7770-a7ce-4d42-8c6a-2137ae7918ed.executor": "Debug",
+    "f51463e6-b439-4aa2-a38e-ad52c1502657.executor": "Debug",
+    "fe277c81-de62-4d75-9e1a-944ac6ea80cc.executor": "Debug",
+    "git-widget-placeholder": "feature/user-tests",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "CodeLensConfigurable",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -103,5 +125,37 @@
   <component name="VcsManagerConfiguration">
     <option name="LOCAL_CHANGES_DETAILS_PREVIEW_SHOWN" value="false" />
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Domain.Test/UserTests.cs</url>
+          <line>33</line>
+          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\Domain.Test\UserTests.cs" containingFunctionPresentation="Method 'NameEmptyException'">
+            <startOffsets>
+              <option value="1062" />
+            </startOffsets>
+            <endOffsets>
+              <option value="1112" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="20" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Domain.Test/UserTests.cs</url>
+          <line>259</line>
+          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\Domain.Test\UserTests.cs" containingFunctionPresentation="Method 'RegisterUsersUserNoAdministratorThrowsException'">
+            <startOffsets>
+              <option value="8879" />
+            </startOffsets>
+            <endOffsets>
+              <option value="9003" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="21" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

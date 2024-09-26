@@ -10,6 +10,7 @@ namespace Domain;
      private String? _email;
      private DateTime _dateOfBirth;
      private String? _password;
+     private List<User> ListUser { get; set; } = new List<User>();
      private static readonly Regex RegexName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
      private static readonly Regex RegexLastName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
      private static readonly Regex RegexEmail = new Regex(@"^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$");
@@ -97,6 +98,9 @@ namespace Domain;
          }
      }
      
+     public string Rol { get; set; }
+     
+     
 
      public User()
      {
@@ -122,7 +126,21 @@ namespace Domain;
          Password = password;
      }
      
+     public User(String name, String lastName, String emailAddress, DateTime dateOfBirth, String password, String rol):this(name,lastName,emailAddress,dateOfBirth, password)
+     {
+         Rol = rol;
+     }
      
+     public List<User> GetListUsers(User user)
+     {
+         if (user.Rol != "Administrador")
+         {
+             throw new UnauthorizedAccessException("Only administrators can register users.");
+         }
+         return ListUser;
+     }
+ 
+
      // VALIDATES
      private void ValidateName(String name)
      {
@@ -156,6 +174,21 @@ namespace Domain;
          if(!_matchPassword.Success)
              throw new UserException("The password must contain at least one uppercase letter, one lowercase letter, one digit, and one special character");
      }
+     
+     
+     private void CheckPermissionsAdmin(User user)
+     {
+         if (user.Rol != "Administrador")
+         {
+             throw new UserException("Only administrators can perform this operation.");
+         }
+     }
 
+     public void addUsers(User user, User newUser)
+     {
+         CheckPermissionsAdmin(user);
+         ListUser.Add(newUser);
+     }
+     
      
  }
