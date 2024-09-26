@@ -257,8 +257,18 @@ public class UserTests
     [ExpectedException(typeof(UserException))]
     public void RegisterUsersUserNoAdministratorThrowsException()
     {
-        User userNoAdmin = new User("Nombre", "Apellido", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "Usuario");
-        User newUser = new User("NuevoNombre", "NuevoApellido", "nuevoemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "Usuario");
+        User userNoAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
+        User newUser = new User("NewName", "NewLastName", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
         userNoAdmin.addUsers(userNoAdmin, newUser);
+    }
+    [TestMethod]
+    public void RegisterUsersAdministratorUserAddUserCorrectly()
+    {
+        var userAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "Administrador");
+        var newUser = new User("Name", "NewLastame", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
+        userAdmin.addUsers(userAdmin, newUser);
+
+        
+        Assert.IsTrue(User.GetListUsers(userAdmin).Contains(newUser));
     }
 }

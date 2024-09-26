@@ -10,7 +10,7 @@ namespace Domain;
      private String? _email;
      private DateTime _dateOfBirth;
      private String? _password;
-     private List<User> ListUser { get; set; } = new List<User>();
+     private static List<User> ListUser { get; set; } = new List<User>();
      private static readonly Regex RegexName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
      private static readonly Regex RegexLastName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
      private static readonly Regex RegexEmail = new Regex(@"^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$");
@@ -131,14 +131,14 @@ namespace Domain;
          Rol = rol;
      }
      
-     public List<User> GetListUsers(User user)
+    /* public static List<User> GetListUsers(User user)
      {
          if (user.Rol != "Administrador")
          {
              throw new UnauthorizedAccessException("Only administrators can register users.");
          }
          return ListUser;
-     }
+     }*/
  
 
      // VALIDATES
