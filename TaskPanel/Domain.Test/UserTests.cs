@@ -287,7 +287,7 @@ public class UserTests
         var userDelete = new User("Name", "NewLastame", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
         userAdmin.AddUsers(userAdmin, userDelete);
 
-        userAdmin.darBajaUsuarios(userAdmin, userDelete);
+        userAdmin.UnsubscribeUsers(userAdmin, userDelete);
 
         Assert.IsFalse(User.GetListUsers(userAdmin).Contains(userDelete));
     }
