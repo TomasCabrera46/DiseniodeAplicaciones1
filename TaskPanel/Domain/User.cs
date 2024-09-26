@@ -190,11 +190,11 @@ namespace Domain;
          ListUser.Add(newUser);
      }
      
-     /*public void UnsubscribeUsers(User user, User userADelete)
+     public void UnsubscribeUsers(User user, User userADelete)
      {
          CheckPermissionsAdmin(user);
          ListUser.Remove(userADelete);
-     }*/
+     }
      
      
  }
