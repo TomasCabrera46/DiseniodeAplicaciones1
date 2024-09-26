@@ -131,14 +131,14 @@ namespace Domain;
          Rol = rol;
      }
      
-    /* public static List<User> GetListUsers(User user)
+     public static List<User> GetListUsers(User user)
      {
          if (user.Rol != "Administrador")
          {
              throw new UnauthorizedAccessException("Only administrators can register users.");
          }
          return ListUser;
-     }*/
+     }
  
 
      // VALIDATES
