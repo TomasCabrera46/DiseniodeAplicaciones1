@@ -333,4 +333,18 @@ public class UserTests
             Assert.AreEqual(role.ToLower(), user.Rol);
         }
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(UserException))]
+    public void UserWtihInvalidRoles()
+    {
+        var user = new User();
+        var invalidRoles = new[] { "Admin", "Guest", "adminuser" };
+
+        foreach (var role in invalidRoles)
+        {
+            Assert.ThrowsException<UserException>(() => user.Rol = role);
+        }
+    }
+
 }

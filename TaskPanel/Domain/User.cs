@@ -195,11 +195,7 @@ namespace Domain;
              throw new UserException("The role cannot contain numbers.");
          }
          
-         var lowerValue = rol.ToLower();
-         if (lowerValue != "administrator" && lowerValue != "user")
-         {
-             throw new UserException("The role must be 'Administrator' or 'User' ");
-         }
+         
      }
      private void CheckPermissionsAdmin(User user)
      {
