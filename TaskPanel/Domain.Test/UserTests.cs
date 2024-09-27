@@ -313,8 +313,8 @@ public class UserTests
         
         User userUpdated = User.GetListUsers(useradmin).Find(u => u.EmailAddress == "modifiedemail@example.com");
         Assert.IsNotNull(userUpdated);
-        Assert.AreEqual("ModificadoNombre", userUpdated.Name);
-        Assert.AreEqual("ModificadoApellido", userUpdated.LastName);
+        Assert.AreEqual("ModifiedName", userUpdated.Name);
+        Assert.AreEqual("ModifiedLastName", userUpdated.LastName);
         Assert.AreEqual("modifiedemail@example.com", userUpdated.EmailAddress);
         Assert.AreEqual("Gg8-tttttA", userUpdated.Password);
     }
