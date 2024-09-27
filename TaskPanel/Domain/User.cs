@@ -196,5 +196,24 @@ namespace Domain;
          ListUser.Remove(userADelete);
      }
      
+     public void modificarUsuarios(User user, User existinguser, string newName, string newLastname, string newEmail, DateTime newBirthDate, string newPassword)
+     {
+         CheckPermissionsAdmin(user);
+         var userAModify = ListUser.Find(u => u.EmailAddress == existinguser.EmailAddress);
+         if (userAModify != null)
+         {
+             ValidateName(newName);
+             ValidateLastName(newLastname);
+             ValidateEmail(newEmail);
+             ValidatePassword(newPassword);
+
+             userAModify.Name = newName;
+             userAModify.LastName = newLastname;
+             userAModify.EmailAddress = newEmail;
+             userAModify.DateOfBirth = newBirthDate;
+             userAModify.Password = newPassword;
+         }
+     }
+     
      
  }

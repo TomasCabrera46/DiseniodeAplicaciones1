@@ -293,13 +293,16 @@ public class UserTests
     }
     
     [TestMethod]
-    [ExpectedException(typeof(User))]
+    [ExpectedException(typeof(UserException))]
     public void ModifyUsersUserNoAdministratorThrowsException()
     {
         User userNoAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
         User existinguser = new User("NewName", "NewLastName", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
         
-        userNoAdmin.modificarUsuarios(userNoAdmin, existinguser, "NuevoNombre", "NuevoApellido", "nuevoemail@example.com", new DateTime(1990, 1, 1), "Gg8-tttttA");
+        userNoAdmin.modificarUsuarios(userNoAdmin, existinguser, "newName", "newLastname", "newEmail@example.com", new DateTime(1990, 1, 1), "Gg8-tttttA");
     }
+    
+    
+    
     
 }
