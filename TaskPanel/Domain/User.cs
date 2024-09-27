@@ -106,8 +106,7 @@ namespace Domain;
          get { return _rol; }
          set
          {
-             if (value == null)
-                 throw new UserException("The rol can not be null");
+             
              ValidateRol(value);
              _rol = value.ToLower();
          }
@@ -191,12 +190,8 @@ namespace Domain;
      {
          var lowerValue = rol.ToLower();
     
-         if (lowerValue != "administrator" && lowerValue != "user")
-         {
-             throw new UserException("The role must be 'Administrator' or 'User'");
-         }
+        
 
-         if (rol == "") throw new UserException("The rol can not be empty");
 
        
      }
