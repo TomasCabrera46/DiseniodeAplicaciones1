@@ -299,10 +299,25 @@ public class UserTests
         User userNoAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
         User existinguser = new User("NewName", "NewLastName", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
         
-        userNoAdmin.modificarUsuarios(userNoAdmin, existinguser, "newName", "newLastname", "newEmail@example.com", new DateTime(1990, 1, 1), "Gg8-tttttA");
+        userNoAdmin.modifyUsers(userNoAdmin, existinguser, "newName", "newLastname", "newEmail@example.com", new DateTime(1990, 1, 1), "Gg8-tttttA");
     }
     
-    
+    [TestMethod]
+    public void ModifyUsersAdministratorUserModifyUserCorrectly()
+    {
+        User useradmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "Administrador");
+        User existinguser = new User("ExistingName", "ExistingSurname", "existingemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "Usuario");
+        useradmin.AddUsers(useradmin, existinguser);
+        
+        useradmin.modifyUsers(useradmin, existinguser, "ModifiedName", "ModifiedLastName", "modifiedemail@example.com", new DateTime(1990, 1, 1), "Gg8-tttttA");
+        
+        User userUpdated = User.GetListUsers(useradmin).Find(u => u.EmailAddress == "modifiedemail@example.com");
+        Assert.IsNotNull(userUpdated);
+        Assert.AreEqual("ModificadoNombre", userUpdated.Name);
+        Assert.AreEqual("ModificadoApellido", userUpdated.LastName);
+        Assert.AreEqual("modifiedemail@example.com", userUpdated.EmailAddress);
+        Assert.AreEqual("Gg8-tttttA", userUpdated.Password);
+    }
     
     
 }
