@@ -183,7 +183,24 @@ namespace Domain;
              throw new UserException("The password must contain at least one uppercase letter, one lowercase letter, one digit, and one special character");
      }
 
-     
+     private void ValidateRol(String rol)
+     {
+         if (string.IsNullOrWhiteSpace(rol))
+         {
+             throw new UserException("The role cannot be empty or null.");
+         }
+        
+         if (rol.Any(char.IsDigit))
+         {
+             throw new UserException("The role cannot contain numbers.");
+         }
+         
+         var lowerValue = rol.ToLower();
+         if (lowerValue != "administrator" && lowerValue != "user")
+         {
+             throw new UserException("The role must be 'Administrator' or 'User' ");
+         }
+     }
      private void CheckPermissionsAdmin(User user)
      {
          if (user.Rol != "Administrador")
