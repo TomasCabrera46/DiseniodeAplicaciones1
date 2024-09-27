@@ -374,5 +374,24 @@ public class UserTests
         Assert.ThrowsException<UserException>((() => u3.Rol = "adminuser"));
 
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(UserException))]
+    public void UserWithInvalidRolesWithNumbers()
+    {
+        var user = new User();
+        User u1 = new User();
+        User u2 = new User();
+        User u3 = new User();
 
+        u1.Rol = "User2";
+        u2.Rol = "guest2";
+        u3.Rol = "administrator1";
+        
+        Assert.ThrowsException<UserException>((() => u1.Rol = "User2"));
+        Assert.ThrowsException<UserException>((() => u2.Rol = "guest2"));
+        Assert.ThrowsException<UserException>((() => u3.Rol = "administrator1"));
+
+    }
+    
 }

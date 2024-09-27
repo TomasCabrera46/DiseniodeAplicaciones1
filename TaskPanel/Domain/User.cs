@@ -191,16 +191,11 @@ namespace Domain;
      {
          var lowerValue = rol.ToLower();
     
-         if (lowerValue != "administrator" && lowerValue != "user")
-         {
-             throw new UserException("The role must be 'Administrator' or 'User'");
-         }
+        
 
          if (rol == "") throw new UserException("The rol can not be empty");
 
-         _matchRole = RegexRole.Match(rol);
-         if (! _matchRole.Success) 
-             throw new UserException("The rol can not have numbers");
+       
      }
      
      private void CheckPermissionsAdmin(User user)

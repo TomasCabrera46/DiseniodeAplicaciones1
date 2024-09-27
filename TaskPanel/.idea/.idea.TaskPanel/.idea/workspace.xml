@@ -93,7 +93,7 @@
       <workItem from="1727206794837" duration="262000" />
       <workItem from="1727207147063" duration="11344000" />
       <workItem from="1727400753522" duration="876000" />
-      <workItem from="1727401656807" duration="7342000" />
+      <workItem from="1727401656807" duration="8100000" />
     </task>
     <servers />
   </component>
@@ -115,5 +115,24 @@
   <component name="VcsManagerConfiguration">
     <option name="LOCAL_CHANGES_DETAILS_PREVIEW_SHOWN" value="false" />
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Domain.Test/UserTests.cs</url>
+          <line>390</line>
+          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\Domain.Test\UserTests.cs" containingFunctionPresentation="Method 'UserWithInvalidRolesWithNumbers'">
+            <startOffsets>
+              <option value="13599" />
+            </startOffsets>
+            <endOffsets>
+              <option value="13663" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="7" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>
