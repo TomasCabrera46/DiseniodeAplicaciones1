@@ -191,7 +191,10 @@ namespace Domain;
      {
          var lowerValue = rol.ToLower();
     
-        
+         if (lowerValue != "administrator" && lowerValue != "user")
+         {
+             throw new UserException("The role must be 'Administrator' or 'User'");
+         }
 
          if (rol == "") throw new UserException("The rol can not be empty");
 
