@@ -10,6 +10,7 @@ namespace Domain;
      private String? _email;
      private DateTime _dateOfBirth;
      private String? _password;
+     private String? _rol;
      private static List<User> ListUser { get; set; } = new List<User>();
      private static readonly Regex RegexName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
      private static readonly Regex RegexLastName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
@@ -98,8 +99,15 @@ namespace Domain;
          }
      }
      
-     public string Rol { get; set; }
-     
+     public string Rol
+     {
+         get { return _rol; }
+         set
+         {
+             ValidateRol(value);
+             _rol = value.ToLower();
+         }
+     }     
      
 
      public User()
@@ -174,7 +182,7 @@ namespace Domain;
          if(!_matchPassword.Success)
              throw new UserException("The password must contain at least one uppercase letter, one lowercase letter, one digit, and one special character");
      }
-     
+
      
      private void CheckPermissionsAdmin(User user)
      {
@@ -196,7 +204,7 @@ namespace Domain;
          ListUser.Remove(userADelete);
      }
      
-     public void modifyUsers(User user, User existinguser, string newName, string newLastname, string newEmail, DateTime newBirthDate, string newPassword)
+     public void ModifyUsers(User user, User existinguser, string newName, string newLastname, string newEmail, DateTime newBirthDate, string newPassword)
      {
          CheckPermissionsAdmin(user);
          var userAModify = ListUser.Find(u => u.EmailAddress == existinguser.EmailAddress);

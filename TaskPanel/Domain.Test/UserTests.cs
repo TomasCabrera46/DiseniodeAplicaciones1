@@ -16,14 +16,16 @@ public class UserTests
         string emailExpected = "perezcabrera@gmail.com";
         DateTime birthDateExpected = new DateTime(1980, 12, 31);
         string passwordExpected = "Gg8-ttttt";
+        string rol = "User";
 
-        User user = new User(nameExpected, lastNameExpected, emailExpected, birthDateExpected, passwordExpected);
+        User user = new User(nameExpected, lastNameExpected, emailExpected, birthDateExpected, passwordExpected, rol);
         
         Assert.AreEqual(nameExpected, user.Name);
         Assert.AreEqual(lastNameExpected, user.LastName);
         Assert.AreEqual(emailExpected, user.EmailAddress);
         Assert.AreEqual(birthDateExpected, user.DateOfBirth);
         Assert.AreEqual(passwordExpected, user.Password);
+        Assert.AreEqual(rol, user.Rol);
     }
 
     [TestMethod]
@@ -299,7 +301,7 @@ public class UserTests
         User userNoAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
         User existinguser = new User("NewName", "NewLastName", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
         
-        userNoAdmin.modifyUsers(userNoAdmin, existinguser, "newName", "newLastname", "newEmail@example.com", new DateTime(1990, 1, 1), "Gg8-tttttA");
+        userNoAdmin.ModifyUsers(userNoAdmin, existinguser, "newName", "newLastname", "newEmail@example.com", new DateTime(1990, 1, 1), "Gg8-tttttA");
     }
     
     [TestMethod]
@@ -309,7 +311,7 @@ public class UserTests
         User existinguser = new User("ExistingName", "ExistingSurname", "existingemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "Usuario");
         useradmin.AddUsers(useradmin, existinguser);
         
-        useradmin.modifyUsers(useradmin, existinguser, "ModifiedName", "ModifiedLastName", "modifiedemail@example.com", new DateTime(1990, 1, 1), "Gg8-tttttA");
+        useradmin.ModifyUsers(useradmin, existinguser, "ModifiedName", "ModifiedLastName", "modifiedemail@example.com", new DateTime(1990, 1, 1), "Gg8-tttttA");
         
         User userUpdated = User.GetListUsers(useradmin).Find(u => u.EmailAddress == "modifiedemail@example.com");
         Assert.IsNotNull(userUpdated);
@@ -319,5 +321,16 @@ public class UserTests
         Assert.AreEqual("Gg8-tttttA", userUpdated.Password);
     }
     
-    
+    [TestMethod]
+    public void UserShouldAcceptValidRoles()
+    {
+        User user = new User();
+        var validRoles = new[] { "Administrator", "administrator", "ADMINISTRATOR", "User", "user", "USER" };
+
+        foreach (var role in validRoles)
+        {
+            user.Rol = role;
+            Assert.AreEqual(role.ToLower(), user.Rol);
+        }
+    }
 }
