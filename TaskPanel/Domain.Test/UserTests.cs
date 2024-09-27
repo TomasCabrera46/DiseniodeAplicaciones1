@@ -19,7 +19,7 @@ public class UserTests
         string rol = "User";
 
         User user = new User(nameExpected, lastNameExpected, emailExpected, birthDateExpected, passwordExpected, rol);
-        
+
         Assert.AreEqual(nameExpected, user.Name);
         Assert.AreEqual(lastNameExpected, user.LastName);
         Assert.AreEqual(emailExpected, user.EmailAddress);
@@ -32,26 +32,26 @@ public class UserTests
     [ExpectedException(typeof(UserException))]
     public void NameEmptyException()
     {
-        
+
         string lastNameExpected = "PerezCabreraDartayete";
         User user = new User("", lastNameExpected);
         var emptyName = "";
         Assert.ThrowsException<UserException>((Action)(() => user.Name = emptyName));
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void LastNameEmptyException()
     {
-        
+
         string NameExpected = "GonzaloTomasInaki";
         User user = new User(NameExpected, "");
         var emptyLastName = "";
-         var exception = Assert.ThrowsException<UserException>((Action)(() => user.LastName = emptyLastName));
+        var exception = Assert.ThrowsException<UserException>((Action)(() => user.LastName = emptyLastName));
         Assert.AreEqual("The lastname can not be empty", exception.Message);
 
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
 
@@ -59,51 +59,52 @@ public class UserTests
     {
         string lastNameExpected = "PerezCabreraDartayete";
         String nameComplete = null;
-        
+
         User user = new User(nameComplete, lastNameExpected);
-        
+
         Assert.ThrowsException<UserException>((() => user.Name = nameComplete));
 
     }
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
-    
+
     public void LastNameNullException()
     {
         string nameExpected = "GonzaloTomasInaki";
         String lastNameComplete = null;
-        
+
         User user = new User(nameExpected, lastNameComplete);
-        
+
         Assert.ThrowsException<UserException>((() => user.LastName = lastNameComplete));
 
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void NameWithNumbersException()
     {
         string lastNameExpected = "PerezCabreraDartayete";
         String nameComplete = "1899";
-        
+
         User user = new User(nameComplete, lastNameExpected);
-        
+
         Assert.ThrowsException<UserException>((() => user.Name = nameComplete));
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void LastNameWithNumbersException()
     {
         string nameExpected = "GonzaloTomasInaki";
         String lastNameComplete = "1899";
-        
+
         User user = new User(nameExpected, lastNameComplete);
-        
+
         Assert.ThrowsException<UserException>((() => user.Name = lastNameComplete));
 
     }
-    
+
     [TestMethod]
     public void CreateUserWhitEmailTest()
     {
@@ -112,7 +113,7 @@ public class UserTests
         newUser.EmailAddress = emailExpected;
         Assert.AreEqual(emailExpected, newUser.EmailAddress);
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void EmailEmptyExceptionTest()
@@ -123,7 +124,7 @@ public class UserTests
         Assert.ThrowsException<UserException>(() => newUser.EmailAddress = emailExpected);
 
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void EmailWithoutFormatException()
@@ -133,7 +134,7 @@ public class UserTests
         newUser.EmailAddress = emailExpected;
         Assert.ThrowsException<UserException>(() => newUser.EmailAddress = emailExpected);
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void EmailNullException()
@@ -143,48 +144,50 @@ public class UserTests
         newUser.EmailAddress = emailExpected;
         Assert.ThrowsException<UserException>((() => newUser.EmailAddress = emailExpected));
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void EmailWithMoreThan80CaractersException()
     {
         User newUser = new User();
-        String emailExpected = "ochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochenta@gmail.com";
+        String emailExpected =
+            "ochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochenta@gmail.com";
         newUser.EmailAddress = emailExpected;
         Assert.ThrowsException<UserException>((() => newUser.EmailAddress = emailExpected));
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void DateOfBirthGreaterThanCurrent()
     {
         User newUser = new User();
-        DateTime dateFuture = DateTime.Now.AddYears(1); 
+        DateTime dateFuture = DateTime.Now.AddYears(1);
         newUser.DateOfBirth = dateFuture;
         Assert.ThrowsException<UserException>((() => newUser.DateOfBirth = dateFuture));
 
-        }
-    
+    }
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void DateBirthMustBeOlderOfAge()
     {
         User newUser = new User();
-        DateTime dateBirth18Age  = DateTime.Now.AddYears(-15); 
+        DateTime dateBirth18Age = DateTime.Now.AddYears(-15);
         newUser.DateOfBirth = dateBirth18Age;
         Assert.ThrowsException<UserException>((() => newUser.DateOfBirth = dateBirth18Age));
-    }   
-    
+    }
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void BirthDateMustNotBeTooOld()
     {
         User newUser = new User();
-        DateTime dateTooOld = new DateTime(1800, 1, 1); 
+        DateTime dateTooOld = new DateTime(1800, 1, 1);
         newUser.DateOfBirth = dateTooOld;
         Assert.ThrowsException<UserException>((() => newUser.DateOfBirth = dateTooOld));
 
     }
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void PasswordWithLessThanEightCaractersExceptionTest()
@@ -194,7 +197,7 @@ public class UserTests
         newUser.Password = password;
         Assert.ThrowsException<UserException>((() => newUser.Password = password));
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void PasswordNullExceptionTest()
@@ -205,6 +208,7 @@ public class UserTests
         Assert.ThrowsException<UserException>((() => newUser.Password = password));
 
     }
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void PasswordWithoutEspecialCaractersExceptionTest()
@@ -215,6 +219,7 @@ public class UserTests
         Assert.ThrowsException<UserException>((() => newUser.Password = password));
 
     }
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void PasswordWithoutCapitalLetterExceptionTest()
@@ -225,6 +230,7 @@ public class UserTests
         Assert.ThrowsException<UserException>((() => newUser.Password = password));
 
     }
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void PasswordWithoutLowerCaseLetterExceptionTest()
@@ -235,6 +241,7 @@ public class UserTests
         Assert.ThrowsException<UserException>((() => newUser.Password = password));
 
     }
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void PasswordWithoutNumberExceptionTest()
@@ -244,7 +251,7 @@ public class UserTests
         newUser.Password = password;
         Assert.ThrowsException<UserException>((() => newUser.Password = password));
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void PasswordWithSpacesWithoutEightCaractersExceptionTest()
@@ -254,65 +261,80 @@ public class UserTests
         newUser.Password = password;
         Assert.ThrowsException<UserException>((() => newUser.Password = password));
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void RegisterUsersUserNoAdministratorThrowsException()
     {
-        User userNoAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
-        User newUser = new User("NewName", "NewLastName", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
+        User userNoAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
+            "User");
+        User newUser = new User("NewName", "NewLastName", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
+            "User");
         userNoAdmin.AddUsers(userNoAdmin, newUser);
     }
+
     [TestMethod]
     public void RegisterUsersAdministratorUserAddUserCorrectly()
     {
-        User userAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "Administrador");
-        User newUser = new User("Name", "NewLastame", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
+        User userAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
+            "Administrador");
+        User newUser = new User("Name", "NewLastame", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
+            "User");
         userAdmin.AddUsers(userAdmin, newUser);
-        
+
         Assert.IsTrue(User.GetListUsers(userAdmin).Contains(newUser));
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void UnsubscribeUsersUserNoAdministratorThrowsException()
     {
-        User userNoAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
-        User newUser = new User("NewName", "NewLastName", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
+        User userNoAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
+            "User");
+        User newUser = new User("NewName", "NewLastName", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
+            "User");
         userNoAdmin.UnsubscribeUsers(userNoAdmin, newUser);
     }
-    
+
     [TestMethod]
     public void UnsubscribeUsersAdministratorUserDeleteUserCorrectly()
     {
-        User userAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "Administrador");
-        User userDelete = new User("Name", "NewLastame", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
+        User userAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
+            "Administrador");
+        User userDelete = new User("Name", "NewLastame", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
+            "User");
         userAdmin.AddUsers(userAdmin, userDelete);
 
         userAdmin.UnsubscribeUsers(userAdmin, userDelete);
 
         Assert.IsFalse(User.GetListUsers(userAdmin).Contains(userDelete));
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void ModifyUsersUserNoAdministratorThrowsException()
     {
-        User userNoAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
-        User existinguser = new User("NewName", "NewLastName", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
-        
-        userNoAdmin.ModifyUsers(userNoAdmin, existinguser, "newName", "newLastname", "newEmail@example.com", new DateTime(1990, 1, 1), "Gg8-tttttA");
+        User userNoAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
+            "User");
+        User existinguser = new User("NewName", "NewLastName", "newemail@example.com", new DateTime(1990, 1, 1),
+            "Gg8-ttttt", "User");
+
+        userNoAdmin.ModifyUsers(userNoAdmin, existinguser, "newName", "newLastname", "newEmail@example.com",
+            new DateTime(1990, 1, 1), "Gg8-tttttA");
     }
-    
+
     [TestMethod]
     public void ModifyUsersAdministratorUserModifyUserCorrectly()
     {
-        User useradmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "Administrador");
-        User existinguser = new User("ExistingName", "ExistingSurname", "existingemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "Usuario");
+        User useradmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
+            "Administrador");
+        User existinguser = new User("ExistingName", "ExistingSurname", "existingemail@example.com",
+            new DateTime(1990, 1, 1), "Gg8-ttttt", "Usuario");
         useradmin.AddUsers(useradmin, existinguser);
-        
-        useradmin.ModifyUsers(useradmin, existinguser, "ModifiedName", "ModifiedLastName", "modifiedemail@example.com", new DateTime(1990, 1, 1), "Gg8-tttttA");
-        
+
+        useradmin.ModifyUsers(useradmin, existinguser, "ModifiedName", "ModifiedLastName", "modifiedemail@example.com",
+            new DateTime(1990, 1, 1), "Gg8-tttttA");
+
         User userUpdated = User.GetListUsers(useradmin).Find(u => u.EmailAddress == "modifiedemail@example.com");
         Assert.IsNotNull(userUpdated);
         Assert.AreEqual("ModifiedName", userUpdated.Name);
@@ -320,7 +342,7 @@ public class UserTests
         Assert.AreEqual("modifiedemail@example.com", userUpdated.EmailAddress);
         Assert.AreEqual("Gg8-tttttA", userUpdated.Password);
     }
-    
+
     [TestMethod]
     public void UserShouldAcceptValidRoles()
     {
@@ -333,18 +355,24 @@ public class UserTests
             Assert.AreEqual(role.ToLower(), user.Rol);
         }
     }
-    
+
     [TestMethod]
+    [ExpectedException(typeof(UserException))]
     public void UserWithInvalidRoles()
     {
         var user = new User();
-        var invalidRoles = new[] { "Admin", "Guest", "adminuser" };
+        User u1 = new User();
+        User u2 = new User();
+        User u3 = new User();
 
-        foreach (var role in invalidRoles)
-        {
-            Assert.ThrowsException<UserException>((() => user.Rol = role));
+        u1.Rol = "Admin";
+        u2.Rol = "Guest";
+        u3.Rol = "adminuser";
+        
+        Assert.ThrowsException<UserException>((() => u1.Rol = "Admin"));
+        Assert.ThrowsException<UserException>((() => u2.Rol = "Guest"));
+        Assert.ThrowsException<UserException>((() => u3.Rol = "adminuser"));
 
-        }
     }
 
 }

@@ -53,6 +53,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "0d3e656a-949c-401d-896c-af2361a45917.executor": "Debug",
     "3380cad8-d5dc-45cb-a512-7c5aa163b748.executor": "Debug",
     "4727c3dc-f3b4-4733-ab33-2e75b05e36d1.executor": "Debug",
     "6605d8cc-6cc6-458c-bdca-f2e8911debbf.executor": "Debug",
@@ -92,7 +93,7 @@
       <workItem from="1727206794837" duration="262000" />
       <workItem from="1727207147063" duration="11344000" />
       <workItem from="1727400753522" duration="876000" />
-      <workItem from="1727401656807" duration="4642000" />
+      <workItem from="1727401656807" duration="7342000" />
     </task>
     <servers />
   </component>

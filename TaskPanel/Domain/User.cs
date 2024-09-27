@@ -16,10 +16,12 @@ namespace Domain;
      private static readonly Regex RegexLastName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
      private static readonly Regex RegexEmail = new Regex(@"^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$");
      private static readonly Regex RegexPassword = new Regex(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$.,-])");
+     private static readonly Regex RegexRole = new Regex(@"^[a-zA-Z]+$");
      private Match? _matchName;
      private Match? _matchLastName;
      private Match? _matchEmail;
      private Match? _matchPassword;
+     private Match? _matchRole;
      private const int maxCaractersOfEmail = 80;
      private const int minCaractersOfPassword = 8;
 
@@ -185,23 +187,20 @@ namespace Domain;
              throw new UserException("The password must contain at least one uppercase letter, one lowercase letter, one digit, and one special character");
      }
 
-     private void ValidateRol(String rol)
+     private void ValidateRol(string rol)
      {
-         if (string.IsNullOrWhiteSpace(rol))
-         {
-             throw new UserException("The role cannot be empty or null.");
-         }
-        
-         if (rol.Any(char.IsDigit))
-         {
-             throw new UserException("The role cannot contain numbers.");
-         }
-         
          var lowerValue = rol.ToLower();
+    
          if (lowerValue != "administrator" && lowerValue != "user")
          {
              throw new UserException("The role must be 'Administrator' or 'User'");
          }
+
+         if (rol == "") throw new UserException("The rol can not be empty");
+
+         _matchRole = RegexRole.Match(rol);
+         if (! _matchRole.Success) 
+             throw new UserException("The rol can not have numbers");
      }
      
      private void CheckPermissionsAdmin(User user)
