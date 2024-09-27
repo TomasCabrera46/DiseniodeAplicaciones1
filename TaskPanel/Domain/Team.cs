@@ -6,7 +6,12 @@ namespace Domain;
 public class Team
 {
     private String? _teamName;
+    private DateTime _creationDate;
+    private string? _teamDescription;
+    private int? _maxUsers;
+    private static List<User> ListUser { get; set; } = new List<User>();
     private Match? _matchTeamName;
+    private Match? _matchTeamDescription;
     private static readonly Regex RegexTeamName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
 
     public string? TeamName
@@ -21,6 +26,33 @@ public class Team
         }
     }
 
+    public DateTime CreationDate
+    {
+        get { return (DateTime)_creationDate; }
+        set
+        {
+            if (value > DateTime.Now)
+                throw new TeamException("The date of creation can not be in the future");
+            if (value < new DateTime(1950, 5, 14))
+                throw new TeamException("The date of creation is too old");
+
+            _creationDate = value;
+        }
+    }
+    public string? TeamDescription
+    {
+        get { return _teamDescription; }
+        set
+        {
+            if (value == null)
+                throw new TeamException("The description can not be null");
+            ValidateTeamDescription(value);
+            _teamDescription = value;
+        }
+    }
+
+    public int MaxUsers { get; set; }
+    
     public Team()
     {
         
@@ -30,10 +62,39 @@ public class Team
     {
         TeamName = teamName;
     }
+    
+    public Team(string teamName, DateTime creationDate):this(teamName)
+    {
+        CreationDate = creationDate;
+    }
+    public Team(string teamName, DateTime creationDate, string teamDescription):this(teamName,creationDate)
+    {
+        TeamDescription = teamDescription;
+    }
+    public Team(string teamName, DateTime creationDate, string teamDescription, int maxUsers):this(teamName,creationDate,teamDescription)
+    {
+        MaxUsers = maxUsers;
+        ListUser = new List<User>();
+    }
     private void ValidateTeamName(String teamName)
     {
         _matchTeamName = RegexTeamName.Match(teamName);
         
         if (teamName == "") throw new UserException("The team name can not be empty");
+    }
+    private void ValidateTeamDescription(String teamDescription)
+    {
+        _matchTeamDescription = RegexTeamName.Match(teamDescription);
+        
+        if (teamDescription == "") throw new TeamException("The team description can not be empty");
+    }
+    
+    public void AddUser(User user)
+    {
+        if (ListUser.Count >= MaxUsers)
+        {
+            throw new InvalidOperationException("Cannot add more users. Maximum limit reached.");
+        }
+        ListUser.Add(user);
     }
 }
