@@ -395,8 +395,7 @@ public class UserTests
     }
     
     [TestMethod]
-    [ExpectedException(typeof(UserException))]
-    public void User_ShouldThrowExceptionForEmptyOrNullRole()
+    public void UserShouldThrowExceptionForEmptyOrNullRole()
     {
         var user = new User();
         Assert.ThrowsException<UserException>(() => user.Rol = "");
