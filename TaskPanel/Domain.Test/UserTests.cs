@@ -335,15 +335,15 @@ public class UserTests
     }
     
     [TestMethod]
-    [ExpectedException(typeof(UserException))]
-    public void UserWtihInvalidRoles()
+    public void UserWithInvalidRoles()
     {
         var user = new User();
         var invalidRoles = new[] { "Admin", "Guest", "adminuser" };
 
         foreach (var role in invalidRoles)
         {
-            Assert.ThrowsException<UserException>(() => user.Rol = role);
+            Assert.ThrowsException<UserException>((() => user.Rol = role));
+
         }
     }
 
