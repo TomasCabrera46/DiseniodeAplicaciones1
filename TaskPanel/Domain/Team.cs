@@ -9,7 +9,7 @@ public class Team
     private DateTime _creationDate;
     private string? _teamDescription;
     private int? _maxUsers;
-    public static List<User> ListUser { get; set; } = new List<User>();
+    public  List<User> ListUser { get; set; } = new List<User>();
     private Match? _matchTeamName;
     private Match? _matchTeamDescription;
     private static readonly Regex RegexTeamName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");

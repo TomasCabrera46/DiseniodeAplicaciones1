@@ -113,12 +113,13 @@ public class TeamTests
         Team team = new Team();
         User newUser = new User("Pedro", "user");
         User admin = new User("Admin", "admin") { Rol = "administrator" }; 
+    
 
         bool result = team.AddUser(newUser, admin);
 
         
         Assert.IsTrue(result); 
-        Assert.AreEqual(1, Team.ListUser.Count); 
+        Assert.AreEqual(1, team.ListUser.Count); 
     }
     
     [TestMethod]
