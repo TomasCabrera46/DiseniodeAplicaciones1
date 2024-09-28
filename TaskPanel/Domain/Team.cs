@@ -80,7 +80,7 @@ public class Team
     {
         _matchTeamName = RegexTeamName.Match(teamName);
         
-        if (teamName == "") throw new UserException("The team name can not be empty");
+        if (teamName == "") throw new TeamException("The team name can not be empty");
     }
     private void ValidateTeamDescription(String teamDescription)
     {
@@ -89,41 +89,19 @@ public class Team
         if (teamDescription == "") throw new TeamException("The team description can not be empty");
     }
     
-    public void AddUser(User user)
+    public bool AddUser(User user, User administrator)
     {
-        if (ListUser.Count >= MaxUsers)
+
+        administrator.CheckPermissionsAdmin(administrator);
+
+        if (_maxUsers.HasValue && ListUser.Count >= _maxUsers.Value) 
         {
-            throw new InvalidOperationException("Cannot add more users. Maximum limit reached.");
+            throw new InvalidOperationException("The maximum number of users has been exceeded.");
         }
+
         ListUser.Add(user);
+        return true; 
     }
-    /*public void CreateTeam(User creator, string teamName, DateTime creationDate, string teamDescription, int maxUsers, List<User> initialUsers)
-    {
-        // Validar que el creador del equipo sea un Administrador
-        if (creator.Rol != "administrator")
-            throw new TeamException("Only administrators can create a team.");
 
-        // Validar que haya al menos un usuario para crear el equipo
-        if (initialUsers == null || initialUsers.Count == 0)
-            throw new TeamException("A team must have at least one user.");
-
-        // Establecer las propiedades del equipo
-        TeamName = teamName;
-        CreationDate = creationDate;
-        TeamDescription = teamDescription;
-        MaxUsers = maxUsers;
-
-        // Agregar el usuario creador al equipo si no está en la lista inicial
-        if (!initialUsers.Contains(creator))
-        {
-            initialUsers.Add(creator);
-        }
-
-        // Validar que no se supere el límite de usuarios permitidos
-        if (initialUsers.Count > MaxUsers)
-            throw new InvalidOperationException("Cannot create a team with more than the maximum number of users.");
-
-        // Agregar usuarios iniciales al equipo
-        ListUser.AddRange(initialUsers);
-    }*/
+    
 }

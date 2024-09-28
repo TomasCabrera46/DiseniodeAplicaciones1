@@ -197,7 +197,7 @@ namespace Domain;
          }
      }
      
-     private void CheckPermissionsAdmin(User user)
+     public void CheckPermissionsAdmin(User user)
      {
          if (user.Rol != "administrator")
          {
