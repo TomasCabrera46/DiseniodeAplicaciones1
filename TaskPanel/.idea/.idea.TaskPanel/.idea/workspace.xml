@@ -4,11 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain.Test/UserTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/UserTests.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/User.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/User.cs" afterDir="false" />
-    </list>
+    <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -71,7 +67,7 @@
     "f2de7770-a7ce-4d42-8c6a-2137ae7918ed.executor": "Debug",
     "f51463e6-b439-4aa2-a38e-ad52c1502657.executor": "Debug",
     "fe277c81-de62-4d75-9e1a-944ac6ea80cc.executor": "Debug",
-    "git-widget-placeholder": "feature/user-tests",
+    "git-widget-placeholder": "feature/team-test",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
@@ -121,13 +117,13 @@
       <breakpoints>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Domain.Test/UserTests.cs</url>
-          <line>390</line>
+          <line>391</line>
           <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\Domain.Test\UserTests.cs" containingFunctionPresentation="Method 'UserWithInvalidRolesWithNumbers'">
             <startOffsets>
-              <option value="13599" />
+              <option value="13611" />
             </startOffsets>
             <endOffsets>
-              <option value="13663" />
+              <option value="13675" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="7" />
