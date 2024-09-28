@@ -11,6 +11,8 @@ public class TeamTests
     {
        string nameExpected = "TeamObli";
        DateTime creationDateExpected = new DateTime(1980, 12, 31);
+       string descriptionExpected = "Proyect Team";
+       string maxUsersExpected = "10";
         
        Team team = new Team(nameExpected, creationDateExpected);
     
@@ -104,5 +106,22 @@ public class TeamTests
         team.AddUser(u4);
         Assert.ThrowsException<InvalidOperationException>(() => team.AddUser(u4));
     }
+    /*[TestMethod]
+    [ExpectedException(typeof(TeamException))]
+    public void CreateTeam_ShouldCreateTeamSuccessfully_WhenValidAdminAndUsersAreProvided()
+    {
+        // Arrange
+        var adminUser = new User("Tomas", "Perez","tomasperez@gmail.com", new DateTime(2003/12/02),"A1b2c3#tt","administrator");
+        var normalUser = new User("Gonzalo", "Cabrera","gonzalocabrara@gmail.com", new DateTime(2004/02/04),"A1b2c3#tt","user");
+        var initialUsers = new List<User> { normalUser };
+        var team = new Team();
+
+        // Act
+        team.CreateTeam(adminUser, "Development Team", DateTime.Now, "Team for software development", 5, initialUsers);
+
+        // Assert
+        Assert.AreEqual("Development Team", team.TeamName);
+        Assert.AreEqual(2, Team.ListUser.Count); // El equipo debe incluir al admin y al normalUser
+    }*/
     
 }

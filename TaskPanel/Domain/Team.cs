@@ -9,7 +9,7 @@ public class Team
     private DateTime _creationDate;
     private string? _teamDescription;
     private int? _maxUsers;
-    private static List<User> ListUser { get; set; } = new List<User>();
+    public static List<User> ListUser { get; set; } = new List<User>();
     private Match? _matchTeamName;
     private Match? _matchTeamDescription;
     private static readonly Regex RegexTeamName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
@@ -97,4 +97,33 @@ public class Team
         }
         ListUser.Add(user);
     }
+    /*public void CreateTeam(User creator, string teamName, DateTime creationDate, string teamDescription, int maxUsers, List<User> initialUsers)
+    {
+        // Validar que el creador del equipo sea un Administrador
+        if (creator.Rol != "administrator")
+            throw new TeamException("Only administrators can create a team.");
+
+        // Validar que haya al menos un usuario para crear el equipo
+        if (initialUsers == null || initialUsers.Count == 0)
+            throw new TeamException("A team must have at least one user.");
+
+        // Establecer las propiedades del equipo
+        TeamName = teamName;
+        CreationDate = creationDate;
+        TeamDescription = teamDescription;
+        MaxUsers = maxUsers;
+
+        // Agregar el usuario creador al equipo si no está en la lista inicial
+        if (!initialUsers.Contains(creator))
+        {
+            initialUsers.Add(creator);
+        }
+
+        // Validar que no se supere el límite de usuarios permitidos
+        if (initialUsers.Count > MaxUsers)
+            throw new InvalidOperationException("Cannot create a team with more than the maximum number of users.");
+
+        // Agregar usuarios iniciales al equipo
+        ListUser.AddRange(initialUsers);
+    }*/
 }
