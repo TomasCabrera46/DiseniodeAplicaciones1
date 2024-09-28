@@ -145,7 +145,7 @@ namespace Domain;
      
      public static List<User> GetListUsers(User user)
      {
-         if (user.Rol != "Administrador")
+         if (user.Rol != "administrator")
          {
              throw new UnauthorizedAccessException("Only administrators can register users.");
          }
@@ -199,7 +199,7 @@ namespace Domain;
      
      private void CheckPermissionsAdmin(User user)
      {
-         if (user.Rol != "Administrador")
+         if (user.Rol != "administrator")
          {
              throw new UserException("Only administrators can perform this operation.");
          }

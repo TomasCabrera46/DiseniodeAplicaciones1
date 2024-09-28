@@ -25,7 +25,8 @@ public class UserTests
         Assert.AreEqual(emailExpected, user.EmailAddress);
         Assert.AreEqual(birthDateExpected, user.DateOfBirth);
         Assert.AreEqual(passwordExpected, user.Password);
-        Assert.AreEqual(rol, user.Rol);
+        Assert.AreEqual(rol.ToLower(), user.Rol);
+        Assert.AreEqual(rol.ToLower(), user.Rol);
     }
 
     [TestMethod]
@@ -277,7 +278,7 @@ public class UserTests
     public void RegisterUsersAdministratorUserAddUserCorrectly()
     {
         User userAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
-            "Administrador");
+            "Administrator");
         User newUser = new User("Name", "NewLastame", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
             "User");
         userAdmin.AddUsers(userAdmin, newUser);
@@ -300,7 +301,7 @@ public class UserTests
     public void UnsubscribeUsersAdministratorUserDeleteUserCorrectly()
     {
         User userAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
-            "Administrador");
+            "Administrator");
         User userDelete = new User("Name", "NewLastame", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
             "User");
         userAdmin.AddUsers(userAdmin, userDelete);
@@ -327,9 +328,9 @@ public class UserTests
     public void ModifyUsersAdministratorUserModifyUserCorrectly()
     {
         User useradmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
-            "Administrador");
+            "Administrator");
         User existinguser = new User("ExistingName", "ExistingSurname", "existingemail@example.com",
-            new DateTime(1990, 1, 1), "Gg8-ttttt", "Usuario");
+            new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
         useradmin.AddUsers(useradmin, existinguser);
 
         useradmin.ModifyUsers(useradmin, existinguser, "ModifiedName", "ModifiedLastName", "modifiedemail@example.com",
