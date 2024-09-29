@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using Domain.ExceptionsDomain;
+using InvalidOperationException = System.InvalidOperationException;
 
 namespace Domain;
 
@@ -8,8 +9,8 @@ public class Team
     private String? _teamName;
     private DateTime _creationDate;
     private string? _teamDescription;
-    private int? _maxUsers;
-    public List<User> ListUser { get; set; } = new List<User>();
+    private int _maxUsers;
+    public  List<User> ListUser { get; set; } = new List<User>();
     private Match? _matchTeamName;
     private Match? _matchTeamDescription;
     private static readonly Regex RegexTeamName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
@@ -51,7 +52,17 @@ public class Team
         }
     }
 
-    public int MaxUsers { get; set; }
+    public int MaxUsers 
+    { 
+        get{ return _maxUsers; }
+        set
+        {
+            if(value <= 0)
+                throw new TeamException("The maximum number of users cannot be 0");
+            _maxUsers = value;
+        } 
+        
+    }
     
     public Team()
     {
@@ -80,7 +91,7 @@ public class Team
     {
         _matchTeamName = RegexTeamName.Match(teamName);
         
-        if (teamName == "") throw new UserException("The team name can not be empty");
+        if (teamName == "") throw new TeamException("The team name can not be empty");
     }
     private void ValidateTeamDescription(String teamDescription)
     {
@@ -89,12 +100,20 @@ public class Team
         if (teamDescription == "") throw new TeamException("The team description can not be empty");
     }
     
-    public void AddUser(User user)
+    
+    public bool AddUser(User user, User administrator)
     {
-        if (ListUser.Count >= MaxUsers)
+
+        administrator.CheckPermissionsAdmin(administrator);
+
+        if (ListUser.Count > _maxUsers) 
         {
-            throw new InvalidOperationException("Cannot add more users. Maximum limit reached.");
+            throw new InvalidOperationException("The maximum number of users has been exceeded.");
         }
+
         ListUser.Add(user);
+        return true; 
     }
+
+    
 }
