@@ -26,7 +26,6 @@ public class UserTests
         Assert.AreEqual(birthDateExpected, user.DateOfBirth);
         Assert.AreEqual(passwordExpected, user.Password);
         Assert.AreEqual(rol.ToLower(), user.Rol);
-        Assert.AreEqual(rol.ToLower(), user.Rol);
     }
 
     [TestMethod]

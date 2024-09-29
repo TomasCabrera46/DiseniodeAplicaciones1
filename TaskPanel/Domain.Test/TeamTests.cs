@@ -11,11 +11,16 @@ public class TeamTests
     {
        string nameExpected = "TeamObli";
        DateTime creationDateExpected = new DateTime(1980, 12, 31);
+       string descriptionExpected = "Proyect Team";
+       int maxUsersExpected = 10;
         
-       Team team = new Team(nameExpected, creationDateExpected);
+       Team team = new Team(nameExpected, creationDateExpected, descriptionExpected, maxUsersExpected);
     
        Assert.AreEqual(nameExpected, team.TeamName);
        Assert.AreEqual(creationDateExpected, team.CreationDate);
+       Assert.AreEqual(descriptionExpected, team.TeamDescription);
+       Assert.AreEqual(maxUsersExpected, team.MaxUsers);
+       
     }
     [TestMethod]
     [ExpectedException(typeof(TeamException))]
@@ -23,8 +28,9 @@ public class TeamTests
     {
         
         string nameExpected = "";
-        Team team = new Team(nameExpected);
-        Assert.ThrowsException<TeamException>((Action)(() => team.TeamName = nameExpected));
+        Team team = new Team();
+        team.TeamName = nameExpected;
+        Assert.ThrowsException<TeamException>((() => team.TeamName = nameExpected));
     }
     
     [TestMethod]
@@ -32,7 +38,8 @@ public class TeamTests
     public void TeamNameNullException()
     {
         string nameExpected = null;
-        Team team = new Team(nameExpected);
+        Team team = new Team();
+        team.TeamName = nameExpected;
         Assert.ThrowsException<TeamException>((() => team.TeamName = nameExpected));
 
     }
@@ -65,8 +72,9 @@ public class TeamTests
     {
         
         string descriptionExpected = "";
-        Team team = new Team(descriptionExpected);
-        Assert.ThrowsException<TeamException>((Action)(() => team.TeamName = descriptionExpected));
+        Team team = new Team();
+        team.TeamDescription = descriptionExpected;
+        Assert.ThrowsException<TeamException>((Action)(() => team.TeamDescription = descriptionExpected));
     }
     
     [TestMethod]
@@ -74,35 +82,71 @@ public class TeamTests
     public void TeamDescriptionNullException()
     {
         string descriptionExpected = null;
-        Team team = new Team(descriptionExpected);
-        Assert.ThrowsException<TeamException>((() => team.TeamName = descriptionExpected));
+        Team team = new Team();
+        team.TeamDescription = descriptionExpected;
+        Assert.ThrowsException<TeamException>((() => team.TeamDescription = descriptionExpected));
     }
     
     [TestMethod]
-    [ExpectedException(typeof(InvalidOperationException))]
-    public void AddUser_ShouldThrowException_WhenMaxUsersExceeded()
+    [ExpectedException(typeof(TeamException))]
+    public void TeamMaxUsers0Exception()
     {
-        // Arrange
+        int maxUsers = 0;
+        Team team = new Team();
+        team.MaxUsers = maxUsers;
+        Assert.ThrowsException<TeamException>((() => team.MaxUsers = maxUsers));
+    }
+    
+    [TestMethod]
+    public void AddUserShouldThrowExceptionWhenMaxUsersExceeded()
+    {
         User u1 = new User();
         User u2 = new User();
         User u3 = new User();
         User u4 = new User();
+        User admin = new User();
         u1.Name = "one";
         u2.Name = "two";
         u3.Name = "three";
         u4.Name = "four";
+        admin.Rol = "administrator";
+        
         Team team = new Team();
         int maxCantUsers = 3;
         team.MaxUsers = maxCantUsers;
 
-        // Act
-        team.AddUser(u1);
-        team.AddUser(u2);
-        team.AddUser(u2);
+        team.AddUser(u1, admin);
+        team.AddUser(u2, admin);
+        team.AddUser(u3, admin);
 
-        // This should throw an exception
-        team.AddUser(u4);
-        Assert.ThrowsException<InvalidOperationException>(() => team.AddUser(u4));
+        team.AddUser(u4, admin);
+        Assert.ThrowsException<InvalidOperationException>(() => team.AddUser(u4, admin));
+    }
+
+    [TestMethod]
+    public void JoinUserUserIsAddedCorrectlyValidAdmin()    {
+        Team team = new Team();
+        User newUser = new User("Pedro", "user");
+        User admin = new User("Admin", "admin") { Rol = "administrator" }; 
+    
+
+        bool result = team.AddUser(newUser, admin);
+
+        
+        Assert.IsTrue(result); 
+        Assert.AreEqual(1, team.ListUser.Count); 
     }
     
+    [TestMethod]
+    public void JoinUserCannotAddIfNotAdministrator()
+    {
+        Team team = new Team();
+        User newUser = new User("Pedro", "user");
+        User noAdmin = new User("Pepe" , "user") { Rol = "user" }; 
+
+        var ex = Assert.ThrowsException<UserException>(() => team.AddUser(newUser, noAdmin));
+
+        Assert.AreEqual("Only administrators can perform this operation.", ex.Message);
+    }
+
 }
