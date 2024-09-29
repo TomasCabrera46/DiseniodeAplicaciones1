@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using Domain.ExceptionsDomain;
+using InvalidOperationException = System.InvalidOperationException;
 
 namespace Domain;
 

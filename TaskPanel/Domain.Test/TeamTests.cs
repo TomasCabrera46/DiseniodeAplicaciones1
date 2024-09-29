@@ -12,12 +12,15 @@ public class TeamTests
        string nameExpected = "TeamObli";
        DateTime creationDateExpected = new DateTime(1980, 12, 31);
        string descriptionExpected = "Proyect Team";
-       string maxUsersExpected = "10";
+       int maxUsersExpected = 10;
         
-       Team team = new Team(nameExpected, creationDateExpected);
+       Team team = new Team(nameExpected, creationDateExpected, descriptionExpected, maxUsersExpected);
     
        Assert.AreEqual(nameExpected, team.TeamName);
        Assert.AreEqual(creationDateExpected, team.CreationDate);
+       Assert.AreEqual(descriptionExpected, team.TeamDescription);
+       Assert.AreEqual(maxUsersExpected, team.MaxUsers);
+       
     }
     [TestMethod]
     [ExpectedException(typeof(TeamException))]
@@ -35,7 +38,8 @@ public class TeamTests
     public void TeamNameNullException()
     {
         string nameExpected = null;
-        Team team = new Team(nameExpected);
+        Team team = new Team();
+        team.TeamName = nameExpected;
         Assert.ThrowsException<TeamException>((() => team.TeamName = nameExpected));
 
     }
@@ -68,8 +72,9 @@ public class TeamTests
     {
         
         string descriptionExpected = "";
-        Team team = new Team(descriptionExpected);
-        Assert.ThrowsException<TeamException>((Action)(() => team.TeamName = descriptionExpected));
+        Team team = new Team();
+        team.TeamDescription = descriptionExpected;
+        Assert.ThrowsException<TeamException>((Action)(() => team.TeamDescription = descriptionExpected));
     }
     
     [TestMethod]
@@ -77,8 +82,9 @@ public class TeamTests
     public void TeamDescriptionNullException()
     {
         string descriptionExpected = null;
-        Team team = new Team(descriptionExpected);
-        Assert.ThrowsException<TeamException>((() => team.TeamName = descriptionExpected));
+        Team team = new Team();
+        team.TeamDescription = descriptionExpected;
+        Assert.ThrowsException<TeamException>((() => team.TeamDescription = descriptionExpected));
     }
     
     [TestMethod]
@@ -92,7 +98,6 @@ public class TeamTests
     }
     
     [TestMethod]
-    [ExpectedException(typeof(InvalidOperationException))]
     public void AddUserShouldThrowExceptionWhenMaxUsersExceeded()
     {
         User u1 = new User();
@@ -112,7 +117,7 @@ public class TeamTests
 
         team.AddUser(u1, admin);
         team.AddUser(u2, admin);
-        team.AddUser(u2, admin);
+        team.AddUser(u3, admin);
 
         team.AddUser(u4, admin);
         Assert.ThrowsException<InvalidOperationException>(() => team.AddUser(u4, admin));
