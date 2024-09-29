@@ -121,4 +121,27 @@ public class PanelTests
         // Intentar cambiar a un usuario que no pertenece al equipo debe lanzar excepción
         panel.CreatorUser = invalidUser;
     }
+    
+    [TestMethod]
+    public void ModifyPanel_SuccessfullyModifiesProperties()
+    {
+        // Arrange
+        var originalUser = new User ("Juan", "Perez" , "juanPerez@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
+        var newUser = new User  ("Tomas", "Dartayete" , "tomasDartayete@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
+        var originalTeam = new Team();
+        originalTeam.AddUser(originalUser);
+        var newTeam = new Team();
+        newTeam.AddUser(newUser);
+
+        var panel = new Panel("Initial Panel", "Initial Description", originalUser, originalTeam);
+
+        // Act
+        panel.ModifyPanels("Updated Panel", "Updated Description", newUser, newTeam);
+
+        // Assert
+        Assert.AreEqual("Updated Panel", panel.PanelName);
+        Assert.AreEqual("Updated Description", panel.PanelDescription);
+        Assert.AreEqual(newUser, panel.CreatorUser);
+        Assert.AreEqual(newTeam, panel.PanelTeam);
+    }
 }
