@@ -17,8 +17,11 @@ public class PanelTests
         string descriptionPanelExpected = "PanelDescription";
         User creatorUser = new User();
         Team panelTeam = new Team();
-        Panel panel = new Panel(namePanelExpected);
+        Panel panel = new Panel();
+        panel.PanelName = namePanelExpected;
+        panel.PanelDescription = descriptionPanelExpected;
         Assert.AreEqual(namePanelExpected, panel.PanelName);
+        Assert.AreEqual(descriptionPanelExpected, panel.PanelDescription);
     }
     
     [TestMethod]
@@ -26,7 +29,8 @@ public class PanelTests
     public void PanelNameEmptyException()
     {
         string nameExpected = "";
-        Panel panel = new Panel(nameExpected);
+        Panel panel = new Panel();
+        panel.PanelName = nameExpected;
         Assert.ThrowsException<PanelException>((Action)(() => panel.PanelName = nameExpected));
     }
     
@@ -35,7 +39,8 @@ public class PanelTests
     public void PanelNameNullException()
     {
         string nameExpected = null;
-        Panel panel = new Panel(nameExpected);
+        Panel panel = new Panel();
+        panel.PanelName = nameExpected;
         Assert.ThrowsException<PanelException>((() => panel.PanelName = nameExpected));
 
     }
@@ -45,7 +50,8 @@ public class PanelTests
     public void PanelDescriptionEmptyException()
     {
         string descriptionExpected = "";
-        Panel panel = new Panel(descriptionExpected);
+        Panel panel = new Panel();
+        panel.PanelDescription = descriptionExpected;
         Assert.ThrowsException<PanelException>((Action)(() => panel.PanelDescription = descriptionExpected));
     }
     
@@ -54,7 +60,8 @@ public class PanelTests
     public void PanelDescriptionNullException()
     {
         string descriptionExpected = null;
-        Panel panel = new Panel(descriptionExpected);
+        Panel panel = new Panel();
+        panel.PanelDescription = descriptionExpected;
         Assert.ThrowsException<PanelException>((() => panel.PanelDescription = descriptionExpected));
     }
     

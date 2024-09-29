@@ -12,7 +12,6 @@ public class Panel
     private Match? _matchPanelName;
     private Match? _matchPanelDescription;
     private static readonly Regex RegexPanelName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
-    private static readonly Regex RegexPanelDescription = new Regex(@"^(?=.{1,50}$)[a-zA-ZÀ-ÿ0-9.,\s]*$");
 
     public string? PanelName
     {
@@ -92,13 +91,15 @@ public class Panel
     private void ValidatePanelName(String panelName)
     {
         _matchPanelName = RegexPanelName.Match(panelName);
-        if (panelName == "") throw new PanelException("The panel name can not be empty");
+        if (panelName == "") 
+            throw new PanelException("The panel name can not be empty");
     }
     
     private void ValidatePanelDescription(String panelDescription)
     {
-        _matchPanelDescription = RegexPanelDescription.Match(panelDescription);
-        if (panelDescription == "") throw new TeamException("The panel description can not be empty");
+        _matchPanelDescription = RegexPanelName.Match(panelDescription);
+        if (panelDescription == "") 
+            throw new PanelException("The panel description can not be empty");
     }
 
     private void ValidatePanelCreator(User creatorUser)
