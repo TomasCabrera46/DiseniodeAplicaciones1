@@ -103,10 +103,10 @@ public class Panel
         }
 
         // Comprueba si el usuario creador pertenece a la lista de miembros del equipo
-        if (!_panelTeam.ListUser.Contains(creatorUser))
-        {
-            throw new PanelException("The creator user does not belong to the assigned team.");
-        }
+        //if (!_panelTeam.ListUser.Contains(creatorUser))
+       // {
+           // throw new PanelException("The creator user does not belong to the assigned team.");
+       // }
     }
 
     public void ModifyPanels(string? newName, string? newDescription, User newCreatorUser, Team newTeam)
@@ -124,8 +124,8 @@ public class Panel
         if (newTeam == null)
             throw new PanelException("The team cannot be null");
 
-        if (!newTeam.ListUser.Contains(newCreatorUser))
-            throw new PanelException("The new creator user does not belong to the assigned team");
+       // if (!newTeam.ListUser.Contains(newCreatorUser))
+            //throw new PanelException("The new creator user does not belong to the assigned team");
         
         PanelTeam = newTeam;
         CreatorUser = newCreatorUser;
