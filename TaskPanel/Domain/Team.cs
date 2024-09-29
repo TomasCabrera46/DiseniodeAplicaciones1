@@ -8,7 +8,7 @@ public class Team
     private String? _teamName;
     private DateTime _creationDate;
     private string? _teamDescription;
-    private int? _maxUsers;
+    private int _maxUsers;
     public  List<User> ListUser { get; set; } = new List<User>();
     private Match? _matchTeamName;
     private Match? _matchTeamDescription;
@@ -51,7 +51,17 @@ public class Team
         }
     }
 
-    public int MaxUsers { get; set; }
+    public int MaxUsers 
+    { 
+        get{ return _maxUsers; }
+        set
+        {
+            if(value <= 0)
+                throw new TeamException("The maximum number of users cannot be 0");
+            _maxUsers = value;
+        } 
+        
+    }
     
     public Team()
     {
@@ -89,12 +99,13 @@ public class Team
         if (teamDescription == "") throw new TeamException("The team description can not be empty");
     }
     
+    
     public bool AddUser(User user, User administrator)
     {
 
         administrator.CheckPermissionsAdmin(administrator);
 
-        if (_maxUsers.HasValue && ListUser.Count >= _maxUsers.Value) 
+        if (ListUser.Count > _maxUsers) 
         {
             throw new InvalidOperationException("The maximum number of users has been exceeded.");
         }

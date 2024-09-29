@@ -82,6 +82,16 @@ public class TeamTests
     }
     
     [TestMethod]
+    [ExpectedException(typeof(TeamException))]
+    public void TeamMaxUsers0Exception()
+    {
+        int maxUsers = 0;
+        Team team = new Team();
+        team.MaxUsers = maxUsers;
+        Assert.ThrowsException<TeamException>((() => team.MaxUsers = maxUsers));
+    }
+    
+    [TestMethod]
     [ExpectedException(typeof(InvalidOperationException))]
     public void AddUserShouldThrowExceptionWhenMaxUsersExceeded()
     {
