@@ -2,7 +2,7 @@ using Domain;
 
 namespace Repository;
 
-public class UsersRepositories : IRepository<User>
+public class UsersRepository : IRepository<User>
 {
     private readonly List<User> _users = new List<User>();
     
