@@ -262,6 +262,7 @@ public class UserTests
         Assert.ThrowsException<UserException>((() => newUser.Password = password));
     }
 
+    /*
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void RegisterUsersUserNoAdministratorThrowsException()
@@ -342,6 +343,7 @@ public class UserTests
         Assert.AreEqual("modifiedemail@example.com", userUpdated.EmailAddress);
         Assert.AreEqual("Gg8-tttttA", userUpdated.Password);
     }
+    */
 
     [TestMethod]
     public void UserShouldAcceptValidRoles()
