@@ -1,0 +1,14 @@
+﻿namespace Repository;
+
+public interface IRepository<T>
+{
+    T Add(T item);
+    void Remove(T item);
+    T FindByParameter(T item);
+
+    IList<T> GetList();
+
+    /*
+    void Update(T item);
+*/
+}
