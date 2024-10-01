@@ -43,22 +43,33 @@ public class UsersBusinessLogic
         return userADelete;
     }
      
-    public void ModifyUsers(User user, User existinguser, string newName, string newLastname, string newEmail, DateTime newBirthDate, string newPassword)
+ 
+    public void ModifyUsers (User admin, User existingUser, string newName, string newLastname, string newEmail, DateTime newBirthDate, string newPassword)
     {
-        CheckPermissionsAdmin(user);
-        var userAModify = ListUser.Find(u => u.EmailAddress == existinguser.EmailAddress);
-        if (userAModify != null)
-        {
-            ValidateName(newName);
-            ValidateLastName(newLastname);
-            ValidateEmail(newEmail);
-            ValidatePassword(newPassword);
+        // Verificar permisos
+        CheckPermissionsAdmin(admin);
 
-            userAModify.Name = newName;
-            userAModify.LastName = newLastname;
-            userAModify.EmailAddress = newEmail;
-            userAModify.DateOfBirth = newBirthDate;
-            userAModify.Password = newPassword;
+        // Encontrar el usuario a modificar
+        var userToModify = _userrepository.FindByParameter(existingUser);
+        if (userToModify == null)
+        {
+            throw new ArgumentException("El usuario no existe.");
+        }
+
+        try
+        {
+            // Establecer los nuevos valores (los setters harán las validaciones automáticamente)
+            userToModify.Name = newName;
+            userToModify.LastName = newLastname;
+            userToModify.EmailAddress = newEmail;
+            userToModify.DateOfBirth = newBirthDate;
+            userToModify.Password = newPassword;
+        }
+        catch (Exception ex)
+        {
+            // Capturar la excepción y lanzar una nueva o manejarla según lo que necesites
+            throw new InvalidOperationException("Error al modificar el usuario: " + ex.Message,ex);
         }
     }
+
 }

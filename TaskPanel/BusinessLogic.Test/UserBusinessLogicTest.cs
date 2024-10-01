@@ -110,15 +110,16 @@ public class UserBusinessLogicTest
             Rol = "user"
         };
         
-        User admin = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("User", StringComparison.OrdinalIgnoreCase));
+        User admin = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("Administrator", StringComparison.OrdinalIgnoreCase));
 
         
         _userLogic.Add(admin, user);
         
         User userNoAdmin = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("User", StringComparison.OrdinalIgnoreCase));
-
-
+        
         _userLogic.ModifyUsers(userNoAdmin, user, "newName", "newLastname", "newEmail@example.com",
             new DateTime(2003, 1, 1), "Gg8-tttttA");
     }
+    
+    
 }   

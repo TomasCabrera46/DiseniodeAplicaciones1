@@ -4,8 +4,8 @@ namespace Repository;
 
 public class UserRepositoryMemory : IRepository<User>
 {
-    //private readonly List<User> _users = new List<User>();
-    private List<User> _user;
+    private readonly List<User> _users = new List<User>();
+    //private List<User> _users;
 
     public static List<User> userPreLoad = new List<User>()
     {
@@ -17,23 +17,23 @@ public class UserRepositoryMemory : IRepository<User>
         
     public UserRepositoryMemory()
     {
-        _user = new List<User>(userPreLoad);
+        _users = new List<User>(userPreLoad);
     }
     
     public User Add(User u)
     {
-        _user.Add(u);
+        _users.Add(u);
         return u;
     }
 
     public void Remove(User user)
     {
-        _user.Remove(user);
+        _users.Remove(user);
     }
 
     public IList<User> GetList()
     {
-        return _user;
+        return _users;
     }
     
 
@@ -44,7 +44,7 @@ public class UserRepositoryMemory : IRepository<User>
 
     public IEnumerable<User> GetAll()
     {
-        return _user;
+        return _users;
     }
 
     public void Update(User user)
