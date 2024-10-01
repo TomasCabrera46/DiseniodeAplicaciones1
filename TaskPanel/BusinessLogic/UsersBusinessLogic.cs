@@ -5,9 +5,9 @@ namespace BusinessLogic;
 
 public class UsersBusinessLogic
 {
-    private readonly IRepository<User> _userrepository;
+    private readonly IRepository<User,String> _userrepository;
     
-    public UsersBusinessLogic(IRepository<User> userRepository)
+    public UsersBusinessLogic(IRepository<User,String> userRepository)
     {
         _userrepository = userRepository;
     }
@@ -47,7 +47,7 @@ public class UsersBusinessLogic
     }
      
  
-   public void ModifyUsers(User modifyingUser, User userModify, string newName, string newLastname, string newEmail, DateTime newBirthDate, string newPassword)
+   public void Update(User modifyingUser, User userModify, string newName, string newLastname, string newEmail, DateTime newBirthDate, string newPassword)
 {
     var userToModify = _userrepository.FindByParameter(userModify);
     if (userToModify == null)

@@ -10,7 +10,7 @@ public class Team
     private DateTime _creationDate;
     private string? _teamDescription;
     private int _maxUsers;
-    public  List<User> ListUser { get; set; } = new List<User>();
+    private List<User> _ListUsers;
     private Match? _matchTeamName;
     private Match? _matchTeamDescription;
     private static readonly Regex RegexTeamName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
@@ -63,6 +63,19 @@ public class Team
         } 
         
     }
+
+    public List<User> ListUser
+    {
+        get { return _ListUsers;}
+        set
+        {
+            if (!value.Any() || value == null)
+                throw new TeamException("The ListUser can not be empty");
+            ValidateListUser(value);
+            _ListUsers = value;
+        }
+    } 
+
     
     public Team()
     {
@@ -85,8 +98,13 @@ public class Team
     public Team(string teamName, DateTime creationDate, string teamDescription, int maxUsers):this(teamName,creationDate,teamDescription)
     {
         MaxUsers = maxUsers;
-        ListUser = new List<User>();
     }
+    
+    public Team(string teamName, DateTime creationDate, string teamDescription, int maxUsers, List<User> users):this(teamName,creationDate,teamDescription, maxUsers)
+    {
+        ListUser = users;
+    }
+    
     private void ValidateTeamName(String teamName)
     {
         _matchTeamName = RegexTeamName.Match(teamName);
@@ -99,7 +117,15 @@ public class Team
         
         if (teamDescription == "") throw new TeamException("The team description can not be empty");
     }
-    
+
+    private void ValidateListUser(List<User> users)
+    {
+
+        if (users.Count > _maxUsers)
+        {
+            throw new TeamException($"The list does not meet the condition of having less than {_maxUsers} users.");
+        }
+    }
     
     public bool AddUser(User user, User administrator)
     {

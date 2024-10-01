@@ -7,19 +7,34 @@ namespace Domain.Test;
 public class TeamTests
 {
     [TestMethod]
-    public void CreateTeam()
+    public void createTeam()
+    {
+        Team newTeam = new Team();
+        
+        Assert.IsNotNull(newTeam);
+    }
+    [TestMethod]
+    public void CreateTeamWithAllParameters()
     {
        string nameExpected = "TeamObli";
        DateTime creationDateExpected = new DateTime(1980, 12, 31);
        string descriptionExpected = "Proyect Team";
        int maxUsersExpected = 10;
+       List<User> users = new List<User>
+       {
+           new User { Name = "UserOne" },
+           new User { Name = "UserTwo" },
+           new User { Name = "UserThree" }
+       };
         
-       Team team = new Team(nameExpected, creationDateExpected, descriptionExpected, maxUsersExpected);
+       Team team = new Team(nameExpected, creationDateExpected, descriptionExpected, maxUsersExpected,users);
     
        Assert.AreEqual(nameExpected, team.TeamName);
        Assert.AreEqual(creationDateExpected, team.CreationDate);
        Assert.AreEqual(descriptionExpected, team.TeamDescription);
        Assert.AreEqual(maxUsersExpected, team.MaxUsers);
+       Assert.AreEqual(users.Count, team.ListUser.Count); 
+       CollectionAssert.AreEqual(users, team.ListUser); 
        
     }
     [TestMethod]
@@ -138,6 +153,7 @@ public class TeamTests
     }
     
     [TestMethod]
+    
     public void JoinUserCannotAddIfNotAdministrator()
     {
         Team team = new Team();
@@ -149,4 +165,36 @@ public class TeamTests
         Assert.AreEqual("Only administrators can perform this operation.", ex.Message);
     }
 
+    [TestMethod]    
+    public void Team_WhenUserListIsEmpty_ShouldThrowTeamException()
+    {
+        // Arrange
+        string teamName = "Team A";
+        DateTime creationDate = DateTime.Now;
+        string teamDescription = "Description of the team";
+        int maxUsers = 5;
+        List<User> emptyUsersList = new List<User>();  
+
+        Assert.ThrowsException<TeamException>(() => new Team(teamName, creationDate, teamDescription, maxUsers, emptyUsersList));
+    }
+    
+    [TestMethod]
+    public void TeamWhenUserListExceedsMaxUserShouldThrowTeamException()
+    {
+        string teamName = "Team A";
+        DateTime creationDate = DateTime.Now;
+        string teamDescription = "Description of the team";
+        int maxUsers = 3;  
+        List<User> users = new List<User>
+        {
+            new User { Name = "UserOne" },
+            new User { Name = "UserTwo" },
+            new User { Name = "UserThree" },
+            new User { Name = "UserFour" }  
+        };
+        
+        Assert.ThrowsException<TeamException>(() => new Team(teamName, creationDate, teamDescription, maxUsers, users));
+    }
+
 }
+

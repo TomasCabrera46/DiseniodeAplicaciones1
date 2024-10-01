@@ -115,7 +115,7 @@ public class UserBusinessLogicTest
         
         User userNoAdmin = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("User", StringComparison.OrdinalIgnoreCase));
         
-        _userLogic.ModifyUsers(userSame, userSame, "newName", "newLastname", "newEmail@example.com",
+        _userLogic.Update(userSame, userSame, "newName", "newLastname", "newEmail@example.com",
             new DateTime(2003, 1, 1), "Gg8-tttttA");
     }
     
@@ -142,7 +142,7 @@ public class UserBusinessLogicTest
         
         User userNoAdmin = _userRepository.GetAll().FirstOrDefault(u => u.EmailAddress.Equals("emailuser@gmail.com".ToLower()));
         
-        _userLogic.ModifyUsers(userNoAdmin, userSame, "newName", "newLastname", "newEmail@example.com",
+        _userLogic.Update(userNoAdmin, userSame, "newName", "newLastname", "newEmail@example.com",
             new DateTime(2003, 1, 1), "Gg8-tttttA");
     }
     
@@ -166,7 +166,7 @@ public class UserBusinessLogicTest
         
         User userNoAdmin = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("User", StringComparison.OrdinalIgnoreCase));
         
-        _userLogic.ModifyUsers(admin, user, "newName", "newLastname", "newEmail@example.com",
+        _userLogic.Update(admin, user, "newName", "newLastname", "newEmail@example.com",
             new DateTime(2003, 1, 1), "Gg8-tttttA");
     }
 
