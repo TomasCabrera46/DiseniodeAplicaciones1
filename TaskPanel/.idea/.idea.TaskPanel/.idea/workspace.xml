@@ -6,9 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/UsersRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/UsersRepository.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -135,37 +132,5 @@
   <component name="VcsManagerConfiguration">
     <option name="LOCAL_CHANGES_DETAILS_PREVIEW_SHOWN" value="false" />
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs</url>
-          <line>51</line>
-          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\BusinessLogic\UsersBusinessLogic.cs" containingFunctionPresentation="Method 'ModifyUsers'">
-            <startOffsets>
-              <option value="1334" />
-            </startOffsets>
-            <endOffsets>
-              <option value="1397" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="42" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs</url>
-          <line>138</line>
-          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\BusinessLogic.Test\UserBusinessLogicTest.cs" containingFunctionPresentation="Method 'ModifyUsersUserNoAdministratorNoSameUserThrowException'">
-            <startOffsets>
-              <option value="4499" />
-            </startOffsets>
-            <endOffsets>
-              <option value="4615" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="47" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
 </project>
