@@ -23,10 +23,10 @@ public class UsersBusinessLogic
     */
     public void CheckPermissionsAdmin(User user)
     {
-       /* if (user.Rol != "administrator")
+        if (user.Rol != "administrator")
         {
             throw new UserLogicException("Only administrators can perform this operation.");
-        }*/
+        }
     }
 
     public User Add(User administrator, User newUser)
