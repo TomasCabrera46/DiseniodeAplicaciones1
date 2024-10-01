@@ -8,6 +8,9 @@
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain.Test/UserTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/UserTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/IRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/IRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/UsersRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/UsersRepository.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -68,6 +71,7 @@
     "8d129776-5568-4f63-b4ba-cbb73e6d2c62.executor": "Debug",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "a7329d01-96f5-4273-bb1e-baab75bed843.executor": "Debug",
+    "af2d78f7-ad7e-4988-ab62-ae7b30d1ac7f.executor": "Debug",
     "af841ff7-b54e-4550-8b0d-6e6c743e6fcc.executor": "Debug",
     "d3c7d858-ff55-4ecd-aabc-f031a9e63057.executor": "Run",
     "e0f8ace8-5e55-441c-a328-b43b15bcb539.executor": "Debug",
@@ -120,37 +124,5 @@
   <component name="VcsManagerConfiguration">
     <option name="LOCAL_CHANGES_DETAILS_PREVIEW_SHOWN" value="false" />
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Domain.Test/UserTests.cs</url>
-          <line>371</line>
-          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\Domain.Test\UserTests.cs" containingFunctionPresentation="Method 'UserWithInvalidRolesWithNumbers'">
-            <startOffsets>
-              <option value="12654" />
-            </startOffsets>
-            <endOffsets>
-              <option value="12718" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="7" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs</url>
-          <line>63</line>
-          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\BusinessLogic.Test\UserBusinessLogicTest.cs" containingFunctionPresentation="Method 'UnsubscribeUsersUserNoAdministratorThrowsException'">
-            <startOffsets>
-              <option value="1848" />
-            </startOffsets>
-            <endOffsets>
-              <option value="2114" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="25" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
 </project>

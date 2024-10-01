@@ -24,7 +24,7 @@ public class UserBusinessLogicTest
     {
         User user = new User()
         {
-            EmailAddress = "usuario@gmail.com",
+            EmailAddress = "user@gmail.com",
             Name = "User",
             LastName = "LastName",
             Password = "Gg8-ttttt",
@@ -45,7 +45,7 @@ public class UserBusinessLogicTest
     {
         User user = new User()
         {
-            EmailAddress = "usuario@gmail.com",
+            EmailAddress = "user@gmail.com",
             Name = "User",
             LastName = "LastName",
             Password = "Gg8-ttttt",
@@ -63,7 +63,7 @@ public class UserBusinessLogicTest
     {
         User user = new User()
         {
-            EmailAddress = "usuario@gmail.com",
+            EmailAddress = "user@gmail.com",
             Name = "User",
             LastName = "LastName",
             Password = "Gg8-ttttt",
@@ -73,5 +73,52 @@ public class UserBusinessLogicTest
         User administrator = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("User", StringComparison.OrdinalIgnoreCase));
         
         _userLogic.UnsubscribeUsers(administrator, user);
+    }
+    
+    [TestMethod]
+    public void UnsubscribeUsersAdministratorUserDeleteUserCorrectly()
+    {
+        User userDelete = new User()
+        {
+            EmailAddress = "user@gmail.com",
+            Name = "User",
+            LastName = "LastName",
+            Password = "Gg8-ttttt",
+            DateOfBirth = new DateTime(1990, 1, 1),
+            Rol = "user"
+        };
+        User administrator = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("Administrator", StringComparison.OrdinalIgnoreCase));
+
+        _userLogic.Add(administrator, userDelete);
+
+        _userLogic.UnsubscribeUsers(administrator, userDelete);
+
+        Assert.IsFalse(_userLogic.GetListUsers(administrator).Contains(userDelete));
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(UserLogicException))]
+    public void ModifyUsersUserNoAdministratorThrowsException()
+    {
+        User user = new User()
+        {
+            EmailAddress = "user@gmail.com",
+            Name = "User",
+            LastName = "LastName",
+            Password = "Gg8-ttttt",
+            DateOfBirth = new DateTime(1990, 1, 1),
+            Rol = "user"
+        };
+        
+        User admin = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("User", StringComparison.OrdinalIgnoreCase));
+
+        
+        _userLogic.Add(admin, user);
+        
+        User userNoAdmin = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("User", StringComparison.OrdinalIgnoreCase));
+
+
+        _userLogic.ModifyUsers(userNoAdmin, user, "newName", "newLastname", "newEmail@example.com",
+            new DateTime(2003, 1, 1), "Gg8-tttttA");
     }
 }   

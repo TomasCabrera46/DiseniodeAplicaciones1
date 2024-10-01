@@ -265,19 +265,6 @@ public class UserTests
     /*
    
 
-    [TestMethod]
-    public void UnsubscribeUsersAdministratorUserDeleteUserCorrectly()
-    {
-        User userAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
-            "Administrator");
-        User userDelete = new User("Name", "NewLastame", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
-            "User");
-        userAdmin.AddUsers(userAdmin, userDelete);
-
-        userAdmin.UnsubscribeUsers(userAdmin, userDelete);
-
-        Assert.IsFalse(User.GetListUsers(userAdmin).Contains(userDelete));
-    }
 
     [TestMethod]
     [ExpectedException(typeof(UserException))]

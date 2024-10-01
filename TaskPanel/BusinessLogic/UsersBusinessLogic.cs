@@ -12,15 +12,15 @@ public class UsersBusinessLogic
         _userrepository = userRepository;
     }
     
-    /*public static List<User> GetListUsers(User user)
+    public IList<User> GetListUsers(User user)
     {
         if (user.Rol != "administrator")
         {
             throw new UnauthorizedAccessException("Only administrators can register users.");
         }
-        return ListUser;
+        return _userrepository.GetList();
     }
-    */
+    
     public void CheckPermissionsAdmin(User user)
     {
         if (user.Rol != "administrator")

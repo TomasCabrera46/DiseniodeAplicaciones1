@@ -31,6 +31,12 @@ public class UserRepositoryMemory : IRepository<User>
         _user.Remove(user);
     }
 
+    public IList<User> GetList()
+    {
+        return _user;
+    }
+    
+
     /*public User FindByEmail(string email)
     {
         return _users.FirstOrDefault(user => user.EmailAddress == email);

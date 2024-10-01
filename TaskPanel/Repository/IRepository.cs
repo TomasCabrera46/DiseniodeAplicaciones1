@@ -7,6 +7,8 @@ public interface IRepository<T>
     /*
     T FindById(int id);
     */
+    IList<T> GetList();
+
     IEnumerable<T> GetAll();
     /*
     void Update(T item);
