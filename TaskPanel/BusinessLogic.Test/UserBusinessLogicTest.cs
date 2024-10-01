@@ -97,10 +97,9 @@ public class UserBusinessLogicTest
     }
     
     [TestMethod]
-    [ExpectedException(typeof(UserLogicException))]
-    public void ModifyUsersUserNoAdministratorThrowsException()
+    public void ModifyUsersUserNoAdministratorSameUser()
     {
-        User user = new User()
+        User userSame = new User()
         {
             EmailAddress = "user@gmail.com",
             Name = "User",
@@ -111,13 +110,39 @@ public class UserBusinessLogicTest
         };
         
         User admin = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("Administrator", StringComparison.OrdinalIgnoreCase));
-
         
-        _userLogic.Add(admin, user);
+        _userLogic.Add(admin, userSame);
         
         User userNoAdmin = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("User", StringComparison.OrdinalIgnoreCase));
         
-        _userLogic.ModifyUsers(userNoAdmin, user, "newName", "newLastname", "newEmail@example.com",
+        _userLogic.ModifyUsers(userSame, userSame, "newName", "newLastname", "newEmail@example.com",
+            new DateTime(2003, 1, 1), "Gg8-tttttA");
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(UserLogicException))]
+    public void ModifyUsersUserNoAdministratorNoSameUserThrowException()
+    {
+        User userSame = new User()
+        {
+            EmailAddress = "userSame@gmail.com",
+            Name = "UserSame",
+            LastName = "LastName",
+            Password = "Gg8-ttttt",
+            DateOfBirth = new DateTime(1990, 1, 1),
+            Rol = "user"
+        };
+        
+        User? admin = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("Administrator", StringComparison.OrdinalIgnoreCase));
+        
+        _userLogic.Add(admin, userSame);
+        
+        User? user = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("User", StringComparison.OrdinalIgnoreCase));
+
+        
+        User userNoAdmin = _userRepository.GetAll().FirstOrDefault(u => u.EmailAddress.Equals("emailuser@gmail.com".ToLower()));
+        
+        _userLogic.ModifyUsers(userNoAdmin, userSame, "newName", "newLastname", "newEmail@example.com",
             new DateTime(2003, 1, 1), "Gg8-tttttA");
     }
     

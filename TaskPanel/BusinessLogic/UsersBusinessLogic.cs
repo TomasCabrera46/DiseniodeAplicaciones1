@@ -21,12 +21,15 @@ public class UsersBusinessLogic
         return _userrepository.GetList();
     }
     
-    public void CheckPermissionsAdmin(User user)
+    public bool CheckPermissionsAdmin(User user)
     {
-        if (user.Rol != "administrator")
+        string rol = user.Rol;
+        if (rol == "administrator")
         {
-            throw new UserLogicException("Only administrators can perform this operation.");
+            return true;
         }
+
+        return false;
     }
 
     public User Add(User administrator, User newUser)
@@ -44,32 +47,34 @@ public class UsersBusinessLogic
     }
      
  
-    public void ModifyUsers (User admin, User existingUser, string newName, string newLastname, string newEmail, DateTime newBirthDate, string newPassword)
+   public void ModifyUsers(User modifyingUser, User userModify, string newName, string newLastname, string newEmail, DateTime newBirthDate, string newPassword)
+{
+    var userToModify = _userrepository.FindByParameter(userModify);
+    if (userToModify == null)
     {
-        // Verificar permisos
-        CheckPermissionsAdmin(admin);
+        throw new ArgumentException("El usuario no existe.");
+    }
 
-        // Encontrar el usuario a modificar
-        var userToModify = _userrepository.FindByParameter(existingUser);
-        if (userToModify == null)
-        {
-            throw new ArgumentException("El usuario no existe.");
-        }
+    bool isAdmin = CheckPermissionsAdmin(modifyingUser);
 
-        try
+   
+    try
+    {
+        userToModify.Name = newName;
+        userToModify.LastName = newLastname;
+        userToModify.DateOfBirth = newBirthDate;
+        userToModify.Password = newPassword;
+
+        if (isAdmin)
         {
-            // Establecer los nuevos valores (los setters harán las validaciones automáticamente)
-            userToModify.Name = newName;
-            userToModify.LastName = newLastname;
             userToModify.EmailAddress = newEmail;
-            userToModify.DateOfBirth = newBirthDate;
-            userToModify.Password = newPassword;
-        }
-        catch (Exception ex)
-        {
-            // Capturar la excepción y lanzar una nueva o manejarla según lo que necesites
-            throw new InvalidOperationException("Error al modificar el usuario: " + ex.Message,ex);
         }
     }
+    catch (Exception ex)
+    {
+        throw new InvalidOperationException("Error al modificar el usuario: " + ex.Message, ex);
+    }
+}
+
 
 }

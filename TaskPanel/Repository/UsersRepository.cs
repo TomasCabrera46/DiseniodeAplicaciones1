@@ -4,14 +4,14 @@ namespace Repository;
 
 public class UserRepositoryMemory : IRepository<User>
 {
-    private readonly List<User> _users = new List<User>();
+    private readonly List<User> _users;
     //private List<User> _users;
 
     public static List<User> userPreLoad = new List<User>()
     {
-        new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
+        new User("Name", "Lastname", "emailadmin@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
             "Administrator"),
-        new User("User", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
+        new User("User", "Lastname", "emailuser@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
         "user")
     };
         

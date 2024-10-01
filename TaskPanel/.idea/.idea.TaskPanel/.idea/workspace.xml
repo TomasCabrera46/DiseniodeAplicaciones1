@@ -7,7 +7,8 @@
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain.Test/UserTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/UserTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/UsersRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/UsersRepository.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -75,9 +76,14 @@
     "8d129776-5568-4f63-b4ba-cbb73e6d2c62.executor": "Debug",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "a7329d01-96f5-4273-bb1e-baab75bed843.executor": "Debug",
+    "abd3d1f5-ca3b-4e98-96ab-8d21c369a304.executor": "Debug",
+    "ac0ae08d-e274-48c2-a655-4056df070d8e.executor": "Debug",
     "af2d78f7-ad7e-4988-ab62-ae7b30d1ac7f.executor": "Debug",
     "af841ff7-b54e-4550-8b0d-6e6c743e6fcc.executor": "Debug",
+    "bbdb0b2a-3fc7-4a0c-9f2b-9a48fbb1773f.executor": "Debug",
+    "bf210b98-599e-43d0-b3fa-0b9764d2194f.executor": "Debug",
     "d3c7d858-ff55-4ecd-aabc-f031a9e63057.executor": "Run",
+    "dc89e3ca-79f4-41ca-8095-cfd19b77986d.executor": "Debug",
     "e0f8ace8-5e55-441c-a328-b43b15bcb539.executor": "Debug",
     "e740ab23-5733-4656-b033-a7719da4811a.executor": "Run",
     "efccc9ee-9127-497a-a944-8137a92382fd.executor": "Debug",
@@ -135,29 +141,29 @@
       <breakpoints>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs</url>
-          <line>49</line>
+          <line>51</line>
           <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\BusinessLogic\UsersBusinessLogic.cs" containingFunctionPresentation="Method 'ModifyUsers'">
             <startOffsets>
-              <option value="1387" />
+              <option value="1334" />
             </startOffsets>
             <endOffsets>
-              <option value="1416" />
+              <option value="1397" />
             </endOffsets>
           </properties>
-          <option name="timeStamp" value="37" />
+          <option name="timeStamp" value="42" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs</url>
-          <line>143</line>
-          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\BusinessLogic.Test\UserBusinessLogicTest.cs" containingFunctionPresentation="Method 'ModifyUsersUserAdministrator'">
+          <line>138</line>
+          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\BusinessLogic.Test\UserBusinessLogicTest.cs" containingFunctionPresentation="Method 'ModifyUsersUserNoAdministratorNoSameUserThrowException'">
             <startOffsets>
-              <option value="4648" />
+              <option value="4499" />
             </startOffsets>
             <endOffsets>
-              <option value="4786" />
+              <option value="4615" />
             </endOffsets>
           </properties>
-          <option name="timeStamp" value="39" />
+          <option name="timeStamp" value="47" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
