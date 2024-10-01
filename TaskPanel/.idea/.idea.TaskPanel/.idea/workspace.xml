@@ -8,7 +8,6 @@
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/UsersRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/UsersRepository.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -127,29 +126,29 @@
       <breakpoints>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Domain.Test/UserTests.cs</url>
-          <line>392</line>
+          <line>371</line>
           <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\Domain.Test\UserTests.cs" containingFunctionPresentation="Method 'UserWithInvalidRolesWithNumbers'">
             <startOffsets>
-              <option value="13620" />
+              <option value="12654" />
             </startOffsets>
             <endOffsets>
-              <option value="13684" />
+              <option value="12718" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="7" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs</url>
-          <line>45</line>
-          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\BusinessLogic.Test\UserBusinessLogicTest.cs" containingFunctionPresentation="Method 'RegisterUsersUserNoAdministratorThrowsException'">
+          <line>63</line>
+          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\BusinessLogic.Test\UserBusinessLogicTest.cs" containingFunctionPresentation="Method 'UnsubscribeUsersUserNoAdministratorThrowsException'">
             <startOffsets>
-              <option value="1241" />
+              <option value="1848" />
             </startOffsets>
             <endOffsets>
-              <option value="1507" />
+              <option value="2114" />
             </endOffsets>
           </properties>
-          <option name="timeStamp" value="24" />
+          <option name="timeStamp" value="25" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

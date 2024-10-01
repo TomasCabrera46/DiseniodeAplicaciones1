@@ -36,13 +36,14 @@ public class UsersBusinessLogic
         return newUser;
     }
      
-    /*public void UnsubscribeUsers(User user, User userADelete)
+    public User UnsubscribeUsers(User administrator, User userADelete)
     {
-        CheckPermissionsAdmin(user);
-        ListUser.Remove(userADelete);
+        CheckPermissionsAdmin(administrator);
+        _userrepository.Remove(userADelete);
+        return userADelete;
     }
      
-    public void ModifyUsers(User user, User existinguser, string newName, string newLastname, string newEmail, DateTime newBirthDate, string newPassword)
+    /*public void ModifyUsers(User user, User existinguser, string newName, string newLastname, string newEmail, DateTime newBirthDate, string newPassword)
     {
         CheckPermissionsAdmin(user);
         var userAModify = ListUser.Find(u => u.EmailAddress == existinguser.EmailAddress);

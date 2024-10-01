@@ -54,7 +54,7 @@ public class UserBusinessLogicTest
         };
         User administrator = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("User", StringComparison.OrdinalIgnoreCase));
 
-        User adduser = _userLogic.Add(administrator,user);
+       _userLogic.Add(administrator,user);
     }
     
     [TestMethod]
@@ -72,6 +72,6 @@ public class UserBusinessLogicTest
         };
         User administrator = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("User", StringComparison.OrdinalIgnoreCase));
         
-        user.UnsubscribeUsers(user, administrator);
+        _userLogic.UnsubscribeUsers(administrator, user);
     }
 }   

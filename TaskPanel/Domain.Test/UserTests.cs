@@ -266,17 +266,6 @@ public class UserTests
    
 
     [TestMethod]
-    [ExpectedException(typeof(UserException))]
-    public void UnsubscribeUsersUserNoAdministratorThrowsException()
-    {
-        User userNoAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
-            "User");
-        User newUser = new User("NewName", "NewLastName", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
-            "User");
-        userNoAdmin.UnsubscribeUsers(userNoAdmin, newUser);
-    }
-
-    [TestMethod]
     public void UnsubscribeUsersAdministratorUserDeleteUserCorrectly()
     {
         User userAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
