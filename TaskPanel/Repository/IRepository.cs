@@ -2,10 +2,12 @@
 
 public interface IRepository<T>
 {
-    void Add(T item);
+    T Add(T item);
     void Remove(T item);
     T FindByParameter(T item);
-    IEnumerable<T> GetAll();
+
+    IList<T> GetList();
+
     /*
     void Update(T item);
 */

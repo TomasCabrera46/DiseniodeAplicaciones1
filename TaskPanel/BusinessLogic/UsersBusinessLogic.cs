@@ -1,43 +1,46 @@
-﻿using Domain;
+﻿using BusinessLogic.ExceptionBusinessLogic;
+using Domain;
 using Repository;
 namespace BusinessLogic;
 
 public class UsersBusinessLogic
 {
-    private readonly IRepository<User> _repository;
+    private readonly IRepository<User> _userrepository;
     
-    public UsersBusinessLogic(IRepository<User> repository)
+    public UsersBusinessLogic(IRepository<User> userRepository)
     {
-        _repository = repository;
+        _userrepository = userRepository;
     }
     
-    /*public static List<User> GetListUsers(User user)
+    public IList<User> GetListUsers(User user)
     {
         if (user.Rol != "administrator")
         {
             throw new UnauthorizedAccessException("Only administrators can register users.");
         }
-        return ListUser;
+        return _userrepository.GetList();
     }
     
     public void CheckPermissionsAdmin(User user)
     {
         if (user.Rol != "administrator")
         {
-            throw new UserException("Only administrators can perform this operation.");
+            throw new UserLogicException("Only administrators can perform this operation.");
         }
     }
 
-    public void AddUsers(User user, User newUser)
+    public User Add(User administrator, User newUser)
     {
-        CheckPermissionsAdmin(user);
-        ListUser.Add(newUser);
+        CheckPermissionsAdmin(administrator);
+        _userrepository.Add(newUser);
+        return newUser;
     }
      
-    public void UnsubscribeUsers(User user, User userADelete)
+    public User UnsubscribeUsers(User administrator, User userADelete)
     {
-        CheckPermissionsAdmin(user);
-        ListUser.Remove(userADelete);
+        CheckPermissionsAdmin(administrator);
+        _userrepository.Remove(userADelete);
+        return userADelete;
     }
      
     public void ModifyUsers(User user, User existinguser, string newName, string newLastname, string newEmail, DateTime newBirthDate, string newPassword)
@@ -57,5 +60,5 @@ public class UsersBusinessLogic
             userAModify.DateOfBirth = newBirthDate;
             userAModify.Password = newPassword;
         }
-    }*/
+    }
 }

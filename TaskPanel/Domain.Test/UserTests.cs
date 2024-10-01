@@ -263,53 +263,8 @@ public class UserTests
     }
 
     /*
-    [TestMethod]
-    [ExpectedException(typeof(UserException))]
-    public void RegisterUsersUserNoAdministratorThrowsException()
-    {
-        User userNoAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
-            "User");
-        User newUser = new User("NewName", "NewLastName", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
-            "User");
-        userNoAdmin.AddUsers(userNoAdmin, newUser);
-    }
+   
 
-    [TestMethod]
-    public void RegisterUsersAdministratorUserAddUserCorrectly()
-    {
-        User userAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
-            "Administrator");
-        User newUser = new User("Name", "NewLastame", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
-            "User");
-        userAdmin.AddUsers(userAdmin, newUser);
-
-        Assert.IsTrue(User.GetListUsers(userAdmin).Contains(newUser));
-    }
-
-    [TestMethod]
-    [ExpectedException(typeof(UserException))]
-    public void UnsubscribeUsersUserNoAdministratorThrowsException()
-    {
-        User userNoAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
-            "User");
-        User newUser = new User("NewName", "NewLastName", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
-            "User");
-        userNoAdmin.UnsubscribeUsers(userNoAdmin, newUser);
-    }
-
-    [TestMethod]
-    public void UnsubscribeUsersAdministratorUserDeleteUserCorrectly()
-    {
-        User userAdmin = new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
-            "Administrator");
-        User userDelete = new User("Name", "NewLastame", "newemail@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
-            "User");
-        userAdmin.AddUsers(userAdmin, userDelete);
-
-        userAdmin.UnsubscribeUsers(userAdmin, userDelete);
-
-        Assert.IsFalse(User.GetListUsers(userAdmin).Contains(userDelete));
-    }
 
     [TestMethod]
     [ExpectedException(typeof(UserException))]
