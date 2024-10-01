@@ -2,18 +2,31 @@ using Domain;
 
 namespace Repository;
 
-public class UsersRepository : IRepository<User>
+public class UserRepositoryMemory : IRepository<User>
 {
-    private readonly List<User> _users = new List<User>();
-    
-    public void Add(User u)
+    //private readonly List<User> _users = new List<User>();
+    private List<User> _user;
+
+    public static List<User> userPreLoad = new List<User>()
     {
-        _users.Add(u);
+        new User("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
+            "Administrator")
+    };
+        
+    public UserRepositoryMemory()
+    {
+        _user = new List<User>(userPreLoad);
+    }
+    
+    public User Add(User u)
+    {
+        _user.Add(u);
+        return u;
     }
 
     public void Remove(User user)
     {
-        _users.Remove(user);
+        _user.Remove(user);
     }
 
     /*public User FindByEmail(string email)
@@ -23,7 +36,7 @@ public class UsersRepository : IRepository<User>
 
     public IEnumerable<User> GetAll()
     {
-        return _users;
+        return _user;
     }
 
     /*public void Update(User user)

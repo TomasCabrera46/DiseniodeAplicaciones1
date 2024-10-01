@@ -1,14 +1,15 @@
-﻿using Domain;
+﻿using BusinessLogic.ExceptionBusinessLogic;
+using Domain;
 using Repository;
 namespace BusinessLogic;
 
 public class UsersBusinessLogic
 {
-    private readonly IRepository<User> _repository;
+    private readonly IRepository<User> _userrepository;
     
-    public UsersBusinessLogic(IRepository<User> repository)
+    public UsersBusinessLogic(IRepository<User> userRepository)
     {
-        _repository = repository;
+        _userrepository = userRepository;
     }
     
     /*public static List<User> GetListUsers(User user)
@@ -19,22 +20,23 @@ public class UsersBusinessLogic
         }
         return ListUser;
     }
-    
-    public void CheckPermissionsAdmin(User user)
+    */
+    /*public void CheckPermissionsAdmin(User user)
     {
         if (user.Rol != "administrator")
         {
-            throw new UserException("Only administrators can perform this operation.");
+            throw new UserLogicException("Only administrators can perform this operation.");
         }
     }
 
-    public void AddUsers(User user, User newUser)
+    public User Add(User administrator, User newUser)
     {
-        CheckPermissionsAdmin(user);
-        ListUser.Add(newUser);
-    }
+        CheckPermissionsAdmin(administrator);
+        _userrepository.Add(newUser);
+        return newUser;
+    }*/
      
-    public void UnsubscribeUsers(User user, User userADelete)
+    /*public void UnsubscribeUsers(User user, User userADelete)
     {
         CheckPermissionsAdmin(user);
         ListUser.Remove(userADelete);

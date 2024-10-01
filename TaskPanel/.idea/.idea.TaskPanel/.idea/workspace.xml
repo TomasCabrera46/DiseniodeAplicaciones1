@@ -5,9 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/BusinessLogic/ExceptionBusinessLogic/UserLogicException.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain.Test/UserTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/UserTests.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/User.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/User.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain.Test/UnitTest1.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/IRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/IRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/UsersRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/UsersRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel.sln" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel.sln" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,10 +42,13 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/60e77dfc476b4b69937fe6b73366af4726bb0/74/757d9ddf/MethodInfoExtensions.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/60e77dfc476b4b69937fe6b73366af4726bb0/b3/0ea0058a/TestMethodInfo.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/7a9a87fb15ee4c28800e3be0bbe531f9a25108/fa/a421df2b/Exception.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/ef3dd66cb7df469480c673010598f1bd11778/62/8fb8da63/Assert.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Domain.Test/UnitTest1.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/59892/RiderProjects/272016_287003_255957/TaskPanel/Domain.Test/UserTests.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/59892/RiderProjects/272016_287003_255957/TaskPanel/Domain.Test/UserTests.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Repository/IRepository.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 7
@@ -60,6 +67,7 @@
     "69786949-bf3a-499c-a530-3d77510ce074.executor": "Debug",
     "7febb501-e3e4-4a03-b6ae-c97611393581.executor": "Debug",
     "82bbae4a-ec91-46d2-90ff-7b2ee6f24124.executor": "Debug",
+    "88234d37-ad79-4337-a61b-420a44ef8982.executor": "Debug",
     "8d129776-5568-4f63-b4ba-cbb73e6d2c62.executor": "Debug",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "a7329d01-96f5-4273-bb1e-baab75bed843.executor": "Debug",
@@ -71,7 +79,7 @@
     "f2de7770-a7ce-4d42-8c6a-2137ae7918ed.executor": "Debug",
     "f51463e6-b439-4aa2-a38e-ad52c1502657.executor": "Debug",
     "fe277c81-de62-4d75-9e1a-944ac6ea80cc.executor": "Debug",
-    "git-widget-placeholder": "feature/user-tests",
+    "git-widget-placeholder": "feature/creationBusinessLogic",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
@@ -121,13 +129,13 @@
       <breakpoints>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Domain.Test/UserTests.cs</url>
-          <line>390</line>
+          <line>392</line>
           <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\Domain.Test\UserTests.cs" containingFunctionPresentation="Method 'UserWithInvalidRolesWithNumbers'">
             <startOffsets>
-              <option value="13599" />
+              <option value="13620" />
             </startOffsets>
             <endOffsets>
-              <option value="13663" />
+              <option value="13684" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="7" />
