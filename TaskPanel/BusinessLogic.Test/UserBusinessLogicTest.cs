@@ -56,5 +56,22 @@ public class UserBusinessLogicTest
 
         User adduser = _userLogic.Add(administrator,user);
     }
-
+    
+    [TestMethod]
+    [ExpectedException(typeof(UserLogicException))]
+    public void UnsubscribeUsersUserNoAdministratorThrowsException()
+    {
+        User user = new User()
+        {
+            EmailAddress = "usuario@gmail.com",
+            Name = "User",
+            LastName = "LastName",
+            Password = "Gg8-ttttt",
+            DateOfBirth = new DateTime(1990, 1, 1),
+            Rol = "user"
+        };
+        User administrator = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("User", StringComparison.OrdinalIgnoreCase));
+        
+        user.UnsubscribeUsers(user, administrator);
+    }
 }   
