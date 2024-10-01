@@ -21,7 +21,7 @@ public class UsersBusinessLogic
         return ListUser;
     }
     */
-    /*public void CheckPermissionsAdmin(User user)
+    public void CheckPermissionsAdmin(User user)
     {
         if (user.Rol != "administrator")
         {
@@ -34,7 +34,7 @@ public class UsersBusinessLogic
         CheckPermissionsAdmin(administrator);
         _userrepository.Add(newUser);
         return newUser;
-    }*/
+    }
      
     /*public void UnsubscribeUsers(User user, User userADelete)
     {
