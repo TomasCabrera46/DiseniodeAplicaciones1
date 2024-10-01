@@ -1,3 +1,4 @@
+using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
 
 namespace BusinessLogic.Test;
@@ -19,7 +20,7 @@ public class UserBusinessLogicTest
     }
     
     [TestMethod]
-    public void AddUserTest()
+    public void RegisterUsersAdministratorUserAddUserCorrectly()
     {
         User user = new User()
         {
@@ -37,6 +38,23 @@ public class UserBusinessLogicTest
         
         Assert.AreEqual(user,adduser);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(UserLogicException))]
+    public void RegisterUsersUserNoAdministratorThrowsException()
+    {
+        User user = new User()
+        {
+            EmailAddress = "usuario@gmail.com",
+            Name = "User",
+            LastName = "LastName",
+            Password = "Gg8-ttttt",
+            DateOfBirth = new DateTime(1990, 1, 1),
+            Rol = "user"
+        };
+        User administrator = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("User", StringComparison.OrdinalIgnoreCase));
 
+        User adduser = _userLogic.Add(administrator,user);
+    }
 
-}
+}   
