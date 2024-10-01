@@ -113,7 +113,8 @@ namespace Domain;
          }
      }     
      
-    
+     public bool IsAdmin => Rol.ToLower() == "administrator";
+
      public User()
      {
          
@@ -187,4 +188,6 @@ namespace Domain;
              throw new UserException("The role must be 'Administrator' or 'User'");
          }
      }
+     
+     
  }

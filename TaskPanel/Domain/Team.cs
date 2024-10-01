@@ -82,25 +82,26 @@ public class Team
         
     }
 
-    public Team(string teamName)
+    public Team(string teamName,User creator)
     {
+        ValidateAdmin(creator);
         TeamName = teamName;
     }
     
-    public Team(string teamName, DateTime creationDate):this(teamName)
+    public Team(string teamName,User creator, DateTime creationDate):this(teamName,creator)
     {
         CreationDate = creationDate;
     }
-    public Team(string teamName, DateTime creationDate, string teamDescription):this(teamName,creationDate)
+    public Team(string teamName,User creator, DateTime creationDate, string teamDescription):this(teamName,creator,creationDate)
     {
         TeamDescription = teamDescription;
     }
-    public Team(string teamName, DateTime creationDate, string teamDescription, int maxUsers):this(teamName,creationDate,teamDescription)
+    public Team(string teamName,User creator, DateTime creationDate, string teamDescription, int maxUsers):this(teamName,creator,creationDate,teamDescription)
     {
         MaxUsers = maxUsers;
     }
     
-    public Team(string teamName, DateTime creationDate, string teamDescription, int maxUsers, List<User> users):this(teamName,creationDate,teamDescription, maxUsers)
+    public Team(string teamName,User creator, DateTime creationDate, string teamDescription, int maxUsers, List<User> users):this(teamName,creator,creationDate,teamDescription, maxUsers)
     {
         ListUser = users;
     }
@@ -127,10 +128,17 @@ public class Team
         }
     }
     
-    public bool AddUser(User user, User administrator)
+    private void ValidateAdmin(User creator)
+    {
+        if (!creator.IsAdmin)
+            throw new TeamException("Only administrators can create teams.");
+    }
+    
+    
+    /*public bool AddUser(User user, User administrator)
     {
 
-        /*administrator.CheckPermissionsAdmin(administrator);*/
+        administrator.CheckPermissionsAdmin(administrator);
 
         if (ListUser.Count > _maxUsers) 
         {
@@ -139,7 +147,7 @@ public class Team
 
         ListUser.Add(user);
         return true; 
-    }
+    }*/
 
     
 }

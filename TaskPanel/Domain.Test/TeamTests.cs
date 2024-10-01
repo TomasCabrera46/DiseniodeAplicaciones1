@@ -14,8 +14,10 @@ public class TeamTests
         Assert.IsNotNull(newTeam);
     }
     [TestMethod]
-    public void CreateTeamWithAllParameters()
+    public void CreateTeamWithAllParametersValid()
     {
+       User createUser = new User("Name", "Lastname", "emailadmin@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
+           "Administrator");
        string nameExpected = "TeamObli";
        DateTime creationDateExpected = new DateTime(1980, 12, 31);
        string descriptionExpected = "Proyect Team";
@@ -27,7 +29,7 @@ public class TeamTests
            new User { Name = "UserThree" }
        };
         
-       Team team = new Team(nameExpected, creationDateExpected, descriptionExpected, maxUsersExpected,users);
+       Team team = new Team(nameExpected,createUser, creationDateExpected, descriptionExpected, maxUsersExpected,users);
     
        Assert.AreEqual(nameExpected, team.TeamName);
        Assert.AreEqual(creationDateExpected, team.CreationDate);
@@ -37,6 +39,27 @@ public class TeamTests
        CollectionAssert.AreEqual(users, team.ListUser); 
        
     }
+    [TestMethod]
+    public void CreateTeam_ShouldThrowException_WhenUserIsNotAdmin()
+    {
+        // Arrange
+        User createUserNoAdmin = new User("Name", "Lastname", "emailadmin@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
+            "User");
+
+        List<User> users = new List<User>
+        {
+            new User { Name = "UserOne" },
+            new User { Name = "UserTwo" },
+            new User { Name = "UserThree" }
+        };
+
+        Assert.ThrowsException<TeamException>(() => { 
+            var team = new Team("TeamName", createUserNoAdmin, DateTime.Now, "Test",10,users );
+        }, "Only administrators can create teams.");
+    }
+    
+    
+    
     [TestMethod]
     [ExpectedException(typeof(TeamException))]
     public void TeamNameEmptyException()
@@ -112,7 +135,7 @@ public class TeamTests
         Assert.ThrowsException<TeamException>((() => team.MaxUsers = maxUsers));
     }
     
-    [TestMethod]
+    /*[TestMethod]
     public void AddUserShouldThrowExceptionWhenMaxUsersExceeded()
     {
         User u1 = new User();
@@ -163,24 +186,28 @@ public class TeamTests
         var ex = Assert.ThrowsException<UserException>(() => team.AddUser(newUser, noAdmin));
 
         Assert.AreEqual("Only administrators can perform this operation.", ex.Message);
-    }
+    }*/
 
     [TestMethod]    
     public void Team_WhenUserListIsEmpty_ShouldThrowTeamException()
     {
         // Arrange
+        User createUser = new User("Name", "Lastname", "emailadmin@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
+            "Administrator");
         string teamName = "Team A";
         DateTime creationDate = DateTime.Now;
         string teamDescription = "Description of the team";
         int maxUsers = 5;
         List<User> emptyUsersList = new List<User>();  
 
-        Assert.ThrowsException<TeamException>(() => new Team(teamName, creationDate, teamDescription, maxUsers, emptyUsersList));
+        Assert.ThrowsException<TeamException>(() => new Team(teamName,createUser, creationDate, teamDescription, maxUsers, emptyUsersList));
     }
     
     [TestMethod]
     public void TeamWhenUserListExceedsMaxUserShouldThrowTeamException()
     {
+        User createUser = new User("Name", "Lastname", "emailadmin@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
+            "Administrator");
         string teamName = "Team A";
         DateTime creationDate = DateTime.Now;
         string teamDescription = "Description of the team";
@@ -193,7 +220,7 @@ public class TeamTests
             new User { Name = "UserFour" }  
         };
         
-        Assert.ThrowsException<TeamException>(() => new Team(teamName, creationDate, teamDescription, maxUsers, users));
+        Assert.ThrowsException<TeamException>(() => new Team(teamName,createUser, creationDate, teamDescription, maxUsers, users));
     }
 
 }
