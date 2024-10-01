@@ -96,7 +96,7 @@ public class UserBusinessLogicTest
         Assert.IsFalse(_userLogic.GetListUsers(administrator).Contains(userDelete));
     }
     
-    /*[TestMethod]
+    [TestMethod]
     [ExpectedException(typeof(UserLogicException))]
     public void ModifyUsersUserNoAdministratorThrowsException()
     {
@@ -119,7 +119,7 @@ public class UserBusinessLogicTest
         
         _userLogic.ModifyUsers(userNoAdmin, user, "newName", "newLastname", "newEmail@example.com",
             new DateTime(2003, 1, 1), "Gg8-tttttA");
-    }*/
+    }
     
     [TestMethod]
     public void ModifyUsersUserAdministrator()

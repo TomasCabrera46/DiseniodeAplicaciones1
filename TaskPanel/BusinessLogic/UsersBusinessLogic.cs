@@ -44,7 +44,7 @@ public class UsersBusinessLogic
     }
      
  
-    /*public void ModifyUsers (User admin, User existingUser, string newName, string newLastname, string newEmail, DateTime newBirthDate, string newPassword)
+    public void ModifyUsers (User admin, User existingUser, string newName, string newLastname, string newEmail, DateTime newBirthDate, string newPassword)
     {
         // Verificar permisos
         CheckPermissionsAdmin(admin);
@@ -69,7 +69,7 @@ public class UsersBusinessLogic
         {
             // Capturar la excepción y lanzar una nueva o manejarla según lo que necesites
             throw new InvalidOperationException("Error al modificar el usuario: " + ex.Message,ex);
-        }*/
+        }
     }
 
 }
