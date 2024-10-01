@@ -7,8 +7,7 @@
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/UsersRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/UsersRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain.Test/UserTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/UserTests.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -67,6 +66,7 @@
     "2ed05d56-c73e-4f3a-a2e9-c02b26f9422e.executor": "Debug",
     "3380cad8-d5dc-45cb-a512-7c5aa163b748.executor": "Debug",
     "4727c3dc-f3b4-4733-ab33-2e75b05e36d1.executor": "Debug",
+    "5c230e4e-07ba-4c3f-81d9-287197dfdc46.executor": "Debug",
     "6605d8cc-6cc6-458c-bdca-f2e8911debbf.executor": "Debug",
     "69786949-bf3a-499c-a530-3d77510ce074.executor": "Debug",
     "7febb501-e3e4-4a03-b6ae-c97611393581.executor": "Debug",
@@ -84,6 +84,7 @@
     "f2de7770-a7ce-4d42-8c6a-2137ae7918ed.executor": "Debug",
     "f51463e6-b439-4aa2-a38e-ad52c1502657.executor": "Debug",
     "fe277c81-de62-4d75-9e1a-944ac6ea80cc.executor": "Debug",
+    "ff94dda4-2536-4792-947b-ebddb193e261.executor": "Debug",
     "git-widget-placeholder": "feature/creationBusinessLogic",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -144,6 +145,19 @@
             </endOffsets>
           </properties>
           <option name="timeStamp" value="37" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs</url>
+          <line>143</line>
+          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\BusinessLogic.Test\UserBusinessLogicTest.cs" containingFunctionPresentation="Method 'ModifyUsersUserAdministrator'">
+            <startOffsets>
+              <option value="4648" />
+            </startOffsets>
+            <endOffsets>
+              <option value="4786" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="39" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

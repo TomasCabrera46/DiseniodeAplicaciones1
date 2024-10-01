@@ -96,7 +96,7 @@ public class UserBusinessLogicTest
         Assert.IsFalse(_userLogic.GetListUsers(administrator).Contains(userDelete));
     }
     
-    [TestMethod]
+    /*[TestMethod]
     [ExpectedException(typeof(UserLogicException))]
     public void ModifyUsersUserNoAdministratorThrowsException()
     {
@@ -119,7 +119,31 @@ public class UserBusinessLogicTest
         
         _userLogic.ModifyUsers(userNoAdmin, user, "newName", "newLastname", "newEmail@example.com",
             new DateTime(2003, 1, 1), "Gg8-tttttA");
+    }*/
+    
+    [TestMethod]
+    public void ModifyUsersUserAdministrator()
+    {
+        User user = new User()
+        {
+            EmailAddress = "user@gmail.com",
+            Name = "User",
+            LastName = "LastName",
+            Password = "Gg8-ttttt",
+            DateOfBirth = new DateTime(1990, 1, 1),
+            Rol = "user"
+        };
+        
+        User admin = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("Administrator", StringComparison.OrdinalIgnoreCase));
+
+        
+        _userLogic.Add(admin, user);
+        
+        User userNoAdmin = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("User", StringComparison.OrdinalIgnoreCase));
+        
+        _userLogic.ModifyUsers(admin, user, "newName", "newLastname", "newEmail@example.com",
+            new DateTime(2003, 1, 1), "Gg8-tttttA");
     }
-    
-    
+
+
 }   

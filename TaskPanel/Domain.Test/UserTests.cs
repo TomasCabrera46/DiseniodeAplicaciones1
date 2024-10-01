@@ -8,8 +8,17 @@ using Domain.ExceptionsDomain;
 [TestClass]
 public class UserTests
 {
+    
     [TestMethod]
-    public void Createuser()
+    public void  CreateUserTest()
+    {
+        User newUsuario = new User();
+        
+        Assert.IsNotNull(newUsuario);
+    }
+    
+    [TestMethod]
+    public void CreateUserWithAllParametersTest()
     {
         string nameExpected = "GonzaloTomasInaki";
         string lastNameExpected = "PerezCabreraDartayete";
@@ -29,6 +38,15 @@ public class UserTests
     }
 
     [TestMethod]
+    public void CreateUserWithName()
+    {
+        User user = new User();
+        var nameExpected = "GonzaloTomasInaki";
+        user.Name = nameExpected;
+        Assert.AreEqual(nameExpected, user.Name);
+    }
+    
+    [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void NameEmptyException()
     {
@@ -38,7 +56,16 @@ public class UserTests
         var emptyName = "";
         Assert.ThrowsException<UserException>((Action)(() => user.Name = emptyName));
     }
-
+    
+    [TestMethod]
+    public void CreateUserWithLastName()
+    {
+        var LastNameExpected = "PerezCabreraDartayete";
+        User user = new User();
+        user.LastName = LastNameExpected;
+        Assert.AreEqual(LastNameExpected, user.LastName);
+    }
+    
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void LastNameEmptyException()
@@ -106,7 +133,7 @@ public class UserTests
     }
 
     [TestMethod]
-    public void CreateUserWhitEmailTest()
+    public void CreateUserWithEmailTest()
     {
         User newUser = new User();
         var emailExpected = "gonzaTomi@gmail.com";
@@ -157,6 +184,15 @@ public class UserTests
     }
 
     [TestMethod]
+    public void CrateUserWithDateOfBirth()
+    {
+        User newUser = new User();
+        DateTime date = new DateTime(1998, 01, 01);
+        newUser.DateOfBirth = date;
+        Assert.AreEqual(date, newUser.DateOfBirth);
+
+    }
+    [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void DateOfBirthGreaterThanCurrent()
     {
@@ -188,6 +224,14 @@ public class UserTests
 
     }
 
+    [TestMethod]
+    public void CreateUserWithPasswordTest()
+    {
+        User newUser = new User();
+        var passwordExpected = "Gg8-ttttt";
+        newUser.Password = passwordExpected;
+        Assert.AreEqual(passwordExpected, newUser.Password);
+    }
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void PasswordWithLessThanEightCaractersExceptionTest()
