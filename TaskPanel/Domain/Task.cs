@@ -68,6 +68,17 @@ public class Task
             _taskExpirationDate = value;
         }
     }
+    
+    /*public Panel TaskPanel
+    {
+        get { return _taskPanel; }
+        set
+        {
+            if (value == null)
+                throw new TaskException("The task must have a panel associated");
+            _taskPanel = value;
+        }
+    }*/
 
     public string? TaskStatus
     {
@@ -80,6 +91,17 @@ public class Task
             _taskStatus = value;
         }
     }
+    
+    /*public Comment TaskComment
+    {
+        get { return _taskComment; }
+        set
+        {
+            if (value == null)
+                throw new TaskException("The task must have a comment associated");
+            _taskComment = value;
+        }
+    }*/
 
     public Task()
     {
@@ -102,10 +124,20 @@ public class Task
     {
         TaskExpirationDate = taskExpirationDate;
     }
-    public Task(string taskTitle,string taskPriority, string taskDescription, DateTime taskExpirationDate, string taskStatus):this(taskTitle,taskPriority,taskDescription,taskExpirationDate)
+    /*public Task(string taskTitle,string taskPriority, string taskDescription, DateTime taskExpirationDate, Panel taskPanel):this(taskTitle,taskPriority,taskDescription,taskExpirationDate)
+    {
+        TaskPanel = taskPanel;
+    }*/
+    
+    public Task(string taskTitle,string taskPriority, string taskDescription, DateTime taskExpirationDate,/*Panel taskPanel,*/ string taskStatus):this(taskTitle,taskPriority,taskDescription,taskExpirationDate/*,taskPanel*/)
     {
         TaskStatus = taskStatus;
     }
+    
+    /*public Task(string taskTitle,string taskPriority, string taskDescription, DateTime taskExpirationDate, Panel taskPanel, string taskStatus, Comment taskComment):this(taskTitle,taskPriority,taskDescription,taskExpirationDate,taskPanel,string Status)
+    {
+        TaskComment = taskComment;
+    }*/
     
     private void ValidateTaskTitle(String taskTitle)
     {

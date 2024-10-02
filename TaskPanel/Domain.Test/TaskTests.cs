@@ -166,6 +166,16 @@ public class TaskTests
         Assert.AreEqual(expirationDate, task.TaskExpirationDate);
     }
     
+    /*[TestMethod]
+    [ExpectedException(typeof(TaskException))]
+    public void TaskPanelNullException()
+    {
+        Task task = new Task ();
+        Panel taskPanelNull = null;
+        task.TaskPanel = taskPanelNull;
+        Assert.ThrowsException<TaskException>(() => task.TaskPanel = null);
+    }*/
+    
     [TestMethod]
     
     public void CreateTaskWithStatusActive()
@@ -212,5 +222,13 @@ public class TaskTests
         task.TaskStatus = taskStatusExpected;
         Assert.ThrowsException<TaskException>((() => task.TaskStatus = taskStatusExpected));
     }
-    
+    /*[TestMethod]
+    [ExpectedException(typeof(TaskException))]
+    public void TaskCommentNullException()
+    {
+        Task task = new Task ();
+        Comment taskCommentNull = null;
+        task.TaskComment = taskCommentNull;
+        Assert.ThrowsException<TaskException>(() => task.TaskComment = null);
+    }*/
 }
