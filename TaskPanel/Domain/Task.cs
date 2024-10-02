@@ -8,9 +8,12 @@ public class Task
     private String? _taskTitle;
     private String? _taskPriority;
     private String? _taskDescription;
+    private DateTime _taskExpirationDate;
+    // private Panel _taskPanel;
+    private String? _taskStatus;
+    // private Comment _taskComment;
     
     private Match? _matchTaskTitle;
-    private Match? _matchTaskDescription;
     private static readonly Regex RegexTaskTitle = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
     
     
@@ -49,7 +52,35 @@ public class Task
             _taskDescription = value;
         }
     }
-    
+
+    public DateTime TaskExpirationDate
+    {
+        get { return (DateTime)_taskExpirationDate; }
+        set
+        {
+            if (value < DateTime.Now)
+                throw new TaskException("The expiration date can not be in the past");
+            if (value > new DateTime(2200, 5, 14))
+                throw new TaskException("The expiration date is too far ahead");
+            if (value == DateTime.Now)
+                throw new TaskException("The expiration can not be today");
+
+            _taskExpirationDate = value;
+        }
+    }
+
+    public string? TaskStatus
+    {
+        get { return _taskStatus; }
+        set
+        {
+            if (value == null)
+                throw new TaskException("The status can not be null");
+            ValidateTaskStatus(value);
+            _taskStatus = value;
+        }
+    }
+
     public Task()
     {
         
@@ -66,6 +97,14 @@ public class Task
     public Task(string taskTitle,string taskPriority, string taskDescription):this(taskTitle,taskPriority)
     {
         TaskDescription = taskDescription;
+    }
+    public Task(string taskTitle,string taskPriority, string taskDescription, DateTime taskExpirationDate):this(taskTitle,taskPriority,taskDescription)
+    {
+        TaskExpirationDate = taskExpirationDate;
+    }
+    public Task(string taskTitle,string taskPriority, string taskDescription, DateTime taskExpirationDate, string taskStatus):this(taskTitle,taskPriority,taskDescription,taskExpirationDate)
+    {
+        TaskStatus = taskStatus;
     }
     
     private void ValidateTaskTitle(String taskTitle)
@@ -87,5 +126,15 @@ public class Task
     private void ValidateTaskDescription(String taskDescription)
     {
         if (taskDescription == "") throw new TaskException("The task description can not be empty");
+    }
+    
+    private void ValidateTaskStatus(String taskStatus)
+    {
+        var lowerValue = taskStatus.ToLower();
+    
+        if (lowerValue != "active" && lowerValue != "expired")
+        {
+            throw new TaskException("The status must be 'active' or 'expired'");
+        }
     }
 }

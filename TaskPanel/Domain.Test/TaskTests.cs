@@ -127,4 +127,90 @@ public class TaskTests
         Assert.ThrowsException<TaskException>((() => task.TaskDescription = taskDescriptionExpected));
     }
     
+    [TestMethod]
+    public void CreateTaskWithExpirationDate()
+    {
+        Task task = new Task();
+        DateTime expirationDate = new DateTime(2026, 1, 1);
+        task.TaskExpirationDate = expirationDate;
+        Assert.AreEqual(expirationDate, task.TaskExpirationDate);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(TaskException))]
+    public void CreateTaskWithExpirationDateExpired()
+    {
+        Task task = new Task();
+        DateTime expirationDate = new DateTime(2020, 1, 1);
+        task.TaskExpirationDate = expirationDate;
+        Assert.AreEqual(expirationDate, task.TaskExpirationDate);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(TaskException))]
+    public void CreateTaskWithExpirationDateTooFar()
+    {
+        Task task = new Task();
+        DateTime expirationDate = new DateTime(2201, 1, 1);
+        task.TaskExpirationDate = expirationDate;
+        Assert.AreEqual(expirationDate, task.TaskExpirationDate);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(TaskException))]
+    public void CreateTaskWithExpirationDateToday()
+    {
+        Task task = new Task();
+        DateTime expirationDate = DateTime.Now;
+        task.TaskExpirationDate = expirationDate;
+        Assert.AreEqual(expirationDate, task.TaskExpirationDate);
+    }
+    
+    [TestMethod]
+    
+    public void CreateTaskWithStatusActive()
+    {
+        Task task = new Task();
+        var statusExpected = "active";
+        task.TaskStatus = statusExpected;
+        Assert.AreEqual(statusExpected, task.TaskStatus);
+    }
+    [TestMethod]
+    public void CreateTaskWithStatusExpired()
+    {
+        Task task = new Task();
+        var statusExpected = "expired";
+        task.TaskStatus = statusExpected;
+        Assert.AreEqual(statusExpected, task.TaskStatus);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(TaskException))]
+    public void TaskStatusEmptyException()
+    {
+        string taskStatusExpected = "";
+        Task task = new Task();
+        task.TaskStatus = taskStatusExpected;
+        Assert.ThrowsException<TaskException>((() => task.TaskStatus = taskStatusExpected));
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(TaskException))]
+    public void TaskStatusNullException()
+    {
+        string? taskStatusExpected = null;
+        Task task = new Task();
+        task.TaskPriority = taskStatusExpected;
+        Assert.ThrowsException<TaskException>((() => task.TaskStatus = taskStatusExpected));
+    }
+    [TestMethod]
+    [ExpectedException(typeof(TaskException))]
+    public void TaskStatusAnotherWordException()
+    {
+        string taskStatusExpected = "check";
+        Task task = new Task();
+        task.TaskStatus = taskStatusExpected;
+        Assert.ThrowsException<TaskException>((() => task.TaskStatus = taskStatusExpected));
+    }
+    
 }
