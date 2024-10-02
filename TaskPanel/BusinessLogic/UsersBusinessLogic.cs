@@ -24,19 +24,21 @@ public class UsersBusinessLogic
     public bool CheckPermissionsAdmin(User user)
     {
         string rol = user.Rol;
-        if (rol == "administrator")
-        {
-            return true;
+        if (rol != "administrator")
+        { 
+             throw new UserLogicException("Only administrators can register users.");
         }
 
-        return false;
+        return true;
+
     }
 
     public User Add(User administrator, User newUser)
     {
-        CheckPermissionsAdmin(administrator);
-        _userrepository.Add(newUser);
-        return newUser;
+       CheckPermissionsAdmin(administrator);
+            _userrepository.Add(newUser);
+            return newUser;
+     
     }
      
     public User UnsubscribeUsers(User administrator, User userADelete)

@@ -40,7 +40,6 @@ public class UserBusinessLogicTest
     }
     
     [TestMethod]
-    [ExpectedException(typeof(UserLogicException))]
     public void RegisterUsersUserNoAdministratorThrowsException()
     {
         User user = new User()
@@ -54,7 +53,7 @@ public class UserBusinessLogicTest
         };
         User administrator = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("User", StringComparison.OrdinalIgnoreCase));
 
-       _userLogic.Add(administrator,user);
+        Assert.ThrowsException<UserLogicException>(() => { _userLogic.Add(administrator, user);});    
     }
     
     [TestMethod]
