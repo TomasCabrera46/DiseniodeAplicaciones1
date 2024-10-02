@@ -11,6 +11,7 @@ public class Team
     private string? _teamDescription;
     private int _maxUsers;
     private List<User> _ListUsers;
+    //private List<Panel> _ListPanels;
     private Match? _matchTeamName;
     private Match? _matchTeamDescription;
     private static readonly Regex RegexTeamName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
@@ -75,6 +76,8 @@ public class Team
             _ListUsers = value;
         }
     } 
+    
+    //public List<Panel> listPanels { get; set; }
 
     
     public Team()
