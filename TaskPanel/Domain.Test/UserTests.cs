@@ -52,8 +52,8 @@ public class UserTests
     public void NameEmptyException()
     {
 
-        string lastNameExpected = "PerezCabreraDartayete";
-        User user = new User("", lastNameExpected);
+        User user = new User();
+        user.Name = "";
         var emptyName = "";
         Assert.ThrowsException<UserException>((Action)(() => user.Name = emptyName));
     }
@@ -72,8 +72,8 @@ public class UserTests
     public void LastNameEmptyException()
     {
 
-        string NameExpected = "GonzaloTomasInaki";
-        User user = new User(NameExpected, "");
+        User user = new User();
+        user.LastName = "";
         var emptyLastName = "";
         var exception = Assert.ThrowsException<UserException>((Action)(() => user.LastName = emptyLastName));
         Assert.AreEqual("The lastname can not be empty", exception.Message);
@@ -85,11 +85,10 @@ public class UserTests
 
     public void NameNullException()
     {
-        string lastNameExpected = "PerezCabreraDartayete";
         String nameComplete = null;
 
-        User user = new User(nameComplete, lastNameExpected);
-
+        User user = new User();
+        user.Name = nameComplete;
         Assert.ThrowsException<UserException>((() => user.Name = nameComplete));
 
     }
@@ -99,10 +98,10 @@ public class UserTests
 
     public void LastNameNullException()
     {
-        string nameExpected = "GonzaloTomasInaki";
         String lastNameComplete = null;
 
-        User user = new User(nameExpected, lastNameComplete);
+        User user = new User();
+        user.LastName = lastNameComplete;
 
         Assert.ThrowsException<UserException>((() => user.LastName = lastNameComplete));
 
@@ -112,11 +111,10 @@ public class UserTests
     [ExpectedException(typeof(UserException))]
     public void NameWithNumbersException()
     {
-        string lastNameExpected = "PerezCabreraDartayete";
         String nameComplete = "1899";
 
-        User user = new User(nameComplete, lastNameExpected);
-
+        User user = new User();
+        user.Name = nameComplete;
         Assert.ThrowsException<UserException>((() => user.Name = nameComplete));
     }
 
@@ -124,12 +122,12 @@ public class UserTests
     [ExpectedException(typeof(UserException))]
     public void LastNameWithNumbersException()
     {
-        string nameExpected = "GonzaloTomasInaki";
         String lastNameComplete = "1899";
 
-        User user = new User(nameExpected, lastNameComplete);
+        User user = new User();
+        user.LastName = lastNameComplete;
 
-        Assert.ThrowsException<UserException>((() => user.Name = lastNameComplete));
+        Assert.ThrowsException<UserException>((() => user.LastName = lastNameComplete));
 
     }
 

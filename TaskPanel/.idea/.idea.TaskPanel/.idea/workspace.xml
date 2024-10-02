@@ -6,7 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain.Test/TeamTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/TeamTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain.Test/UserTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/UserTests.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Domain/Team.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Team.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Domain/User.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/User.cs" afterDir="false" />
     </list>
@@ -141,24 +141,5 @@
   <component name="VcsManagerConfiguration">
     <option name="LOCAL_CHANGES_DETAILS_PREVIEW_SHOWN" value="false" />
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Domain.Test/TeamTests.cs</url>
-          <line>56</line>
-          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\Domain.Test\TeamTests.cs" containingFunctionPresentation="Method 'CreateTeam_ShouldThrowException_WhenUserIsNotAdmin'">
-            <startOffsets>
-              <option value="1855" />
-            </startOffsets>
-            <endOffsets>
-              <option value="2050" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="62" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
 </project>

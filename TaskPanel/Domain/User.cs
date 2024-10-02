@@ -119,28 +119,14 @@ namespace Domain;
      {
          
      }
-     public User(string name, string lastName)
+   
+     public User(String name, String lastName, String emailAddress, DateTime dateOfBirth, String password, String rol)
      {
          Name = name;
          LastName = lastName;
-     }
-     public User(String name, String lastName, String emailAddress):this(name,lastName)
-     {
          EmailAddress = emailAddress;
-     }
-     
-     public User(String name, String lastName, String emailAddress, DateTime dateOfBirth):this(name,lastName,emailAddress)
-     {
          DateOfBirth = dateOfBirth;
-     }
-     
-     public User(String name, String lastName, String emailAddress, DateTime dateOfBirth, String password):this(name,lastName,emailAddress,dateOfBirth)
-     {
          Password = password;
-     }
-     
-     public User(String name, String lastName, String emailAddress, DateTime dateOfBirth, String password, String rol):this(name,lastName,emailAddress,dateOfBirth, password)
-     {
          Rol = rol;
      }
      

@@ -81,28 +81,14 @@ public class Team
     {
         
     }
-
-    public Team(string teamName,User creator)
+    
+    public Team(string teamName,User creator, DateTime creationDate, string teamDescription, int maxUsers, List<User> users)
     {
         ValidateAdmin(creator);
         TeamName = teamName;
-    }
-    
-    public Team(string teamName,User creator, DateTime creationDate):this(teamName,creator)
-    {
         CreationDate = creationDate;
-    }
-    public Team(string teamName,User creator, DateTime creationDate, string teamDescription):this(teamName,creator,creationDate)
-    {
         TeamDescription = teamDescription;
-    }
-    public Team(string teamName,User creator, DateTime creationDate, string teamDescription, int maxUsers):this(teamName,creator,creationDate,teamDescription)
-    {
         MaxUsers = maxUsers;
-    }
-    
-    public Team(string teamName,User creator, DateTime creationDate, string teamDescription, int maxUsers, List<User> users):this(teamName,creator,creationDate,teamDescription, maxUsers)
-    {
         ListUser = users;
     }
     
