@@ -107,37 +107,19 @@ public class Task
     {
         
     }
-
-    public Task(string taskTitle)
+    /* Panel taskPanel,*/
+    /*, Comment taskComment*/
+    //TaskComment = taskComment;
+    //TaskPanel = taskPanel;
+    public Task(string taskTitle,string taskPriority, string taskDescription, DateTime taskExpirationDate,string taskStatus )
     {
         TaskTitle = taskTitle;
-    }
-    public Task(string taskTitle,string taskPriority):this(taskTitle)
-    {
         TaskPriority = taskPriority;
-    }
-    public Task(string taskTitle,string taskPriority, string taskDescription):this(taskTitle,taskPriority)
-    {
         TaskDescription = taskDescription;
-    }
-    public Task(string taskTitle,string taskPriority, string taskDescription, DateTime taskExpirationDate):this(taskTitle,taskPriority,taskDescription)
-    {
         TaskExpirationDate = taskExpirationDate;
-    }
-    /*public Task(string taskTitle,string taskPriority, string taskDescription, DateTime taskExpirationDate, Panel taskPanel):this(taskTitle,taskPriority,taskDescription,taskExpirationDate)
-    {
-        TaskPanel = taskPanel;
-    }*/
-    
-    public Task(string taskTitle,string taskPriority, string taskDescription, DateTime taskExpirationDate,/*Panel taskPanel,*/ string taskStatus):this(taskTitle,taskPriority,taskDescription,taskExpirationDate/*,taskPanel*/)
-    {
         TaskStatus = taskStatus;
+        
     }
-    
-    /*public Task(string taskTitle,string taskPriority, string taskDescription, DateTime taskExpirationDate, Panel taskPanel, string taskStatus, Comment taskComment):this(taskTitle,taskPriority,taskDescription,taskExpirationDate,taskPanel,string Status)
-    {
-        TaskComment = taskComment;
-    }*/
     
     private void ValidateTaskTitle(String taskTitle)
     {
