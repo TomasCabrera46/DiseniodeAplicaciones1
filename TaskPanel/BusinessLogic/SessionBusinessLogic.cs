@@ -2,7 +2,7 @@ using Domain;
 using Repository;
 namespace BusinessLogic;
 
-public class SessionLogic
+public class SessionBusinessLogic
 {
     private readonly IRepository<User> _usersRepository;
     
