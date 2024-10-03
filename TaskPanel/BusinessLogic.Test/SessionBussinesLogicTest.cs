@@ -22,7 +22,7 @@ public class SessionBussinesLogicTest
     [TestMethod]
     public void logout()
     {
-        _sessionLogic.logout();
+        _sessionLogic.Logout();
     }
     
     [TestMethod]
@@ -41,7 +41,7 @@ public class SessionBussinesLogicTest
     [TestMethod]
     public void checkSession()
     {
-          bool logged = _sessionLogic.checkSession();
+          bool logged = _sessionLogic.CheckSession();
           Assert.IsFalse(logged);
     }
 }
