@@ -7,4 +7,5 @@ public class UserDto
     public int Email { get; set; }
     public DateOnly DateOfBirth { get; set; }
     public string Password { get; set; }
+    public string Rol { get; set; }
 }

@@ -1,6 +1,7 @@
 ﻿using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
 using Repository;
+using Dtos;
 namespace BusinessLogic;
 
 public class UsersBusinessLogic
@@ -18,6 +19,9 @@ public class UsersBusinessLogic
         {
             throw new UnauthorizedAccessException("Only administrators can register users.");
         }
+
+        //List<User> users;
+        
         return _userrepository.GetList();
     }
     
