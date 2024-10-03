@@ -20,9 +20,11 @@ public class SessionBussinesLogicTest
     }
     
     [TestMethod]
-    public void logout()
+    public void Logout()
     {
+        Login();
         _sessionLogic.Logout();
+        Assert.IsFalse(_sessionLogic.CheckSession());
     }
     
     [TestMethod]
@@ -33,14 +35,14 @@ public class SessionBussinesLogicTest
     }
 
     [TestMethod]
-    public void getLoggesUser()
+    public void GetLoggesUser()
     {
         User user = _sessionLogic.GetSessionUser();
         Assert.IsNull(user);
     }
     
     [TestMethod]
-    public void checkSession()
+    public void CheckSession()
     {
           bool logged = _sessionLogic.CheckSession();
           Assert.IsFalse(logged);
