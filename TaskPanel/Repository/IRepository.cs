@@ -4,9 +4,8 @@ public interface IRepository<T, Tkey>
 {
     T Add(T item);
     void Remove(T item);
-    T FindByParameter(T item);
-    
-    T FindByName(Tkey id);
+    T FindByParameter(Tkey t);
+
     IList<T> GetList();
 
     
