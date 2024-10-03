@@ -6,7 +6,7 @@ public class SessionBusinessLogic
 {
     private readonly IRepository<User> _usersRepository;
     
-    private User _user;
+    private User? _user;
 
     public SessionBusinessLogic(IRepository<User> usersRepository)
     {
