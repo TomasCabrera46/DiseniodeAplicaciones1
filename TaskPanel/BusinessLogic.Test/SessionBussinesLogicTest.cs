@@ -10,5 +10,36 @@ namespace BusinessLogic.Test;
 public class SessionBussinesLogicTest
 {
     private UserRepositoryMemory _userRepository;
-    private UsersBusinessLogic _userLogic;
+    private SessionBusinessLogic _sessionLogic;
+    
+    [TestInitialize]
+    public void Setup()
+    {
+        _userRepository = new UserRepositoryMemory();
+        _sessionLogic = new SessionBusinessLogic(_userRepository);
+    }
+    
+    [TestMethod]
+    public void logout()
+    {
+        _sessionLogic.logout();
+    }
+    
+    [TestMethod]
+    public void login()
+    {
+        _sessionLogic.login();
+    }
+
+    [TestMethod]
+    public void getLoggesUser()
+    {
+        _sessionLogic.GetSessionUser();
+    }
+    
+    [TestMethod]
+    public void checkSession()
+    {
+        _sessionLogic.checkSession();
+    }
 }
