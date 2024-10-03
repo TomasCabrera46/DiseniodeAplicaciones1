@@ -28,7 +28,7 @@ public class SessionBussinesLogicTest
     [TestMethod]
     public void login()
     {
-        _sessionLogic.login();
+        _sessionLogic.login('admin@gmail.com', 'password');
     }
 
     [TestMethod]
