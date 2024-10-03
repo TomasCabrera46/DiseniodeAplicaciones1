@@ -26,9 +26,10 @@ public class SessionBussinesLogicTest
     }
     
     [TestMethod]
-    public void login()
+    public void Login()
     {
-        _sessionLogic.login('admin@gmail.com', 'password');
+        bool result = _sessionLogic.Login("emailadmin@gmail.com", "Gg8-ttttt");
+        Assert.IsTrue(result);
     }
 
     [TestMethod]
