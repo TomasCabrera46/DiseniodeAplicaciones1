@@ -22,8 +22,9 @@ public class SessionBusinessLogic
     {
     }
 
-    public void checkSession()
+    public bool checkSession()
     {
+        return _user != null;
     }
 
     public void GetSessionUser()
