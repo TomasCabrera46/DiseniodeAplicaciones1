@@ -49,7 +49,7 @@ public class UsersBusinessLogic
  
    public void ModifyUsers(User modifyingUser, User userModify, string newName, string newLastname, string newEmail, DateTime newBirthDate, string newPassword)
 {
-    var userToModify = _userrepository.FindByParameter(userModify);
+    var userToModify = _userrepository.FindByParameter(userModify.EmailAddress);
     if (userToModify == null)
     {
         throw new ArgumentException("El usuario no existe.");
