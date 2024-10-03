@@ -13,16 +13,26 @@ public class SessionBusinessLogic
         _usersRepository = usersRepository;
     }
 
-    public void login()
+    public bool Login(string email, string password)
     {
-        
+        var user = _usersRepository.FindByParameter(email);
+        if (user == null)
+        {
+            return false;
+        }
+        if (user.Password == password)
+        {
+            _user = user;
+            return true;
+        }
+        return false;
     }
 
-    public void logout()
+    public void Logout()
     {
     }
 
-    public bool checkSession()
+    public bool CheckSession()
     {
         return _user != null;
     }
