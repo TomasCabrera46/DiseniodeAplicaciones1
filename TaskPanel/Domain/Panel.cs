@@ -67,13 +67,13 @@ public class Panel
         
     }
     
-    public Panel(string panelName, string panelDescription, User creatorUser, Team panelTeam)
+    public Panel(string panelName, string panelDescription, User creatorPanelUser, Team panelTeam)
     {
         PanelName = panelName;
         PanelDescription = panelDescription;
         PanelTeam = panelTeam;
-        CreatorUser = creatorUser;
-        ValidatePanelCreator(creatorUser);
+        CreatorUser = creatorPanelUser;
+        ValidatePanelCreator(creatorPanelUser);
     }
     
     private void ValidatePanelName(String panelName)
@@ -92,10 +92,6 @@ public class Panel
 
     private void ValidatePanelCreator(User creatorUser)
     {
-        if (_panelTeam == null)
-        {
-            throw new PanelException("The panel's team has not been set.");
-        }
 
         // Test if the User creator belongs to the list of team members
         if (!_panelTeam.ListUser.Contains(creatorUser))

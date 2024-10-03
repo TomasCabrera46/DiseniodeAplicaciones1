@@ -2,7 +2,7 @@ using Domain;
 
 namespace Repository;
 
-public class UserRepositoryMemory : IRepository<User>
+public class UserRepositoryMemory : IRepository<User,string>
 {
     private readonly List<User> _users;
     //private List<User> _users;
@@ -31,11 +31,21 @@ public class UserRepositoryMemory : IRepository<User>
         _users.Remove(user);
     }
 
+    public User FindByName(string id)
+    {
+        throw new NotImplementedException();
+    }
+
     public IList<User> GetList()
     {
         return _users;
     }
-    
+
+    public bool Exists(string key)
+    {
+        throw new NotImplementedException();
+    }
+
 
     public User FindByParameter(string email)
     {

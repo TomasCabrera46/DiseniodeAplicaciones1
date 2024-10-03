@@ -113,33 +113,20 @@ namespace Domain;
          }
      }     
      
+     public bool IsAdmin => Rol.ToLower() == "administrator";
 
      public User()
      {
          
      }
-     public User(string name, string lastName)
+   
+     public User(String name, String lastName, String emailAddress, DateTime dateOfBirth, String password, String rol)
      {
          Name = name;
          LastName = lastName;
-     }
-     public User(String name, String lastName, String emailAddress):this(name,lastName)
-     {
          EmailAddress = emailAddress;
-     }
-     
-     public User(String name, String lastName, String emailAddress, DateTime dateOfBirth):this(name,lastName,emailAddress)
-     {
          DateOfBirth = dateOfBirth;
-     }
-     
-     public User(String name, String lastName, String emailAddress, DateTime dateOfBirth, String password):this(name,lastName,emailAddress,dateOfBirth)
-     {
          Password = password;
-     }
-     
-     public User(String name, String lastName, String emailAddress, DateTime dateOfBirth, String password, String rol):this(name,lastName,emailAddress,dateOfBirth, password)
-     {
          Rol = rol;
      }
      
@@ -185,45 +172,6 @@ namespace Domain;
          if (lowerValue != "administrator" && lowerValue != "user")
          {
              throw new UserException("The role must be 'Administrator' or 'User'");
-         }
-     }
-     
-     public void CheckPermissionsAdmin(User user)
-     {
-         if (user.Rol != "administrator")
-         {
-             throw new UserException("Only administrators can perform this operation.");
-         }
-     }
-
-     public void AddUsers(User user, User newUser)
-     {
-         CheckPermissionsAdmin(user);
-         ListUser.Add(newUser);
-     }
-     
-     public void UnsubscribeUsers(User user, User userADelete)
-     {
-         CheckPermissionsAdmin(user);
-         ListUser.Remove(userADelete);
-     }
-     
-     public void ModifyUsers(User user, User existinguser, string newName, string newLastname, string newEmail, DateTime newBirthDate, string newPassword)
-     {
-         CheckPermissionsAdmin(user);
-         var userAModify = ListUser.Find(u => u.EmailAddress == existinguser.EmailAddress);
-         if (userAModify != null)
-         {
-             ValidateName(newName);
-             ValidateLastName(newLastname);
-             ValidateEmail(newEmail);
-             ValidatePassword(newPassword);
-
-             userAModify.Name = newName;
-             userAModify.LastName = newLastname;
-             userAModify.EmailAddress = newEmail;
-             userAModify.DateOfBirth = newBirthDate;
-             userAModify.Password = newPassword;
          }
      }
      

@@ -40,7 +40,6 @@ public class UserBusinessLogicTest
     }
     
     [TestMethod]
-    [ExpectedException(typeof(UserLogicException))]
     public void RegisterUsersUserNoAdministratorThrowsException()
     {
         User user = new User()
@@ -54,7 +53,7 @@ public class UserBusinessLogicTest
         };
         User administrator = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("User", StringComparison.OrdinalIgnoreCase));
 
-       _userLogic.Add(administrator,user);
+        Assert.ThrowsException<UserLogicException>(() => { _userLogic.Add(administrator, user);});    
     }
     
     [TestMethod]
@@ -115,7 +114,7 @@ public class UserBusinessLogicTest
         
         User userNoAdmin = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("User", StringComparison.OrdinalIgnoreCase));
         
-        _userLogic.ModifyUsers(userSame, userSame, "newName", "newLastname", "newEmail@example.com",
+        _userLogic.Update(userSame, userSame, "newName", "newLastname", "newEmail@example.com",
             new DateTime(2003, 1, 1), "Gg8-tttttA");
     }
     
@@ -142,7 +141,7 @@ public class UserBusinessLogicTest
         
         User userNoAdmin = _userRepository.GetAll().FirstOrDefault(u => u.EmailAddress.Equals("emailuser@gmail.com".ToLower()));
         
-        _userLogic.ModifyUsers(userNoAdmin, userSame, "newName", "newLastname", "newEmail@example.com",
+        _userLogic.Update(userNoAdmin, userSame, "newName", "newLastname", "newEmail@example.com",
             new DateTime(2003, 1, 1), "Gg8-tttttA");
     }
     
@@ -166,9 +165,64 @@ public class UserBusinessLogicTest
         
         User userNoAdmin = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("User", StringComparison.OrdinalIgnoreCase));
         
-        _userLogic.ModifyUsers(admin, user, "newName", "newLastname", "newEmail@example.com",
+        _userLogic.Update(admin, user, "newName", "newLastname", "newEmail@example.com",
             new DateTime(2003, 1, 1), "Gg8-tttttA");
+    }
+    
+
+        [TestMethod]
+        public void UpdateUserCorrectlyUpdatesName()
+        {
+            User admin = UserRepositoryMemory.userPreLoad[0];
+            User user = UserRepositoryMemory.userPreLoad[1];
+            string newName = "Nuevo Nombre";
+
+            _userLogic.Update(admin, user, newName: newName);
+
+            Assert.AreEqual(newName, user.Name);
+        }
+
+        [TestMethod]
+        public void UpdateUserCorrectlyUpdatesMultipleFields()
+        {
+            // Arrange
+            User admin = UserRepositoryMemory.userPreLoad[0];
+            User user = UserRepositoryMemory.userPreLoad[1];
+            string newName = "Nuevo Nombre";
+            string newLastname = "Nuevo Apellido";
+            DateTime newBirthDate = new DateTime(1990, 1, 1);
+
+            
+            _userLogic.Update(admin, user, newName: newName, newLastname: newLastname, newBirthDate: newBirthDate);
+
+            Assert.AreEqual(newName, user.Name);
+            Assert.AreEqual(newLastname, user.LastName);
+            Assert.AreEqual(newBirthDate, user.DateOfBirth);
+        }
+
+        [TestMethod]
+        public void UpdateUserNonAdminUserThrowsException()
+        {
+            // Arrange
+            User nonAdmin = UserRepositoryMemory.userPreLoad[1];;
+            User user = new User()
+            {
+                EmailAddress = "user@gmail.com",
+                Name = "User",
+                LastName = "LastName",
+                Password = "Gg8-ttttt",
+                DateOfBirth = new DateTime(1990, 1, 1),
+                Rol = "user"
+            };            
+            
+            string newName = "Nuevo Nombre";
+
+            Assert.ThrowsException<UserLogicException>(() => { _userLogic.Update(nonAdmin, user, newName: newName);});    
+
+            
+
+        }
     }
 
 
-}   
+   
