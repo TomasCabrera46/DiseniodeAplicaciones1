@@ -30,6 +30,7 @@ public class SessionBusinessLogic
 
     public void Logout()
     {
+        
     }
 
     public bool CheckSession()
@@ -37,7 +38,8 @@ public class SessionBusinessLogic
         return _user != null;
     }
 
-    public void GetSessionUser()
+    public User GetSessionUser()
     {
+        
     }    
 }

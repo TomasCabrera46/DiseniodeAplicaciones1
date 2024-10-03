@@ -35,7 +35,8 @@ public class SessionBussinesLogicTest
     [TestMethod]
     public void getLoggesUser()
     {
-        _sessionLogic.GetSessionUser();
+        User user = _sessionLogic.GetSessionUser();
+        Assert.IsNull(user);
     }
     
     [TestMethod]
