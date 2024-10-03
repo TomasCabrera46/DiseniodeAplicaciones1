@@ -37,9 +37,9 @@ public class UserRepositoryMemory : IRepository<User>
     }
     
 
-    public User FindByParameter(User user)
+    public User FindByParameter(string email)
     {
-        return _users.FirstOrDefault(u => u.EmailAddress.Equals(user.EmailAddress, StringComparison.OrdinalIgnoreCase));
+        return _users.FirstOrDefault(u => u.EmailAddress.Equals(email, StringComparison.OrdinalIgnoreCase));
     }
 
     public IEnumerable<User> GetAll()
@@ -49,7 +49,7 @@ public class UserRepositoryMemory : IRepository<User>
 
     public void Update(User user)
     {
-        var existingItem = FindByParameter(user);
+        var existingItem = FindByParameter(user.EmailAddress);
         if (existingItem != null)
         {
             _users.Remove(existingItem);
