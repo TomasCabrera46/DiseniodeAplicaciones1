@@ -1,4 +1,4 @@
-/*using Domain.ExceptionsDomain;
+using Domain.ExceptionsDomain;
 
 namespace Domain.Tests;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -25,6 +25,15 @@ public class PanelTests
     }
     
     [TestMethod]
+    public void CreatePanelWithName()
+    {
+        Panel panel = new Panel();
+        var nameExpected = "PanelName";
+        panel.PanelName = nameExpected;
+        Assert.AreEqual(nameExpected, panel.PanelName);
+    }
+    
+    [TestMethod]
     [ExpectedException(typeof(PanelException))]
     public void PanelNameEmptyException()
     {
@@ -43,6 +52,15 @@ public class PanelTests
         panel.PanelName = nameExpected;
         Assert.ThrowsException<PanelException>((() => panel.PanelName = nameExpected));
 
+    }
+    
+    [TestMethod]
+    public void CreatePanelWithDescription()
+    {
+        Panel panel = new Panel();
+        var descriptionExpected = "Panel description not too long";
+        panel.PanelDescription = descriptionExpected;
+        Assert.AreEqual(descriptionExpected, panel.PanelDescription);
     }
     
     [TestMethod]
@@ -66,11 +84,35 @@ public class PanelTests
     }
     
     [TestMethod]
+    public void CreatePanelWithCreatorUser()
+    {
+        Team teamPanel = new Team("TeamObli",new DateTime(2023,1,1), "Proyect Team", 10);
+        User creatorUserExpected = new User();
+        User admin = new User ("Tomas", "Dartayete", "tomsondartayete@gmail.com", new DateTime(2003, 1, 1), "Td8-ttttt", "Administrator");
+        teamPanel.AddUser(creatorUserExpected,admin);
+        Panel panel = new Panel("Panel", "Panel Description", creatorUserExpected, teamPanel);;
+        panel.CreatorUser = creatorUserExpected;
+        Assert.AreEqual(creatorUserExpected, panel.CreatorUser);
+    }
+    
+    [TestMethod]
     [ExpectedException(typeof(PanelException))]
     public void PanelCreatorUserNullException()
     {
         Panel panel = new Panel("Test Panel", "Test Description", null, new Team());
         Assert.ThrowsException<PanelException>(() => panel.CreatorUser = null);
+    }
+    
+    [TestMethod]
+    public void CreatePanelWithTeam()
+    {
+        Team teamPanel = new Team("TeamObli",new DateTime(2023,1,1), "Proyect Team", 10);
+        User creatorUserExpected = new User();
+        User admin = new User ("Tomas", "Dartayete", "tomsondartayete@gmail.com", new DateTime(2003, 1, 1), "Td8-ttttt", "Administrator");
+        teamPanel.AddUser(creatorUserExpected,admin);
+        Panel panel = new Panel("Panel", "Panel Description", creatorUserExpected, teamPanel);;
+        panel.PanelTeam = teamPanel;
+        Assert.AreEqual(teamPanel, panel.PanelTeam);
     }
     
     [TestMethod]
