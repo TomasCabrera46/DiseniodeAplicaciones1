@@ -40,6 +40,7 @@ public class SessionBussinesLogicTest
     [TestMethod]
     public void checkSession()
     {
-        _sessionLogic.checkSession();
+          bool logged = _sessionLogic.checkSession();
+          Assert.IsFalse(logged);
     }
 }
