@@ -11,7 +11,7 @@ public class Team
     private string? _teamDescription;
     private int _maxUsers;
     private List<User> _ListUsers;
-    //private List<Panel> _ListPanels;
+    private List<Panel> _ListPanels;
     private Match? _matchTeamName;
     private Match? _matchTeamDescription;
     private static readonly Regex RegexTeamName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
@@ -77,7 +77,7 @@ public class Team
         }
     } 
     
-    //public List<Panel> listPanels { get; set; }
+    public List<Panel> ListPanel { get; set; }
 
     
     public Team()
@@ -85,7 +85,7 @@ public class Team
         
     }
     
-    public Team(string teamName,User creator, DateTime creationDate, string teamDescription, int maxUsers, List<User> users)
+    public Team(string teamName,User creator, DateTime creationDate, string teamDescription, int maxUsers, List<User> users,List<Panel> panels)
     {
         ValidateAdmin(creator);
         TeamName = teamName;
@@ -93,6 +93,7 @@ public class Team
         TeamDescription = teamDescription;
         MaxUsers = maxUsers;
         ListUser = users;
+        ListPanel = panels;
     }
     
     private void ValidateTeamName(String teamName)
@@ -124,19 +125,7 @@ public class Team
     }
     
     
-    /*public bool AddUser(User user, User administrator)
-    {
-
-        administrator.CheckPermissionsAdmin(administrator);
-
-        if (ListUser.Count > _maxUsers) 
-        {
-            throw new InvalidOperationException("The maximum number of users has been exceeded.");
-        }
-
-        ListUser.Add(user);
-        return true; 
-    }*/
+   
 
     
 }

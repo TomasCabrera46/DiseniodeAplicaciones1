@@ -40,7 +40,12 @@ public class UserRepositoryMemory : IRepository<User,string>
     {
         return _users;
     }
-    
+
+    public bool Exists(string key)
+    {
+        throw new NotImplementedException();
+    }
+
 
     public User FindByParameter(string email)
     {

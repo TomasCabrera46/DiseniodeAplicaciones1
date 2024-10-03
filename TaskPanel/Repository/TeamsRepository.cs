@@ -8,7 +8,7 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
     public static List<Team> teamPreLoad = new List<Team>()
     {
         
-        new Team("NameTest",UserRepositoryMemory.userPreLoad[0] , new DateTime(1990, 1, 1) , "TestTestTest",10, UserRepositoryMemory.userPreLoad)
+        new Team("NameTest",UserRepositoryMemory.userPreLoad[0] , new DateTime(1990, 1, 1) , "TestTestTest",10, UserRepositoryMemory.userPreLoad, new List<Panel>())
         
     };
     
@@ -19,6 +19,7 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
     
     public Team Add(Team team)
     {
+        
         if (team == null)
             throw new ArgumentNullException(nameof(team));
 
@@ -33,7 +34,7 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
 
         _teams.Remove(team);    }
 
-    public Team FindByName(string teamName)
+    public Team FindByParameter(string teamName)
     {
         if (string.IsNullOrWhiteSpace(teamName))
         {
@@ -43,9 +44,9 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
         return _teams.FirstOrDefault(u => u.TeamName.Equals(teamName, StringComparison.OrdinalIgnoreCase));
     }
 
-    public Team FindByParameter(Team team)
+    public bool Exists(string teamName)
     {
-        return _teams.FirstOrDefault(u => u.TeamName.Equals(team.TeamName, StringComparison.OrdinalIgnoreCase));
+        return _teams.Any(t => t.TeamName.Equals(teamName, StringComparison.OrdinalIgnoreCase));
     }
 
     public IList<Team> GetList()
@@ -55,7 +56,7 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
 
     public void Update(Team team)
     {
-        var existingItem = FindByParameter(team);
+        var existingItem = FindByParameter(team.TeamName);
         if (existingItem != null)
         {
             _teams.Remove(existingItem);

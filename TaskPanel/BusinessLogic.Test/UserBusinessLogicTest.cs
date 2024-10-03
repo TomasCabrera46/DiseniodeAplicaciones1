@@ -168,6 +168,61 @@ public class UserBusinessLogicTest
         _userLogic.Update(admin, user, "newName", "newLastname", "newEmail@example.com",
             new DateTime(2003, 1, 1), "Gg8-tttttA");
     }
+    
+
+        [TestMethod]
+        public void UpdateUserCorrectlyUpdatesName()
+        {
+            User admin = UserRepositoryMemory.userPreLoad[0];
+            User user = UserRepositoryMemory.userPreLoad[1];
+            string newName = "Nuevo Nombre";
+
+            _userLogic.Update(admin, user, newName: newName);
+
+            Assert.AreEqual(newName, user.Name);
+        }
+
+        [TestMethod]
+        public void UpdateUserCorrectlyUpdatesMultipleFields()
+        {
+            // Arrange
+            User admin = UserRepositoryMemory.userPreLoad[0];
+            User user = UserRepositoryMemory.userPreLoad[1];
+            string newName = "Nuevo Nombre";
+            string newLastname = "Nuevo Apellido";
+            DateTime newBirthDate = new DateTime(1990, 1, 1);
+
+            
+            _userLogic.Update(admin, user, newName: newName, newLastname: newLastname, newBirthDate: newBirthDate);
+
+            Assert.AreEqual(newName, user.Name);
+            Assert.AreEqual(newLastname, user.LastName);
+            Assert.AreEqual(newBirthDate, user.DateOfBirth);
+        }
+
+        [TestMethod]
+        public void UpdateUserNonAdminUserThrowsException()
+        {
+            // Arrange
+            User nonAdmin = UserRepositoryMemory.userPreLoad[1];;
+            User user = new User()
+            {
+                EmailAddress = "user@gmail.com",
+                Name = "User",
+                LastName = "LastName",
+                Password = "Gg8-ttttt",
+                DateOfBirth = new DateTime(1990, 1, 1),
+                Rol = "user"
+            };            
+            
+            string newName = "Nuevo Nombre";
+
+            Assert.ThrowsException<UserLogicException>(() => { _userLogic.Update(nonAdmin, user, newName: newName);});    
+
+            
+
+        }
+    }
 
 
-}   
+   

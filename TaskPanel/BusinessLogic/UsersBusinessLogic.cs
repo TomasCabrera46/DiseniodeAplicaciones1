@@ -26,7 +26,7 @@ public class UsersBusinessLogic
         string rol = user.Rol;
         if (rol != "administrator")
         { 
-             throw new UserLogicException("Only administrators can register users.");
+             throw new UserLogicException("Only administrators.");
         }
 
         return true;
@@ -49,38 +49,56 @@ public class UsersBusinessLogic
     }
      
  
-   public void Update(User modifyingUser, User userModify, string newName, string newLastname, string newEmail, DateTime newBirthDate, string newPassword)
-{
-    var userToModify = _userrepository.FindByParameter(userModify.EmailAddress);
-    if (userToModify == null)
+    public void Update(User modifyingUser, User userModify, string? newName = null, string? newLastname = null, string? newEmail = null, DateTime? newBirthDate = null, string? newPassword = null)
     {
-        throw new ArgumentException("El usuario no existe.");
-    }
-
-    bool isAdmin = CheckPermissionsAdmin(modifyingUser);
-
-    if (!isAdmin && userToModify.EmailAddress != modifyingUser.EmailAddress)
-    {
-        throw new UserLogicException("Un usuario no administrador solo puede modificar sus propios datos.");
-    }
-
-    try
-    {
-        userToModify.Name = newName;
-        userToModify.LastName = newLastname;
-        userToModify.DateOfBirth = newBirthDate;
-        userToModify.Password = newPassword;
-
-        if (isAdmin)
+        var userToModify = _userrepository.FindByParameter(userModify.EmailAddress);
+        if (userToModify == null)
         {
-            userToModify.EmailAddress = newEmail;
+            throw new UserLogicException("El usuario no existe.");
+        }
+
+        bool isAdmin = CheckPermissionsAdmin(modifyingUser);
+
+        if (!isAdmin && userToModify.EmailAddress != modifyingUser.EmailAddress)
+        {
+            throw new UserLogicException("Un usuario no administrador solo puede modificar sus propios datos.");
+        }
+
+        try
+        {
+            if (newName != null)
+            {
+                userToModify.Name = newName;
+            }
+
+            if (newLastname != null)
+            {
+                userToModify.LastName = newLastname;
+            }
+
+            if (newBirthDate.HasValue)
+            {
+                userToModify.DateOfBirth = newBirthDate.Value;
+            }
+
+            if (newPassword != null)
+            {
+                userToModify.Password = newPassword;
+            }
+
+            if (isAdmin && newEmail != null)
+            {
+                userToModify.EmailAddress = newEmail;
+            }
+
+            _userrepository.Update(userToModify);
+        }
+        catch (Exception ex)
+        {
+            throw new InvalidOperationException("Error al modificar el usuario: " + ex.Message, ex);
         }
     }
-    catch (Exception ex)
-    {
-        throw new InvalidOperationException("Error al modificar el usuario: " + ex.Message, ex);
-    }
-}
+
 
 
 }

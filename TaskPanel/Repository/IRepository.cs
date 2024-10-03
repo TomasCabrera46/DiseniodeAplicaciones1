@@ -8,7 +8,7 @@ public interface IRepository<T, Tkey>
 
     IList<T> GetList();
 
-    
+    bool Exists(Tkey key);
     void Update(T item);
 
 }
