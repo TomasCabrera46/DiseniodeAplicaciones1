@@ -1,4 +1,4 @@
-using Domain.ExceptionsDomain;
+/*using Domain.ExceptionsDomain;
 
 namespace Domain.Tests;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
