@@ -104,7 +104,7 @@ public class Team
     public bool AddUser(User user, User administrator)
     {
 
-        /*administrator.CheckPermissionsAdmin(administrator);*/
+        administrator.CheckPermissionsAdmin(administrator);
 
         if (ListUser.Count > _maxUsers) 
         {

@@ -26,7 +26,6 @@ public class TeamTests
     [ExpectedException(typeof(TeamException))]
     public void TeamNameEmptyException()
     {
-        
         string nameExpected = "";
         Team team = new Team();
         team.TeamName = nameExpected;
