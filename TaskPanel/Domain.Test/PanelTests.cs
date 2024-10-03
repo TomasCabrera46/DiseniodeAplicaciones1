@@ -1,9 +1,7 @@
-using Domain.ExceptionsDomain;
-
-namespace Domain.Tests;
+namespace Domain.Test;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Domain;
-using Domain.ExceptionsDomain;
+using ExceptionsDomain;
 
 [TestClass]
 
