@@ -76,18 +76,19 @@ public class SessionBussinesLogicTest
         Assert.AreEqual(user, u);
     }
     
-    /*[TestMethod]
-    public void GetLoggedUserWithLogin()
+    [TestMethod]
+    public void CheckSessionWithLogin()
     {
-        Login();
-        User user = _sessionLogic.GetSessionUser();
-        Assert.IsNotNull(user);
-    }*/
+        Logout();
+        bool logged = _sessionLogic.CheckSession();
+        Assert.IsFalse(logged);
+    }
     
     [TestMethod]
     public void CheckSession()
     {
-          bool logged = _sessionLogic.CheckSession();
-          Assert.IsFalse(logged);
+        Login();
+        bool logged = _sessionLogic.CheckSession();
+        Assert.IsTrue(logged);
     }
 }
