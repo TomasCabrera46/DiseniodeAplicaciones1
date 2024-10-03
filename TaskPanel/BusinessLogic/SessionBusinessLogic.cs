@@ -2,14 +2,13 @@ using Domain;
 using Repository;
 namespace BusinessLogic;
 
-/*
 public class SessionBusinessLogic
 {
-    private readonly IRepository<User> _usersRepository;
+    private readonly IRepository<User, string> _usersRepository;
     
     private User? _user;
 
-    public SessionBusinessLogic(IRepository<User> usersRepository)
+    public SessionBusinessLogic(IRepository<User, string> usersRepository)
     {
         _usersRepository = usersRepository;
     }
@@ -43,4 +42,4 @@ public class SessionBusinessLogic
     {
         return _user;
     }    
-}*/
+}
