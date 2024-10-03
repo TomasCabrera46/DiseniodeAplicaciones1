@@ -143,16 +143,7 @@ namespace Domain;
          Rol = rol;
      }
      
-     public static List<User> GetListUsers(User user)
-     {
-         if (user.Rol != "administrator")
-         {
-             throw new UnauthorizedAccessException("Only administrators can register users.");
-         }
-         return ListUser;
-     }
- 
-
+     
      // VALIDATES
      private void ValidateName(String name)
      {
