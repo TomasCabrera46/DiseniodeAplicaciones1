@@ -99,8 +99,9 @@ public class PanelTests
     {
         // Crear usuario y equipo, y agregar el usuario al equipo
         User creatorUser = new User ("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
+        User admin = new User ("Toams", "Dartayete", "tomsondartayete@gmail.com", new DateTime(2003, 1, 1), "Td8-ttttt", "Administrator");
         Team team = new Team("ObliTests", new DateTime(2024,8,9 ),"workingProgress", 8);
-        team.AddUser(creatorUser);
+        team.AddUser(creatorUser, admin);
 
         // El usuario creador es miembro del equipo, el panel se debe crear sin problemas
         Panel panel = new Panel("Valid Panel", "Valid Description", creatorUser, team);
@@ -115,8 +116,9 @@ public class PanelTests
     {
         // Crear usuario y equipo, y agregar el usuario al equipo
         User creatorUser = new User ("Name", "Lastname", "email@example.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
+        User admin = new User ("Toams", "Dartayete", "tomsondartayete@gmail.com", new DateTime(2003, 1, 1), "Td8-ttttt", "Administrator");
         Team team = new Team("ObliTests", new DateTime(2024,8,9 ),"workingProgress", 8);
-        team.AddUser(creatorUser);
+        team.AddUser(creatorUser, admin);
 
         // Crear otro usuario que no esté en el equipo
         User invalidUser = new User ("Carlos", "Torres", "Torresemail@example.com", new DateTime(1999, 1, 1), "Torres8-5t", "User");
@@ -129,16 +131,17 @@ public class PanelTests
     }
     
     [TestMethod]
-    [ExpectedException(typeof(PanelException))]
+    //[ExpectedException(typeof(PanelException))]
     public void ModifyPanel_SuccessfullyModifiesProperties()
     {
         // Arrange
         var originalUser = new User ("Juan", "Perez" , "juanPerez@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
         var newUser = new User  ("Tomas", "Dartayete" , "tomasDartayete@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
+        User admin = new User ("Toams", "Dartayete", "tomsondartayete@gmail.com", new DateTime(2003, 1, 1), "Td8-ttttt", "Administrator");
         var originalTeam = new Team("ObliTests", new DateTime(2024,8,9 ),"workingProgress", 8);
-        originalTeam.AddUser(originalUser);
+        originalTeam.AddUser(originalUser, admin);
         var newTeam = new Team("ObliTests2", new DateTime(2024,6,2 ),"NotworkingProgress", 10);
-        newTeam.AddUser(newUser);
+        newTeam.AddUser(newUser, admin);
 
         var panel = new Panel("Initial Panel", "Initial Description", originalUser, originalTeam);
 
@@ -159,8 +162,9 @@ public class PanelTests
     {
         // Arrange
         var originalUser = new User ("Juan", "Perez" , "juanPerez@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
+        User admin = new User ("Toams", "Dartayete", "tomsondartayete@gmail.com", new DateTime(2003, 1, 1), "Td8-ttttt", "Administrator");
         var originalTeam = new Team("ObliTests", new DateTime(2024,8,9 ),"workingProgress", 8);
-        originalTeam.AddUser(originalUser);
+        originalTeam.AddUser(originalUser, admin);
 
         var panel = new Panel("Initial Panel", "Initial Description", originalUser, originalTeam);
 
@@ -174,13 +178,14 @@ public class PanelTests
         Assert.AreEqual(originalTeam, panel.PanelTeam);    // Should not change
     }
     [TestMethod]
-    //[ExpectedException(typeof(PanelException))]
+    [ExpectedException(typeof(PanelException))]
     public void ModifyPanel_NullTeamThrowsException()
     {
         // Arrange
         var originalUser = new User ("Juan", "Perez" , "juanPerez@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
+        User admin = new User ("Toams", "Dartayete", "tomsondartayete@gmail.com", new DateTime(2003, 1, 1), "Td8-ttttt", "Administrator");
         var originalTeam = new Team("ObliTests", new DateTime(2024,8,9 ),"workingProgress", 8);
-        originalTeam.AddUser(originalUser);
+        originalTeam.AddUser(originalUser,admin);
 
         var panel = new Panel("Initial Panel", "Initial Description", originalUser, originalTeam);
 
@@ -188,13 +193,14 @@ public class PanelTests
         panel.ModifyPanels("New Panel Name", "New Description", originalUser, null);
     }
     [TestMethod]
-    //[ExpectedException(typeof(PanelException))]
+    [ExpectedException(typeof(PanelException))]
     public void ModifyPanel_InvalidCreatorUserThrowsException()
     {
         // Arrange
         var originalUser = new User ("Juan", "Perez" , "juanPerez@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
+        User admin = new User ("Toams", "Dartayete", "tomsondartayete@gmail.com", new DateTime(2003, 1, 1), "Td8-ttttt", "Administrator");
         var originalTeam = new Team("ObliTests", new DateTime(2024,8,9 ),"workingProgress", 8);
-        originalTeam.AddUser(originalUser);
+        originalTeam.AddUser(originalUser,admin);
 
         var invalidUser = new User ("Tomas", "Dartayete" , "tomasDartayete@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
         var panel = new Panel("Initial Panel", "Initial Description", originalUser, originalTeam);
@@ -211,8 +217,9 @@ public class PanelTests
     {
         // Arrange
         var originalUser = new User ("Juan", "Perez" , "juanPerez@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt", "User");
+        User admin = new User ("Toams", "Dartayete", "tomsondartayete@gmail.com", new DateTime(2003, 1, 1), "Td8-ttttt", "Administrator");
         var originalTeam = new Team ("ObliTests", new DateTime(2024,8,9 ),"workingProgress", 8);
-        originalTeam.AddUser(originalUser);
+        originalTeam.AddUser(originalUser,admin);
 
         var panel = new Panel("Initial Panel", "Initial Description", originalUser, originalTeam);
 

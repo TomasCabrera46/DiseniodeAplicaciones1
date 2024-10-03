@@ -67,26 +67,14 @@ public class Panel
         
     }
     
-    public Panel(string panelName)
+    public Panel(string panelName, string panelDescription, User creatorUser, Team panelTeam)
     {
         PanelName = panelName;
-    }
-    
-    public Panel(string panelName, string panelDescription):this(panelName)
-    {
         PanelDescription = panelDescription;
-    }
-    
-    public Panel(string panelName, string panelDescription, User creatorUser, Team panelTeam):this(panelName,panelDescription)
-    {
         PanelTeam = panelTeam;
         CreatorUser = creatorUser;
         ValidatePanelCreator(creatorUser);
     }
-    /*public Panel(string panelName, string panelDescription, User creatorUser, Team panelTeam):this(panelName,panelDescription,creatorUser)
-    {
-        PanelTeam = panelTeam;
-    }*/
     
     private void ValidatePanelName(String panelName)
     {
@@ -109,7 +97,7 @@ public class Panel
             throw new PanelException("The panel's team has not been set.");
         }
 
-        // Comprueba si el usuario creador pertenece a la lista de miembros del equipo
+        // Test if the User creator belongs to the list of team members
         if (!_panelTeam.ListUser.Contains(creatorUser))
         {
            throw new PanelException("The creator user does not belong to the assigned team.");
