@@ -403,3 +403,4 @@ public class UserTests
         Assert.ThrowsException<UserException>(() => user.Rol = null);
     }
 }
+
