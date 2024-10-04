@@ -49,7 +49,7 @@ public class UserRepositoryMemory : IRepository<User,string>
 
     public User FindByParameter(string email)
     {
-        return _users.FirstOrDefault(u => u.EmailAddress.Equals(email, StringComparison.OrdinalIgnoreCase));
+        return _users.FirstOrDefault(u => u.EmailAddress.ToLower().Equals(email.ToLower(), StringComparison.OrdinalIgnoreCase));
     }
 
     public IEnumerable<User> GetAll()

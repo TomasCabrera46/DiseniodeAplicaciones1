@@ -44,8 +44,6 @@ public class Panel
         {
             if (value == null)
                 throw new PanelException("The panel must have a creator user");
-            if (_panelTeam == null)
-                throw new PanelException("The panel's team has not been set.");
             ValidatePanelCreator(value);
             _creatorUser = value;
         }
@@ -54,12 +52,7 @@ public class Panel
     public Team PanelTeam
     {
         get { return _panelTeam; }
-        set
-        {
-            if (value == null)
-                throw new PanelException("The panel must have a team associated");
-            _panelTeam = value;
-        }
+        set => _panelTeam = value ?? throw new PanelException("The panel must have a team associated");
     }
     
     public Panel()
@@ -72,8 +65,8 @@ public class Panel
         PanelName = panelName;
         PanelDescription = panelDescription;
         PanelTeam = panelTeam;
-        CreatorUser = creatorPanelUser;
         ValidatePanelCreator(creatorPanelUser);
+        CreatorUser = creatorPanelUser;
     }
     
     private void ValidatePanelName(String panelName)
@@ -93,32 +86,11 @@ public class Panel
     private void ValidatePanelCreator(User creatorUser)
     {
 
-        // Test if the User creator belongs to the list of team members
-        if (!_panelTeam.ListUser.Contains(creatorUser))
+        if (_panelTeam != null && (!_panelTeam.ListUser.Contains(creatorUser) && creatorUser.Rol != "administrator"))
         {
            throw new PanelException("The creator user does not belong to the assigned team.");
         }
     }
 
-    public void ModifyPanels(string? newName, string? newDescription, User newCreatorUser, Team newTeam)
-    {
-        if (newName != null)
-        {
-            ValidatePanelName(newName);
-            PanelName = newName;
-        }
-        if (newDescription != null)
-        {
-            ValidatePanelDescription(newDescription);
-            PanelDescription = newDescription;
-        }
-        if (newTeam == null)
-            throw new PanelException("The team cannot be null");
-
-        if (!newTeam.ListUser.Contains(newCreatorUser))
-            throw new PanelException("The new creator user does not belong to the assigned team");
-        
-        PanelTeam = newTeam;
-        CreatorUser = newCreatorUser;
-    }
+   
 }

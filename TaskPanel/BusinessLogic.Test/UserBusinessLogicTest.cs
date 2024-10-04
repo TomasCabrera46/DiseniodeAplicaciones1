@@ -19,7 +19,7 @@ public class UserBusinessLogicTest
         _userLogic = new UsersBusinessLogic(_userRepository);
     }
     
-    [TestMethod]
+   [TestMethod]
     public void RegisterUsersAdministratorUserAddUserCorrectly()
     {
         User user = new User()
@@ -34,7 +34,7 @@ public class UserBusinessLogicTest
         
         User administrator = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("Administrator", StringComparison.OrdinalIgnoreCase));
 
-        User adduser = _userLogic.Add(administrator,user);
+        User adduser = _userLogic.AddUser(administrator,user);
         
         Assert.AreEqual(user,adduser);
     }
@@ -53,7 +53,7 @@ public class UserBusinessLogicTest
         };
         User administrator = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("User", StringComparison.OrdinalIgnoreCase));
 
-        Assert.ThrowsException<UserLogicException>(() => { _userLogic.Add(administrator, user);});    
+        Assert.ThrowsException<UserLogicException>(() => { _userLogic.AddUser(administrator, user);});    
     }
     
     [TestMethod]
@@ -88,7 +88,7 @@ public class UserBusinessLogicTest
         };
         User administrator = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("Administrator", StringComparison.OrdinalIgnoreCase));
 
-        _userLogic.Add(administrator, userDelete);
+        _userLogic.AddUser(administrator, userDelete);
 
         _userLogic.UnsubscribeUsers(administrator, userDelete);
 
@@ -96,6 +96,7 @@ public class UserBusinessLogicTest
     }
     
     [TestMethod]
+    [ExpectedException(typeof(UserLogicException))]
     public void ModifyUsersUserNoAdministratorSameUser()
     {
         User userSame = new User()
@@ -110,7 +111,7 @@ public class UserBusinessLogicTest
         
         User admin = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("Administrator", StringComparison.OrdinalIgnoreCase));
         
-        _userLogic.Add(admin, userSame);
+        _userLogic.AddUser(admin, userSame);
         
         User userNoAdmin = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("User", StringComparison.OrdinalIgnoreCase));
         
@@ -134,15 +135,14 @@ public class UserBusinessLogicTest
         
         User? admin = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("Administrator", StringComparison.OrdinalIgnoreCase));
         
-        _userLogic.Add(admin, userSame);
+        _userLogic.AddUser(admin, userSame);
         
         User? user = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("User", StringComparison.OrdinalIgnoreCase));
 
-        
-        User userNoAdmin = _userRepository.GetAll().FirstOrDefault(u => u.EmailAddress.Equals("emailuser@gmail.com".ToLower()));
-        
-        _userLogic.Update(userNoAdmin, userSame, "newName", "newLastname", "newEmail@example.com",
-            new DateTime(2003, 1, 1), "Gg8-tttttA");
+        var userNoAdmin = _userRepository.GetAll().FirstOrDefault(u => u.EmailAddress.ToLower().Equals("userSame@gmail.com".ToLower()));
+
+            _userLogic.Update(userNoAdmin, userSame, "newName", "newLastname", "newEmail@example.com",
+                new DateTime(2003, 1, 1), "Gg8-tttttA");
     }
     
     [TestMethod]
@@ -161,7 +161,7 @@ public class UserBusinessLogicTest
         User admin = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("Administrator", StringComparison.OrdinalIgnoreCase));
 
         
-        _userLogic.Add(admin, user);
+        _userLogic.AddUser(admin, user);
         
         User userNoAdmin = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("User", StringComparison.OrdinalIgnoreCase));
         

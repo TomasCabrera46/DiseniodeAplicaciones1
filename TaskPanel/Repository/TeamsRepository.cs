@@ -41,12 +41,12 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
             throw new ArgumentException("El nombre del equipo no puede estar vacío o nulo.", nameof(teamName));
         }
 
-        return _teams.FirstOrDefault(u => u.TeamName.Equals(teamName, StringComparison.OrdinalIgnoreCase));
+        return _teams.FirstOrDefault(u => u.TeamName.ToLower().Equals(teamName.ToLower(), StringComparison.OrdinalIgnoreCase));
     }
 
     public bool Exists(string teamName)
     {
-        return _teams.Any(t => t.TeamName.Equals(teamName, StringComparison.OrdinalIgnoreCase));
+        return _teams.Any(t => t.TeamName.ToLower().Equals(teamName.ToLower(), StringComparison.OrdinalIgnoreCase));
     }
 
     public IList<Team> GetList()
