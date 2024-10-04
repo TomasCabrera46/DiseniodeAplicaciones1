@@ -3,7 +3,7 @@ using Domain.ExceptionsDomain;
 
 namespace Domain;
 
-public class Task
+public class PanelTask
 {
     private String? _taskTitle;
     private String? _taskPriority;
@@ -103,7 +103,7 @@ public class Task
         }
     }*/
 
-    public Task()
+    public PanelTask()
     {
         
     }
@@ -111,7 +111,7 @@ public class Task
     /*, Comment taskComment*/
     //TaskComment = taskComment;
     //TaskPanel = taskPanel;
-    public Task(string taskTitle,string taskPriority, string taskDescription, DateTime taskExpirationDate,string taskStatus )
+    public PanelTask(string taskTitle,string taskPriority, string taskDescription, DateTime taskExpirationDate,string taskStatus )
     {
         TaskTitle = taskTitle;
         TaskPriority = taskPriority;
