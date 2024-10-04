@@ -17,17 +17,14 @@ public class TeamsBusinessLogic
         _userBusinessLogic = userBusinessLogic;
     }
     
-    public Team AddTeamToRepo(User administrator, Team newTeam)
+    public Team CreateTeamToRepo(User administrator, Team newTeam)
     {
         _userBusinessLogic.CheckPermissionsAdmin(administrator);
-
-        Team nameTeam = _teamrepository.FindByParameter(newTeam.TeamName);
         
-        if (_teamrepository.Exists(newTeam.TeamName))
+        if (_teamrepository.Exists(newTeam.TeamName.ToLower()))
         {
             throw new TeamLogicException("Ya existe un equipo con ese nombre.");
         }
-        
         _teamrepository.Add(newTeam);
         return newTeam;
     }
@@ -35,6 +32,12 @@ public class TeamsBusinessLogic
     public User AddUserToTeam(User user, User isAdministrator, Team team)
     {
         bool isAdmin = _userBusinessLogic.CheckPermissionsAdmin(isAdministrator);
+        
+        if (team.ListUser.Any(u => u.EmailAddress.ToLower().Equals(user.EmailAddress.ToLower(), StringComparison.OrdinalIgnoreCase)))
+        {
+            throw new UserLogicException("El usuario ya está en el equipo.");
+        }
+            
         if (isAdmin && team.ListUser.Count < team.MaxUsers)
         {
             team.ListUser.Add(user);
@@ -45,18 +48,7 @@ public class TeamsBusinessLogic
         return null;
     }
     
-    /*public void createPanel(string panelName,string panelDescription,  User user, Team team)
-    {
-        if (!team.ListUser.Contains(user) && !_userBusinessLogic.CheckPermissionsAdmin(user))
-        {
-            throw new UserLogicException("Solo los usuarios que pertenecen al equipo o los administradores del sistema pueden crear un panel.");
-        }
-
-        var panel = new Panel(panelName, panelDescription,user,team);
-        team.ListPanel.Add(panel);
-
-        _teamrepository.Update(team);
-    }*/
+    
     
     public void RemoveTeam(Team team, User requester)
     {
@@ -90,7 +82,7 @@ public class TeamsBusinessLogic
     {
         _userBusinessLogic.CheckPermissionsAdmin(requester);
 
-        if (newName != null && _teamrepository.Exists(newName) && !team.TeamName.Equals(newName, StringComparison.OrdinalIgnoreCase))
+        if (newName != null && _teamrepository.Exists(newName) && !team.TeamName.ToLower().Equals(newName.ToLower(), StringComparison.OrdinalIgnoreCase))
         {
             throw new TeamLogicException("Ya existe un equipo con ese nombre.");
         }

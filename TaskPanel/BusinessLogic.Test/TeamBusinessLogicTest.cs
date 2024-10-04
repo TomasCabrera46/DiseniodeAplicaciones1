@@ -11,17 +11,20 @@ public class TeamBusinessLogicTest
 {
     private TeamsRepositoryMemory _teamRepository;
     private TeamsBusinessLogic _teamLogic;
-
-
+    
+    private UserRepositoryMemory _userRepository;
+    private UsersBusinessLogic _usersBusinessLogic;
+    
+    
     [TestInitialize]
     public void Setup()
     {
         _teamRepository = new TeamsRepositoryMemory();
-        var userRepository = new UserRepositoryMemory();
-        var userBuisnessLogic = new UsersBusinessLogic(userRepository);
-        _teamLogic = new TeamsBusinessLogic(_teamRepository, userBuisnessLogic);
+        _userRepository = new UserRepositoryMemory();
+        _usersBusinessLogic = new UsersBusinessLogic(_userRepository);
+        _teamLogic = new TeamsBusinessLogic(_teamRepository, _usersBusinessLogic);
     }
-
+   
     public IList<Team> GetListUsers(Team team)
     {
         return _teamRepository.GetList();
@@ -34,7 +37,7 @@ public class TeamBusinessLogicTest
             "InsertTeamTestTestTest", 10, UserRepositoryMemory.userPreLoad, new List<Panel>());
         User admin = UserRepositoryMemory.userPreLoad[0];
 
-        Team insertTeam = _teamLogic.AddTeamToRepo(admin,newTeam);
+        Team insertTeam = _teamLogic.CreateTeamToRepo(admin,newTeam);
         
         Assert.AreEqual(newTeam, insertTeam);
 
@@ -48,9 +51,9 @@ public class TeamBusinessLogicTest
             "InsertTeamTestTestTest", 10, UserRepositoryMemory.userPreLoad, new List<Panel>());
         User user = UserRepositoryMemory.userPreLoad[1];
 
-        Team insertTeam = _teamLogic.AddTeamToRepo(user,newTeam);
+        Team insertTeam = _teamLogic.CreateTeamToRepo(user,newTeam);
         
-        Assert.ThrowsException<TeamLogicException>(() => { _teamLogic.AddTeamToRepo(user, newTeam);});    
+        Assert.ThrowsException<TeamLogicException>(() => { _teamLogic.CreateTeamToRepo(user, newTeam);});    
 
     }
     
@@ -61,44 +64,64 @@ public class TeamBusinessLogicTest
         Team team1 = new Team { TeamName = "Equipo Duplicado" };
         Team team2 = new Team { TeamName = "Equipo Duplicado" };
 
-        _teamLogic.AddTeamToRepo(admin,team1);
+        _teamLogic.CreateTeamToRepo(admin,team1);
         
-        Assert.ThrowsException<TeamLogicException>(() => {_teamLogic.AddTeamToRepo(admin,team2);
+        Assert.ThrowsException<TeamLogicException>(() => {_teamLogic.CreateTeamToRepo(admin,team2);
         });    
         
     }
     
     //Hasta aca insertar equipos
+    
     [TestMethod]
     public void AddUserAdministratorUserCorrectly()
     {
 
         User admin = UserRepositoryMemory.userPreLoad[0];
-        User user = UserRepositoryMemory.userPreLoad[1];
         Team team = TeamsRepositoryMemory.teamPreLoad[0];
+        User newUser = new User()
+        {
+            EmailAddress = "usernewuser@gmail.com",
+            Name = "UserUserUserUser",
+            LastName = "LastName",
+            Password = "Gg8-ttttt",
+            DateOfBirth = new DateTime(1990, 1, 1),
+            Rol = "user"
+        };
 
-        User? adduser = _teamLogic.AddUserToTeam(user, admin, team);
+        User adduser = _teamLogic.AddUserToTeam(newUser, admin, team);
 
-        Assert.AreEqual(user, adduser);
+        Assert.AreEqual(newUser, adduser);
     }
 
     [TestMethod]
-    [ExpectedException(typeof(UserLogicException))]
+    [ExpectedException(typeof(TeamException))]
     public void AddUserAdministratorUserNoCorrectlyWithTheListUserEmpty()
     {
-        string nameExpected = "TeamObli";
-        DateTime creationDateExpected = new DateTime(1980, 12, 31);
-        string descriptionExpected = "Proyect Team";
-        int maxUsersExpected = 10;
-        List<User> users = new List<User> { };
-
+        Team newTeam = new Team()
+        {
+            TeamName = "TeamObli",
+            CreationDate = new DateTime(1980, 12, 31), 
+            TeamDescription = "Proyect Team",
+            MaxUsers = 10,
+            ListUser = new List<User> { },
+            ListPanel = new List<Panel>()
+        };
+        
+        User newUser = new User()
+        {
+            EmailAddress = "user@gmail.com",
+            Name = "User",
+            LastName = "LastName",
+            Password = "Gg8-ttttt",
+            DateOfBirth = new DateTime(1990, 1, 1),
+            Rol = "user"
+        };
 
         User admin = UserRepositoryMemory.userPreLoad[0];
-        User user = UserRepositoryMemory.userPreLoad[1];
-        Team team = TeamsRepositoryMemory.teamPreLoad[0];
 
         
-        Assert.ThrowsException<TeamLogicException>(() => { _teamLogic.AddUserToTeam(user, admin,team);});    
+        Assert.ThrowsException<TeamException>(() => { _teamLogic.AddUserToTeam(newUser, admin,newTeam);});    
     }
     
     [TestMethod]
@@ -110,6 +133,21 @@ public class TeamBusinessLogicTest
 
 
      Assert.ThrowsException<UserLogicException>(() => _teamLogic.AddUserToTeam(admin, user,team));
+
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(UserLogicException))]
+    public void AddUserToTeamDuplicateUserThrowsException()
+    {
+        User admin = UserRepositoryMemory.userPreLoad[0];
+        User user = UserRepositoryMemory.userPreLoad[1];
+        Team team = TeamsRepositoryMemory.teamPreLoad[0];
+        _teamLogic.AddUserToTeam(user, admin, team);
+
+        Assert.ThrowsException<UserLogicException>(() => _teamLogic.AddUserToTeam(user, admin, team));
+
+        
 
     }
     
@@ -262,6 +300,5 @@ public class TeamBusinessLogicTest
     }
     
     //Hasta aca modificar equipo
-    
     
 }

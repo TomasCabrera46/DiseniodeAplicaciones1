@@ -11,7 +11,6 @@ namespace Domain;
      private DateTime _dateOfBirth;
      private String? _password;
      private String? _rol;
-     private static List<User> ListUser { get; set; } = new List<User>();
      private static readonly Regex RegexName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
      private static readonly Regex RegexLastName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
      private static readonly Regex RegexEmail = new Regex(@"^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$");
@@ -24,6 +23,8 @@ namespace Domain;
      private Match? _matchRole;
      private const int maxCaractersOfEmail = 80;
      private const int minCaractersOfPassword = 8;
+
+     
 
      public string? Name
      {

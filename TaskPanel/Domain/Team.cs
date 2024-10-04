@@ -10,7 +10,7 @@ public class Team
     private DateTime _creationDate;
     private string? _teamDescription;
     private int _maxUsers;
-    private List<User> _ListUsers;
+    private List<User> _ListUsers = new List<User>();
     private List<Panel> _ListPanels;
     private Match? _matchTeamName;
     private Match? _matchTeamDescription;
@@ -33,6 +33,8 @@ public class Team
         get { return (DateTime)_creationDate; }
         set
         {
+            if(value == null)
+                throw new TeamException("The creation date can not be null");
             if (value > DateTime.Now)
                 throw new TeamException("The date of creation can not be in the future");
             if (value < new DateTime(1950, 5, 14))
@@ -67,17 +69,17 @@ public class Team
 
     public List<User> ListUser
     {
-        get { return _ListUsers;}
+        get { return _ListUsers; } 
         set
         {
             if (!value.Any() || value == null)
                 throw new TeamException("The ListUser can not be empty");
             ValidateListUser(value);
             _ListUsers = value;
-        }
-    } 
-    
-    public List<Panel> ListPanel { get; set; }
+        } 
+    }
+
+    public List<Panel> ListPanel { get; set; } = new List<Panel>();
 
     
     public Team()
