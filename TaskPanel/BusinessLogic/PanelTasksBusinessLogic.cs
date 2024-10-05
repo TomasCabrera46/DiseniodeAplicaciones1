@@ -1,3 +1,4 @@
+using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
 using Repository;
 
@@ -6,5 +7,76 @@ namespace BusinessLogic;
 public class PanelTasksBusinessLogic
 {
     private readonly IRepository<PanelTask,string> _taskrepository;
-    private readonly PanelBusinessLogic _teamBusinessLogic;
+    private readonly PanelBusinessLogic _panelBusinessLogic;
+    private readonly IRepository<Panel,string> _panelrepository;
+    private readonly IRepository<Team,string> _teamrepository;
+   
+    
+    public PanelTasksBusinessLogic(IRepository<PanelTask,String> panelTaskRepository, PanelBusinessLogic panelBusinessLogic, 
+        IRepository<Panel,String> panelrepository , IRepository<Team,string> teamrepository)
+    {
+        _taskrepository = panelTaskRepository;
+        _panelBusinessLogic = panelBusinessLogic;
+        _panelrepository = panelrepository;
+        _teamrepository = teamrepository;
+    }
+    
+    public void CreatePanelTaskToPanel(PanelTask panelTask, Panel panel)
+    {
+       
+        if (panel.ListPanelTask.Any(p => p.TaskTitle.ToLower().Equals(panelTask.TaskTitle.ToLower(), StringComparison.OrdinalIgnoreCase)))
+        {
+            throw new PanelTaskLogicException($"Ya existe un panelTask con el nombre '{panelTask.TaskTitle}' en este equipo.");
+        }
+        panel.ListPanelTask.Add(panelTask);
+        _taskrepository.Add(panelTask);
+
+        _panelrepository.Update(panel);
+    }
+    
+   
+    public void ModifyPanelTask(User user, PanelTask panelTask, Panel panelToModify, string? newTitle = null, string? newDescription = null)
+    {
+        if (!panelToModify.ListPanelTask.Contains(panelTask))
+        {
+            throw new PanelTaskLogicException("The task does not belong to the specified panel.");
+        }
+
+        Team team = _teamrepository.GetList().FirstOrDefault(t => t.ListPanel.Contains(panelToModify));
+
+        if (team == null)
+        {
+            throw new PanelTaskLogicException("The panel does not exist in the team.");
+        }
+
+        bool userInTheTeam = team.ListUser.Any(u => u.EmailAddress == user.EmailAddress);
+        bool userAdmin = user.IsAdmin;
+
+        if (!userInTheTeam && !userAdmin)
+        {
+            throw new PanelTaskLogicException("The user does not have permissions to modify this task.");
+        }
+
+        if (!string.IsNullOrEmpty(newTitle) && 
+            !newTitle.Equals(panelTask.TaskTitle, StringComparison.OrdinalIgnoreCase)) 
+        {
+            if (panelToModify.ListPanelTask.Any(t => t.TaskTitle.ToLower().Equals(newTitle.ToLower(), StringComparison.OrdinalIgnoreCase)))
+            {
+                throw new PanelTaskLogicException($"A task with title '{newTitle}' already exists in this panel.");
+            }
+
+            panelTask.TaskTitle = newTitle;
+        }
+
+        if (!string.IsNullOrEmpty(newDescription))
+        {
+            panelTask.TaskDescription = newDescription;
+        }
+
+        _taskrepository.Update(panelTask);
+        _panelrepository.Update(panelToModify);
+    }
+
+
+    
 }

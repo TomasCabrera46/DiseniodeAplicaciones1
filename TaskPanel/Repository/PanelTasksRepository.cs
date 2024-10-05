@@ -15,7 +15,11 @@ public class PanelTasksRepositoryMemory : IRepository<PanelTask,string>
 
     public PanelTask Add(PanelTask item)
     {
-        throw new NotImplementedException();
+        if (item == null)
+            throw new ArgumentNullException(nameof(item));
+
+        _tasks.Add(item);
+        return item;
     }
 
     public void Remove(PanelTask item)
@@ -25,8 +29,12 @@ public class PanelTasksRepositoryMemory : IRepository<PanelTask,string>
 
     public PanelTask FindByParameter(string t)
     {
-        throw new NotImplementedException();
-    }
+        if (string.IsNullOrWhiteSpace(t))
+        {
+            throw new ArgumentException("The panel name cannot be empty or null.", nameof(t));
+        }
+
+        return _tasks.FirstOrDefault(u => u.TaskTitle.ToLower().Equals(t.ToLower(), StringComparison.OrdinalIgnoreCase));    }
 
     public IList<PanelTask> GetList()
     {
@@ -40,6 +48,10 @@ public class PanelTasksRepositoryMemory : IRepository<PanelTask,string>
 
     public void Update(PanelTask item)
     {
-        throw new NotImplementedException();
-    }
+        var existingItem = FindByParameter(item.TaskTitle);
+        if (existingItem != null)
+        {
+            _tasks.Remove(existingItem);
+            _tasks.Add(item);
+        }    }
 }

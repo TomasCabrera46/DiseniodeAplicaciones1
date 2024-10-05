@@ -19,13 +19,12 @@ public class PanelBusinessLogicTest
     public void Setup()
     {
         _panelRepository = new PanelRepositoryMemory();
-        var userRepository = new UserRepositoryMemory();
         _teamRepository = new TeamsRepositoryMemory();
-        var userBusinessLogic = new UsersBusinessLogic(userRepository);
-        _teamLogic = new TeamsBusinessLogic(_teamRepository, userBusinessLogic);
-        _panelLogic = new PanelBusinessLogic(_panelRepository, userBusinessLogic, _teamRepository);
+        var userRepository = new UserRepositoryMemory();
+        var userBuisnessLogic = new UsersBusinessLogic(userRepository);
+        _teamLogic = new TeamsBusinessLogic(_teamRepository, userBuisnessLogic);
+        _panelLogic = new PanelBusinessLogic(_panelRepository,userBuisnessLogic,_teamRepository);
     }
-
     [TestMethod]
     public void CreatePanelToTeamCorrectlyAddsPanel()
     {
@@ -44,7 +43,8 @@ public class PanelBusinessLogicTest
         User userTeam = team.ListUser[1];
         string panelName = "New Panel";
         string panelDescription = "Description Panel";
-        Panel panel = new Panel(panelName, panelDescription, userTeam, team);
+        List<PanelTask> panelsTask = new List<PanelTask>();
+        Panel panel = new Panel(panelName, panelDescription, userTeam, team,panelsTask);
 
 
         _panelLogic.CreatePanelToTeam(panel, user, team);
@@ -70,7 +70,9 @@ public class PanelBusinessLogicTest
         User userTeam = team.ListUser[1];
         string panelName = "Nuevo Panel";
         string panelDescription = "Descripción del Panel";
-        Panel panel = new Panel(panelName, panelDescription, userTeam, team);
+        List<PanelTask> panelsTask = new List<PanelTask>();
+
+        Panel panel = new Panel(panelName, panelDescription, userTeam, team,panelsTask);
 
 
 
@@ -95,15 +97,18 @@ public class PanelBusinessLogicTest
         User userTeam = team.ListUser[1];
         string panelName = "New Panel";
         string panelDescription = "Description Panel";
-        Panel panel = new Panel(panelName, panelDescription, userTeam, team);
+        List<PanelTask> panelsTask = new List<PanelTask>();
+        Panel panel = new Panel(panelName, panelDescription, userTeam, team,panelsTask);
         string panelSameName = "New Panel";
         string panelSameDescription = "Description Panel";
-        Panel panelSame = new Panel(panelSameName, panelSameDescription, userTeam, team);
+        Panel panelSame = new Panel(panelSameName, panelSameDescription, userTeam, team,panelsTask);
 
 
         Assert.ThrowsException<PanelLogicException>(() => { _panelLogic.CreatePanelToTeam(panelSame, user, team); });
     }
 
+   
+    
     //Hasta crear panel
 
 

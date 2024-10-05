@@ -51,42 +51,43 @@ public class PanelBusinessLogic
         }
 
         team.ListPanel.Remove(panelToDelete);
-
+        _panelrepository.Remove(panelToDelete);
         _teamrepository.Update(team);
     }
 
-    
-    public void ModifyPanels(Panel panelToModify, string? newName, string? newDescription, Team? newTeam, User userRequestingChange)
+
+    public void ModifyPanels(Panel panelToModify, string? newName, string? newDescription, Team? newTeam,
+        User userRequestingChange)
     {
         if (!string.IsNullOrWhiteSpace(newName))
         {
-            if (newTeam != null && newTeam.ListPanel.Any(p => p.PanelName != null && p.PanelName.ToLower().Equals(newName.ToLower(), StringComparison.OrdinalIgnoreCase)))
+            if (newTeam != null && newTeam.ListPanel.Any(p =>
+                    p.PanelName != null && p.PanelName.ToLower()
+                        .Equals(newName.ToLower(), StringComparison.OrdinalIgnoreCase)))
             {
                 throw new PanelLogicException($"Ya existe un panel con el nombre '{newName}' en este equipo.");
             }
-            panelToModify.PanelName = newName;  
+
+            panelToModify.PanelName = newName;
         }
 
         if (!string.IsNullOrWhiteSpace(newDescription))
         {
-            panelToModify.PanelDescription = newDescription;  
+            panelToModify.PanelDescription = newDescription;
         }
 
         if (newTeam != null)
         {
-            
-                if (!panelToModify.PanelTeam.ListUser.Contains(userRequestingChange))
-                {
-                    throw new PanelLogicException("The user requesting the change does not belong to the team");
-                }
-
-                panelToModify.PanelTeam = newTeam;
-
-                _teamrepository.Update(newTeam);  
+            if (!panelToModify.PanelTeam.ListUser.Contains(userRequestingChange))
+            {
+                throw new PanelLogicException("The user requesting the change does not belong to the team");
             }
-        
-        _panelrepository.Update(panelToModify);  
+
+            panelToModify.PanelTeam = newTeam;
+
+            _teamrepository.Update(newTeam);
+
+            _panelrepository.Update(panelToModify);
+        }
     }
-
-
 }

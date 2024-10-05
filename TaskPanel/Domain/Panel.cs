@@ -55,18 +55,21 @@ public class Panel
         set => _panelTeam = value ?? throw new PanelException("The panel must have a team associated");
     }
     
+    public List<PanelTask> ListPanelTask { get; set; } = new List<PanelTask>();
+
     public Panel()
     {
         
     }
     
-    public Panel(string panelName, string panelDescription, User creatorPanelUser, Team panelTeam)
+    public Panel(string panelName, string panelDescription, User creatorPanelUser, Team panelTeam,List<PanelTask> panelTasks)
     {
         PanelName = panelName;
         PanelDescription = panelDescription;
         PanelTeam = panelTeam;
         ValidatePanelCreator(creatorPanelUser);
         CreatorUser = creatorPanelUser;
+        ListPanelTask = panelTasks;
     }
     
     private void ValidatePanelName(String panelName)
