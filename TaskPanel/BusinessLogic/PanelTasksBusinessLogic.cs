@@ -10,10 +10,15 @@ public class PanelTasksBusinessLogic
     private readonly PanelBusinessLogic _panelBusinessLogic;
     private readonly IRepository<Panel,string> _panelrepository;
     private readonly IRepository<Team,string> _teamrepository;
+
+   /* private Timer _timer;
+    public List<PanelTask> TareasVencidas { get; private set; } = new List<PanelTask>(); */
+
+
    
     
     public PanelTasksBusinessLogic(IRepository<PanelTask,String> panelTaskRepository, PanelBusinessLogic panelBusinessLogic, 
-        IRepository<Panel,String> panelrepository , IRepository<Team,string> teamrepository)
+        IRepository<Panel,String> panelrepository , IRepository<Team,string> teamrepository )
     {
         _taskrepository = panelTaskRepository;
         _panelBusinessLogic = panelBusinessLogic;
@@ -21,6 +26,7 @@ public class PanelTasksBusinessLogic
         _teamrepository = teamrepository;
     }
     
+   
     public void CreatePanelTaskToPanel(PanelTask panelTask, Panel panel)
     {
        
@@ -33,6 +39,39 @@ public class PanelTasksBusinessLogic
 
         _panelrepository.Update(panel);
     }
+
+    public string DeletePanelTask(PanelTask taskToDelete, User user, bool permanent)
+    {
+        string errorMesagge = string.Empty;
+        if (user.BinUser.CantAct < user.BinUser.CantMax || permanent)
+        {
+
+            Panel panel = _panelrepository.GetList().FirstOrDefault(p => p.ListPanelTask.Contains(taskToDelete));
+            Team team = _teamrepository.GetList().FirstOrDefault(t => t.ListPanel.Contains(panel));
+            bool isAdmin = user.IsAdmin;
+            bool contentUser = team.ListUser.Contains(user);
+
+            if (!contentUser && !isAdmin)
+            {
+                errorMesagge = "The user no have permission to delete this panelTask";
+            }
+
+            panel.ListPanelTask.Remove(taskToDelete);
+            _taskrepository.Remove(taskToDelete);
+            if (!permanent)
+            {
+                user.BinUser.AddTask(taskToDelete);
+            }
+            _panelrepository.Update(panel);
+        }
+        else
+        {
+            errorMesagge = "You cannot delete this panelTask, the capacity is full";
+        }
+
+        return errorMesagge;
+    }
+
     
    
     public void ModifyPanelTask(User user, PanelTask panelTask, Panel panelToModify, string? newTitle = null, string? newDescription = null)
@@ -77,6 +116,7 @@ public class PanelTasksBusinessLogic
         _panelrepository.Update(panelToModify);
     }
 
+  
 
     
 }

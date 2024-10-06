@@ -7,10 +7,18 @@ public class PanelRepositoryMemory : IRepository<Panel,string>
 {
     private readonly List<Panel> _panels;
 
+    public static List<Panel> panelPreLoad = new List<Panel>()
+    {
+        
+    new Panel("Test","TestTest",UserRepositoryMemory.userPreLoad[1],TeamsRepositoryMemory.teamPreLoad[0],new List<PanelTask>())        
+    };
+    
     public PanelRepositoryMemory()
     {
-        _panels = new List<Panel>();
+        _panels = new List<Panel>(panelPreLoad);
     }
+    
+  
     
     public Panel Add(Panel item)
     {

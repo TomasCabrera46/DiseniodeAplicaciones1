@@ -9,16 +9,24 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Domain.Test/BinTests.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Bin.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/ExceptionsDomain/BinException.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/BusinessLogic.Test/BinBusinessLogicTest.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/BusinessLogic.Test/CommentBusinessLogicTest.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/BusinessLogic/BinBusinessLogic.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/BusinessLogic/CommentBusinessLogic.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/BusinessLogic/ExceptionBusinessLogic/BinLogicException.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/BusinessLogic/ExceptionBusinessLogic/CommentLogicException.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Repository/BinRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Repository/CommentRepository.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/PanelBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/PanelBusinessLogicTest.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/PanelTaskBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/PanelTaskBusinessLogicTest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic/PanelTasksBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/PanelTasksBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain.Test/PanelTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/PanelTests.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Panel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Panel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain.Test/BinTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/BinTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain.Test/TeamTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/TeamTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Bin.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Bin.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Comment.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Comment.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/PanelTask.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/PanelTask.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/User.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/User.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/PanelRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/PanelRepository.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Repository/PanelTasksRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/PanelTasksRepository.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -50,6 +58,7 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/3642e8b3dbe34d10a587823d6f7323ceeb88/e0/9e34156c/ThreadOperations.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/60e77dfc476b4b69937fe6b73366af4726bb0/12/9576f13c/MSTestExecutor.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/60e77dfc476b4b69937fe6b73366af4726bb0/3f/0611e812/TestMethodRunner.cs" root0="FORCE_HIGHLIGHTING" />
@@ -101,6 +110,7 @@
     "5c230e4e-07ba-4c3f-81d9-287197dfdc46.executor": "Debug",
     "6605d8cc-6cc6-458c-bdca-f2e8911debbf.executor": "Debug",
     "661d7479-d85c-4587-b461-a384240e9200.executor": "Debug",
+    "66be7fed-d8cc-4c3b-9944-8d656ce2d047.executor": "Debug",
     "69786949-bf3a-499c-a530-3d77510ce074.executor": "Debug",
     "7febb501-e3e4-4a03-b6ae-c97611393581.executor": "Debug",
     "82bbae4a-ec91-46d2-90ff-7b2ee6f24124.executor": "Debug",
@@ -136,7 +146,6 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager" selected="a384082b-9f74-4318-a1a1-8593263ed1f6" />
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -167,7 +176,7 @@
       <expand>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 0% 2231/2231" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 2450/2450" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
       </expand>
       <select />
@@ -204,32 +213,6 @@
             </endOffsets>
           </properties>
           <option name="timeStamp" value="84" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/BusinessLogic.Test/PanelBusinessLogicTest.cs</url>
-          <line>72</line>
-          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\BusinessLogic.Test\PanelBusinessLogicTest.cs" containingFunctionPresentation="Method 'CreatePanelToTeamWhenUserNotBelongToTheTeamThrowsException'">
-            <startOffsets>
-              <option value="2426" />
-            </startOffsets>
-            <endOffsets>
-              <option value="2477" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="159" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/BusinessLogic.Test/PanelTaskBusinessLogicTest.cs</url>
-          <line>117</line>
-          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\BusinessLogic.Test\PanelTaskBusinessLogicTest.cs" containingFunctionPresentation="Method 'ModifyPanelTask_DuplicateTaskTitle_ThrowsException'">
-            <startOffsets>
-              <option value="5333" />
-            </startOffsets>
-            <endOffsets>
-              <option value="5424" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="162" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

@@ -24,8 +24,10 @@ public class PanelTasksRepositoryMemory : IRepository<PanelTask,string>
 
     public void Remove(PanelTask item)
     {
-        throw new NotImplementedException();
-    }
+        if (item == null)
+            throw new ArgumentNullException(nameof(item));
+
+        _tasks.Remove(item);     }
 
     public PanelTask FindByParameter(string t)
     {
@@ -38,7 +40,7 @@ public class PanelTasksRepositoryMemory : IRepository<PanelTask,string>
 
     public IList<PanelTask> GetList()
     {
-        throw new NotImplementedException();
+        return _tasks;
     }
 
     public bool Exists(string key)

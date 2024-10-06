@@ -14,7 +14,7 @@ namespace DomainTests
         [TestInitialize]
         public void Setup()
         {
-            _bin = new Bin(); 
+            _bin = new Bin(10); 
             _panel = new Panel();
             _task = new PanelTask();
         }
@@ -80,7 +80,6 @@ namespace DomainTests
                 _bin.AddPanel(new Panel());
             }
             
-            //Bin complete
             _bin.AddPanel(new Panel());
 
             Assert.AreEqual(10, _bin.CantAct); 

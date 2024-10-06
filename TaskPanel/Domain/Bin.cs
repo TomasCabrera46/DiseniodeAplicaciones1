@@ -17,9 +17,10 @@ public class Bin
         get { return _tasks; }
     }
 
-    public int CapacidadMaxima
+    public int CantMax
     {
         get { return _cantMax; }
+        set { _cantMax = value; }
     }
 
     public int CantAct
@@ -27,7 +28,14 @@ public class Bin
         get { return _cantAct; }
     }
 
+    
     public Bin()
+    {
+        CantMax = 10; 
+
+    }
+ 
+    public Bin(int cantMax)
     {
         _panels = new List<Panel>();
         _tasks = new List<PanelTask>();
