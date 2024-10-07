@@ -9,22 +9,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/BusinessLogic.Test/PanelBusinessLogicTest.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BusinessLogic/ExceptionBusinessLogic/PanelLogicException.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Repository/PanelRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/BusinessLogic/ImportBusinessLogic.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/TeamBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/TeamBusinessLogicTest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/TeamsBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/TeamsBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain.Test/TeamTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/TeamTests.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Panel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Panel.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Team.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Team.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/User.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/User.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/TeamsRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/TeamsRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/UsersRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/UsersRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/users/Listado.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/users/Listado.razor" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -166,7 +152,7 @@
     "f51463e6-b439-4aa2-a38e-ad52c1502657.executor": "Debug",
     "fe277c81-de62-4d75-9e1a-944ac6ea80cc.executor": "Debug",
     "ff94dda4-2536-4792-947b-ebddb193e261.executor": "Debug",
-    "git-widget-placeholder": "feature/panelBusinessLogic",
+    "git-widget-placeholder": "feature/importFile",
     "ignore.virus.scanning.warn.message": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -176,7 +162,6 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager" selected="8b495fcb-a269-4bad-b7e6-be6158715aaf" />
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -202,12 +187,74 @@
     <option name="coveragePercentColumnWidth" value="64" />
     <option name="sortOrder" value="DESCENDING" />
     <option name="sortedColumn" value="1" />
-    <option name="symbolColumnWidth" value="37" />
+    <option name="symbolColumnWidth" value="243" />
     <coverage-tree-state>
       <expand>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 80% 383/1900" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 1909/1909" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 1909/1909" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Domain.Test 0% 756/756" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 1909/1909" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Domain.Test 0% 756/756" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="User.Tests 0% 239/239" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 1909/1909" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Domain.Test 0% 756/756" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="User.Tests 0% 239/239" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="UserTests 0% 239/239" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 1909/1909" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Domain 0% 452/452" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 1909/1909" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Domain 0% 452/452" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Domain 0% 452/452" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 1909/1909" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic.Test 0% 397/397" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 1909/1909" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic.Test 0% 397/397" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic.Test 0% 397/397" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 1909/1909" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 185/185" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 1909/1909" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 185/185" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 185/185" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 1909/1909" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository 0% 109/109" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 1909/1909" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository 0% 109/109" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository 0% 109/109" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
       </expand>
       <select />
@@ -235,5 +282,9 @@
         <PinnedItemInfo parentTag="Type#Repository.TeamsRepositoryMemory" memberName="_teams" />
       </pinned-members>
     </pin-to-top-manager>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>
