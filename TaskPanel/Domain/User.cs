@@ -11,7 +11,7 @@ namespace Domain;
      private DateTime _dateOfBirth;
      private String? _password;
      private String? _rol;
-     private static List<User> ListUser { get; set; } = new List<User>();
+     private List<Bin> _binUser = new List<Bin>(10);
      private static readonly Regex RegexName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
      private static readonly Regex RegexLastName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
      private static readonly Regex RegexEmail = new Regex(@"^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$");
@@ -24,6 +24,8 @@ namespace Domain;
      private Match? _matchRole;
      private const int maxCaractersOfEmail = 80;
      private const int minCaractersOfPassword = 8;
+
+     
 
      public string? Name
      {
@@ -114,10 +116,14 @@ namespace Domain;
      }     
      
      public bool IsAdmin => Rol.ToLower() == "administrator";
+     
+     public Bin BinUser { get; set; }
+
 
      public User()
      {
-         
+         BinUser = new Bin(10); 
+
      }
    
      public User(String name, String lastName, String emailAddress, DateTime dateOfBirth, String password, String rol)
@@ -128,6 +134,7 @@ namespace Domain;
          DateOfBirth = dateOfBirth;
          Password = password;
          Rol = rol;
+         BinUser = new Bin(10);
      }
      
      

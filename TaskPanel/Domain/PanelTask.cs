@@ -3,16 +3,16 @@ using Domain.ExceptionsDomain;
 
 namespace Domain;
 
-public class Task
+public class PanelTask
 {
     private String? _taskTitle;
     private String? _taskPriority;
     private String? _taskDescription;
     private DateTime _taskExpirationDate;
-    // private Panel _taskPanel;
-    private String? _taskStatus;
-    // private Comment _taskComment;
-    
+    private String? _taskStatus; 
+    private Comment _taskComment;
+    private List<PanelTask> _panelTasksExpired;
+    private Panel? _panel;
     private Match? _matchTaskTitle;
     private static readonly Regex RegexTaskTitle = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
     
@@ -69,16 +69,6 @@ public class Task
         }
     }
     
-    /*public Panel TaskPanel
-    {
-        get { return _taskPanel; }
-        set
-        {
-            if (value == null)
-                throw new TaskException("The task must have a panel associated");
-            _taskPanel = value;
-        }
-    }*/
 
     public string? TaskStatus
     {
@@ -88,35 +78,31 @@ public class Task
             if (value == null)
                 throw new TaskException("The status can not be null");
             ValidateTaskStatus(value);
-            _taskStatus = value;
+            _taskStatus = value.ToLower();
         }
     }
     
-    /*public Comment TaskComment
+    public List<Comment> ListComments { get; set; } = new List<Comment>();
+    public Panel Panel
     {
-        get { return _taskComment; }
-        set
-        {
-            if (value == null)
-                throw new TaskException("The task must have a comment associated");
-            _taskComment = value;
-        }
-    }*/
+        get { return _panel; }
+        set => _panel = value ?? throw new PanelException("The panelTask must have a panel associated");
+    }
 
-    public Task()
+
+    public PanelTask()
     {
         
     }
-    /* Panel taskPanel,*/
-    /*, Comment taskComment*/
-    //TaskComment = taskComment;
-    //TaskPanel = taskPanel;
-    public Task(string taskTitle,string taskPriority, string taskDescription, DateTime taskExpirationDate,string taskStatus )
+   
+    public PanelTask(string taskTitle,string taskPriority, string taskDescription, DateTime taskExpirationDate,Panel panel,List<Comment> listComments,string taskStatus )
     {
         TaskTitle = taskTitle;
         TaskPriority = taskPriority;
         TaskDescription = taskDescription;
+        Panel = panel;
         TaskExpirationDate = taskExpirationDate;
+        ListComments = listComments;
         TaskStatus = taskStatus;
         
     }
@@ -149,6 +135,19 @@ public class Task
         if (lowerValue != "active" && lowerValue != "expired")
         {
             throw new TaskException("The status must be 'active' or 'expired'");
+        }
+    }
+    
+    public bool IsExpired()
+    {
+        return _taskExpirationDate < DateTime.Now;
+    }
+
+    public void UpdateStatusPanelTask()
+    {
+        if (IsExpired())
+        {
+            _taskStatus = "expired";
         }
     }
 }

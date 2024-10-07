@@ -37,7 +37,7 @@ public class UsersBusinessLogic
 
     }
 
-    public User Add(User administrator, User newUser)
+    public User AddUser(User administrator, User newUser)
     {
        CheckPermissionsAdmin(administrator);
             _userrepository.Add(newUser);
@@ -54,15 +54,15 @@ public class UsersBusinessLogic
  
     public void Update(User modifyingUser, User userModify, string? newName = null, string? newLastname = null, string? newEmail = null, DateTime? newBirthDate = null, string? newPassword = null)
     {
-        var userToModify = _userrepository.FindByParameter(userModify.EmailAddress);
+        User userToModify = _userrepository.FindByParameter(userModify.EmailAddress);
         if (userToModify == null)
         {
             throw new UserLogicException("El usuario no existe.");
         }
 
         bool isAdmin = CheckPermissionsAdmin(modifyingUser);
-
-        if (!isAdmin && userToModify.EmailAddress != modifyingUser.EmailAddress)
+        
+        if (!isAdmin && userToModify.EmailAddress.ToLower() != modifyingUser.EmailAddress.ToLower())
         {
             throw new UserLogicException("Un usuario no administrador solo puede modificar sus propios datos.");
         }

@@ -7,7 +7,7 @@ namespace Domain.Test;
 public class TeamTests
 {
     [TestMethod]
-    public void createTeam()
+    public void CreateTeam()
     {
         Team newTeam = new Team();
         
@@ -44,7 +44,6 @@ public class TeamTests
     [TestMethod]
     public void CreateTeam_ShouldThrowException_WhenUserIsNotAdmin()
     {
-        // Arrange
         User createUserNoAdmin = new User("Name", "Lastname", "emailadmin@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
             "User");
 
@@ -57,8 +56,9 @@ public class TeamTests
         List<Panel> emptyPanelsList = new List<Panel>();  
 
 
-        Assert.ThrowsException<TeamException>(() => { 
-            var team = new Team("TeamName", createUserNoAdmin, DateTime.Now, "Test",10,users, emptyPanelsList);
+        Assert.ThrowsException<TeamException>(() =>
+        {
+            new Team("TeamName", createUserNoAdmin, DateTime.Now, "Test",10,users, emptyPanelsList);
         }, "Only administrators can create teams.");
     }
     
@@ -122,7 +122,7 @@ public class TeamTests
     [ExpectedException(typeof(TeamException))]
     public void TeamDescriptionNullException()
     {
-        string descriptionExpected = null;
+        string? descriptionExpected = null;
         Team team = new Team();
         team.TeamDescription = descriptionExpected;
         Assert.ThrowsException<TeamException>((() => team.TeamDescription = descriptionExpected));
