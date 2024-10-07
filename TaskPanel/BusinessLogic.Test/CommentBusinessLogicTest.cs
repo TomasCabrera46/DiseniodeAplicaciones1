@@ -15,6 +15,8 @@ public class CommentBusinessLogicTest
     private TeamsBusinessLogic _teamLogic;
     private PanelTasksBusinessLogic _tasksLogic;
     private CommentBusinessLogic _commentLogic;
+    private UserRepositoryMemory _userRepository;
+    private UsersBusinessLogic _userLogic;
 
 
     [TestInitialize]
@@ -24,22 +26,21 @@ public class CommentBusinessLogicTest
         _panelRepository = new PanelRepositoryMemory();
         _teamRepository = new TeamsRepositoryMemory();
         _commentRepository = new CommentRepositoryMemory();
-        var userRepository = new UserRepositoryMemory();
-        var userBuisnessLogic = new UsersBusinessLogic(userRepository);
-        
-        _teamLogic = new TeamsBusinessLogic(_teamRepository, userBuisnessLogic);
-        _panelLogic = new PanelBusinessLogic(_panelRepository,userBuisnessLogic,_teamRepository);
-        _tasksLogic = new PanelTasksBusinessLogic(_tasksRepository,_panelLogic,_panelRepository,_teamRepository);
+        _userRepository = new UserRepositoryMemory();
+        _userLogic = new UsersBusinessLogic(_userRepository);
+        _teamLogic = new TeamsBusinessLogic(_teamRepository, _userLogic);
+        _panelLogic = new PanelBusinessLogic(_panelRepository, _userLogic, _teamRepository);
+        _tasksLogic = new PanelTasksBusinessLogic(_tasksRepository, _panelLogic, _panelRepository, _teamRepository);
         _commentLogic =
-            new CommentBusinessLogic(_commentRepository, _tasksRepository, _teamRepository, _panelRepository);
+            new CommentBusinessLogic(_commentRepository, _tasksRepository, _teamRepository, _panelRepository,_userLogic);
     }
-    
-    
+
+
     [TestMethod]
     public void CreateCommentToPanelTaskUserBelongingCreateCommentCorrectly()
     {
         User user = new User { Name = "Tomas", Rol = "user" };
-        Team team = new Team {MaxUsers = 10,ListUser = new List<User> { user } };
+        Team team = new Team { MaxUsers = 10, ListUser = new List<User> { user } };
         Panel panel = PanelRepositoryMemory.panelPreLoad[0];
         PanelTask taskPanel = new PanelTask { TaskTitle = "Task 1", ListComments = new List<Comment>() };
         Comment newComment = new Comment { CommentTitle = "Comment 1", CommentBody = "Text from comment" };
@@ -47,26 +48,26 @@ public class CommentBusinessLogicTest
 
         _commentLogic.CreateCommentToPanelTask(newComment, panel, user, taskPanel, team);
 
-        
+
         Assert.IsTrue(taskPanel.ListComments.Contains(newComment));
         Assert.IsTrue(panel.ListPanelTask.Contains(taskPanel));
 
         Assert.IsTrue(_commentRepository.GetList().Contains(newComment));
         Assert.IsTrue(_panelRepository.GetList().Contains(panel));
     }
-    
+
     [TestMethod]
     public void CreateCommentToPanelTaskUserIsAdminCreatesCommentCorrectly()
     {
-        
+
         User user = new User { Name = "Admin", Rol = "Administrator" };
         User userPreload = UserRepositoryMemory.userPreLoad[1];
-        Team team = new Team { MaxUsers = 10, ListUser = new List<User>{userPreload} };  
+        Team team = new Team { MaxUsers = 10, ListUser = new List<User> { userPreload } };
         Panel panel = PanelRepositoryMemory.panelPreLoad[0];
         PanelTask taskPanel = new PanelTask { TaskTitle = "Task 1", ListComments = new List<Comment>() };
         Comment newComment = new Comment { CommentTitle = "Comment Admin", CommentBody = "Comment from admin" };
 
-        _panelRepository.Add(panel);  
+        _panelRepository.Add(panel);
 
         _commentLogic.CreateCommentToPanelTask(newComment, panel, user, taskPanel, team);
 
@@ -82,34 +83,175 @@ public class CommentBusinessLogicTest
     public void CreateCommentToPanelTaskUserNotBelongingThrowsException()
     {
         User user = new User { Name = "Tomas", Rol = "User" };
-        Team team = new Team {MaxUsers = 10,ListUser = new List<User> { new User { Name = "Gonzalo" } } };  
+        Team team = new Team { MaxUsers = 10, ListUser = new List<User> { new User { Name = "Gonzalo" } } };
         Panel panel = new Panel { PanelName = "Panel 1", ListPanelTask = new List<PanelTask>() };
         PanelTask taskPanel = new PanelTask { TaskTitle = "Task 1", ListComments = new List<Comment>() };
         Comment newComment = new Comment { CommentTitle = "Comment 1", CommentBody = "Text Comment" };
-
-
         
-        Assert.ThrowsException<CommentLogicException>(() => _commentLogic.CreateCommentToPanelTask(newComment, panel, user, taskPanel, team));
-            
+        Assert.ThrowsException<CommentLogicException>(() =>
+            _commentLogic.CreateCommentToPanelTask(newComment, panel, user, taskPanel, team));
     }
-    
+
     [TestMethod]
     public void CreateCommentToPanelTaskCommentAlreadyExistsThrowsException()
     {
         User user = new User { Name = "Inaki", Rol = "user" };
         Team team = new Team { MaxUsers = 10, ListUser = new List<User> { user } };
         Panel panel = new Panel { PanelName = "Panel 1", ListPanelTask = new List<PanelTask>() };
-        PanelTask taskPanel = new PanelTask { TaskTitle = "Task 1", 
-            ListComments = new List<Comment> { new Comment { CommentTitle = "Comment 1", CommentBody = "Text" }}};
-        
-        Comment newComment = new Comment { CommentTitle = "comment 1", CommentBody = "New comment" }; 
+        PanelTask taskPanel = new PanelTask
+        {
+            TaskTitle = "Task 1",
+            ListComments = new List<Comment> { new Comment { CommentTitle = "Comment 1", CommentBody = "Text" } }
+        };
 
-    
-        Assert.ThrowsException<CommentLogicException>(() => _commentLogic.CreateCommentToPanelTask(newComment, panel, user, taskPanel, team));
-            
+        Comment newComment = new Comment { CommentTitle = "comment 1", CommentBody = "New comment" };
 
-        
+
+        Assert.ThrowsException<CommentLogicException>(() =>
+            _commentLogic.CreateCommentToPanelTask(newComment, panel, user, taskPanel, team));
+
     }
 
+    [TestMethod]
+    public void DeleteCommentFromPanelTask_ValidUserAndComment_ShouldDeleteComment()
+    {
+        User user = new User { Name = "Juan", Rol = "user" };
+        Team team = new Team { MaxUsers = 10, ListUser = new List<User> { user } };
+        Comment comment = new Comment { CommentTitle = "Comentario a borrar" };
+        PanelTask task = new PanelTask { TaskTitle = "Tarea 1", ListComments = new List<Comment> { comment } };
+
+        string result = _commentLogic.DeleteCommentFromPanelTask(comment, user, task, team);
+
+        Assert.AreEqual(string.Empty, result);
+        Assert.IsFalse(task.ListComments.Contains(comment));
+        Assert.IsFalse(_commentRepository.GetList().Contains(comment));
+
+    }
+    
+    [TestMethod]
+    public void DeleteCommentFromPanelTask_InvalidComment_ShouldReturnErrorMessage()
+    {
+        User user = new User { Name = "Juan", Rol = "user" };
+        Team team = new Team { MaxUsers = 10, ListUser = new List<User> { user } };
+        Comment comment = new Comment { CommentTitle = "Comentario a borrar" };
+        Comment unrelatedComment = new Comment { CommentTitle = "Comentario no relacionado" };
+        PanelTask task = new PanelTask { TaskTitle = "Tarea 1", ListComments = new List<Comment> { comment } };
+
+        string result = _commentLogic.DeleteCommentFromPanelTask(unrelatedComment, user, task, team);
+
+        Assert.AreEqual("El comment no pertenece a la tarea.", result);
+       Assert.IsTrue(task.ListComments.Contains(comment), "El comentario original no debería haber sido eliminado.");
+    }
+    
+    [TestMethod]
+    public void DeleteCommentFromPanelTaskUserNotInTeamAndNotAdminThrowException()
+    {
+        User user = new User { Name = "Juan", Rol = "user" };
+        User usernot = new User { Name = "Pedro", Rol = "user" };
+        Team team = new Team {MaxUsers = 10,ListUser = new List<User> { usernot } };  
+        Comment comment = new Comment { CommentTitle = "Comentario a borrar" };
+        PanelTask task = new PanelTask { TaskTitle = "Tarea 1", ListComments = new List<Comment> { comment } };
+
+        Assert.ThrowsException<UserLogicException>(() => { string result = _commentLogic.DeleteCommentFromPanelTask(comment, user, task, team);;});    
+        Assert.IsTrue(task.ListComments.Contains(comment), "El comentario no debería haber sido eliminado.");
+    }
+    
+    [TestMethod]
+    public void DeleteCommentFromPanelTask_AdminUser_ShouldDeleteComment()
+    {
+        User adminUser = new User { Name = "Juan", Rol = "administrator" };
+        Team team = new Team { MaxUsers = 10,ListUser = new List<User> { new User { Name = "Juan" } } };  // 'Admin' no está en el equipo pero es admin
+        Comment comment = new Comment { CommentTitle = "Comentario a borrar" };
+        PanelTask task = new PanelTask { TaskTitle = "Tarea 1", ListComments = new List<Comment> { comment } };
+
+        string result = _commentLogic.DeleteCommentFromPanelTask(comment, adminUser, task, team);
+
+        Assert.AreEqual(string.Empty, result, "No debería haber mensaje de error.");
+        Assert.IsFalse(task.ListComments.Contains(comment), "El comentario debería haber sido eliminado de la tarea.");
+        Assert.IsFalse(_commentRepository.GetList().Contains(comment), "El comentario debería haber sido eliminado del repositorio.");
+    }
+    
+    
+    [TestMethod]
+    public void DeleteCommentFromPanelTask_UserWithPermissions_ShouldDeleteComment()
+    {
+        User user = new User { Name = "Juan", Rol = "Administrator" };
+        Team team = new Team {MaxUsers = 10,ListUser = new List<User> { user } };  // 'Juan' está en el equipo
+        Comment comment = new Comment { CommentTitle = "Comentario a borrar" };
+        PanelTask task = new PanelTask { TaskTitle = "Tarea 1", ListComments = new List<Comment> { comment } };
+
+        string result = _commentLogic.DeleteCommentFromPanelTask(comment, user, task, team);
+
+        Assert.AreEqual(string.Empty, result, "No debería haber mensaje de error.");
+        Assert.IsFalse(task.ListComments.Contains(comment), "El comentario debería haber sido eliminado de la tarea.");
+        Assert.IsFalse(_commentRepository.GetList().Contains(comment), "El comentario debería haber sido eliminado del repositorio.");
+    }
+    
+    [TestMethod]
+    public void ResolvedComment_TeamMember_ShouldResolveComment()
+    {
+        User user = new User { Name = "Juan", Rol = "user" };
+        Team team = new Team { MaxUsers = 10, ListUser = new List<User> { user } };
+        Panel panel = new Panel { PanelTeam = team };
+        PanelTask task = new PanelTask { Panel = panel };
+        Comment comment = new Comment {CommentTitle = "Test",CommentResolved = false };
+
+        string result = _commentLogic.ResolvedComment(user, comment, task);
+
+        Assert.AreEqual(string.Empty, result, "No debería haber un mensaje de error.");
+        Assert.IsTrue(comment.CommentResolved, "El comentario debería estar marcado como resuelto.");
+        Assert.AreEqual("Juan", comment.CommentResolvedBy, "El comentario debería haber sido resuelto por el usuario Juan.");
+        Assert.IsNotNull(comment.CommentResolvedDate, "La fecha de resolución no debería ser nula.");
+    }
+    
+    [TestMethod]
+    public void ResolvedComment_Admin_ShouldResolveComment()
+    {
+        User adminUser = new User { Name = "Juan", Rol = "Administrator" };
+        Team team = new Team { MaxUsers = 10, ListUser = new List<User> { adminUser } };
+        Panel panel = new Panel { PanelTeam = team };
+        PanelTask task = new PanelTask { Panel = panel };
+        Comment comment = new Comment {CommentTitle = "Test",CommentResolved = false };
+
+        string result = _commentLogic.ResolvedComment(adminUser, comment, task);
+
+        Assert.AreEqual(string.Empty, result, "No debería haber un mensaje de error.");
+        Assert.IsTrue(comment.CommentResolved, "El comentario debería estar marcado como resuelto.");
+        Assert.AreEqual("Juan", comment.CommentResolvedBy, "El comentario debería haber sido resuelto por el administrador.");
+        Assert.IsNotNull(comment.CommentResolvedDate, "La fecha de resolución no debería ser nula.");
+    }
+
+    
+    [TestMethod]
+    public void ResolvedComment_NonTeamMember_ShouldReturnErrorMessage()
+    {
+        User user = new User { Name = "Juan", Rol = "user" };
+        User userNotInTeam = new User { Name = "Gonzalo", Rol = "user" };
+        Team team = new Team { MaxUsers = 10, ListUser = new List<User> { user } };
+        Panel panel = new Panel { PanelTeam = team };
+        PanelTask task = new PanelTask { Panel = panel };
+        Comment comment = new Comment { CommentTitle = "Test",CommentResolved = false };
+
+        string result = _commentLogic.ResolvedComment(userNotInTeam, comment, task);
+
+        Assert.AreEqual("Solo los usuarios que pertenecen al equipo o los administradores del sistema pueden modificar un comentario.", result);
+        Assert.IsFalse(comment.CommentResolved, "El comentario no debería haber sido marcado como resuelto.");
+    }
+
+    
+    [TestMethod]
+    public void ResolvedComment_AlreadyResolved_ShouldReturnErrorMessage()
+    {
+        User user = new User { Name = "Juan", Rol = "user" };
+        Team team = new Team { MaxUsers = 10, ListUser = new List<User> { user } };
+        Panel panel = new Panel { PanelTeam = team };
+        PanelTask task = new PanelTask { Panel = panel };
+        Comment comment = new Comment { CommentTitle = "Test",CommentResolved = true };
+
+        string result = _commentLogic.ResolvedComment(user, comment, task);
+
+        Assert.AreEqual("Este comentario ya ha sido marcado como resuelto.", result);
+        Assert.IsTrue(comment.CommentResolved, "El comentario debería seguir marcado como resuelto.");
+    }
 
 }

@@ -9,25 +9,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/BusinessLogic.Test/BinBusinessLogicTest.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BusinessLogic.Test/CommentBusinessLogicTest.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BusinessLogic/BinBusinessLogic.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BusinessLogic/CommentBusinessLogic.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BusinessLogic/ExceptionBusinessLogic/BinLogicException.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BusinessLogic/ExceptionBusinessLogic/CommentLogicException.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Repository/BinRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Repository/CommentRepository.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/PanelTaskBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/PanelTaskBusinessLogicTest.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/CommentBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/CommentBusinessLogicTest.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic/CommentBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/CommentBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic/PanelTasksBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/PanelTasksBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain.Test/BinTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/BinTests.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain.Test/TeamTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/TeamTests.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Bin.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Bin.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Comment.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Comment.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/PanelTask.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/PanelTask.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/User.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/User.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/PanelRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/PanelRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/PanelTasksRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/PanelTasksRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/CommentRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/CommentRepository.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -105,6 +93,7 @@
     "2d8c93f7-21ed-461d-a4cb-8446d2d079c2.executor": "Debug",
     "2ed05d56-c73e-4f3a-a2e9-c02b26f9422e.executor": "Debug",
     "3380cad8-d5dc-45cb-a512-7c5aa163b748.executor": "Debug",
+    "46b8bcd1-836a-4c4b-8521-d21bd41a6101.executor": "Debug",
     "4727c3dc-f3b4-4733-ab33-2e75b05e36d1.executor": "Debug",
     "5165a92e-5bbe-4865-9f72-cc8ef9540a9b.executor": "Debug",
     "5c230e4e-07ba-4c3f-81d9-287197dfdc46.executor": "Debug",
@@ -146,6 +135,7 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="RunManager" selected="46b8bcd1-836a-4c4b-8521-d21bd41a6101" />
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -176,7 +166,7 @@
       <expand>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 0% 2450/2450" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 2567/2567" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
       </expand>
       <select />
@@ -199,23 +189,6 @@
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
   </component>
   <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs</url>
-          <line>53</line>
-          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\BusinessLogic\UsersBusinessLogic.cs" containingFunctionPresentation="Method 'Update'">
-            <startOffsets>
-              <option value="1448" />
-            </startOffsets>
-            <endOffsets>
-              <option value="1524" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="84" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
     <pin-to-top-manager>
       <pinned-members>
         <PinnedItemInfo parentTag="Type#Repository.TeamsRepositoryMemory" memberName="_teams" />

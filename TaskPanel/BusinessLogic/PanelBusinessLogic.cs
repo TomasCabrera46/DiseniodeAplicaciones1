@@ -38,21 +38,32 @@ public class PanelBusinessLogic
     }
 
     
-    public void DeletePanelFromTeam(Panel panelToDelete, User user, Team team)
+    public string DeletePanelFromTeam(Panel panelToDelete, User user, bool permanent)
     {
-        if (!team.ListPanel.Contains(panelToDelete))
-        {
-            throw new PanelLogicException("El panel no pertenece al equipo.");
-        }
+        string errorMesagge = string.Empty;
+        if (user.BinUser.CantAct < user.BinUser.CantMax || permanent)
+        {    
+            Team team = _teamrepository.GetList().FirstOrDefault(t => t.ListPanel.Contains(panelToDelete));
+            bool isAdmin = user.IsAdmin;
 
-        if (panelToDelete.CreatorUser != user && !_userBusinessLogic.CheckPermissionsAdmin(user))
-        {
-            throw new UserLogicException("Solo el creador del panel o un administrador del sistema pueden eliminar este panel.");
+            if (!isAdmin && panelToDelete.CreatorUser != user)
+            {
+                errorMesagge = "Solo el creador del panel o un administrador del sistema pueden eliminar este panel.";
+            }
+            
+            team.ListPanel.Remove(panelToDelete);
+            _panelrepository.Remove(panelToDelete);
+            if (!permanent)
+            {
+                user.BinUser.AddPanel(panelToDelete);
+            }
+            _teamrepository.Update(team);
         }
-
-        team.ListPanel.Remove(panelToDelete);
-        _panelrepository.Remove(panelToDelete);
-        _teamrepository.Update(team);
+        else
+        {
+            errorMesagge = "You cannot delete this panel, the capacity is full";
+        }
+        return errorMesagge;
     }
 
 

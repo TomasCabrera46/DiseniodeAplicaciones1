@@ -22,12 +22,20 @@ public class CommentRepositoryMemory : IRepository<Comment,string>
 
     public void Remove(Comment item)
     {
-        throw new NotImplementedException();
-    }
+        if (item == null)
+            throw new ArgumentNullException(nameof(item));
+
+        _comments.Remove(item);      }
 
     public Comment FindByParameter(string t)
     {
-        throw new NotImplementedException();
+        if (string.IsNullOrWhiteSpace(t))
+        {
+            throw new ArgumentException("El titulo del comentario no puede estar vacío o nulo.", nameof(t));
+        }
+
+        return _comments.FirstOrDefault(u =>
+            u.CommentTitle.ToLower().Equals(t.ToLower(), StringComparison.OrdinalIgnoreCase));
     }
 
     public IList<Comment> GetList()
@@ -42,6 +50,11 @@ public class CommentRepositoryMemory : IRepository<Comment,string>
 
     public void Update(Comment item)
     {
-        throw new NotImplementedException();
-    }
+        var existingItem = FindByParameter(item.CommentTitle);
+        if (existingItem != null)
+        {
+            _comments.Remove(existingItem);
+            _comments.Add(item);
+        }    
+    }    
 }

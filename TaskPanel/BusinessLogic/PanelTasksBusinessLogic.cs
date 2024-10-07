@@ -63,6 +63,7 @@ public class PanelTasksBusinessLogic
                 user.BinUser.AddTask(taskToDelete);
             }
             _panelrepository.Update(panel);
+            
         }
         else
         {

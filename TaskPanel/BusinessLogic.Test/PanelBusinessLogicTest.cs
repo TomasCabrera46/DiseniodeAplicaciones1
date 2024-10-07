@@ -118,11 +118,11 @@ public class PanelBusinessLogicTest
         Team team = new Team { TeamName = "Test", ListPanel = new List<Panel>() };
         User creatorUser = new User { Name = "Creator User", Rol = "Administrator" };
         Panel panel = new Panel { CreatorUser = creatorUser };
-
+        bool permanent = false;
         team.ListPanel.Add(panel);
 
 
-        _panelLogic.DeletePanelFromTeam(panel, creatorUser, team);
+        _panelLogic.DeletePanelFromTeam(panel, creatorUser,permanent);
 
         Assert.IsFalse(team.ListPanel.Contains(panel));
 
@@ -135,11 +135,12 @@ public class PanelBusinessLogicTest
         User creatorUser = new User { Name = "Creator User", Rol = "User" };
         User admin = UserRepositoryMemory.userPreLoad[0];
         var panel = new Panel { CreatorUser = creatorUser };
+        bool permanent = false;
 
         team.ListPanel.Add(panel);
 
 
-        _panelLogic.DeletePanelFromTeam(panel, admin, team);
+        _panelLogic.DeletePanelFromTeam(panel, admin, permanent);
 
         Assert.IsFalse(team.ListPanel.Contains(panel));
 
@@ -153,11 +154,12 @@ public class PanelBusinessLogicTest
         var team = new Team { ListPanel = new List<Panel>() };
         User creatorUser = UserRepositoryMemory.userPreLoad[0];
         var panel = new Panel { CreatorUser = creatorUser }; 
+        bool permanent = false;
 
-        _panelLogic.DeletePanelFromTeam(panel, creatorUser, team);
+        _panelLogic.DeletePanelFromTeam(panel, creatorUser, permanent);
 
         Assert.ThrowsException<PanelLogicException>(
-            () => { _panelLogic.DeletePanelFromTeam(panel, creatorUser, team); });
+            () => { _panelLogic.DeletePanelFromTeam(panel, creatorUser, permanent); });
 
     }
 
@@ -169,13 +171,14 @@ public class PanelBusinessLogicTest
         User creatorUser = UserRepositoryMemory.userPreLoad[0];
         User unAuthorizedUser = UserRepositoryMemory.userPreLoad[1];
         var panel = new Panel { CreatorUser = creatorUser };
+        bool permanent = false;
 
         team.ListPanel.Add(panel);
 
 
         Assert.ThrowsException<UserLogicException>(() =>
         {
-            _panelLogic.DeletePanelFromTeam(panel, unAuthorizedUser, team);
+            _panelLogic.DeletePanelFromTeam(panel, unAuthorizedUser, permanent);
         });
     }
 

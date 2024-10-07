@@ -8,7 +8,6 @@ public class CommentBusinessLogic
 {
     private readonly IRepository<Comment,string> _commentRepository;
     private readonly IRepository<PanelTask, string> _taskRepository;
-    private readonly IRepository<User, string> _userRepository;
     private readonly IRepository<Team, string> _teamRepository;
     private readonly IRepository<Panel, string> _panelRepository;
     private readonly UsersBusinessLogic _userBusinessLogic;
@@ -16,12 +15,13 @@ public class CommentBusinessLogic
 
 
     public CommentBusinessLogic(IRepository<Comment, string> commentRepository, IRepository<PanelTask, string> taskRepository
-        ,IRepository<Team, string> teamRepository, IRepository<Panel, string> panelRepository)
+        ,IRepository<Team, string> teamRepository, IRepository<Panel, string> panelRepository, UsersBusinessLogic userBusinessLogic)
     {
         _commentRepository = commentRepository;
         _taskRepository = taskRepository;
         _teamRepository = teamRepository;
         _panelRepository = panelRepository;
+        _userBusinessLogic = userBusinessLogic;
     }
     
     public void CreateCommentToPanelTask(Comment newComment, Panel panel, User user, PanelTask taskPanel, Team team)
@@ -37,6 +37,7 @@ public class CommentBusinessLogic
         taskPanel.ListComments.Add(newComment);
         panel.ListPanelTask.Add(taskPanel);
         _commentRepository.Add(newComment);
+        _taskRepository.Update(taskPanel);
         _panelRepository.Update(panel);
     }
     
@@ -46,7 +47,7 @@ public class CommentBusinessLogic
 
         if (!task.ListComments.Contains(commentToDelete))
         {
-            errorMesagge = "El comment no pertenece al equipo.";
+            errorMesagge = "El comment no pertenece a la tarea.";
         }
 
         if (!team.ListUser.Contains(user)&& !_userBusinessLogic.CheckPermissionsAdmin(user))
@@ -76,13 +77,16 @@ public class CommentBusinessLogic
             errorMesagge = "Este comentario ya ha sido marcado como resuelto.";
         }
 
-        commentToResolve.CommentResolved = true;
-        commentToResolve.CommentResolvedBy = user.Name;  
-        commentToResolve.CommentResolvedDate = DateTime.Now;  
+        if (errorMesagge == string.Empty)
+        {
+            commentToResolve.CommentResolved = true;
+            commentToResolve.CommentResolvedBy = user.Name;
+            commentToResolve.CommentResolvedDate = DateTime.Now;
+            _commentRepository.Update(commentToResolve);
+        }
 
-        _commentRepository.Update(commentToResolve);
-
-        return errorMesagge;  
+        return errorMesagge;
     }
+
 
 }
