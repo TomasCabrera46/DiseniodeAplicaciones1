@@ -6,32 +6,32 @@ using Domain.ExceptionsDomain;
 
 [TestClass]
 
-public class TaskTests
+public class PanelTaskTests
 {
     [TestMethod]
 
     public void CreateTask()
     {
-        Task task = new Task();
+        PanelTask panelTask = new PanelTask();
         
-        Assert.IsNotNull(task);
+        Assert.IsNotNull(panelTask);
     }
     [TestMethod]
     public void CreateTaskWithTitle()
     {
-        Task task = new Task();
+        PanelTask panelTask = new PanelTask();
         var titleExpected = "Task Title";
-        task.TaskTitle = titleExpected;
-        Assert.AreEqual(titleExpected, task.TaskTitle);
+        panelTask.TaskTitle = titleExpected;
+        Assert.AreEqual(titleExpected, panelTask.TaskTitle);
     }
     [TestMethod]
     [ExpectedException(typeof(TaskException))]
     public void TaskTitleEmptyException()
     {
         string taskTitleExpected = "";
-        Task task = new Task();
-        task.TaskTitle = taskTitleExpected;
-        Assert.ThrowsException<TaskException>((() => task.TaskTitle = taskTitleExpected));
+        PanelTask panelTask = new PanelTask();
+        panelTask.TaskTitle = taskTitleExpected;
+        Assert.ThrowsException<TaskException>((() => panelTask.TaskTitle = taskTitleExpected));
     }
     
     [TestMethod]
@@ -39,44 +39,44 @@ public class TaskTests
     public void TaskTitleNullException()
     {
         string? taskTitleExpected = null;
-        Task task = new Task();
-        task.TaskTitle = taskTitleExpected;
-        Assert.ThrowsException<TaskException>((() => task.TaskTitle = taskTitleExpected));
+        PanelTask panelTask = new PanelTask();
+        panelTask.TaskTitle = taskTitleExpected;
+        Assert.ThrowsException<TaskException>((() => panelTask.TaskTitle = taskTitleExpected));
     }
     [TestMethod]
     
     public void CreateTaskWithPriorityHigh()
     {
-        Task task = new Task();
+        PanelTask panelTask = new PanelTask();
         var priorityExpected = "high";
-        task.TaskPriority = priorityExpected;
-        Assert.AreEqual(priorityExpected, task.TaskPriority);
+        panelTask.TaskPriority = priorityExpected;
+        Assert.AreEqual(priorityExpected, panelTask.TaskPriority);
     }
     [TestMethod]
     public void CreateTaskWithPriorityMedium()
     {
-        Task task = new Task();
+        PanelTask panelTask = new PanelTask();
         var priorityExpected = "medium";
-        task.TaskPriority = priorityExpected;
-        Assert.AreEqual(priorityExpected, task.TaskPriority);
+        panelTask.TaskPriority = priorityExpected;
+        Assert.AreEqual(priorityExpected, panelTask.TaskPriority);
     }
     [TestMethod]
     
     public void CreateTaskWithPriorityLow()
     {
-        Task task = new Task();
+        PanelTask panelTask = new PanelTask();
         var priorityExpected = "low";
-        task.TaskPriority = priorityExpected;
-        Assert.AreEqual(priorityExpected, task.TaskPriority);
+        panelTask.TaskPriority = priorityExpected;
+        Assert.AreEqual(priorityExpected, panelTask.TaskPriority);
     }
     [TestMethod]
     [ExpectedException(typeof(TaskException))]
     public void TaskPriorityEmptyException()
     {
         string taskPriorityExpected = "";
-        Task task = new Task();
-        task.TaskPriority = taskPriorityExpected;
-        Assert.ThrowsException<TaskException>((() => task.TaskPriority = taskPriorityExpected));
+        PanelTask panelTask = new PanelTask();
+        panelTask.TaskPriority = taskPriorityExpected;
+        Assert.ThrowsException<TaskException>((() => panelTask.TaskPriority = taskPriorityExpected));
     }
     
     [TestMethod]
@@ -84,27 +84,27 @@ public class TaskTests
     public void TaskPriorityNullException()
     {
         string? taskPriorityExpected = null;
-        Task task = new Task();
-        task.TaskPriority = taskPriorityExpected;
-        Assert.ThrowsException<TaskException>((() => task.TaskPriority = taskPriorityExpected));
+        PanelTask panelTask = new PanelTask();
+        panelTask.TaskPriority = taskPriorityExpected;
+        Assert.ThrowsException<TaskException>((() => panelTask.TaskPriority = taskPriorityExpected));
     }
     [TestMethod]
     [ExpectedException(typeof(TaskException))]
     public void TaskPriorityAnotherWordException()
     {
         string taskPriorityExpected = "urgent";
-        Task task = new Task();
-        task.TaskPriority = taskPriorityExpected;
-        Assert.ThrowsException<TaskException>((() => task.TaskPriority = taskPriorityExpected));
+        PanelTask panelTask = new PanelTask();
+        panelTask.TaskPriority = taskPriorityExpected;
+        Assert.ThrowsException<TaskException>((() => panelTask.TaskPriority = taskPriorityExpected));
     }
     
     [TestMethod]
     public void CreateTaskWithDescription()
     {
-        Task task = new Task();
+        PanelTask panelTask = new PanelTask();
         var descriptionExpected = "Description is key for a good task";
-        task.TaskDescription = descriptionExpected;
-        Assert.AreEqual(descriptionExpected, task.TaskDescription);
+        panelTask.TaskDescription = descriptionExpected;
+        Assert.AreEqual(descriptionExpected, panelTask.TaskDescription);
     }
     
     [TestMethod]
@@ -112,9 +112,9 @@ public class TaskTests
     public void TaskDescriptionEmptyException()
     {
         string taskDescriptionExpected = "";
-        Task task = new Task();
-        task.TaskDescription = taskDescriptionExpected;
-        Assert.ThrowsException<TaskException>((() => task.TaskDescription = taskDescriptionExpected));
+        PanelTask panelTask = new PanelTask();
+        panelTask.TaskDescription = taskDescriptionExpected;
+        Assert.ThrowsException<TaskException>((() => panelTask.TaskDescription = taskDescriptionExpected));
     }
     
     [TestMethod]
@@ -122,48 +122,48 @@ public class TaskTests
     public void TaskDescriptionNullException()
     {
         string? taskDescriptionExpected = null;
-        Task task = new Task();
-        task.TaskDescription = taskDescriptionExpected;
-        Assert.ThrowsException<TaskException>((() => task.TaskDescription = taskDescriptionExpected));
+        PanelTask panelTask = new PanelTask();
+        panelTask.TaskDescription = taskDescriptionExpected;
+        Assert.ThrowsException<TaskException>((() => panelTask.TaskDescription = taskDescriptionExpected));
     }
     
     [TestMethod]
     public void CreateTaskWithExpirationDate()
     {
-        Task task = new Task();
+        PanelTask panelTask = new PanelTask();
         DateTime expirationDate = new DateTime(2026, 1, 1);
-        task.TaskExpirationDate = expirationDate;
-        Assert.AreEqual(expirationDate, task.TaskExpirationDate);
+        panelTask.TaskExpirationDate = expirationDate;
+        Assert.AreEqual(expirationDate, panelTask.TaskExpirationDate);
     }
     
     [TestMethod]
     [ExpectedException(typeof(TaskException))]
     public void CreateTaskWithExpirationDateExpired()
     {
-        Task task = new Task();
+        PanelTask panelTask = new PanelTask();
         DateTime expirationDate = new DateTime(2020, 1, 1);
-        task.TaskExpirationDate = expirationDate;
-        Assert.AreEqual(expirationDate, task.TaskExpirationDate);
+        panelTask.TaskExpirationDate = expirationDate;
+        Assert.AreEqual(expirationDate, panelTask.TaskExpirationDate);
     }
     
     [TestMethod]
     [ExpectedException(typeof(TaskException))]
     public void CreateTaskWithExpirationDateTooFar()
     {
-        Task task = new Task();
+        PanelTask panelTask = new PanelTask();
         DateTime expirationDate = new DateTime(2201, 1, 1);
-        task.TaskExpirationDate = expirationDate;
-        Assert.AreEqual(expirationDate, task.TaskExpirationDate);
+        panelTask.TaskExpirationDate = expirationDate;
+        Assert.AreEqual(expirationDate, panelTask.TaskExpirationDate);
     }
     
     [TestMethod]
     [ExpectedException(typeof(TaskException))]
     public void CreateTaskWithExpirationDateToday()
     {
-        Task task = new Task();
+        PanelTask panelTask = new PanelTask();
         DateTime expirationDate = DateTime.Now;
-        task.TaskExpirationDate = expirationDate;
-        Assert.AreEqual(expirationDate, task.TaskExpirationDate);
+        panelTask.TaskExpirationDate = expirationDate;
+        Assert.AreEqual(expirationDate, panelTask.TaskExpirationDate);
     }
     
     /*[TestMethod]
@@ -180,18 +180,18 @@ public class TaskTests
     
     public void CreateTaskWithStatusActive()
     {
-        Task task = new Task();
+        PanelTask panelTask = new PanelTask();
         var statusExpected = "active";
-        task.TaskStatus = statusExpected;
-        Assert.AreEqual(statusExpected, task.TaskStatus);
+        panelTask.TaskStatus = statusExpected;
+        Assert.AreEqual(statusExpected, panelTask.TaskStatus);
     }
     [TestMethod]
     public void CreateTaskWithStatusExpired()
     {
-        Task task = new Task();
+        PanelTask panelTask = new PanelTask();
         var statusExpected = "expired";
-        task.TaskStatus = statusExpected;
-        Assert.AreEqual(statusExpected, task.TaskStatus);
+        panelTask.TaskStatus = statusExpected;
+        Assert.AreEqual(statusExpected, panelTask.TaskStatus);
     }
     
     [TestMethod]
@@ -199,9 +199,9 @@ public class TaskTests
     public void TaskStatusEmptyException()
     {
         string taskStatusExpected = "";
-        Task task = new Task();
-        task.TaskStatus = taskStatusExpected;
-        Assert.ThrowsException<TaskException>((() => task.TaskStatus = taskStatusExpected));
+        PanelTask panelTask = new PanelTask();
+        panelTask.TaskStatus = taskStatusExpected;
+        Assert.ThrowsException<TaskException>((() => panelTask.TaskStatus = taskStatusExpected));
     }
     
     [TestMethod]
@@ -209,18 +209,18 @@ public class TaskTests
     public void TaskStatusNullException()
     {
         string? taskStatusExpected = null;
-        Task task = new Task();
-        task.TaskPriority = taskStatusExpected;
-        Assert.ThrowsException<TaskException>((() => task.TaskStatus = taskStatusExpected));
+        PanelTask panelTask = new PanelTask();
+        panelTask.TaskPriority = taskStatusExpected;
+        Assert.ThrowsException<TaskException>((() => panelTask.TaskStatus = taskStatusExpected));
     }
     [TestMethod]
     [ExpectedException(typeof(TaskException))]
     public void TaskStatusAnotherWordException()
     {
         string taskStatusExpected = "check";
-        Task task = new Task();
-        task.TaskStatus = taskStatusExpected;
-        Assert.ThrowsException<TaskException>((() => task.TaskStatus = taskStatusExpected));
+        PanelTask panelTask = new PanelTask();
+        panelTask.TaskStatus = taskStatusExpected;
+        Assert.ThrowsException<TaskException>((() => panelTask.TaskStatus = taskStatusExpected));
     }
     /*[TestMethod]
     [ExpectedException(typeof(TaskException))]

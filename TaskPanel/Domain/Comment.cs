@@ -10,6 +10,8 @@ public class Comment
     private bool _commentResolved;
     private string? _commentResolvedBy;
     private DateTime? _commentResolvedDate; 
+    private PanelTask? _panelTask;
+
     
     
     public string? CommentTitle
@@ -104,17 +106,27 @@ public class Comment
             }
         }
     }
+    
+    public PanelTask PanelTask
+    {
+        get { return _panelTask; }
+        set => _panelTask = value ?? throw new PanelException("The panelTask must have a team associated");
+    }
     public Comment()
     {
-        
+        CommentResolved = false;
+        CommentResolvedBy = null;
+        CommentResolvedDate = null;
     }
-    public Comment(string commentTitle, string commentBody, DateTime commentDate, bool commentResolved, string commentResolvedBy)
+    public Comment(string commentTitle, string commentBody, DateTime commentDate, PanelTask taskPanel)
     {
         CommentTitle = commentTitle;
         CommentBody = commentBody;
         CommentDate = commentDate;
-        CommentResolved = commentResolved;
-        CommentResolvedBy = commentResolvedBy;
+        PanelTask = taskPanel;
+        CommentResolved = false;
+        CommentResolvedBy = null;
+        CommentResolvedDate = null;
     }
     
     private void ValidateCommentTitle(string commentTitle)

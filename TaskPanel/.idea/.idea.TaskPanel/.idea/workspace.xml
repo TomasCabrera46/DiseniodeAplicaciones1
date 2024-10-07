@@ -9,22 +9,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/BusinessLogic.Test/PanelBusinessLogicTest.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BusinessLogic/ExceptionBusinessLogic/PanelLogicException.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Repository/PanelRepository.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/TeamBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/TeamBusinessLogicTest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/TeamsBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/TeamsBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/CommentBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/CommentBusinessLogicTest.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic/CommentBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/CommentBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic/PanelTasksBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/PanelTasksBusinessLogic.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain.Test/TeamTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/TeamTests.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Panel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Panel.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Team.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Team.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/User.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/User.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/TeamsRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/TeamsRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/UsersRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/UsersRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/users/Listado.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/users/Listado.razor" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/CommentRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/CommentRepository.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -55,6 +46,7 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/3642e8b3dbe34d10a587823d6f7323ceeb88/e0/9e34156c/ThreadOperations.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/60e77dfc476b4b69937fe6b73366af4726bb0/12/9576f13c/MSTestExecutor.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/60e77dfc476b4b69937fe6b73366af4726bb0/3f/0611e812/TestMethodRunner.cs" root0="FORCE_HIGHLIGHTING" />
@@ -77,14 +69,10 @@
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/b8d2795a624ec1ca285de7c049f728624e8b8a82388f8d67db20c33442b28f53/NullReferenceException.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/c6ad457575d35dcbff26c9a5e3fb1d92f1d3c55f25ef6ebf475367b5d8/List.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/d9d9faea5e6ed6438a777ef8c6eed41261f81d8e86488ed923ad92564f54e/ThrowHelper.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Domain.Test/TaskTests.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/df71358f7b7337a1eee3a65abe6d678dd9a065e256b8cc3fd44a2949754/Object.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="mock://C:/Users/59892/RiderProjects/272016_287003_255957/TaskPanel/Domain.Test/UserTests.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock://C:/Users/59892/RiderProjects/272016_287003_255957/TaskPanel/Domain.Test/UserTests.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Domain/Task.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/IRepository.cs" root0="FORCE_HIGHLIGHTING" />
-  </component>
-  <component name="ProblemsViewState">
-    <option name="selectedTabId" value="SWEA" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 7
@@ -96,87 +84,58 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "02d9922d-428c-4ce5-b6f6-63b90253de9b.executor": "Debug",
-    "033027dd-c79b-4bc9-aa98-3c010d4acc99.executor": "Debug",
-    "063fef88-e049-4505-b2f4-a76f21b59fc9.executor": "Debug",
-    "084b8931-577f-47e6-be25-6464bfdcdda2.executor": "Debug",
     "0d3e656a-949c-401d-896c-af2361a45917.executor": "Debug",
+    "1017c624-340b-4f1c-ae58-9214abd9ad6d.executor": "Debug",
     "12972f54-50ce-45fa-b694-8e643d9a1913.executor": "Debug",
-    "12b27f7b-7fde-4d27-ae12-1853b369b539.executor": "Debug",
-    "151183d2-289f-481f-884a-24ef7361eaf8.executor": "Debug",
     "18a07fb2-e1d1-470e-8547-6edc79c6badd.executor": "Debug",
-    "1f09e409-8f28-4d5a-a2ad-0022958ffc4f.executor": "Debug",
-    "291f7c23-c531-4faf-aa2d-d5280134254d.executor": "Debug",
+    "24767458-84ab-4c8e-9bae-ffd8991edef9.executor": "Debug",
     "2a1f0010-9ab9-4e07-8629-b92f6d4860c5.executor": "Debug",
-    "2b0ba9ac-d83c-4631-87df-755465fd0f4c.executor": "Debug",
     "2d8c93f7-21ed-461d-a4cb-8446d2d079c2.executor": "Debug",
     "2ed05d56-c73e-4f3a-a2e9-c02b26f9422e.executor": "Debug",
-    "3360f570-a302-4655-98b1-074547ff751e.executor": "Debug",
     "3380cad8-d5dc-45cb-a512-7c5aa163b748.executor": "Debug",
-    "3947005d-6f0c-452e-a45f-11bb329d4eff.executor": "Debug",
-    "3fc7c365-125d-4713-8839-92b9299b8abd.executor": "Debug",
+    "46b8bcd1-836a-4c4b-8521-d21bd41a6101.executor": "Debug",
     "4727c3dc-f3b4-4733-ab33-2e75b05e36d1.executor": "Debug",
-    "4bbb760b-ab49-456f-b98e-428f04905bf7.executor": "Debug",
     "5165a92e-5bbe-4865-9f72-cc8ef9540a9b.executor": "Debug",
-    "5524894f-92c3-4b4b-9705-dee78642822d.executor": "Debug",
-    "56de77f1-72cb-4726-896a-f876a7eac243.executor": "Debug",
-    "5a7e27c1-d3bd-4945-af54-9925d52ce520.executor": "Run",
     "5c230e4e-07ba-4c3f-81d9-287197dfdc46.executor": "Debug",
-    "64a0fd9f-2fca-4a3c-816a-5d3fcbffde29.executor": "Debug",
-    "656f4680-9c20-4797-ada5-4cf4f28c6217.executor": "Debug",
     "6605d8cc-6cc6-458c-bdca-f2e8911debbf.executor": "Debug",
     "661d7479-d85c-4587-b461-a384240e9200.executor": "Debug",
+    "66be7fed-d8cc-4c3b-9944-8d656ce2d047.executor": "Debug",
     "69786949-bf3a-499c-a530-3d77510ce074.executor": "Debug",
     "7febb501-e3e4-4a03-b6ae-c97611393581.executor": "Debug",
     "82bbae4a-ec91-46d2-90ff-7b2ee6f24124.executor": "Debug",
     "88234d37-ad79-4337-a61b-420a44ef8982.executor": "Debug",
-    "89aca973-943a-4b23-9db3-8e9b24d2b919.executor": "Debug",
-    "89d8bc95-a40e-4137-9f2f-f49bf325bb75.executor": "Debug",
-    "8a2314c4-7308-470c-996e-efa4daf03650.executor": "Debug",
-    "8ae96d78-5165-4dd2-83ef-8e3b4b0987cc.executor": "Debug",
-    "8b495fcb-a269-4bad-b7e6-be6158715aaf.executor": "Run",
     "8d129776-5568-4f63-b4ba-cbb73e6d2c62.executor": "Debug",
-    "8fe03428-78b2-4ae8-a413-60a8cb1fb2e0.executor": "Debug",
-    "998e70ca-5410-499a-9bcb-a3793f9ec3ef.executor": "Debug",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "a0334f20-741a-4fae-97f2-3c8f60549d12.executor": "Debug",
+    "a384082b-9f74-4318-a1a1-8593263ed1f6.executor": "Debug",
     "a7329d01-96f5-4273-bb1e-baab75bed843.executor": "Debug",
     "abd3d1f5-ca3b-4e98-96ab-8d21c369a304.executor": "Debug",
     "ac0ae08d-e274-48c2-a655-4056df070d8e.executor": "Debug",
     "addd608b-d435-4a6f-972b-f055879c9f4e.executor": "Debug",
     "af2d78f7-ad7e-4988-ab62-ae7b30d1ac7f.executor": "Debug",
     "af841ff7-b54e-4550-8b0d-6e6c743e6fcc.executor": "Debug",
-    "b2c8d7f7-d9c5-499c-a23c-cc2e5be56224.executor": "Debug",
-    "b621fd8d-f1c6-495d-8a1b-f3dd758a5911.executor": "Debug",
     "bbdb0b2a-3fc7-4a0c-9f2b-9a48fbb1773f.executor": "Debug",
     "bf210b98-599e-43d0-b3fa-0b9764d2194f.executor": "Debug",
-    "ccf46d2b-dd4d-4e68-b177-b41fe16dad84.executor": "Debug",
-    "d35bca06-195f-4362-973d-ec65318dc54c.executor": "Debug",
+    "c0f98517-a309-43c1-89fc-33bf6060746d.executor": "Debug",
+    "c7411562-2a03-4321-8ac0-812cee290c30.executor": "Debug",
     "d3c7d858-ff55-4ecd-aabc-f031a9e63057.executor": "Run",
     "dc89e3ca-79f4-41ca-8095-cfd19b77986d.executor": "Debug",
-    "deba3a5a-9fd7-4587-8b1e-0e377ae44307.executor": "Debug",
     "e0f8ace8-5e55-441c-a328-b43b15bcb539.executor": "Debug",
-    "e255e9e2-c424-440b-b318-c0767fb2bded.executor": "Debug",
-    "e3e0e794-f2ca-4243-96c1-15c4714d9c7a.executor": "Debug",
     "e740ab23-5733-4656-b033-a7719da4811a.executor": "Run",
-    "e76216db-f522-4e50-ab7c-6a0f02142020.executor": "Debug",
-    "efa1c24f-5b53-4ec4-8316-51238709e4ce.executor": "Debug",
     "efccc9ee-9127-497a-a944-8137a92382fd.executor": "Debug",
     "f2de7770-a7ce-4d42-8c6a-2137ae7918ed.executor": "Debug",
     "f51463e6-b439-4aa2-a38e-ad52c1502657.executor": "Debug",
     "fe277c81-de62-4d75-9e1a-944ac6ea80cc.executor": "Debug",
     "ff94dda4-2536-4792-947b-ebddb193e261.executor": "Debug",
-    "git-widget-placeholder": "feature/panelBusinessLogic",
-    "ignore.virus.scanning.warn.message": "true",
+    "git-widget-placeholder": "feature/taskBusinessLogic",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "settings.editor.selected.configurable": "CodeLensConfigurable",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager" selected="8b495fcb-a269-4bad-b7e6-be6158715aaf" />
+  <component name="RunManager" selected="46b8bcd1-836a-4c4b-8521-d21bd41a6101" />
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -202,12 +161,12 @@
     <option name="coveragePercentColumnWidth" value="64" />
     <option name="sortOrder" value="DESCENDING" />
     <option name="sortedColumn" value="1" />
-    <option name="symbolColumnWidth" value="37" />
+    <option name="symbolColumnWidth" value="185" />
     <coverage-tree-state>
       <expand>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 80% 383/1900" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 2567/2567" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
       </expand>
       <select />

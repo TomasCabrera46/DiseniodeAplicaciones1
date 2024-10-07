@@ -58,7 +58,7 @@ public class UsersBusinessLogic
         }
 
         bool isAdmin = CheckPermissionsAdmin(modifyingUser);
-
+        
         if (!isAdmin && userToModify.EmailAddress.ToLower() != modifyingUser.EmailAddress.ToLower())
         {
             throw new UserLogicException("Un usuario no administrador solo puede modificar sus propios datos.");
