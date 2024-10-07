@@ -42,7 +42,6 @@ public class UsersBusinessLogic
        CheckPermissionsAdmin(administrator);
             _userrepository.Add(newUser);
             return newUser;
-     
     }
      
     public User UnsubscribeUsers(User administrator, User userADelete)
@@ -103,6 +102,32 @@ public class UsersBusinessLogic
         }
     }
 
+    public List<UserDto> ConvertListToDto(List<User>  users)
+    {
+        List<UserDto> usersDtos = new List<UserDto>();
+        foreach (var user in users)
+        {
+            UserDto temp = ConvertToDto(user);
+            usersDtos.Add(temp);
+        }
+        return usersDtos;
+    }
+    public UserDto ConvertToDto(User user)
+    {
+        if (user == null)
+        {
+            return null;
+        }
 
+        return new UserDto
+        {
+            Name = user.Name,
+            LastName = user.LastName,
+            Email = user.EmailAddress,
+            DateOfBirth = user.DateOfBirth,
+            Password = user.Password,
+            Rol = user.Rol
+        };
+    }
 
 }

@@ -1,20 +1,22 @@
-﻿@page "/users/listado"
+﻿@page "/users/list"
 
-<PageTitle>Listado users</PageTitle>
+<PageTitle>List users</PageTitle>
 
 @using TaskPanel.Data
 @using Dtos
 @using BusinessLogic;
 
 @inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
-@inject BusinessLogic.SessionBusinessLogic
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
 
-<h1>Listado Usuarios</h1>
+<h1>List Users</h1>
+
+<a href="users/add" class="btn btn-success btn-sm" style="float: right;margin-right: 40px;">Add +</a>
 
 @if (users == null)
 {
     <p>
-        <em>No hay usuarios</em>
+        <em>No users found</em>
     </p>
 }
 else
@@ -44,11 +46,11 @@ else
 }
 
 @code {
-    private List<UserDto> users;
+    private List<UserDto>? users;
 
     protected override async Task OnInitializedAsync()
     {
-        //users = UsersBusinessLogic.GetListUsers(SessionLogic.GetSessionUser()).ToList();
+        users =  UsersBusinessLogic.ConvertListToDto(UsersBusinessLogic.GetListUsers(SessionBusinessLogic.GetSessionUser()).ToList());
     }
 
 }

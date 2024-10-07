@@ -1,0 +1,53 @@
+﻿@page "/users/add"
+
+@using TaskPanel.Data
+@using Dtos
+@using BusinessLogic;
+
+@inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+
+<h1>Create User</h1>
+
+<form class="w-75 bg-white p-3 d-flex flex-column justify-content-between">
+    <div class="form w-75 d-flex flex-column justify-content-between ">
+        <div class="title">User :</div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="Name">Name:</label>
+            <input type="text" name="Name" id="name" @bind="user.Name" />
+        </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="LastName">Last Name:</label>
+            <input type="text" name="LastName" id="lastName" @bind="user.LastName" />
+        </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="Email">Email:</label>
+            <input type="text" name="Email" id="email" @bind="user.Email" />
+        </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="BirthDate">BirthDate:</label>
+            <input type="date" name="BirthDate" id="BirthDate" @bind="user.DateOfBirth" />
+        </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="Password">Password:</label>
+            <input type="text" name="Password" id="password" @bind="user.Password" />
+        </div>
+        
+    </div>
+    <div class="d-flex justify-content-end pd-2">
+        <button class="btn btn-primary" type="button" @onclick="CreateUser">Create</button>
+    </div>ç
+</form>
+@code {
+    private UserDto? user;
+
+    protected override async Task OnInitializedAsync()
+    {
+    }
+
+    private void CreateUser()
+    {
+        //UsersBusinessLogic.CreateUser(user);
+    }
+
+}

@@ -11,6 +11,8 @@ public class SessionBusinessLogic
     public SessionBusinessLogic(IRepository<User, string> usersRepository)
     {
         _usersRepository = usersRepository;
+        _user = _usersRepository.GetList().FirstOrDefault();
+
     }
 
     public bool Login(string email, string password)
@@ -19,7 +21,7 @@ public class SessionBusinessLogic
         if (user == null)
         {
             return false;
-        }
+        }  
         if (user.Password == password)
         {
             _user = user;
