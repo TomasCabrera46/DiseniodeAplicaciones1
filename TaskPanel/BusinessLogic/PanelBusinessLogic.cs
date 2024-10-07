@@ -38,55 +38,67 @@ public class PanelBusinessLogic
     }
 
     
-    public void DeletePanelFromTeam(Panel panelToDelete, User user, Team team)
+    public string DeletePanelFromTeam(Panel panelToDelete, User user, bool permanent)
     {
-        if (!team.ListPanel.Contains(panelToDelete))
-        {
-            throw new PanelLogicException("El panel no pertenece al equipo.");
+        string errorMesagge = string.Empty;
+        if (user.BinUser.CantAct < user.BinUser.CantMax || permanent)
+        {    
+            Team team = _teamrepository.GetList().FirstOrDefault(t => t.ListPanel.Contains(panelToDelete));
+            bool isAdmin = user.IsAdmin;
+
+            if (!isAdmin && panelToDelete.CreatorUser != user)
+            {
+                errorMesagge = "Solo el creador del panel o un administrador del sistema pueden eliminar este panel.";
+            }
+            
+            team.ListPanel.Remove(panelToDelete);
+            _panelrepository.Remove(panelToDelete);
+            if (!permanent)
+            {
+                user.BinUser.AddPanel(panelToDelete);
+            }
+            _teamrepository.Update(team);
         }
-
-        if (panelToDelete.CreatorUser != user && !_userBusinessLogic.CheckPermissionsAdmin(user))
+        else
         {
-            throw new UserLogicException("Solo el creador del panel o un administrador del sistema pueden eliminar este panel.");
+            errorMesagge = "You cannot delete this panel, the capacity is full";
         }
-
-        team.ListPanel.Remove(panelToDelete);
-
-        _teamrepository.Update(team);
+        return errorMesagge;
     }
 
-    
-    public void ModifyPanels(Panel panelToModify, string? newName, string? newDescription, Team? newTeam, User userRequestingChange)
+
+    public void ModifyPanels(Panel panelToModify, string? newName, string? newDescription, Team? newTeam,
+        User userRequestingChange)
     {
         if (!string.IsNullOrWhiteSpace(newName))
         {
-            if (newTeam != null && newTeam.ListPanel.Any(p => p.PanelName != null && p.PanelName.ToLower().Equals(newName.ToLower(), StringComparison.OrdinalIgnoreCase)))
+            if (newTeam != null && newTeam.ListPanel.Any(p =>
+                    p.PanelName != null && p.PanelName.ToLower()
+                        .Equals(newName.ToLower(), StringComparison.OrdinalIgnoreCase)))
             {
                 throw new PanelLogicException($"Ya existe un panel con el nombre '{newName}' en este equipo.");
             }
-            panelToModify.PanelName = newName;  
+
+            panelToModify.PanelName = newName;
         }
 
         if (!string.IsNullOrWhiteSpace(newDescription))
         {
-            panelToModify.PanelDescription = newDescription;  
+            panelToModify.PanelDescription = newDescription;
         }
 
         if (newTeam != null)
         {
-            
-                if (!panelToModify.PanelTeam.ListUser.Contains(userRequestingChange))
-                {
-                    throw new PanelLogicException("The user requesting the change does not belong to the team");
-                }
-
-                panelToModify.PanelTeam = newTeam;
-
-                _teamrepository.Update(newTeam);  
+            if (!panelToModify.PanelTeam.ListUser.Contains(userRequestingChange))
+            {
+                throw new PanelLogicException("The user requesting the change does not belong to the team");
             }
-        
-        _panelrepository.Update(panelToModify);  
+
+            panelToModify.PanelTeam = newTeam;
+
+            _teamrepository.Update(newTeam);
+
+            _panelrepository.Update(panelToModify);
+        }
     }
-
-
 }

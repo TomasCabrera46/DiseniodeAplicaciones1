@@ -44,7 +44,6 @@ public class TeamTests
     [TestMethod]
     public void CreateTeam_ShouldThrowException_WhenUserIsNotAdmin()
     {
-        // Arrange
         User createUserNoAdmin = new User("Name", "Lastname", "emailadmin@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
             "User");
 
