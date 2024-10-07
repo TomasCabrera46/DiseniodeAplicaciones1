@@ -10,7 +10,7 @@ public class UserRepositoryMemory : IRepository<User,string>
     public static List<User> userPreLoad = new List<User>()
     {
         new User("Name", "Lastname", "emailadmin@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
-            "Administrator"),
+            "administrator"),
         new User("User", "Lastname", "emailuser@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
         "user")
     };

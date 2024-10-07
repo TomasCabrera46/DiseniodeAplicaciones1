@@ -37,11 +37,23 @@ public class UsersBusinessLogic
 
     }
 
-    public User AddUser(User administrator, User newUser)
+    public string AddUser(User administrator, UserDto newUser)
     {
        CheckPermissionsAdmin(administrator);
-            _userrepository.Add(newUser);
-            return newUser;
+       var result = ConvertDtoToDomain(newUser);
+
+       if (result.ConvertedUser != null)
+       {
+           User newU = result.ConvertedUser;
+           _userrepository.Add(newU);
+           return "";
+       }
+       else
+       {
+           string errorMessage = result.ErrorMessage;
+           Console.WriteLine(errorMessage);
+           return errorMessage;
+       }
     }
      
     public User UnsubscribeUsers(User administrator, User userADelete)
@@ -52,7 +64,7 @@ public class UsersBusinessLogic
     }
      
  
-    public void Update(User modifyingUser, User userModify, string? newName = null, string? newLastname = null, string? newEmail = null, DateTime? newBirthDate = null, string? newPassword = null)
+    public void Update(User administrator, User userModify, string? newName = null, string? newLastname = null, string? newEmail = null, DateTime? newBirthDate = null, string? newPassword = null)
     {
         User userToModify = _userrepository.FindByParameter(userModify.EmailAddress);
         if (userToModify == null)
@@ -60,9 +72,9 @@ public class UsersBusinessLogic
             throw new UserLogicException("El usuario no existe.");
         }
 
-        bool isAdmin = CheckPermissionsAdmin(modifyingUser);
+        bool isAdmin = CheckPermissionsAdmin(administrator);
         
-        if (!isAdmin && userToModify.EmailAddress.ToLower() != modifyingUser.EmailAddress.ToLower())
+        if (!isAdmin && userToModify.EmailAddress.ToLower() != administrator.EmailAddress.ToLower())
         {
             throw new UserLogicException("Un usuario no administrador solo puede modificar sus propios datos.");
         }
@@ -102,6 +114,12 @@ public class UsersBusinessLogic
         }
     }
 
+    public UserDto FindUserByEmail(User admin, string email)
+    {
+        User user = _userrepository.FindByParameter(email);
+        return ConvertToDto(user);
+    }
+
     public List<UserDto> ConvertListToDto(List<User>  users)
     {
         List<UserDto> usersDtos = new List<UserDto>();
@@ -129,5 +147,32 @@ public class UsersBusinessLogic
             Rol = user.Rol
         };
     }
+    
+    public (User? ConvertedUser, string? ErrorMessage) ConvertDtoToDomain(UserDto user)
+    {
+        try
+        {
+            if (user == null)
+            {
+                throw new ArgumentNullException(nameof(user), "El objeto UserDto no puede ser nulo.");
+            }
+
+            return (new User
+            {
+                Name = user.Name,
+                LastName = user.LastName,
+                EmailAddress = user.Email,
+                DateOfBirth = user.DateOfBirth,
+                Password = user.Password,
+                Rol = user.Rol
+            }, null);
+        }
+        catch (Exception ex)
+        {
+            // Captura cualquier excepción y devuelve el mensaje de error
+            return (null, $"Error al convertir UserDto a User: {ex.Message}");
+        }
+    }
+
 
 }
