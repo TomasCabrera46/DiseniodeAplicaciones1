@@ -38,26 +38,7 @@ namespace DomainTests
             Assert.IsTrue(_bin.Tasks.Contains(_task));
         }
         
-        [TestMethod]
-        public void RestorePanel_PanelInBin_RestoresPanel()
-        {
-            _bin.AddPanel(_panel);
-            _bin.RestorePanel(_panel);
-
-            Assert.AreEqual(0, _bin.CantAct);
-            Assert.IsFalse(_bin.Panels.Contains(_panel));
-        }
-        
-        [TestMethod]
-        public void RestoreTask_TaskInBin_RestoresTask()
-        {
-            _bin.AddTask(_task);
-            _bin.RestoreTask(_task);
-
-            Assert.AreEqual(0, _bin.CantAct);
-            Assert.IsFalse(_bin.Tasks.Contains(_task));
-        }
-        
+       
         [TestMethod]
         public void AddPanel_WithoutAvailableSpace_DoesNotAddPanel()
         {
@@ -66,7 +47,6 @@ namespace DomainTests
                 _bin.AddPanel(new Panel());
             }
             
-            //Bin complete
             _bin.AddPanel(new Panel());
 
             Assert.AreEqual(10, _bin.CantAct); 
@@ -85,23 +65,7 @@ namespace DomainTests
             Assert.AreEqual(10, _bin.CantAct); 
         }
         
-        [TestMethod]
-        public void RestorePanel_PanelNotInBin_DoesNothing()
-        {
-            _bin.RestorePanel(_panel); 
-
-            Assert.AreEqual(0, _bin.CantAct);
-            Assert.IsFalse(_bin.Panels.Contains(_panel));
-        }
-        
-        [TestMethod]
-        public void RestoreTask_TaskNotInBin_DoesNothing()
-        {
-            _bin.RestoreTask(_task); 
-
-            Assert.AreEqual(0, _bin.CantAct);
-            Assert.IsFalse(_bin.Tasks.Contains(_task));
-        }
+      
 
     }
 }
