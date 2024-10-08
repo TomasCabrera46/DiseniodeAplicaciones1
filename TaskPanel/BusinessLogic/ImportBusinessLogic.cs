@@ -4,100 +4,143 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
-using Domain; // Ajusta los namespaces según corresponda
+using BusinessLogic.ExceptionBusinessLogic;
+using Domain;
 using Repository;
-using Task = Domain.Task;
 
-namespace BusinessLogic;
-
-public class ImportBusinessLogic
+namespace BusinessLogic
 {
-    private readonly IRepository<Panel,string> _panelrepository;
-    private readonly IRepository<User,string> _userrepository;
+    public class ImportBusinessLogic
+    {
+        private readonly IRepository<Panel, string> _panelRepository;
+        private readonly IRepository<PanelTask, string> _panelTaskRepository;
 
-        public ImportBusinessLogic(IRepository<Panel,String> panelRepository, IRepository<User,String> userRepository)
+        public ImportBusinessLogic(IRepository<Panel, string> panelRepository, IRepository<PanelTask, string> panelTaskRepository)
         {
-            _panelrepository = panelRepository;
-            _userrepository = userRepository;
+            _panelRepository = panelRepository;
+            _panelTaskRepository = panelTaskRepository;
+        }
+        
+        public void ImportTasks(string csvFilePath, string userName, bool hasHeader = true)
+{
+    var logFileName = $"ErroresImport-{userName}.txt";
+    var logFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, logFileName);
+    var errorCount = 0;
+
+    try
+    {
+        // Leemos todas las líneas del archivo
+        var lines = File.ReadAllLines(csvFilePath);
+
+        // Si el archivo está vacío, simplemente no hacemos nada
+        if (lines.Length == 0)
+        {
+            Console.WriteLine("El archivo CSV está vacío, no se importaron tareas.");
+            return; // No hacemos nada y salimos del método
         }
 
-        public void ImportTasks(string csvFilePath, string userName)
+        // Verificamos que el archivo tiene al menos una línea de datos después del encabezado (si tiene encabezado)
+        if ((hasHeader && lines.Length <= 1) || (!hasHeader && lines.Length == 0))
         {
-            var logFileName = $"ErroresImport-{userName}.txt";
-            var logFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, logFileName);
+            LogError(string.Empty, "El archivo no contiene datos válidos después del encabezado", logFilePath);
+            throw new ImportLogicException("El archivo CSV no tiene datos después del encabezado.");
+        }
 
-            var logBuilder = new StringBuilder();
-            var errorCount = 0;
+        // Si tiene encabezado, omitimos la primera línea
+        var dataLines = hasHeader ? lines.Skip(1) : lines;
 
-            try
+        foreach (var line in dataLines)
+        {
+            var columns = line.Split(',');
+
+            // Validamos el número de columnas
+            if (columns.Length != 4)
             {
-                var lines = File.ReadAllLines(csvFilePath);
-                
-                foreach (var line in lines.Skip(1))
-                {
-                    var columns = line.Split(',');
-
-                    if (columns.Length != 4)
-                    {
-                        LogError(logBuilder, line, "Incorrect line format", logFilePath);
-                        errorCount++;
-                        continue;
-                    }
-
-                    var title = columns[0];
-                    var description = columns[1];
-                    if (!DateTime.TryParseExact(columns[2], "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var expirationDate))
-                    {
-                        LogError(logBuilder, line, "Expiration date not valid", logFilePath);
-                        errorCount++;
-                        continue;
-                    }
-                    
-                    var panelName = columns[3].Trim();
-                    var panel = _panelrepository.FindByParameter(panelName);
-                    if (panel == null)
-                    {
-                        LogError(logBuilder, line, "Panel name not valid", logFilePath);
-                        errorCount++;
-                        continue;
-                    }
-                    // Si todos los datos son válidos, crear la tarea
-                    var task = new Task
-                    {
-                        TaskTitle = title,
-                        TaskDescription = description,
-                        TaskExpirationDate = expirationDate,
-                        Panel = panelName,
-                        CreatedDate = DateTime.UtcNow
-                    };
-
-                    // Aquí se guardaría la tarea en el repositorio (ejemplo)
-                    //_taskRepository.AddTask(task);
-                }
-
-                // Escribir todos los errores en el log
-                if (errorCount > 0)
-                {
-                    File.WriteAllText(logFilePath, logBuilder.ToString());
-                    Console.WriteLine($"Se registraron {errorCount} errores en el archivo de log: {logFileName}");
-                }
-                else
-                {
-                    Console.WriteLine("Importación completada exitosamente sin errores.");
-                }
+                LogError(line, "Número incorrecto de columnas", logFilePath);
+                errorCount++;
+                continue;
             }
-            catch (Exception ex)
+
+            var title = columns[0].Trim();
+            var description = columns[1].Trim();
+            var panelName = columns[3].Trim();
+
+            // Validamos la fecha en formato dd/MM/yyyy o yyyy/MM/dd
+            if (!DateTime.TryParseExact(columns[2], new[] { "yyyy/MM/dd", "dd/MM/yyyy", "yyyy-MM-dd", "dd-MM-yyyy" }, CultureInfo.InvariantCulture, DateTimeStyles.None, out var expirationDate))
             {
-                Console.WriteLine($"Error inesperado al procesar la importación: {ex.Message}");
-                LogError(logBuilder, string.Empty, $"Error inesperado: {ex.Message}", logFilePath);
-                File.WriteAllText(logFilePath, logBuilder.ToString());
+                LogError(line, "Formato de fecha inválido", logFilePath);
+                errorCount++;
+                continue;
             }
+
+            // Validamos que el panel exista
+            var panel = _panelRepository.FindByParameter(panelName);
+            if (panel == null)
+            {
+                LogError(line, $"Panel '{panelName}' no encontrado", logFilePath);
+                errorCount++;
+                continue;
+            }
+
+            // Aseguramos que la lista de tareas no sea null
+            if (panel.ListPanelTask == null)
+            {
+                panel.ListPanelTask = new List<PanelTask>();
+            }
+
+            // Validamos si ya existe una tarea con el mismo título en el panel
+            var existingTaskInPanel = panel.ListPanelTask.FirstOrDefault(t => t.TaskTitle == title);
+            if (existingTaskInPanel != null)
+            {
+                var errorMsg = $"Ya existe una tarea con el título '{title}' en el panel '{panelName}'";
+                LogError(line, errorMsg, logFilePath);
+                throw new ImportLogicException(errorMsg);
+            }
+
+            // Creamos la nueva tarea
+            var task = new PanelTask
+            {
+                TaskTitle = title,
+                TaskPriority = "medium", // Hardcodeado por ahora, pero podría ser dinámico.
+                TaskDescription = description,
+                Panel = panel,
+                TaskExpirationDate = expirationDate,
+                TaskStatus = "active" // Hardcodeado a "active", se puede hacer dinámico.
+            };
+
+            // Agregar la tarea a la lista de tareas del panel
+            panel.ListPanelTask.Add(task);
+
+            // Guardamos la tarea en el repositorio de tareas
+            _panelTaskRepository.Add(task);
         }
 
-        private void LogError(StringBuilder logBuilder, string originalLine, string errorMessage, string logFilePath)
+        // Si hubo errores, los guardamos en el archivo de log
+        if (errorCount > 0)
         {
-            var logMessage = $"{DateTime.UtcNow.ToString("o")} | Error: {errorMessage} | Línea: {originalLine}";
-            logBuilder.AppendLine(logMessage);
+            Console.WriteLine($"Se registraron {errorCount} errores en el archivo de log: {logFileName}");
         }
-    
+        else
+        {
+            Console.WriteLine("Importación completada sin errores.");
+        }
+    }
+    catch (ImportLogicException ex)
+    {
+        // Lanzamos de nuevo la excepción para que sea capturada por el test
+        throw;
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"Error inesperado durante la importación: {ex.Message}");
+        LogError(string.Empty, $"Error inesperado: {ex.Message}", logFilePath);
+    }
+}
+        // Método para registrar errores en el log y escribirlos inmediatamente
+        private void LogError(string originalLine, string errorMessage, string logFilePath)
+        {
+            var logMessage = $"{DateTime.UtcNow:O} | Error: {errorMessage} | Línea: {originalLine}";
+            File.AppendAllText(logFilePath, logMessage + Environment.NewLine);
+        }
+    }
 }
