@@ -2,12 +2,12 @@
 
 <PageTitle>List users</PageTitle>
 
-@using TaskPanel.Data
 @using Dtos
 @using BusinessLogic;
 
 @inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
-@*@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic*@
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject NavigationManager NavigationManager
 
 <h1>List Users</h1>
 
@@ -28,7 +28,7 @@ else
             <th>Second Name</th>
             <th>Email</th>
             <th>Birthdate</th>
-            @*<th>Rol</th>*@
+            <th>Actions</th>
         </tr>
         </thead>
         <tbody>
@@ -39,6 +39,7 @@ else
                 <td>@user.LastName</td>
                 <td>@user.Email</td>
                 <td>@user.DateOfBirth.ToShortDateString()</td>
+                <td><button @onclick="() => NavigateToUser(user.Email)">Go to User</button></td>
             </tr>
         }
         </tbody>
@@ -51,6 +52,13 @@ else
     protected override async Task OnInitializedAsync()
     {
         users =  UsersBusinessLogic.ConvertListToDto(UsersBusinessLogic.GetListUsers(SessionBusinessLogic.GetSessionUser()).ToList());
+    }
+
+    protected void NavigateToUser(string email)
+    {
+        string encodedEmail = Uri.EscapeDataString(email);
+        
+        NavigationManager.NavigateTo($"/users/edit/{encodedEmail}");
     }
 
 }

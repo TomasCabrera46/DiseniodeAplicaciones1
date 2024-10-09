@@ -64,60 +64,79 @@ public class UsersBusinessLogic
     }
      
  
-    public void Update(User administrator, User userModify, string? newName = null, string? newLastname = null, string? newEmail = null, DateTime? newBirthDate = null, string? newPassword = null)
+    public string Update(User administrator, UserDto updatedUser)
     {
-        User userToModify = _userrepository.FindByParameter(userModify.EmailAddress);
-        if (userToModify == null)
-        {
-            throw new UserLogicException("El usuario no existe.");
-        }
-
+        string errorMessage = string.Empty;
         bool isAdmin = CheckPermissionsAdmin(administrator);
+        User userToModify = _userrepository.FindByParameter(updatedUser.Email);
+        if (isAdmin || (!isAdmin && userToModify.EmailAddress.ToLower() == administrator.EmailAddress.ToLower()))
+        {
+            if (userToModify != null)
+            {
+                    try
+                    {
+                        userToModify.Name = updatedUser.Name;
+                        userToModify.LastName = updatedUser.LastName;
+                        userToModify.DateOfBirth = updatedUser.DateOfBirth;
+                        userToModify.Password = updatedUser.Password;
+                        //_userrepository.Update(userToModify);
+                    }
+                    catch (Exception ex)
+                    {
+                        errorMessage = $"Error updating user {updatedUser.Email}: {ex.Message}";
+                    }
+            }
+            else
+            {
+                errorMessage = "User does not exist.";
+            }
+        }
+        else
+        {
+            errorMessage = "Please Login is an administrator or modify you own user.";
+        }
         
-        if (!isAdmin && userToModify.EmailAddress.ToLower() != administrator.EmailAddress.ToLower())
-        {
-            throw new UserLogicException("Un usuario no administrador solo puede modificar sus propios datos.");
-        }
-
-        try
-        {
-            if (newName != null)
-            {
-                userToModify.Name = newName;
-            }
-
-            if (newLastname != null)
-            {
-                userToModify.LastName = newLastname;
-            }
-
-            if (newBirthDate.HasValue)
-            {
-                userToModify.DateOfBirth = newBirthDate.Value;
-            }
-
-            if (newPassword != null)
-            {
-                userToModify.Password = newPassword;
-            }
-
-            if (isAdmin && newEmail != null)
-            {
-                userToModify.EmailAddress = newEmail;
-            }
-
-            _userrepository.Update(userToModify);
-        }
-        catch (Exception ex)
-        {
-            throw new InvalidOperationException("Error al modificar el usuario: " + ex.Message, ex);
-        }
+        return errorMessage;
     }
+    
+    /*public string UpdateUser(List<User> users, UserDto userDto)
+    {
+        string errorMessage = string.Empty;
 
-    public UserDto FindUserByEmail(User admin, string email)
+        // Buscar al usuario en la lista por su email (asumiendo que es único)
+        var userToUpdate = users.FirstOrDefault(u => u.Email == userDto.Email);
+
+        if (userToUpdate != null)
+        {
+            try
+            {
+                // Actualizar las propiedades de User con los valores de UserDto
+                userToUpdate.Name = userDto.Name;
+                userToUpdate.LastName = userDto.LastName;
+                userToUpdate.DateOfBirth = userDto.DateOfBirth;
+                userToUpdate.Password = userDto.Password;
+
+                Console.WriteLine($"User {userDto.Email} updated successfully.");
+            }
+            catch (Exception ex)
+            {
+                // Almacenar el mensaje de error en errorMessage
+                errorMessage = $"Error updating user {userDto.Email}: {ex.Message}";
+            }
+        }
+        else
+        {
+            errorMessage = $"User with email {userDto.Email} not found.";
+        }
+
+        return errorMessage; // Retornar el mensaje de error (si existe), o una cadena vacía si no hubo errores
+    }*/
+
+
+    public User FindUserByEmail( string email)
     {
         User user = _userrepository.FindByParameter(email);
-        return ConvertToDto(user);
+        return user;
     }
 
     public List<UserDto> ConvertListToDto(List<User>  users)
