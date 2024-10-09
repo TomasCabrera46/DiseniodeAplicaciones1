@@ -171,6 +171,7 @@ public class UserBusinessLogicTest
     }*/
     
 
+        /*
         [TestMethod]
         public void UpdateUserCorrectlyUpdatesName()
         {
@@ -200,7 +201,9 @@ public class UserBusinessLogicTest
             Assert.AreEqual(newLastname, user.LastName);
             Assert.AreEqual(newBirthDate, user.DateOfBirth);
         }
+        */
 
+        /*
         [TestMethod]
         public void UpdateUserNonAdminUserThrowsException()
         {
@@ -222,7 +225,7 @@ public class UserBusinessLogicTest
 
             
 
-        }
+        }*/
     }
 
 

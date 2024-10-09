@@ -11,4 +11,9 @@
       <ProjectReference Include="..\Dtos\Dtos.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <AdditionalFiles Include="Pages\teams\Add.razor" />
+      <AdditionalFiles Include="Pages\teams\List.razor" />
+    </ItemGroup>
+
 </Project>

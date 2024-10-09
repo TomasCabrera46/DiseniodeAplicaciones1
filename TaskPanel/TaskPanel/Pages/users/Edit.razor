@@ -5,6 +5,7 @@
 
 @inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
 @inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject NavigationManager NavigationManager
 
 <h1>Create User</h1>
 
@@ -70,6 +71,8 @@
         if (errorMessage == "")
         {
             errorMessage = "exitoso";
+            NavigationManager.NavigateTo($"/teams/list");
+
         }
     }
 

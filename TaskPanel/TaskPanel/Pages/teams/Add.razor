@@ -23,6 +23,10 @@
             <input type="text" name="LastName" id="lastName" @bind="_team.Description"/>
         </div>
         <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="MaxUsers">Max Users:</label>
+            <input type="number" min="1" name="MaxUsers"  @bind="_team.MaxUsers"/>
+        </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
             <label for="Rol">Users:</label>
             <select name="" id="Rol" multiple="" @onchange="OnUsersChanged">
                 @foreach (var user in _users)
@@ -76,7 +80,3 @@
         @_errorMessage
     </div>
 }
-
-<div class="alert alert-danger">
-    success
-</div>

@@ -39,7 +39,7 @@ else
                 <td>@user.LastName</td>
                 <td>@user.Email</td>
                 <td>@user.DateOfBirth.ToShortDateString()</td>
-                <td><button @onclick="() => NavigateToUser(user.Email)">Go to User</button></td>
+                <td><button class="btn-primary" @onclick="() => NavigateToUser(user.Email)">Go to User</button></td>
             </tr>
         }
         </tbody>

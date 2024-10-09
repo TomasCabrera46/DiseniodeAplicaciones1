@@ -1,0 +1,65 @@
+﻿@page "/teams/list"
+
+<PageTitle>List Teams</PageTitle>
+
+@using TaskPanel.Data
+@using Dtos
+@using BusinessLogic;
+
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject BusinessLogic.TeamsBusinessLogic TeamsBusinessLogic
+@inject NavigationManager NavigationManager
+
+<h1>List Teams</h1>
+
+<a href="teams/add" class="btn btn-success btn-sm" style="float: right;margin-right: 40px;">Add +</a>
+
+@if (teams == null)
+{
+    <p>
+        <em>No users found</em>
+    </p>
+}
+else
+{
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Creation Date</th>
+            <th>Description</th>
+            <th>Max Users</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var team in teams)
+        { 
+            <tr>
+                <td>@team.Name</td>
+                <td>@team.CreationDate.ToShortDateString()</td>
+                <td>@team.Description</td>
+                <td>@team.MaxUsers</td>
+                <td><button class="btn-primary" @onclick="() => NavigateToUser(team.Name)">Go to User</button></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<TeamDto>? teams = new List<TeamDto>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        teams = TeamsBusinessLogic.GetAll(SessionBusinessLogic.GetSessionUser());
+    }
+    
+    protected void NavigateToUser(string name)
+    {
+        string encodedName = Uri.EscapeDataString(name);
+        
+        NavigationManager.NavigateTo($"/teams/edit/{encodedName}");
+    }
+
+}

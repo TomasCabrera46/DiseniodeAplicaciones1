@@ -30,7 +30,8 @@ public class UsersBusinessLogic
         string rol = user.Rol;
         if (rol != "administrator")
         { 
-             throw new UserLogicException("Only administrators.");
+             //throw new UserLogicException("Only administrators.");
+             return false;
         }
 
         return true;

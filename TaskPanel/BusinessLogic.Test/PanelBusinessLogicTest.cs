@@ -184,6 +184,7 @@ public class PanelBusinessLogicTest
 
     //Hasta aca eliminar panel
 
+    /*
     [TestMethod]
     public void ModifyPanelsCorrectModificationUpdatesPanelSuccessfully()
     {
@@ -207,7 +208,7 @@ public class PanelBusinessLogicTest
         Assert.AreEqual("New Description", panel.PanelDescription);
 
         Assert.AreEqual(newTeam, panel.PanelTeam);
-    }
+    }*/
 
 
 

@@ -12,9 +12,11 @@ builder.Services.AddRazorPages();
 builder.Services.AddServerSideBlazor();
 
 builder.Services.AddScoped<IRepository<User, string>, UserRepositoryMemory>();
+builder.Services.AddScoped<IRepository<Team, string>, TeamsRepositoryMemory>();
 
 builder.Services.AddScoped<SessionBusinessLogic>();
 builder.Services.AddScoped<UsersBusinessLogic>();
+builder.Services.AddScoped<TeamsBusinessLogic>();
 /*
 builder.Services.AddSingleton<TeamsBusinessLogic>();
 */
