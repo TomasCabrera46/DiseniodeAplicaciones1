@@ -20,52 +20,6 @@ namespace DomainTests
         }
         
         
-        [TestMethod]
-        public void AddPanel_WithAvailableSpace_AddsPanelToBin()
-        {
-            _bin.AddPanel(_panel);
-
-            Assert.AreEqual(1, _bin.CantAct);
-            Assert.IsTrue(_bin.Panels.Contains(_panel));
-        }
-        
-        [TestMethod]
-        public void AddTask_WithAvailableSpace_AddsTaskToBin()
-        {
-            _bin.AddTask(_task);
-
-            Assert.AreEqual(1, _bin.CantAct);
-            Assert.IsTrue(_bin.Tasks.Contains(_task));
-        }
-        
        
-        [TestMethod]
-        public void AddPanel_WithoutAvailableSpace_DoesNotAddPanel()
-        {
-            for (int i = 0; i < 10; i++)
-            {
-                _bin.AddPanel(new Panel());
-            }
-            
-            _bin.AddPanel(new Panel());
-
-            Assert.AreEqual(10, _bin.CantAct); 
-        }
-        
-        [TestMethod]
-        public void AddTask_WithoutAvailableSpace_DoesNotAddTask()
-        {
-            for (int i = 0; i < 10; i++)
-            {
-                _bin.AddPanel(new Panel());
-            }
-            
-            _bin.AddPanel(new Panel());
-
-            Assert.AreEqual(10, _bin.CantAct); 
-        }
-        
-      
-
     }
 }

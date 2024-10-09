@@ -61,7 +61,7 @@ public class BinBusinessLogicTest
         Assert.IsTrue(user.BinUser.Panels.Contains(panel));  
     }
 
-   
+    
     
 
 }
