@@ -69,9 +69,9 @@ public class UserBusinessLogicTest
             DateOfBirth = new DateTime(1990, 1, 1),
             Rol = "user"
         };
-        User administrator = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("User", StringComparison.OrdinalIgnoreCase));
+        User userNotAdmin = _userRepository.GetAll().FirstOrDefault(u => u.Rol.Equals("User", StringComparison.OrdinalIgnoreCase));
         
-        _userLogic.UnsubscribeUsers(administrator, user);
+        _userLogic.UnsubscribeUsers(userNotAdmin, user);
     }
     
     [TestMethod]
