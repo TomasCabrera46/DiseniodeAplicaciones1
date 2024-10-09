@@ -24,12 +24,16 @@ public class TeamsBusinessLogic
         var result = ConvertDtoToDomain(newTeam, members);
         if (result.ConvertedTeam != null)
         {
-            if (_teamrepository.Exists(result.ConvertedTeam.TeamName.ToLower()))
+            if (!_teamrepository.Exists(result.ConvertedTeam.TeamName.ToLower()))
             {
-                throw new TeamLogicException("Ya existe un equipo con ese nombre.");
+                _teamrepository.Add(result.ConvertedTeam);
+                return "";
             }
-            _teamrepository.Add(result.ConvertedTeam);
-            return "";
+            else
+            {
+                return ("Ya existe un equipo con ese nombre.");
+                
+            }
         }
         else
         {

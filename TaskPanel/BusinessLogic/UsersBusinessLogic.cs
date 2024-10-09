@@ -52,7 +52,6 @@ public class UsersBusinessLogic
        else
        {
            string errorMessage = result.ErrorMessage;
-           Console.WriteLine(errorMessage);
            return errorMessage;
        }
     }
