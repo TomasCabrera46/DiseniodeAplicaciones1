@@ -1,0 +1,90 @@
+﻿@page "/users/add"
+
+@using Dtos
+@using BusinessLogic;
+
+@inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject NavigationManager NavigationManager
+
+<h1>Create User</h1>
+
+<form class="w-75 bg-white p-3 d-flex flex-column justify-content-between">
+    <div class="form w-75 d-flex flex-column justify-content-between ">
+        <div class="title">User :</div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="Name">Name:</label>
+            <input type="text" name="Name" id="name" @bind="user.Name"/>
+        </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="LastName">Last Name:</label>
+            <input type="text" name="LastName" id="lastName" @bind="user.LastName"/>
+        </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="Email">Email:</label>
+            <input type="text" name="Email" id="email" @bind="user.Email"/>
+        </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="BirthDate">BirthDate:</label>
+            <input type="date" name="BirthDate" id="BirthDate" @bind="user.DateOfBirth"/>
+        </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="Password">Password:</label>
+            <input type="password" name="Password" id="password" @bind="user.Password"/>
+        </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="Rol">Rol:</label>
+            <select name="" id="Rol" @bind="user.Rol">
+                <option value="administrator">Administrador</option>
+                <option value="user">User</option>
+            </select>
+        </div>
+    </div>
+    <div class="d-flex justify-content-end pd-2">
+        <button class="btn btn-primary" type="button" @onclick="CreateUser">Create</button>
+    </div>
+</form>
+
+@code {
+    private UserDto? user = new UserDto();
+
+    private String? _errorMessage = string.Empty;
+    private String? _successMessage = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+    }
+
+    private async Task CreateUser()
+    {
+        var loggedUser = SessionBusinessLogic.GetSessionUser();
+        try
+        {
+            UsersBusinessLogic.AddUser(loggedUser, user);
+            _errorMessage = string.Empty;
+            _successMessage = $"User {user.Name + " " + user.LastName} created successfully";
+            await Task.Delay(15000);
+            NavigationManager.NavigateTo($"/users/list");
+        }
+        catch (Exception ex)
+        {
+            _successMessage = string.Empty;
+            _errorMessage = $"Error updating user {user.Name + " " + user.LastName}: {ex.Message}";
+        }
+    }
+
+}
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <div class="alert alert-danger">
+        @_errorMessage
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(_successMessage))
+{
+    <div class="alert alert-success">
+        @_successMessage
+    </div>
+}

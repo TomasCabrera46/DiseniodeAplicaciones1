@@ -8,7 +8,7 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
     public static List<Team> teamPreLoad = new List<Team>()
     {
         
-        new Team("NameTest",UserRepositoryMemory.userPreLoad[0] , new DateTime(1990, 1, 1) , "TestTestTest",10, UserRepositoryMemory.userPreLoad, new List<Panel>())
+        new Team("NameTest",UserRepositoryMemory.userPreLoad[0] , DateTime.Now , "TestTestTest",10, UserRepositoryMemory.userPreLoad, new List<Panel>())
         
     };
     
@@ -61,5 +61,6 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
         {
             _teams.Remove(existingItem);
             _teams.Add(team);
-        }    }
+        }    
+    }
 }

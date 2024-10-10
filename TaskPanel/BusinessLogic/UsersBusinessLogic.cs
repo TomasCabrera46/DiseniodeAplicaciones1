@@ -1,104 +1,123 @@
 ﻿using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
 using Repository;
+using Dtos;
+
 namespace BusinessLogic;
 
 public class UsersBusinessLogic
 {
-    private readonly IRepository<User,String> _userrepository;
-    
-    public UsersBusinessLogic(IRepository<User,String> userRepository)
+    private readonly IRepository<User, String> _userrepository;
+
+    public UsersBusinessLogic(IRepository<User, String> userRepository)
     {
         _userrepository = userRepository;
     }
-    
+
     public IList<User> GetListUsers(User user)
     {
-        if (user.Rol != "administrator")
-        {
-            throw new UnauthorizedAccessException("Only administrators can register users.");
-        }
+        CheckPermissionsAdmin(user);
         return _userrepository.GetList();
     }
-    
-    public bool CheckPermissionsAdmin(User user)
+
+    public void CheckPermissionsAdmin(User user)
     {
         string rol = user.Rol;
         if (rol != "administrator")
-        { 
-             throw new UserLogicException("Only administrators.");
+        {
+            throw new UserLogicException("Only administrators can perform this action.");
         }
-
-        return true;
-
     }
-
-    public User AddUser(User administrator, User newUser)
-    {
-       CheckPermissionsAdmin(administrator);
-            _userrepository.Add(newUser);
-            return newUser;
-     
-    }
-     
-    public User UnsubscribeUsers(User administrator, User userADelete)
+    
+    public void AddUser(User administrator, UserDto newUser) // revisar test
     {
         CheckPermissionsAdmin(administrator);
-        _userrepository.Remove(userADelete);
-        return userADelete;
+        User user = ConvertDtoToDomain(newUser);
+        _userrepository.Add(user);
     }
-     
- 
-    public void Update(User modifyingUser, User userModify, string? newName = null, string? newLastname = null, string? newEmail = null, DateTime? newBirthDate = null, string? newPassword = null)
+
+    public void DeleteUser(User administrator, string email)
     {
-        User userToModify = _userrepository.FindByParameter(userModify.EmailAddress);
-        if (userToModify == null)
-        {
-            throw new UserLogicException("El usuario no existe.");
-        }
-
-        bool isAdmin = CheckPermissionsAdmin(modifyingUser);
-        
-        if (!isAdmin && userToModify.EmailAddress.ToLower() != modifyingUser.EmailAddress.ToLower())
-        {
-            throw new UserLogicException("Un usuario no administrador solo puede modificar sus propios datos.");
-        }
-
-        try
-        {
-            if (newName != null)
-            {
-                userToModify.Name = newName;
-            }
-
-            if (newLastname != null)
-            {
-                userToModify.LastName = newLastname;
-            }
-
-            if (newBirthDate.HasValue)
-            {
-                userToModify.DateOfBirth = newBirthDate.Value;
-            }
-
-            if (newPassword != null)
-            {
-                userToModify.Password = newPassword;
-            }
-
-            if (isAdmin && newEmail != null)
-            {
-                userToModify.EmailAddress = newEmail;
-            }
-
-            _userrepository.Update(userToModify);
-        }
-        catch (Exception ex)
-        {
-            throw new InvalidOperationException("Error al modificar el usuario: " + ex.Message, ex);
-        }
+        CheckPermissionsAdmin(administrator);
+        User userToDelete = FindUserByEmail(email);
+        if (userToDelete == null)
+            throw new UserLogicException("User not found.");
+        _userrepository.Remove(userToDelete);
     }
 
 
+    public void Update(User administrator, UserDto updatedUser)
+    {
+        User userToModify = _userrepository.FindByParameter(updatedUser.Email);
+        if (userToModify != null)
+        {
+            if (userToModify.EmailAddress.ToLower() != administrator.EmailAddress.ToLower())
+            {
+                CheckPermissionsAdmin(administrator);
+            }
 
+            userToModify.Name = updatedUser.Name;
+            userToModify.LastName = updatedUser.LastName;
+            userToModify.DateOfBirth = updatedUser.DateOfBirth;
+            userToModify.Password = updatedUser.Password;
+            //_userrepository.Update(userToModify);
+        }
+        else
+        {
+            throw new UserLogicException("User does not exist.");
+        }
+    }
+    public User FindUserByEmail(string email)
+    {
+        User user = _userrepository.FindByParameter(email);
+        return user;
+    }
+
+    public List<UserDto> ConvertListToDto(List<User> users)
+    {
+        List<UserDto> usersDtos = new List<UserDto>();
+        foreach (var user in users)
+        {
+            UserDto temp = ConvertToDto(user);
+            usersDtos.Add(temp);
+        }
+
+        return usersDtos;
+    }
+
+    public UserDto ConvertToDto(User user)
+    {
+        if (user == null)
+        {
+            return null;
+        }
+
+        return new UserDto
+        {
+            Name = user.Name,
+            LastName = user.LastName,
+            Email = user.EmailAddress,
+            DateOfBirth = user.DateOfBirth,
+            Password = user.Password,
+            Rol = user.Rol
+        };
+    }
+
+    public User? ConvertDtoToDomain(UserDto user)
+    {
+        if (user == null)
+        {
+            throw new ArgumentNullException(nameof(user), "Object UserDto can not be null.");
+        }
+
+        return new User
+        {
+            Name = user.Name,
+            LastName = user.LastName,
+            EmailAddress = user.Email,
+            DateOfBirth = user.DateOfBirth,
+            Password = user.Password,
+            Rol = user.Rol
+        };
+    }
 }

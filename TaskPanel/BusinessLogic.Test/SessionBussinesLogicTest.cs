@@ -4,7 +4,6 @@ using Repository;
 using BusinessLogic;
 
 namespace BusinessLogic.Test;
-/*
 [TestClass]
 
 public class SessionBussinesLogicTest
@@ -22,6 +21,11 @@ public class SessionBussinesLogicTest
     [TestMethod]
     public void Logout()
     {
+        _sessionLogic.Logout();
+    }
+    [TestMethod]
+    public void LogoutWithLoginFirst()
+    {
         Login();
         _sessionLogic.Logout();
         Assert.IsFalse(_sessionLogic.CheckSession());
@@ -33,6 +37,27 @@ public class SessionBussinesLogicTest
         bool result = _sessionLogic.Login("emailadmin@gmail.com", "Gg8-ttttt");
         Assert.IsTrue(result);
     }
+    [TestMethod]
+    
+    public void LoginWrongEmail()
+    {
+        bool result = _sessionLogic.Login("emailfake@gmail.com", "Gg8-ttttt");
+        Assert.IsTrue(result);
+    }
+    [TestMethod]
+    
+    public void LoginWrongPassword()
+    {
+        bool result = _sessionLogic.Login("emailadmin@gmail.com", "password");
+        Assert.IsFalse(result);
+    }
+    [TestMethod]
+    
+    public void LoginWrongEmailAndPassword()
+    {
+        bool result = _sessionLogic.Login("Fakeemailadmin@gmail.com", "fakeGg8-ttttt");
+        Assert.IsFalse(result);
+    }
 
     [TestMethod]
     public void GetLoggesUser()
@@ -42,9 +67,28 @@ public class SessionBussinesLogicTest
     }
     
     [TestMethod]
+    public void GetLoggedUserWithLogin()
+    {
+        User u = _userRepository.FindByParameter("emailadmin@gmail.com");
+        Login();
+        User user = _sessionLogic.GetSessionUser();
+        Assert.IsNotNull(user);
+        Assert.AreEqual(user, u);
+    }
+    
+    [TestMethod]
+    public void CheckSessionWithLogin()
+    {
+        Logout();
+        bool logged = _sessionLogic.CheckSession();
+        Assert.IsFalse(logged);
+    }
+    
+    [TestMethod]
     public void CheckSession()
     {
-          bool logged = _sessionLogic.CheckSession();
-          Assert.IsFalse(logged);
+        Login();
+        bool logged = _sessionLogic.CheckSession();
+        Assert.IsTrue(logged);
     }
-}*/
+}

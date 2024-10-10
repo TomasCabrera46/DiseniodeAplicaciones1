@@ -1,13 +1,25 @@
+using BusinessLogic;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using TaskPanel.Data;
+using Domain;
+using Repository;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
 builder.Services.AddServerSideBlazor();
-builder.Services.AddSingleton<WeatherForecastService>();
+
+builder.Services.AddScoped<IRepository<User, string>, UserRepositoryMemory>();
+builder.Services.AddScoped<IRepository<Team, string>, TeamsRepositoryMemory>();
+
+builder.Services.AddScoped<SessionBusinessLogic>();
+builder.Services.AddScoped<UsersBusinessLogic>();
+builder.Services.AddScoped<TeamsBusinessLogic>();
+/*
+builder.Services.AddSingleton<TeamsBusinessLogic>();
+*/
 
 var app = builder.Build();
 

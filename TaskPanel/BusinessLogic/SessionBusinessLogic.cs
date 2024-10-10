@@ -2,16 +2,17 @@ using Domain;
 using Repository;
 namespace BusinessLogic;
 
-/*
 public class SessionBusinessLogic
 {
-    private readonly IRepository<User> _usersRepository;
+    private readonly IRepository<User, string> _usersRepository;
     
     private User? _user;
 
-    public SessionBusinessLogic(IRepository<User> usersRepository)
+    public SessionBusinessLogic(IRepository<User, string> usersRepository)
     {
         _usersRepository = usersRepository;
+        _user = _usersRepository.GetList().FirstOrDefault();
+
     }
 
     public bool Login(string email, string password)
@@ -20,7 +21,7 @@ public class SessionBusinessLogic
         if (user == null)
         {
             return false;
-        }
+        }  
         if (user.Password == password)
         {
             _user = user;
@@ -43,4 +44,4 @@ public class SessionBusinessLogic
     {
         return _user;
     }    
-}*/
+}

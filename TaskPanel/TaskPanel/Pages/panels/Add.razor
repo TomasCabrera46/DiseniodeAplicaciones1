@@ -1,0 +1,80 @@
+﻿@*@page "/panels/add"
+
+@using Dtos
+@using BusinessLogic;
+
+@inject BusinessLogic.TeamsBusinessLogic TeamsBusinessLogic
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+
+
+<h1>Create Panel</h1>
+
+<form class="w-75 bg-white p-3 d-flex flex-column justify-content-between">
+    <div class="form w-75 d-flex flex-column justify-content-between ">
+        <div class="title">Panel:</div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="Name">Name:</label>
+            <input type="text" name="Name" id="name" @bind="_team.Name"/>
+        </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="LastName">Description:</label>
+            <input type="text" name="LastName" id="lastName" @bind="_team.Description"/>
+        </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="MaxUsers">Max Users:</label>
+            <input type="number" min="1" name="MaxUsers"  @bind="_team.MaxUsers"/>
+        </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="Rol">Users:</label>
+            <select name="" id="Rol" multiple="" @onchange="OnUsersChanged">
+                @foreach (var user in _users)
+                {
+                    <option value="@user.Email">@user.Name @user.LastName</option>
+                }
+            </select>
+        </div>
+    </div>
+    <div class="d-flex justify-content-end pd-2">
+        <button class="btn btn-primary" type="button" @onclick="Createteam">Create</button>
+    </div>
+</form>
+
+@code {
+    private readonly TeamDto  _team = new TeamDto();
+    private List<UserDto> ? _users;
+    private List<string>  _members = new List<string>();
+
+    private String? _errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _users =  UsersBusinessLogic.ConvertListToDto(UsersBusinessLogic.GetListUsers(SessionBusinessLogic.GetSessionUser()).ToList());
+    }
+    
+    private void OnUsersChanged(ChangeEventArgs e)
+    {
+        var selectedOptions = e.Value as IEnumerable<string>;
+
+        if (selectedOptions != null)
+        {
+            _members = selectedOptions.ToList();
+        }
+    }
+
+    private void Createteam()
+    {
+        _errorMessage = TeamsBusinessLogic.CreateTeamToRepo(SessionBusinessLogic.GetSessionUser(), _team, _members);
+        if (_errorMessage == "")
+        {
+            _errorMessage = "exitoso";
+        }
+    }
+
+}
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <div class="alert alert-danger">
+        @_errorMessage
+    </div>
+}*@
