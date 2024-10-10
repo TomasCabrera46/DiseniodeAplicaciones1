@@ -14,16 +14,21 @@ public class PanelBusinessLogicTest
     private TeamsRepositoryMemory _teamRepository;
     private PanelBusinessLogic _panelLogic;
     private TeamsBusinessLogic _teamLogic;
+    private BinBusinessLogic _binLogic;
+    private BinRepositoryMemory _binRepository;
+
 
     [TestInitialize]
     public void Setup()
     {
         _panelRepository = new PanelRepositoryMemory();
         _teamRepository = new TeamsRepositoryMemory();
+        _binRepository = new BinRepositoryMemory();
         var userRepository = new UserRepositoryMemory();
         var userBuisnessLogic = new UsersBusinessLogic(userRepository);
+        _binLogic = new BinBusinessLogic(_binRepository);
         _teamLogic = new TeamsBusinessLogic(_teamRepository, userBuisnessLogic);
-        _panelLogic = new PanelBusinessLogic(_panelRepository,userBuisnessLogic,_teamRepository);
+        _panelLogic = new PanelBusinessLogic(_panelRepository,userBuisnessLogic,_teamRepository,_binLogic);
     }
     [TestMethod]
     public void CreatePanelToTeamCorrectlyAddsPanel()
@@ -113,75 +118,116 @@ public class PanelBusinessLogicTest
 
 
     [TestMethod]
-    public void DeletePanelFromTeamCreatorUserShouldDeletePanel()
+    public void DeletePanelFromTeam_PanelDeletedByCreator_ShouldDeletePanel()
     {
-        Team team = new Team { TeamName = "Test", ListPanel = new List<Panel>() };
-        User creatorUser = new User { Name = "Creator User", Rol = "Administrator" };
-        Panel panel = new Panel { CreatorUser = creatorUser };
-        bool permanent = false;
-        team.ListPanel.Add(panel);
+        var user = new User { Name = "Creador", Rol = "user", BinUser = new Bin(10) };
+        var team = new Team {TeamName = "Test", MaxUsers = 10,ListPanel = new List<Panel>() };
+        var panelToDelete = new Panel { CreatorUser = user };
+        _teamRepository.Add(team);
+        team.ListPanel.Add(panelToDelete);
 
 
-        _panelLogic.DeletePanelFromTeam(panel, creatorUser,permanent);
+        string result = _panelLogic.DeletePanelFromTeam(panelToDelete, user, false);
 
-        Assert.IsFalse(team.ListPanel.Contains(panel));
-
-    }
-
-    [TestMethod]
-    public void DeletePanelFromTeamAdminUserShouldDeletePanel()
-    {
-        var team = new Team { TeamName = "Test", ListPanel = new List<Panel>() };
-        User creatorUser = new User { Name = "Creator User", Rol = "User" };
-        User admin = UserRepositoryMemory.userPreLoad[0];
-        var panel = new Panel { CreatorUser = creatorUser };
-        bool permanent = false;
-
-        team.ListPanel.Add(panel);
-
-
-        _panelLogic.DeletePanelFromTeam(panel, admin, permanent);
-
-        Assert.IsFalse(team.ListPanel.Contains(panel));
-
+        Assert.IsFalse(team.ListPanel.Contains(panelToDelete), "El panel debería haber sido eliminado del equipo.");
+        Assert.AreEqual(string.Empty, result, "No debería haber un mensaje de error.");
     }
 
 
     [TestMethod]
-    [ExpectedException(typeof(PanelLogicException))]
-    public void DeletePanelFromTeam_PanelNotInTeam_ShouldThrowException()
+    public void DeletePanelFromTeam_PanelDeletedByAdmin_ShouldDeletePanel()
     {
-        var team = new Team { ListPanel = new List<Panel>() };
-        User creatorUser = UserRepositoryMemory.userPreLoad[0];
-        var panel = new Panel { CreatorUser = creatorUser }; 
-        bool permanent = false;
+        var user = new User { Name = "Creador", Rol = "administrator", BinUser = new Bin(10) };
+        var team = new Team {TeamName = "Test", MaxUsers = 10,ListPanel = new List<Panel>() };
+        var panelToDelete = new Panel { CreatorUser = new User { Name = "Creador" } };
+        _teamRepository.Add(team);
+        team.ListPanel.Add(panelToDelete);
 
-        _panelLogic.DeletePanelFromTeam(panel, creatorUser, permanent);
+        string result = _panelLogic.DeletePanelFromTeam(panelToDelete, user, false);
 
-        Assert.ThrowsException<PanelLogicException>(
-            () => { _panelLogic.DeletePanelFromTeam(panel, creatorUser, permanent); });
-
+        Assert.IsFalse(team.ListPanel.Contains(panelToDelete), "El panel debería haber sido eliminado del equipo.");
+        Assert.AreEqual(string.Empty, result, "No debería haber un mensaje de error.");
     }
 
 
+
     [TestMethod]
-    public void DeletePanelFromTeamUnauthorizedUserShouldThrowException()
+    public void DeletePanelFromTeam_UserWithoutPermission_ShouldReturnError()
     {
-        var team = new Team { ListPanel = new List<Panel>() };
-        User creatorUser = UserRepositoryMemory.userPreLoad[0];
-        User unAuthorizedUser = UserRepositoryMemory.userPreLoad[1];
-        var panel = new Panel { CreatorUser = creatorUser };
-        bool permanent = false;
-
-        team.ListPanel.Add(panel);
+        var user = new User { Name = "User", Rol = "user", BinUser = new Bin(10) };
+        var team = new Team {TeamName = "Test", MaxUsers = 10,ListPanel = new List<Panel>() };
+        var panelToDelete = new Panel { CreatorUser = new User { Name = "Creator" } };
+        _teamRepository.Add(team);
+        team.ListPanel.Add(panelToDelete);
 
 
-        Assert.ThrowsException<UserLogicException>(() =>
+        
+        string result = _panelLogic.DeletePanelFromTeam(panelToDelete, user, false);
+
+        Assert.IsTrue(team.ListPanel.Contains(panelToDelete), "El panel no debería haber sido eliminado.");
+        Assert.AreEqual("Solo el creador del panel o un administrador del sistema pueden eliminar este panel.", result);
+    }
+
+
+
+    [TestMethod]
+    public void DeletePanelFromTeam_UserWithoutPermissionTryingPermanentDelete_ShouldReturnError()
+    {
+        var user = new User { Name = "User", Rol = "user", BinUser = new Bin(10) };
+        var team = new Team {TeamName = "Test", MaxUsers = 10,ListPanel = new List<Panel>() };
+        var panelToDelete = new Panel { CreatorUser = new User { Name = "Creator" } };
+        _teamRepository.Add(team);
+        team.ListPanel.Add(panelToDelete);
+
+
+        string result = _panelLogic.DeletePanelFromTeam(panelToDelete, user, true);  
+
+        Assert.IsTrue(team.ListPanel.Contains(panelToDelete), "El panel no debería haber sido eliminado.");
+        Assert.AreEqual("Solo el creador del panel o un administrador del sistema pueden eliminar este panel.", result);
+    }
+
+    [TestMethod]
+    public void DeletePanelFromTeam_BinFull_ShouldReturnCapacityError()
+    {
+        var user = new User { Name = "User", Rol = "user", BinUser = new Bin(10) };
+        var team = new Team {TeamName = "Test", MaxUsers = 10,ListPanel = new List<Panel>() };
+        var panelToDelete = new Panel { CreatorUser = user };
+        for (int i = 0; i < 10; i++)
         {
-            _panelLogic.DeletePanelFromTeam(panel, unAuthorizedUser, permanent);
-        });
+            var panel = new Panel { CreatorUser = user, PanelName = $"Panel {i + 1}" };
+            _binLogic.AddPanelToBin(panel, user);
+        }
+        _teamRepository.Add(team);
+        team.ListPanel.Add(panelToDelete);
+
+
+        string result = _panelLogic.DeletePanelFromTeam(panelToDelete, user, false);
+
+        Assert.IsTrue(team.ListPanel.Contains(panelToDelete), "El panel no debería haber sido eliminado.");
+        Assert.AreEqual("You cannot delete this panel, the capacity is full", result);
+    }
+    
+    [TestMethod]
+    public void DeletePanelFromTeam_PermanentDelete_ShouldDeleteEvenIfBinFull()
+    {
+        var user = new User { Name = "User", Rol = "user", BinUser = new Bin(10) };
+        var team = new Team {TeamName = "Test", MaxUsers = 10,ListPanel = new List<Panel>() };
+        var panelToDelete = new Panel { CreatorUser = user };
+        for (int i = 0; i < 10; i++)
+        {
+            var panel = new Panel { CreatorUser = user, PanelName = $"Panel {i + 1}" };
+            user.BinUser.AddPanel(panel);
+        }
+        _teamRepository.Add(team);
+        team.ListPanel.Add(panelToDelete);
+
+        string result = _panelLogic.DeletePanelFromTeam(panelToDelete, user, true); 
+        
+        Assert.IsFalse(team.ListPanel.Contains(panelToDelete), "El panel debería haber sido eliminado permanentemente.");
+        Assert.AreEqual(string.Empty, result, "No debería haber un mensaje de error.");
     }
 
+    
     //Hasta aca eliminar panel
 
     /*

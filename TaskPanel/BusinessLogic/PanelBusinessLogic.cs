@@ -11,14 +11,16 @@ public class PanelBusinessLogic
     private readonly IRepository<Panel,string> _panelrepository;
     private readonly UsersBusinessLogic _userBusinessLogic;
     private readonly IRepository<Team,string> _teamrepository;
+    private readonly BinBusinessLogic _binBusinessLogic;
 
    
     
-    public PanelBusinessLogic(IRepository<Panel,String> panelRepository, UsersBusinessLogic userBusinessLogic, IRepository<Team,String> teamRepository)
+    public PanelBusinessLogic(IRepository<Panel,String> panelRepository, UsersBusinessLogic userBusinessLogic, IRepository<Team,String> teamRepository, BinBusinessLogic binBusinessLogic)
     {
         _panelrepository = panelRepository;
         _userBusinessLogic = userBusinessLogic;
         _teamrepository = teamRepository;
+        _binBusinessLogic = binBusinessLogic;
     }
     
     
@@ -68,12 +70,16 @@ public class PanelBusinessLogic
             {
                 errorMesagge = "Solo el creador del panel o un administrador del sistema pueden eliminar este panel.";
             }
-            
-            team.ListPanel.Remove(panelToDelete);
-            _panelrepository.Remove(panelToDelete);
+
+            if (errorMesagge == string.Empty)
+            {
+                team.ListPanel.Remove(panelToDelete);
+                _panelrepository.Remove(panelToDelete);
+            }
             if (!permanent)
             {
-                user.BinUser.AddPanel(panelToDelete);
+                _binBusinessLogic.AddPanelToBin(panelToDelete, user);
+                
             }
             _teamrepository.Update(team);
         }
