@@ -22,7 +22,7 @@
         </div>
         <div class=" w-75 d-flex flex-column px-3 py-3">
             <label for="Email">Email:</label>
-            <input type="text" readonly  name="Email" id="email" @bind="user.Email"/>
+            <input type="text" readonly name="Email" id="email" @bind="user.Email"/>
         </div>
         <div class=" w-75 d-flex flex-column px-3 py-3">
             <label for="BirthDate">BirthDate:</label>
@@ -34,7 +34,7 @@
         </div>
         <div class=" w-75 d-flex flex-column px-3 py-3">
             <label for="Rol">Rol:</label>
-            <select name="" readonly  id="Rol" @bind="user.Rol">
+            <select name="" readonly id="Rol" @bind="user.Rol">
                 <option value="administrator">Administrador</option>
                 <option value="user">User</option>
             </select>
@@ -50,6 +50,8 @@
 
     private String? errorMessage;
 
+    private String? successMessage = string.Empty;
+
     [Parameter] public string email { get; set; }
 
 
@@ -64,15 +66,21 @@
         if (test != null)
             user = test;
     }
-    
-    private void SaveUser()
-    {
-        errorMessage = UsersBusinessLogic.Update(SessionBusinessLogic.GetSessionUser(), user);
-        if (errorMessage == "")
-        {
-            errorMessage = "exitoso";
-            NavigationManager.NavigateTo($"/teams/list");
 
+    private async Task SaveUser()
+    {
+        try
+        {
+            UsersBusinessLogic.Update(SessionBusinessLogic.GetSessionUser(), user);
+            successMessage = $"User {user.Name + " " + user.LastName} updated correctly";
+            errorMessage = string.Empty;
+            await Task.Delay(30000);
+            NavigationManager.NavigateTo($"/users/list");
+        }
+        catch (Exception e)
+        {
+            successMessage = string.Empty;
+            errorMessage = $"Error updating user {user.Name + " " + user.LastName}: {e.Message}";
         }
     }
 
@@ -82,5 +90,12 @@
 {
     <div class="alert alert-danger">
         @errorMessage
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(successMessage))
+{
+    <div class="alert alert-success">
+        @successMessage
     </div>
 }

@@ -1,11 +1,11 @@
 ﻿@page "/users/add"
 
-@using TaskPanel.Data
 @using Dtos
 @using BusinessLogic;
 
 @inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
 @inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject NavigationManager NavigationManager
 
 <h1>Create User</h1>
 
@@ -30,7 +30,7 @@
         </div>
         <div class=" w-75 d-flex flex-column px-3 py-3">
             <label for="Password">Password:</label>
-            <input type="text" name="Password" id="password" @bind="user.Password"/>
+            <input type="password" name="Password" id="password" @bind="user.Password"/>
         </div>
         <div class=" w-75 d-flex flex-column px-3 py-3">
             <label for="Rol">Rol:</label>
@@ -48,26 +48,43 @@
 @code {
     private UserDto? user = new UserDto();
 
-    private String? errorMessage;
+    private String? _errorMessage = string.Empty;
+    private String? _successMessage = string.Empty;
 
     protected override async Task OnInitializedAsync()
     {
     }
 
-    private void CreateUser()
+    private async Task CreateUser()
     {
-        errorMessage = UsersBusinessLogic.AddUser(SessionBusinessLogic.GetSessionUser(), user);
-        if (errorMessage == "")
+        var loggedUser = SessionBusinessLogic.GetSessionUser();
+        try
         {
-            errorMessage = "exitoso";
+            UsersBusinessLogic.AddUser(loggedUser, user);
+            _errorMessage = string.Empty;
+            _successMessage = $"User {user.Name + " " + user.LastName} created successfully";
+            await Task.Delay(15000);
+            NavigationManager.NavigateTo($"/users/list");
+        }
+        catch (Exception ex)
+        {
+            _successMessage = string.Empty;
+            _errorMessage = $"Error updating user {user.Name + " " + user.LastName}: {ex.Message}";
         }
     }
 
 }
 
-@if (!string.IsNullOrEmpty(errorMessage))
+@if (!string.IsNullOrEmpty(_errorMessage))
 {
     <div class="alert alert-danger">
-        @errorMessage
+        @_errorMessage
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(_successMessage))
+{
+    <div class="alert alert-success">
+        @_successMessage
     </div>
 }

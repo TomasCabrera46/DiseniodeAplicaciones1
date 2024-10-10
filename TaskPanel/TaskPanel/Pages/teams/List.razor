@@ -2,7 +2,6 @@
 
 <PageTitle>List Teams</PageTitle>
 
-@using TaskPanel.Data
 @using Dtos
 @using BusinessLogic;
 
@@ -14,7 +13,7 @@
 
 <a href="teams/add" class="btn btn-success btn-sm" style="float: right;margin-right: 40px;">Add +</a>
 
-@if (teams == null)
+@if (_teams == null)
 {
     <p>
         <em>No users found</em>
@@ -33,14 +32,14 @@ else
         </tr>
         </thead>
         <tbody>
-        @foreach (var team in teams)
+        @foreach (var team in _teams)
         { 
             <tr>
                 <td>@team.Name</td>
                 <td>@team.CreationDate.ToShortDateString()</td>
                 <td>@team.Description</td>
                 <td>@team.MaxUsers</td>
-                <td><button class="btn-primary" @onclick="() => NavigateToUser(team.Name)">Go to User</button></td>
+                <td><button class="btn-primary" @onclick="() => NavigateToUser(team.Name)">Edit</button><button class="btn-primary" @onclick="() => DeleteTeam(team.Name)">Delete</button></td>
             </tr>
         }
         </tbody>
@@ -48,18 +47,51 @@ else
 }
 
 @code {
-    private List<TeamDto>? teams = new List<TeamDto>();
+    private List<TeamDto>? _teams = new List<TeamDto>();
+    
+    private String? _errorMessage = string.Empty;
+
 
     protected override async Task OnInitializedAsync()
     {
-        teams = TeamsBusinessLogic.GetAll(SessionBusinessLogic.GetSessionUser());
+        try
+        {
+            _teams = TeamsBusinessLogic.GetAll(SessionBusinessLogic.GetSessionUser());
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"Error getting teams: {ex.Message}";
+   
+        }
     }
     
-    protected void NavigateToUser(string name)
+    private void DeleteTeam(string name)
+    {
+        try
+        {
+            var loggedUser = SessionBusinessLogic.GetSessionUser();
+            TeamsBusinessLogic.RemoveTeam(name, loggedUser);
+            var teamDtoRemove = _teams.FirstOrDefault(t => t.Name.ToLower().Equals(name.ToLower(), StringComparison.OrdinalIgnoreCase));
+            _teams.Remove(teamDtoRemove);
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"Error deleting team {name}: {ex.Message}";;
+        }
+    }
+    
+    private void NavigateToUser(string name)
     {
         string encodedName = Uri.EscapeDataString(name);
         
         NavigationManager.NavigateTo($"/teams/edit/{encodedName}");
     }
 
+}
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <div class="alert alert-danger">
+        @_errorMessage
+    </div>
 }

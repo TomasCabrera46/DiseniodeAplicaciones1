@@ -1,6 +1,5 @@
 ﻿@page "/teams/add"
 
-@using TaskPanel.Data
 @using Dtos
 @using BusinessLogic;
 
@@ -47,6 +46,7 @@
     private List<string>  _members = new List<string>();
 
     private String? _errorMessage;
+    private String? _successMessage;
 
     protected override async Task OnInitializedAsync()
     {
@@ -65,10 +65,18 @@
 
     private void Createteam()
     {
-        _errorMessage = TeamsBusinessLogic.CreateTeamToRepo(SessionBusinessLogic.GetSessionUser(), _team, _members);
-        if (_errorMessage == "")
+        try
         {
-            _errorMessage = "exitoso";
+            var loggedUser = SessionBusinessLogic.GetSessionUser();
+            TeamsBusinessLogic.CreateTeamToRepo(loggedUser, _team, _members);
+            _errorMessage = string.Empty;
+            _successMessage = $"Team {_team.Name} created successfully";
+
+        }
+        catch (Exception ex)
+        {
+            _successMessage = string.Empty;
+            _errorMessage = $"Error creating team {_team.Name}: {ex.Message}";
         }
     }
 
@@ -78,5 +86,12 @@
 {
     <div class="alert alert-danger">
         @_errorMessage
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(_successMessage))
+{
+    <div class="alert alert-success">
+        @_successMessage
     </div>
 }
