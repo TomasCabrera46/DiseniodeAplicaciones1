@@ -24,10 +24,10 @@
         </div>
         <div class=" w-75 d-flex flex-column px-3 py-3">
             <label for="Rol">Users:</label>
-            <select name="" id="Rol" multiple @onchange="OnUsersChanged" >
+            <select name="" id="Rol" multiple @onchange="OnUsersChanged">
                 @foreach (var user in _users)
                 {
-                <option value="@user.Email" selected="@IsUserSelected(user.Email)" >@user.Name @user.LastName</option>
+                    <option value="@user.Email" selected="@IsUserSelected(user.Email)">@user.Name @user.LastName</option>
                 }
             </select>
         </div>
@@ -39,10 +39,11 @@
 
 @code {
     private TeamDto? _team = new TeamDto();
-    private List<UserDto> ? _users;
-    private List<string>  _members = new List<string>();
+    private List<UserDto>? _users;
+    private List<string> _members = new List<string>();
 
-    private String? errorMessage;
+    private String? _errorMessage;
+    private String? _successMessage;
 
     [Parameter] public string name { get; set; }
 
@@ -50,9 +51,9 @@
     protected override async Task OnInitializedAsync()
     {
         LoadTeam();
-        _users =  UsersBusinessLogic.ConvertListToDto(UsersBusinessLogic.GetListUsers(SessionBusinessLogic.GetSessionUser()).ToList());
+        _users = UsersBusinessLogic.ConvertListToDto(UsersBusinessLogic.GetListUsers(SessionBusinessLogic.GetSessionUser()).ToList());
     }
-    
+
     private bool IsUserSelected(string email)
     {
         return _members.Contains(email);
@@ -67,7 +68,7 @@
             _members = result.Item2;
         }
     }
-    
+
     private void OnUsersChanged(ChangeEventArgs e)
     {
         var selectedOptions = e.Value as IEnumerable<string>;
@@ -77,22 +78,36 @@
             _members = selectedOptions.ToList();
         }
     }
-    
-    private void SaveTeam()
+
+    private async Task SaveTeam()
     {
-        errorMessage = TeamsBusinessLogic.UpdateTeam(SessionBusinessLogic.GetSessionUser(), _team, _members);
-        if (errorMessage == "")
+        try
         {
-            errorMessage = "exitoso";
+            TeamsBusinessLogic.UpdateTeam(SessionBusinessLogic.GetSessionUser(), _team, _members);
+            _errorMessage = string.Empty;
+            _successMessage = $"Team {_team.Name} updated successfully";
+            await Task.Delay(30000);
             NavigationManager.NavigateTo($"/teams/list");
+        }
+        catch (Exception ex)
+        {
+            _successMessage = string.Empty;
+            _errorMessage = $"Error updating team {_team.Name}: {ex.Message}";
         }
     }
 
 }
 
-@if (!string.IsNullOrEmpty(errorMessage))
+@if (!string.IsNullOrEmpty(_errorMessage))
 {
     <div class="alert alert-danger">
-        @errorMessage
+        @_errorMessage
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(_successMessage))
+{
+    <div class="alert alert-success">
+        @_successMessage
     </div>
 }

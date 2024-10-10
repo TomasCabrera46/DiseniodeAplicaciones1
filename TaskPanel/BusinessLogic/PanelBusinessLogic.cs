@@ -2,6 +2,7 @@ using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
 using Domain.ExceptionsDomain;
 using Repository;
+using Dtos;
 
 namespace BusinessLogic;
 
@@ -23,7 +24,8 @@ public class PanelBusinessLogic
     
     public void CreatePanelToTeam(Panel newPanel, User user, Team team)
     {
-        if (!team.ListUser.Contains(user) && !_userBusinessLogic.CheckPermissionsAdmin(user))
+        _userBusinessLogic.CheckPermissionsAdmin(user);
+        if (!team.ListUser.Contains(user))
         {
             throw new UserLogicException("Solo los usuarios que pertenecen al equipo o los administradores del sistema pueden crear un panel.");
         }
@@ -37,6 +39,22 @@ public class PanelBusinessLogic
         _teamrepository.Update(team);
     }
 
+    public List<PanelDto> GetAllDto(User loggedUser)
+    {
+        /*if (!team.ListUser.Contains(user) && !_userBusinessLogic.CheckPermissionsAdmin(user))
+        {
+            throw new UserLogicException("Solo los usuarios que pertenecen al equipo o los administradores del sistema pueden crear un panel.");
+        }
+        if (team.ListPanel.Any(p => p.PanelName.ToLower().Equals(newPanel.PanelName.ToLower(), StringComparison.OrdinalIgnoreCase)))
+        {
+            throw new PanelLogicException($"Ya existe un panel con el nombre '{newPanel.PanelName}' en este equipo.");
+        }
+        team.ListPanel.Add(newPanel);
+        _panelrepository.Add(newPanel);
+
+        _teamrepository.Update(team);*/
+        return null;
+    }
     
     public string DeletePanelFromTeam(Panel panelToDelete, User user, bool permanent)
     {

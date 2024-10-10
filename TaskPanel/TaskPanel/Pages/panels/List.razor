@@ -1,0 +1,97 @@
+﻿@page "/Panels/list"
+
+<PageTitle>List Panels</PageTitle>
+
+@using Dtos
+@using BusinessLogic;
+
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject BusinessLogic.PanelBusinessLogic PanelBusinessLogic
+@inject NavigationManager NavigationManager
+
+<h1>List Panels</h1>
+
+<a href="panels/add" class="btn btn-success btn-sm" style="float: right;margin-right: 40px;">Add +</a>
+
+@if (_panels == null)
+{
+    <p>
+        <em>No panels found</em>
+    </p>
+}
+else
+{
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Creation Date</th>
+            <th>Description</th>
+            <th>Max Users</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var panel in _panels)
+        { 
+            <tr>
+                <td>@panel.Name</td>
+                <td>@panel.Description</td>
+                <td>@panel.Team.Name</td>
+                <td><button class="btn-primary" @onclick="() => NavigateToPanel(panel.Name, panel.Team.Name)">Edit</button><button class="btn-primary" @onclick="() => DeleteTeam(panel.Name, panel.Team.Name)">Delete</button></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<PanelDto>? _panels = new List<PanelDto>();
+    
+    private String? _errorMessage = string.Empty;
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _panels = PanelBusinessLogic.GetAllDto(SessionBusinessLogic.GetSessionUser());
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"Error getting Panels: {ex.Message}";
+   
+        }
+    }
+    
+    private void DeleteTeam(string name, string teamName)
+    {
+        try
+        {
+            var loggedUser = SessionBusinessLogic.GetSessionUser();
+            /*PanelBusinessLogic.DeletePanelFromTeam(name, loggedUser);
+            var teamDtoRemove = _Panels.FirstOrDefault(t => t.Name.ToLower().Equals(name.ToLower(), StringComparison.OrdinalIgnoreCase));
+            _Panels.Remove(teamDtoRemove);*/
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"Error deleting panel {name}: {ex.Message}";;
+        }
+    }
+    
+    private void NavigateToPanel(string name, string teamName)
+    {
+        string encodedName = Uri.EscapeDataString(name);
+        string encodedTeamName = Uri.EscapeDataString(teamName);
+        
+        NavigationManager.NavigateTo($"/panels/edit/{encodedName}/{encodedTeamName}");
+    }
+
+}
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <div class="alert alert-danger">
+        @_errorMessage
+    </div>
+}
