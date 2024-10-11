@@ -12,10 +12,12 @@
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/CommentBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/CommentBusinessLogicTest.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/PanelBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/PanelBusinessLogicTest.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/PanelTaskBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/PanelTaskBusinessLogicTest.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/TeamBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/TeamBusinessLogicTest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/TeamsBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/TeamsBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/User.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/User.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/PanelRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/PanelRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/TeamsRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/TeamsRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/UserRepositoryMemory.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/UserRepositoryMemory.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -147,7 +149,6 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager" selected="b22c176c-632c-4bf5-9468-c2c0aba147f9" />
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -163,7 +164,7 @@
       <workItem from="1727400753522" duration="876000" />
       <workItem from="1727401656807" duration="8100000" />
       <workItem from="1727789834225" duration="12582000" />
-      <workItem from="1728478955223" duration="24232000" />
+      <workItem from="1728478955223" duration="29589000" />
     </task>
     <servers />
   </component>
@@ -179,18 +180,18 @@
       <expand>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 0% 590/590" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 55% 264/589" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 0% 590/590" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 0% 590/590" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 55% 264/589" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 55% 264/589" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 0% 590/590" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 0% 590/590" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 0% 590/590" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 55% 264/589" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 55% 264/589" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 55% 264/589" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
       </expand>
       <select />
@@ -220,7 +221,7 @@
       </pinned-members>
     </pin-to-top-manager>
     <watches-manager>
-      <inline-watch fileUrl="file://$PROJECT_DIR$/BusinessLogic/TeamsBusinessLogic.cs" line="117">
+      <inline-watch fileUrl="file://$PROJECT_DIR$/BusinessLogic/TeamsBusinessLogic.cs" line="116">
         <watch expression="List&lt;T&gt;.Contains()" language="C#" />
       </inline-watch>
     </watches-manager>

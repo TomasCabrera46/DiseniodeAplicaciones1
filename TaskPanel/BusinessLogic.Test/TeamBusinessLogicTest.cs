@@ -301,15 +301,17 @@ public class TeamBusinessLogicTest
             DateOfBirth = new DateTime(1900,01,01), 
             Password = "Gg8-tttttN", 
             Rol = "user", 
-            EmailAddress = "user1@example.com" 
+            EmailAddress = "usernotinteam@example.com" 
         };        
+        
+        _userRepository.Add(userToRemove);
+
         
         TeamDto team = new TeamDto { Name = "Team A" , Description = "description", MaxUsers = 10, Members = new List<UserDto> {} };
 
         _teamLogic.CreateTeamToRepo(admin, team, new List<string> { "user1@example.com" });
         var teamEntity = _teamRepository.FindByParameter("Team A");
 
-        // Act
         _teamLogic.RemoveUserFromTeam(userToRemove, admin, teamEntity);  // Debe lanzar excepción
     }
 

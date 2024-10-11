@@ -46,7 +46,7 @@ public class CommentBusinessLogicTest
     {
         User user = new User { Name = "Tomas", Rol = "user" };
         Team team = new Team { MaxUsers = 10, ListUser = new List<User> { user } };
-        Panel panel = PanelRepositoryMemory.panelPreLoad[0];
+        Panel panel = new Panel { PanelName = "Panel 1", ListPanelTask = new List<PanelTask>() };
         PanelTask taskPanel = new PanelTask { TaskTitle = "Task 1", ListComments = new List<Comment>() };
         Comment newComment = new Comment { CommentTitle = "Comment 1", CommentBody = "Text from comment" };
 
@@ -66,9 +66,9 @@ public class CommentBusinessLogicTest
     {
 
         User user = new User { Name = "Admin", Rol = "Administrator" };
-        User userPreload = UserRepositoryMemory.userPreLoad[1];
+        User userPreload = new User { Name = "User", Rol = "user" };
         Team team = new Team { MaxUsers = 10, ListUser = new List<User> { userPreload } };
-        Panel panel = PanelRepositoryMemory.panelPreLoad[0];
+        Panel panel = new Panel { PanelName = "Panel 1", ListPanelTask = new List<PanelTask>() };
         PanelTask taskPanel = new PanelTask { TaskTitle = "Task 1", ListComments = new List<Comment>() };
         Comment newComment = new Comment { CommentTitle = "Comment Admin", CommentBody = "Comment from admin" };
 

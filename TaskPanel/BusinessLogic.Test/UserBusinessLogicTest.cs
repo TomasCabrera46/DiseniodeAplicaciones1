@@ -18,9 +18,16 @@ public class UserBusinessLogicTest
     {
         _userRepository = new UserRepositoryMemory();
         _userLogic = new UsersBusinessLogic(_userRepository);
+
     }
     
-   
+    [TestCleanup]
+    public void Cleanup()
+    {
+        _userRepository.Clear(); 
+    }
+    
+    
     [TestMethod]
     [ExpectedException(typeof(UserLogicException))]
     public void CheckPermissionsAdmin_NonAdminUser_ShouldThrowException()
@@ -230,12 +237,11 @@ public class UserBusinessLogicTest
         _userRepository.Add(new User { Name = "John", LastName = "Doe", EmailAddress = "john.doe@domain.com" });
         _userRepository.Add(new User { Name = "Jane", LastName = "Smith", EmailAddress = "jane.smith@domain.com" });
 
-        var usersBusinessLogic = new UsersBusinessLogic(_userRepository);
 
         
-        var result = usersBusinessLogic.GetListUsers(adminUser);
+        var result = _userLogic.GetListUsers(adminUser);
 
-        Assert.AreEqual(4, result.Count);  
+        Assert.AreEqual(2, result.Count);  
     }
 
 
