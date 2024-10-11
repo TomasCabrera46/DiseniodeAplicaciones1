@@ -27,8 +27,9 @@ public class PanelBusinessLogicTest
         var userRepository = new UserRepositoryMemory();
         var userBuisnessLogic = new UsersBusinessLogic(userRepository);
         _binLogic = new BinBusinessLogic(_binRepository);
-        _teamLogic = new TeamsBusinessLogic(_teamRepository, userBuisnessLogic);
         _panelLogic = new PanelBusinessLogic(_panelRepository,userBuisnessLogic,_teamRepository,_binLogic);
+        _teamLogic = new TeamsBusinessLogic(_teamRepository, userBuisnessLogic,_panelLogic);
+
     }
     [TestMethod]
     public void CreatePanelToTeamCorrectlyAddsPanel()

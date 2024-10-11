@@ -27,7 +27,7 @@ public class PanelBusinessLogic
     public void CreatePanelToTeam(Panel newPanel, User user, Team team)
     {
         _userBusinessLogic.CheckPermissionsAdmin(user);
-        if (!team.ListUser.Contains(user))
+        if (!team.ListUser.Contains(user) && !user.IsAdmin)
         {
             throw new UserLogicException("Solo los usuarios que pertenecen al equipo o los administradores del sistema pueden crear un panel.");
         }
@@ -58,6 +58,30 @@ public class PanelBusinessLogic
         return null;
     }
     
+    public List<Panel> GetPanelsForTeam(Team team, User user)
+    {
+        List<Panel> _panels = new List<Panel>();
+
+        try
+        {
+            _userBusinessLogic.CheckPermissionsAdmin(user);
+        }
+        catch (Exception e)
+        {
+            throw new UnauthorizedAccessException("User does not have permission to view panels for this team.", e);
+        }
+
+        var panels = _panelrepository.GetList().ToList();
+
+        _panels = panels.Where(p => p.PanelTeam.TeamName != null && 
+                                    p.PanelTeam.TeamName.Equals(team.TeamName, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
+        return _panels;
+    }
+    
+    
+
     public string DeletePanelFromTeam(Panel panelToDelete, User user, bool permanent)
     {
         string errorMesagge = string.Empty;

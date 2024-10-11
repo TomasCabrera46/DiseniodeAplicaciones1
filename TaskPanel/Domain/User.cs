@@ -183,4 +183,19 @@ namespace Domain;
      }
      
      
+     
+     public override bool Equals(object obj)
+     {
+         if (obj is User otherUser)
+         {
+             return this.EmailAddress.Equals(otherUser.EmailAddress, StringComparison.OrdinalIgnoreCase);
+         }
+         return false;
+     }
+
+     public override int GetHashCode()
+     {
+         return this.EmailAddress.ToLowerInvariant().GetHashCode();
+     }
+     
  }
