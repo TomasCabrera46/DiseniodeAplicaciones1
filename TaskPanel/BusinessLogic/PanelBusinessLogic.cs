@@ -116,42 +116,66 @@ public class PanelBusinessLogic
         return errorMesagge;
     }
 
-
-    public void ModifyPanels(PanelDto panelToModify, string? newName, string? newDescription, Team? newTeam,
-        User userRequestingChange)//
+    public Panel FindByTwoParameters(string teamOriginal, string nameOriginal)
     {
-        
-        /*if (!string.IsNullOrWhiteSpace(newName))
-        {
-            if (newTeam != null && newTeam.ListPanel.Any(p =>
-                    p.PanelName != null && p.PanelName.ToLower()
-                        .Equals(newName.ToLower(), StringComparison.OrdinalIgnoreCase)))
-            {
-                throw new PanelLogicException($"Ya existe un panel con el nombre '{newName}' en este equipo.");
-            }
+        // Obtener todos los paneles desde el repositorio
+        var panels = _panelrepository.GetList();
 
+        // Usar LINQ para buscar el panel
+        return panels.FirstOrDefault(p => 
+            p.PanelTeam.TeamName.ToLower() == teamOriginal.ToLower() && 
+            p.PanelName.ToLower() == nameOriginal.ToLower());
+    }
+    
+    
+    public void ModifyPanels(PanelDto panelDto, string? newName, string? newDescription, string? newTeam, 
+        User userRequestingChange, string teamOriginal, string nameOriginal)
+    {
+        // Encontrar el panel que se quiere modificar
+        Panel panelToModify = FindByTwoParameters(teamOriginal, nameOriginal);
+
+        // Encontrar el equipo asociado al panel
+        Team teamToModify = _teamrepository.FindByParameter(panelDto.Team.Name);
+
+        // Verificar si el usuario tiene permisos administrativos
+        bool isAdmin = userRequestingChange.IsAdmin;
+
+        // Verificar si el usuario es miembro del equipo
+        bool isMember = teamToModify.ListUser.Contains(userRequestingChange);
+
+        // Verificar si el usuario tiene permiso para modificar el panel (admin o miembro del equipo)
+        if (!isAdmin && !isMember)
+        {
+            throw new UnauthorizedAccessException("El usuario no tiene permisos para modificar este panel.");
+        }
+        
+        // Asumiendo que panelDto.Team.Members es List<UserDto>
+        List<string> memberEmails = panelDto.Team.Members.Select(m => m.Email).ToList();
+
+        
+
+        // Si el usuario tiene permisos, proceder a modificar el panel
+        panelToModify.PanelTeam.TeamDescription = panelDto.Description;
+        panelToModify.PanelTeam.MaxUsers = panelDto.Team.MaxUsers;
+        panelToModify.PanelTeam.ListUser = _teamBusinessLogic.CreateListUsers(memberEmails);
+
+        // Si hay más propiedades que deseas modificar (nuevo nombre, descripción, etc.)
+        if (!string.IsNullOrEmpty(newName))
+        {
             panelToModify.PanelName = newName;
         }
 
-        if (!string.IsNullOrWhiteSpace(newDescription))
+        if (!string.IsNullOrEmpty(newDescription))
         {
             panelToModify.PanelDescription = newDescription;
         }
 
-        if (newTeam != null)
+        if (!string.IsNullOrEmpty(newTeam))
         {
-            if (!panelToModify.PanelTeam.ListUser.Contains(userRequestingChange))
-            {
-                throw new PanelLogicException("The user requesting the change does not belong to the team");
-            }
-
-            panelToModify.PanelTeam = newTeam;
-
-            _teamrepository.Update(newTeam);
-
-            _panelrepository.Update(panelToModify);
-        }*/
+            panelToModify.PanelTeam = _teamrepository.FindByParameter(newTeam);
+        }
     }
+
 
     public List<PanelDto> ConvertListToDto(List<Panel> _panels)
     {
