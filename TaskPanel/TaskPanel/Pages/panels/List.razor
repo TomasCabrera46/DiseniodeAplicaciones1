@@ -25,9 +25,8 @@ else
         <thead>
         <tr>
             <th>Name</th>
-            <th>Creation Date</th>
             <th>Description</th>
-            <th>Max Users</th>
+            <th>Team Name</th>
             <th>Actions</th>
         </tr>
         </thead>
@@ -55,12 +54,12 @@ else
     {
         try
         {
-            _panels = PanelBusinessLogic.GetAllDto(SessionBusinessLogic.GetSessionUser());
+            var loggedUser = SessionBusinessLogic.GetSessionUser();
+            _panels = PanelBusinessLogic.GetAllPanelsForUserDto(loggedUser);
         }
         catch (Exception ex)
         {
             _errorMessage = $"Error getting Panels: {ex.Message}";
-   
         }
     }
     
