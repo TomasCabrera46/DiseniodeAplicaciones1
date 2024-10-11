@@ -118,10 +118,8 @@ public class PanelBusinessLogic
 
     public Panel FindByTwoParameters(string teamOriginal, string nameOriginal)
     {
-        // Obtener todos los paneles desde el repositorio
         var panels = _panelrepository.GetList();
 
-        // Usar LINQ para buscar el panel
         return panels.FirstOrDefault(p => 
             p.PanelTeam.TeamName.ToLower() == teamOriginal.ToLower() && 
             p.PanelName.ToLower() == nameOriginal.ToLower());
@@ -131,35 +129,19 @@ public class PanelBusinessLogic
     public void ModifyPanels(PanelDto panelDto, string? newName, string? newDescription, string? newTeam, 
         User userRequestingChange, string teamOriginal, string nameOriginal)
     {
-        // Encontrar el panel que se quiere modificar
         Panel panelToModify = FindByTwoParameters(teamOriginal, nameOriginal);
 
-        // Encontrar el equipo asociado al panel
         Team teamToModify = _teamrepository.FindByParameter(panelDto.Team.Name);
 
-        // Verificar si el usuario tiene permisos administrativos
         bool isAdmin = userRequestingChange.IsAdmin;
 
-        // Verificar si el usuario es miembro del equipo
         bool isMember = teamToModify.ListUser.Contains(userRequestingChange);
 
-        // Verificar si el usuario tiene permiso para modificar el panel (admin o miembro del equipo)
         if (!isAdmin && !isMember)
         {
             throw new UnauthorizedAccessException("El usuario no tiene permisos para modificar este panel.");
         }
         
-        // Asumiendo que panelDto.Team.Members es List<UserDto>
-        List<string> memberEmails = panelDto.Team.Members.Select(m => m.Email).ToList();
-
-        
-
-        // Si el usuario tiene permisos, proceder a modificar el panel
-        panelToModify.PanelTeam.TeamDescription = panelDto.Description;
-        panelToModify.PanelTeam.MaxUsers = panelDto.Team.MaxUsers;
-        panelToModify.PanelTeam.ListUser = _teamBusinessLogic.CreateListUsers(memberEmails);
-
-        // Si hay más propiedades que deseas modificar (nuevo nombre, descripción, etc.)
         if (!string.IsNullOrEmpty(newName))
         {
             panelToModify.PanelName = newName;
