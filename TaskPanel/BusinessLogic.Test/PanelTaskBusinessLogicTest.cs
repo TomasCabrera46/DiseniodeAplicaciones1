@@ -21,10 +21,10 @@ public class PanelTaskBusinessLogicTest
         _teamRepository = new TeamsRepositoryMemory();
         var _userRepository = new UserRepositoryMemory();
 
-        var panelBusinessLogic =
+        /*var panelBusinessLogic =
             new PanelBusinessLogic(_panelRepository, new UsersBusinessLogic(_userRepository), _teamRepository);
         _panelTaskLogic =
-            new PanelTasksBusinessLogic(_taskRepository, panelBusinessLogic, _panelRepository, _teamRepository);
+            new PanelTasksBusinessLogic(_taskRepository, panelBusinessLogic, _panelRepository, _teamRepository);*/
     }
 
     [TestMethod]

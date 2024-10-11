@@ -1,9 +1,9 @@
-﻿@*@page "/panels/edit/{name}/{teamName}"
+﻿@page "/panels/edit/{name}/{teamName}"
 
 @using Dtos
 @using BusinessLogic;
 
-@inject  BusinessLogic.TeamsBusinessLogic TeamsBusinessLogic
+@inject BusinessLogic.TeamsBusinessLogic TeamsBusinessLogic
 @inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
 @inject BusinessLogic.PanelBusinessLogic PanelBusinessLogic
 @inject NavigationManager NavigationManager
@@ -16,18 +16,18 @@
         <div class="title">Team:</div>
         <div class=" w-75 d-flex flex-column px-3 py-3">
             <label for="Name">Name:</label>
-            <input type="text" name="Name" id="name" @bind="_team.Name"/>
+            <input type="text" name="Name" id="name" @bind="_panel.Name"/>
         </div>
         <div class=" w-75 d-flex flex-column px-3 py-3">
             <label for="LastName">Description:</label>
-            <input type="text" name="LastName" id="lastName" @bind="_team.Description"/>
+            <input type="text" name="LastName" id="lastName" @bind="_panel.Description"/>
         </div>
         <div class=" w-75 d-flex flex-column px-3 py-3">
             <label for="Rol">Users:</label>
-            <select name="" id="Rol" multiple @onchange="OnUsersChanged" >
-                @foreach (var user in _users)
+            <select name="" id="Rol" multiple @bind="_panel.TeamName" >
+                @foreach (var team in _teams)
                 {
-                <option value="@user.Email" selected="@IsUserSelected(user.Email)" >@user.Name @user.LastName</option>
+                <option value="@team.Name" selected="@IsUserSelected(team.Name)" >@team.Name</option>
                 }
             </select>
         </div>
@@ -38,61 +38,66 @@
 </form>
 
 @code {
-    private TeamDto? _team = new TeamDto();
-    private List<UserDto> ? _users;
+    private PanelDto? _panel = new PanelDto();
+    private List<TeamDto> ? _teams;
     private List<string>  _members = new List<string>();
-
-    private String? errorMessage;
-
+    private String? _successMessage;
+    private String? _errorMessage;
     [Parameter] public string name { get; set; }
+    [Parameter] public string teamName { get; set; }
 
 
     protected override async Task OnInitializedAsync()
     {
-        LoadTeam();
-        //_users =  UsersBusinessLogic.ConvertListToDto(UsersBusinessLogic.GetListUsers(SessionBusinessLogic.GetSessionUser()).ToList());
-    }
-    
-    private bool IsUserSelected(string email)
-    {
-        return _members.Contains(email);
-    }
-
-    private void LoadTeam()
-    {
-        var result = TeamsBusinessLogic.getTeamForFront(name);
-        if (result.Item1 != null && result.Item2 != null)
+        try
         {
-            _team = result.Item1;
-            _members = result.Item2;
+            var loggedUser = SessionBusinessLogic.GetSessionUser();
+            LoadPanel();
+            _teams = TeamsBusinessLogic.GetAll(loggedUser);
+            
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"Error getting teams: {ex.Message}";
         }
     }
-    
-    private void OnUsersChanged(ChangeEventArgs e)
-    {
-        var selectedOptions = e.Value as IEnumerable<string>;
 
-        if (selectedOptions != null)
-        {
-            _members = selectedOptions.ToList();
-        }
+    private void LoadPanel()
+    {
+        _panel = PanelBusinessLogic.GetPanel(name, teamName);
+    }
+    
+    private bool IsUserSelected(string teamName)
+    {
+        return _panel.TeamName.Equals(teamName.ToLower(), StringComparison.Ordinal);
     }
     
     private void SaveTeam()
     {
-        errorMessage = TeamsBusinessLogic.UpdateTeam(SessionBusinessLogic.GetSessionUser(), _team, _members);
-        if (errorMessage == "")
+        try
         {
-            errorMessage = "exitoso";
-            NavigationManager.NavigateTo($"/teams/list");
+            var loggedUser = SessionBusinessLogic.GetSessionUser();
+            PanelBusinessLogic.ModifyPanels();
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw;
         }
     }
 
 }
-
-@if (!string.IsNullOrEmpty(errorMessage))
+@if (!string.IsNullOrEmpty(_successMessage))
 {
-    <div class="alert alert-danger">
-        @errorMessage
-    </div>
-}*@
+<div class="alert alert-success">
+    @_successMessage
+</div>
+}
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+<div class="alert alert-danger">
+    @_errorMessage
+</div>
+}
+

@@ -2,6 +2,8 @@ using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
 using Dtos;
 using Repository;
+using System.Linq;
+
 
 namespace BusinessLogic;
 
@@ -59,11 +61,16 @@ public class TeamsBusinessLogic
             {
                 return (teamDto, members);
             }
+            else
+            {
+                throw new TeamLogicException("Could not process team.");
+            }
 
-            return (null, null);
         }
-
-        return (null, null);
+        else
+        {
+            throw new TeamLogicException("Could not find team.");
+        }
     }
 
     public Team FindByParameter(string name)
@@ -109,6 +116,22 @@ public class TeamsBusinessLogic
         }*/
         Team team = FindByParameter(name);
         _teamrepository.Remove(team);
+    }
+
+    public List<TeamDto> GetTeamsForUser(User user)
+    {
+        List<Team> _teams = new List<Team>();
+        try
+        {
+            _userBusinessLogic.CheckPermissionsAdmin(user);
+            
+        }
+        catch (Exception e)
+        {
+            var teams = _teamrepository.GetList().ToList();
+            _teams = teams.Where(t => t.ListUser.Any(u => u.EmailAddress.Equals(user.EmailAddress, StringComparison.OrdinalIgnoreCase))).ToList();
+        }
+        return  ConvertListToDto(_teams);
     }
 
     public void RemoveUserFromTeam(User userToRemove, User isAdmin, Team team)
