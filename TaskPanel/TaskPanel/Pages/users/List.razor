@@ -1,0 +1,89 @@
+﻿@page "/users/list"
+
+<PageTitle>List users</PageTitle>
+
+@using Dtos
+@using BusinessLogic;
+
+@inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject NavigationManager NavigationManager
+
+<h1>List Users</h1>
+
+<a href="users/add" class="btn btn-success btn-sm" style="float: right;margin-right: 40px;">Add +</a>
+
+@if (_users == null)
+{
+    <p>
+        <em>No users found</em>
+    </p>
+}
+else
+{
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Second Name</th>
+            <th>Email</th>
+            <th>Birthdate</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var user in _users)
+        {
+            <tr>
+                <td>@user.Name </td>
+                <td>@user.LastName</td>
+                <td>@user.Email</td>
+                <td>@user.DateOfBirth.ToShortDateString()</td>
+                <td>
+                    <button class="btn-primary" @onclick="() => NavigateToUser(user.Email)">Edit</button><button class="btn-primary" @onclick="() => DeleteUser(user.Email)">Delete</button>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<UserDto>? _users;
+    private String? _errorMessage = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _users = UsersBusinessLogic.ConvertListToDto(UsersBusinessLogic.GetListUsers(SessionBusinessLogic.GetSessionUser()).ToList());
+    }
+
+    private void NavigateToUser(string email)
+    {
+        string encodedEmail = Uri.EscapeDataString(email);
+
+        NavigationManager.NavigateTo($"/users/edit/{encodedEmail}");
+    }
+
+    private void DeleteUser(string email)
+    {
+        try
+        {
+            var loggedUser = SessionBusinessLogic.GetSessionUser();
+            UsersBusinessLogic.DeleteUser(loggedUser, email);
+            var userDtoRemove = _users.FirstOrDefault(u => u.Email.ToLower().Equals(email.ToLower(), StringComparison.OrdinalIgnoreCase));
+            _users.Remove(userDtoRemove);
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"Error deleting user {email}: {ex.Message}";;
+        }
+    }
+
+}
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <div class="alert alert-danger">
+        @_errorMessage
+    </div>
+}

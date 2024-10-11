@@ -91,7 +91,7 @@ public class Team
     {
         ValidateAdmin(creator);
         TeamName = teamName;
-        CreationDate = creationDate;
+        CreationDate = DateTime.Today;
         TeamDescription = teamDescription;
         MaxUsers = maxUsers;
         ListUser = users;

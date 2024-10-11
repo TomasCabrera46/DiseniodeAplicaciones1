@@ -1,109 +1,183 @@
 using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
+using Dtos;
 using Repository;
 
 namespace BusinessLogic;
 
 public class TeamsBusinessLogic
 {
-    private readonly IRepository<Team,string> _teamrepository;
+    private readonly IRepository<Team, string> _teamrepository;
     private readonly UsersBusinessLogic _userBusinessLogic;
+    private readonly PanelBusinessLogic _panelBusinessLogic;
 
-   
-    
-    public TeamsBusinessLogic(IRepository<Team,String> teamRepository, UsersBusinessLogic userBusinessLogic)
+
+    public TeamsBusinessLogic(IRepository<Team, String> teamRepository, UsersBusinessLogic userBusinessLogic,PanelBusinessLogic panelBusinessLogic)
     {
         _teamrepository = teamRepository;
         _userBusinessLogic = userBusinessLogic;
+        _panelBusinessLogic = panelBusinessLogic;
     }
-    
-    public Team CreateTeamToRepo(User administrator, Team newTeam)
+
+    public void CreateTeamToRepo(User administrator, TeamDto newTeam, List<string> members) //faltan TESTS
     {
         _userBusinessLogic.CheckPermissionsAdmin(administrator);
-        
-        if (_teamrepository.Exists(newTeam.TeamName.ToLower()))
-        {
-            throw new TeamLogicException("Ya existe un equipo con ese nombre.");
-        }
-        _teamrepository.Add(newTeam);
-        return newTeam;
+        Team team = ConvertDtoToDomain(newTeam, members);
+        checkUniqueName(team.TeamName);
+        _teamrepository.Add(team);
     }
-    
+
+    public void UpdateTeam(User admin, TeamDto teamDto, List<string> members)
+    {
+        _userBusinessLogic.CheckPermissionsAdmin(admin);
+        string errorMessage = string.Empty;
+        Team teamToModify = _teamrepository.FindByParameter(teamDto.Name);
+        teamToModify.TeamDescription = teamDto.Description;
+        teamToModify.MaxUsers = teamDto.MaxUsers;
+        teamToModify.ListUser = CreateListUsers(members);
+    }
+
+    public void checkUniqueName(string name)
+    {
+        if (_teamrepository.Exists(name.ToLower()))
+        {
+            throw new TeamLogicException("The Team Name is already use by another team.");
+        }
+    }
+
+    public (TeamDto, List<string>) getTeamForFront(string name)
+    {
+        Team team = FindByParameter(name);
+        List<string> members = new List<string>();
+        if (team != null)
+        {
+            TeamDto teamDto = ConvertToDto(team);
+            foreach (var memberdto in teamDto.Members)
+            {
+                members.Add(memberdto.Email);
+            }
+
+            if (teamDto != null)
+            {
+                return (teamDto, members);
+            }
+
+            return (null, null);
+        }
+
+        return (null, null);
+    }
+
+    public Team FindByParameter(string name)
+    {
+        return _teamrepository.FindByParameter(name);
+    }
+
+
     public User AddUserToTeam(User user, User isAdministrator, Team team)
     {
-        bool isAdmin = _userBusinessLogic.CheckPermissionsAdmin(isAdministrator);
-        
-        if (team.ListUser.Any(u => u.EmailAddress.ToLower().Equals(user.EmailAddress.ToLower(), StringComparison.OrdinalIgnoreCase)))
+        _userBusinessLogic.CheckPermissionsAdmin(isAdministrator);
+        if (team.ListUser.Any(u =>
+                u.EmailAddress.ToLower().Equals(user.EmailAddress.ToLower(), StringComparison.OrdinalIgnoreCase)))
         {
             throw new UserLogicException("El usuario ya está en el equipo.");
         }
-            
-        if (isAdmin && team.ListUser.Count < team.MaxUsers)
+
+        if (team.ListUser.Count < team.MaxUsers)
         {
             team.ListUser.Add(user);
             _teamrepository.Update(team);
             return user;
-
         }
+
         return null;
     }
-    
-    
-    
-    public void RemoveTeam(Team team, User requester)
-    {
-        if (!_userBusinessLogic.CheckPermissionsAdmin(requester))
-        {
-            throw new TeamLogicException("Solo los administradores pueden eliminar equipos.");
-        }
 
-  
-       if (team.ListPanel.Any()) 
+    public List<TeamDto> GetAll(User admin) //faltan TESTS
+    {
+        _userBusinessLogic.CheckPermissionsAdmin(admin);
+        return ConvertListToDto(_teamrepository.GetList().ToList());
+    }
+
+
+    public void RemoveTeam(string name, User requester)
+    {
+        _userBusinessLogic.CheckPermissionsAdmin(requester);
+        Team team = FindByParameter(name);
+        if (_panelBusinessLogic.GetPanelsForTeam(team,requester).Any())
         {
             throw new TeamLogicException("No se puede eliminar el equipo porque tiene paneles asociados.");
         }
-
         _teamrepository.Remove(team);
     }
-    
+
     public void RemoveUserFromTeam(User userToRemove, User isAdmin, Team team)
     {
-        
         _userBusinessLogic.CheckPermissionsAdmin(isAdmin);
         if (!team.ListUser.Contains(userToRemove))
         {
             throw new TeamLogicException("El usuario no es parte del equipo.");
         }
+
         _teamrepository.Update(team);
         team.ListUser.Remove(userToRemove);
     }
-    
-    public void UpdateTeam(Team team, User requester, string? newName = null, string? newDescription = null, int? newMaxUsers = null)
+
+    public List<TeamDto> ConvertListToDto(List<Team> teams) //faltan TESTS
     {
-        _userBusinessLogic.CheckPermissionsAdmin(requester);
-
-        if (newName != null && _teamrepository.Exists(newName) && !team.TeamName.ToLower().Equals(newName.ToLower(), StringComparison.OrdinalIgnoreCase))
+        List<TeamDto> teamDtos = new List<TeamDto>();
+        foreach (var team in teams)
         {
-            throw new TeamLogicException("Ya existe un equipo con ese nombre.");
+            TeamDto temp = ConvertToDto(team);
+            teamDtos.Add(temp);
         }
 
-        if (newName != null)
-        {
-            team.TeamName = newName;
-        }
-
-        if (newDescription != null)
-        {
-            team.TeamDescription = newDescription;
-        }
-
-        if (newMaxUsers.HasValue)
-        {
-            team.MaxUsers = newMaxUsers.Value;
-        }
-
-        _teamrepository.Update(team);
+        return teamDtos;
     }
 
+    public TeamDto ConvertToDto(Team team) //faltan TESTS
+    {
+        if (team == null)
+        {
+            return null;
+        }
 
+        return new TeamDto
+        {
+            Name = team.TeamName,
+            Description = team.TeamDescription,
+            CreationDate = team.CreationDate,
+            MaxUsers = team.MaxUsers,
+            Members = _userBusinessLogic.ConvertListToDto(team.ListUser)
+        };
+    }
+
+    public Team? ConvertDtoToDomain(TeamDto teamDto, List<string> members) //faltan TESTS
+    {
+        if (teamDto == null)
+        {
+            throw new ArgumentNullException(nameof(teamDto), "TeamDto can not be null.");
+        }
+
+        return new Team
+        {
+            TeamName = teamDto.Name,
+            TeamDescription = teamDto.Description,
+            CreationDate = DateTime.Today,
+            MaxUsers = teamDto.MaxUsers,
+            ListUser = CreateListUsers(members)
+        };
+    }
+
+    public List<User> CreateListUsers(List<string> members) //hacer tests
+    {
+        List<User> users = new List<User>();
+        foreach (var email in members)
+        {
+            User u = _userBusinessLogic.FindUserByEmail(email);
+            users.Add(u);
+        }
+
+        return users;
+    }
 }

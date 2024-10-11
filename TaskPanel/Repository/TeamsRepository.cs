@@ -5,16 +5,10 @@ namespace Repository;
 public class TeamsRepositoryMemory : IRepository<Team, string>
 {
     private readonly List<Team> _teams;
-    public static List<Team> teamPreLoad = new List<Team>()
-    {
-        
-        new Team("NameTest",UserRepositoryMemory.userPreLoad[0] , new DateTime(1990, 1, 1) , "TestTestTest",10, UserRepositoryMemory.userPreLoad, new List<Panel>())
-        
-    };
-    
+   
     public TeamsRepositoryMemory()
     {
-        _teams = new List<Team>(teamPreLoad);
+        _teams = new List<Team>();
     }
     
     public Team Add(Team team)
@@ -61,5 +55,6 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
         {
             _teams.Remove(existingItem);
             _teams.Add(team);
-        }    }
+        }    
+    }
 }

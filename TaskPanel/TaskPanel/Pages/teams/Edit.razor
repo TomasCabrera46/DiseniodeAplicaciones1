@@ -1,0 +1,113 @@
+﻿@page "/teams/edit/{name}"
+
+@using Dtos
+@using BusinessLogic;
+
+@inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
+@inject  BusinessLogic.TeamsBusinessLogic TeamsBusinessLogic
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject NavigationManager NavigationManager
+
+
+<h1>Create Team</h1>
+
+<form class="w-75 bg-white p-3 d-flex flex-column justify-content-between">
+    <div class="form w-75 d-flex flex-column justify-content-between ">
+        <div class="title">Team:</div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="Name">Name:</label>
+            <input type="text" name="Name" id="name" @bind="_team.Name"/>
+        </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="LastName">Description:</label>
+            <input type="text" name="LastName" id="lastName" @bind="_team.Description"/>
+        </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="Rol">Users:</label>
+            <select name="" id="Rol" multiple @onchange="OnUsersChanged">
+                @foreach (var user in _users)
+                {
+                    <option value="@user.Email" selected="@IsUserSelected(user.Email)">@user.Name @user.LastName</option>
+                }
+            </select>
+        </div>
+    </div>
+    <div class="d-flex justify-content-end pd-2">
+        <button class="btn btn-primary" type="button" @onclick="SaveTeam">Save</button>
+    </div>
+</form>
+
+@code {
+    private TeamDto? _team = new TeamDto();
+    private List<UserDto>? _users;
+    private List<string> _members = new List<string>();
+
+    private String? _errorMessage;
+    private String? _successMessage;
+
+    [Parameter] public string name { get; set; }
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        LoadTeam();
+        _users = UsersBusinessLogic.ConvertListToDto(UsersBusinessLogic.GetListUsers(SessionBusinessLogic.GetSessionUser()).ToList());
+    }
+
+    private bool IsUserSelected(string email)
+    {
+        return _members.Contains(email);
+    }
+
+    private void LoadTeam()
+    {
+        var result = TeamsBusinessLogic.getTeamForFront(name);
+        if (result.Item1 != null && result.Item2 != null)
+        {
+            _team = result.Item1;
+            _members = result.Item2;
+        }
+    }
+
+    private void OnUsersChanged(ChangeEventArgs e)
+    {
+        var selectedOptions = e.Value as IEnumerable<string>;
+
+        if (selectedOptions != null)
+        {
+            _members = selectedOptions.ToList();
+        }
+    }
+
+    private async Task SaveTeam()
+    {
+        try
+        {
+            TeamsBusinessLogic.UpdateTeam(SessionBusinessLogic.GetSessionUser(), _team, _members);
+            _errorMessage = string.Empty;
+            _successMessage = $"Team {_team.Name} updated successfully";
+            await Task.Delay(30000);
+            NavigationManager.NavigateTo($"/teams/list");
+        }
+        catch (Exception ex)
+        {
+            _successMessage = string.Empty;
+            _errorMessage = $"Error updating team {_team.Name}: {ex.Message}";
+        }
+    }
+
+}
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <div class="alert alert-danger">
+        @_errorMessage
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(_successMessage))
+{
+    <div class="alert alert-success">
+        @_successMessage
+    </div>
+}

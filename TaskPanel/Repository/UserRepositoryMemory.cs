@@ -5,19 +5,10 @@ namespace Repository;
 public class UserRepositoryMemory : IRepository<User,string>
 {
     private readonly List<User> _users;
-    //private List<User> _users;
-
-    public static List<User> userPreLoad = new List<User>()
-    {
-        new User("Name", "Lastname", "emailadmin@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
-            "Administrator"),
-        new User("User", "Lastname", "emailuser@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
-        "user")
-    };
-        
+   
     public UserRepositoryMemory()
     {
-        _users = new List<User>(userPreLoad);
+        _users = new List<User>();
     }
     
     public User Add(User u)
@@ -65,6 +56,11 @@ public class UserRepositoryMemory : IRepository<User,string>
             _users.Remove(existingItem);
             _users.Add(user);
         }
+    }
+    
+    public void Clear()
+    {
+        _users.Clear();  // Limpia la lista de usuarios
     }
     
 }

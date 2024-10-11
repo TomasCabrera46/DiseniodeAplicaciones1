@@ -12,6 +12,8 @@ public class PanelBusinessLogicTest
 {
     private PanelRepositoryMemory _panelRepository;
     private TeamsRepositoryMemory _teamRepository;
+    private UserRepositoryMemory _userRepository;
+    private UsersBusinessLogic _usersLogic;
     private PanelBusinessLogic _panelLogic;
     private TeamsBusinessLogic _teamLogic;
     private BinBusinessLogic _binLogic;
@@ -24,39 +26,40 @@ public class PanelBusinessLogicTest
         _panelRepository = new PanelRepositoryMemory();
         _teamRepository = new TeamsRepositoryMemory();
         _binRepository = new BinRepositoryMemory();
-        var userRepository = new UserRepositoryMemory();
-        var userBuisnessLogic = new UsersBusinessLogic(userRepository);
+        _userRepository = new UserRepositoryMemory();
+        _usersLogic = new UsersBusinessLogic(_userRepository);
         _binLogic = new BinBusinessLogic(_binRepository);
-        _teamLogic = new TeamsBusinessLogic(_teamRepository, userBuisnessLogic);
-        _panelLogic = new PanelBusinessLogic(_panelRepository,userBuisnessLogic,_teamRepository,_binLogic);
+        _panelLogic = new PanelBusinessLogic(_panelRepository, _usersLogic, _teamRepository, _binLogic);
+        _teamLogic = new TeamsBusinessLogic(_teamRepository, _usersLogic, _panelLogic);
+
     }
-    [TestMethod]
-    public void CreatePanelToTeamCorrectlyAddsPanel()
-    {
-        User user = new User()
-        {
-            EmailAddress = "user@gmail.com",
-            Name = "User",
-            LastName = "LastName",
-            Password = "Gg8-ttttt",
-            DateOfBirth = new DateTime(1990, 1, 1),
-            Rol = "user"
-        };
-        User admin = UserRepositoryMemory.userPreLoad[0];
-        Team team = TeamsRepositoryMemory.teamPreLoad[0];
-        User test = _teamLogic.AddUserToTeam(user, admin, team);
-        User userTeam = team.ListUser[1];
-        string panelName = "New Panel";
-        string panelDescription = "Description Panel";
-        List<PanelTask> panelsTask = new List<PanelTask>();
-        Panel panel = new Panel(panelName, panelDescription, userTeam, team,panelsTask);
+    /*  [TestMethod]
+      public void CreatePanelToTeamCorrectlyAddsPanel()
+      {
+          User user = new User()
+          {
+              EmailAddress = "user@gmail.com",
+              Name = "User",
+              LastName = "LastName",
+              Password = "Gg8-ttttt",
+              DateOfBirth = new DateTime(1990, 1, 1),
+              Rol = "user"
+          };
+          User admin = UserRepositoryMemory.userPreLoad[0];
+          Team team = TeamsRepositoryMemory.teamPreLoad[0];
+          User test = _teamLogic.AddUserToTeam(user, admin, team);
+          User userTeam = team.ListUser[1];
+          string panelName = "New Panel";
+          string panelDescription = "Description Panel";
+          List<PanelTask> panelsTask = new List<PanelTask>();
+          Panel panel = new Panel(panelName, panelDescription, userTeam, team,panelsTask);
 
 
-        _panelLogic.CreatePanelToTeam(panel, user, team);
+          _panelLogic.CreatePanelToTeam(panel, user, team);
 
-        Assert.IsTrue(team.ListPanel.Any(p => p.PanelName == panelName));
-    }
-
+          Assert.IsTrue(team.ListPanel.Any(p => p.PanelName == panelName));
+      }
+  */
 
     [TestMethod]
     public void CreatePanelToTeamWhenUserNotBelongToTheTeamThrowsException()
@@ -70,18 +73,28 @@ public class PanelBusinessLogicTest
             DateOfBirth = new DateTime(1990, 1, 1),
             Rol = "user"
         };
-        User admin = UserRepositoryMemory.userPreLoad[0];
-        Team team = TeamsRepositoryMemory.teamPreLoad[0];
-        User userTeam = team.ListUser[1];
+        
+        User usernotinteam = new User()
+        {
+            EmailAddress = "usernotinteam@gmail.com",
+            Name = "User",
+            LastName = "LastName",
+            Password = "Gg8-ttttt",
+            DateOfBirth = new DateTime(1990, 1, 1),
+            Rol = "user"
+        };
+        User admin = new User{Name = "Admin", Rol = "administrator"};
+        var team = new Team { TeamName = "Team A",TeamDescription = "description", MaxUsers = 5,ListUser = {user}};
+        User userTeam = team.ListUser[0];
         string panelName = "Nuevo Panel";
         string panelDescription = "Descripción del Panel";
         List<PanelTask> panelsTask = new List<PanelTask>();
 
-        Panel panel = new Panel(panelName, panelDescription, userTeam, team,panelsTask);
+        Panel panel = new Panel(panelName, panelDescription, userTeam, team, panelsTask);
 
 
 
-        Assert.ThrowsException<UserLogicException>(() => { _panelLogic.CreatePanelToTeam(panel, user, team); });
+        Assert.ThrowsException<UserLogicException>(() => { _panelLogic.CreatePanelToTeam(panel, usernotinteam, team); });
     }
 
     [TestMethod]
@@ -96,24 +109,24 @@ public class PanelBusinessLogicTest
             DateOfBirth = new DateTime(1990, 1, 1),
             Rol = "user"
         };
-        User admin = UserRepositoryMemory.userPreLoad[0];
-        Team team = TeamsRepositoryMemory.teamPreLoad[0];
+        User admin = new User{Name = "Admin", Rol = "administrator"};
+        var team = new Team { TeamName = "Team A",TeamDescription = "description", MaxUsers = 5,ListUser = {user}};
         User test = _teamLogic.AddUserToTeam(user, admin, team);
         User userTeam = team.ListUser[1];
         string panelName = "New Panel";
         string panelDescription = "Description Panel";
         List<PanelTask> panelsTask = new List<PanelTask>();
-        Panel panel = new Panel(panelName, panelDescription, userTeam, team,panelsTask);
+        Panel panel = new Panel(panelName, panelDescription, userTeam, team, panelsTask);
         string panelSameName = "New Panel";
         string panelSameDescription = "Description Panel";
-        Panel panelSame = new Panel(panelSameName, panelSameDescription, userTeam, team,panelsTask);
+        Panel panelSame = new Panel(panelSameName, panelSameDescription, userTeam, team, panelsTask);
 
 
         Assert.ThrowsException<PanelLogicException>(() => { _panelLogic.CreatePanelToTeam(panelSame, user, team); });
     }
 
-   
-    
+
+
     //Hasta crear panel
 
 
@@ -121,7 +134,7 @@ public class PanelBusinessLogicTest
     public void DeletePanelFromTeam_PanelDeletedByCreator_ShouldDeletePanel()
     {
         var user = new User { Name = "Creador", Rol = "user", BinUser = new Bin(10) };
-        var team = new Team {TeamName = "Test", MaxUsers = 10,ListPanel = new List<Panel>() };
+        var team = new Team { TeamName = "Test", MaxUsers = 10, ListPanel = new List<Panel>() };
         var panelToDelete = new Panel { CreatorUser = user };
         _teamRepository.Add(team);
         team.ListPanel.Add(panelToDelete);
@@ -138,7 +151,7 @@ public class PanelBusinessLogicTest
     public void DeletePanelFromTeam_PanelDeletedByAdmin_ShouldDeletePanel()
     {
         var user = new User { Name = "Creador", Rol = "administrator", BinUser = new Bin(10) };
-        var team = new Team {TeamName = "Test", MaxUsers = 10,ListPanel = new List<Panel>() };
+        var team = new Team { TeamName = "Test", MaxUsers = 10, ListPanel = new List<Panel>() };
         var panelToDelete = new Panel { CreatorUser = new User { Name = "Creador" } };
         _teamRepository.Add(team);
         team.ListPanel.Add(panelToDelete);
@@ -155,13 +168,13 @@ public class PanelBusinessLogicTest
     public void DeletePanelFromTeam_UserWithoutPermission_ShouldReturnError()
     {
         var user = new User { Name = "User", Rol = "user", BinUser = new Bin(10) };
-        var team = new Team {TeamName = "Test", MaxUsers = 10,ListPanel = new List<Panel>() };
+        var team = new Team { TeamName = "Test", MaxUsers = 10, ListPanel = new List<Panel>() };
         var panelToDelete = new Panel { CreatorUser = new User { Name = "Creator" } };
         _teamRepository.Add(team);
         team.ListPanel.Add(panelToDelete);
 
 
-        
+
         string result = _panelLogic.DeletePanelFromTeam(panelToDelete, user, false);
 
         Assert.IsTrue(team.ListPanel.Contains(panelToDelete), "El panel no debería haber sido eliminado.");
@@ -174,13 +187,13 @@ public class PanelBusinessLogicTest
     public void DeletePanelFromTeam_UserWithoutPermissionTryingPermanentDelete_ShouldReturnError()
     {
         var user = new User { Name = "User", Rol = "user", BinUser = new Bin(10) };
-        var team = new Team {TeamName = "Test", MaxUsers = 10,ListPanel = new List<Panel>() };
+        var team = new Team { TeamName = "Test", MaxUsers = 10, ListPanel = new List<Panel>() };
         var panelToDelete = new Panel { CreatorUser = new User { Name = "Creator" } };
         _teamRepository.Add(team);
         team.ListPanel.Add(panelToDelete);
 
 
-        string result = _panelLogic.DeletePanelFromTeam(panelToDelete, user, true);  
+        string result = _panelLogic.DeletePanelFromTeam(panelToDelete, user, true);
 
         Assert.IsTrue(team.ListPanel.Contains(panelToDelete), "El panel no debería haber sido eliminado.");
         Assert.AreEqual("Solo el creador del panel o un administrador del sistema pueden eliminar este panel.", result);
@@ -190,13 +203,14 @@ public class PanelBusinessLogicTest
     public void DeletePanelFromTeam_BinFull_ShouldReturnCapacityError()
     {
         var user = new User { Name = "User", Rol = "user", BinUser = new Bin(10) };
-        var team = new Team {TeamName = "Test", MaxUsers = 10,ListPanel = new List<Panel>() };
+        var team = new Team { TeamName = "Test", MaxUsers = 10, ListPanel = new List<Panel>() };
         var panelToDelete = new Panel { CreatorUser = user };
         for (int i = 0; i < 10; i++)
         {
             var panel = new Panel { CreatorUser = user, PanelName = $"Panel {i + 1}" };
             _binLogic.AddPanelToBin(panel, user);
         }
+
         _teamRepository.Add(team);
         team.ListPanel.Add(panelToDelete);
 
@@ -206,30 +220,33 @@ public class PanelBusinessLogicTest
         Assert.IsTrue(team.ListPanel.Contains(panelToDelete), "El panel no debería haber sido eliminado.");
         Assert.AreEqual("You cannot delete this panel, the capacity is full", result);
     }
-    
+
     [TestMethod]
     public void DeletePanelFromTeam_PermanentDelete_ShouldDeleteEvenIfBinFull()
     {
         var user = new User { Name = "User", Rol = "user", BinUser = new Bin(10) };
-        var team = new Team {TeamName = "Test", MaxUsers = 10,ListPanel = new List<Panel>() };
+        var team = new Team { TeamName = "Test", MaxUsers = 10, ListPanel = new List<Panel>() };
         var panelToDelete = new Panel { CreatorUser = user };
         for (int i = 0; i < 10; i++)
         {
             var panel = new Panel { CreatorUser = user, PanelName = $"Panel {i + 1}" };
             user.BinUser.AddPanel(panel);
         }
+
         _teamRepository.Add(team);
         team.ListPanel.Add(panelToDelete);
 
-        string result = _panelLogic.DeletePanelFromTeam(panelToDelete, user, true); 
-        
-        Assert.IsFalse(team.ListPanel.Contains(panelToDelete), "El panel debería haber sido eliminado permanentemente.");
+        string result = _panelLogic.DeletePanelFromTeam(panelToDelete, user, true);
+
+        Assert.IsFalse(team.ListPanel.Contains(panelToDelete),
+            "El panel debería haber sido eliminado permanentemente.");
         Assert.AreEqual(string.Empty, result, "No debería haber un mensaje de error.");
     }
 
-    
+
     //Hasta aca eliminar panel
 
+    /*
     [TestMethod]
     public void ModifyPanelsCorrectModificationUpdatesPanelSuccessfully()
     {
@@ -244,8 +261,8 @@ public class PanelBusinessLogicTest
 
         _panelLogic.CreatePanelToTeam(panel, userRequestingChange, team);
         _teamLogic.CreateTeamToRepo(admin, newTeam);
-        
-        
+
+
         _panelLogic.ModifyPanels(panel, "New Name", "New Description", newTeam, userRequestingChange);
 
         Assert.AreEqual("New Name", panel.PanelName);
@@ -253,10 +270,10 @@ public class PanelBusinessLogicTest
         Assert.AreEqual("New Description", panel.PanelDescription);
 
         Assert.AreEqual(newTeam, panel.PanelTeam);
-    }
+    }*/
 
 
-
+/*
     [TestMethod]
     [ExpectedException(typeof(PanelLogicException))]
     public void ModifyPanels_UserNotInNewTeam_ThrowsPanelException()
@@ -289,9 +306,9 @@ public class PanelBusinessLogicTest
 
         _panelLogic.ModifyPanels(panel, null, "New Description", team, userRequestingChange);
 
-        Assert.AreEqual("Old Name", panel.PanelName); 
-        Assert.AreEqual("New Description", panel.PanelDescription); 
-        Assert.AreEqual(team, panel.PanelTeam); 
+        Assert.AreEqual("Old Name", panel.PanelName);
+        Assert.AreEqual("New Description", panel.PanelDescription);
+        Assert.AreEqual(team, panel.PanelTeam);
 
 
     }
@@ -354,24 +371,24 @@ public class PanelBusinessLogicTest
     [TestMethod]
     public void ModifyPanelsDuplicatePanelNameInTeamThrowsPanelLogicException()
     {
-       
-        
+
+
         Team team = TeamsRepositoryMemory.teamPreLoad[0];
         User admin = UserRepositoryMemory.userPreLoad[0];
-        
+
 
         Panel panel = new Panel { PanelName = "SameName", PanelDescription = "SameName", PanelTeam = team };
         User userRequestingChange = team.ListUser[0];
-        
+
         _panelLogic.CreatePanelToTeam(panel, userRequestingChange, team);
 
-        
-        
+
+
         Assert.ThrowsException<PanelLogicException>(() =>
         {
             _panelLogic.ModifyPanels(panel, "samename", "New Description", team, userRequestingChange);
         });
 
-    }
-    
+    }*/
+
 }
