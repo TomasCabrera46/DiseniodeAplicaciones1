@@ -121,7 +121,7 @@ public class PanelBusinessLogic
         User userRequestingChange)//
     {
         
-        if (!string.IsNullOrWhiteSpace(newName))
+        /*if (!string.IsNullOrWhiteSpace(newName))
         {
             if (newTeam != null && newTeam.ListPanel.Any(p =>
                     p.PanelName != null && p.PanelName.ToLower()
@@ -150,7 +150,7 @@ public class PanelBusinessLogic
             _teamrepository.Update(newTeam);
 
             _panelrepository.Update(panelToModify);
-        }
+        }*/
     }
 
     public List<PanelDto> ConvertListToDto(List<Panel> _panels)
