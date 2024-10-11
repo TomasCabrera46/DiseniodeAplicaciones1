@@ -37,6 +37,8 @@ public class PanelRepositoryMemory : IRepository<Panel,string>
         _panels.Remove(item);    
     }
 
+   
+    
     public Panel FindByParameter(string t)
     {
         if (string.IsNullOrWhiteSpace(t))
@@ -66,4 +68,6 @@ public class PanelRepositoryMemory : IRepository<Panel,string>
             _panels.Add(item);
         }
     } 
+    
+   
 }

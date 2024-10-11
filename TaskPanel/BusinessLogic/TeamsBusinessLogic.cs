@@ -28,7 +28,6 @@ public class TeamsBusinessLogic
     public void UpdateTeam(User admin, TeamDto teamDto, List<string> members)
     {
         _userBusinessLogic.CheckPermissionsAdmin(admin);
-        string errorMessage = string.Empty;
         Team teamToModify = _teamrepository.FindByParameter(teamDto.Name);
         teamToModify.TeamDescription = teamDto.Description;
         teamToModify.MaxUsers = teamDto.MaxUsers;

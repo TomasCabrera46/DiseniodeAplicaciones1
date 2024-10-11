@@ -84,39 +84,22 @@ public class PanelBusinessLogic
         return errorMesagge;
     }
 
-
-    public void ModifyPanels(Panel panelToModify, string? newName, string? newDescription, Team? newTeam,
-        User userRequestingChange)
+    public Panel FindByTwoParameters(string teamOriginal, string nameOriginal)
     {
-        if (!string.IsNullOrWhiteSpace(newName))
-        {
-            if (newTeam != null && newTeam.ListPanel.Any(p =>
-                    p.PanelName != null && p.PanelName.ToLower()
-                        .Equals(newName.ToLower(), StringComparison.OrdinalIgnoreCase)))
-            {
-                throw new PanelLogicException($"Ya existe un panel con el nombre '{newName}' en este equipo.");
-            }
+        var panels = _panelrepository.GetList();
 
-            panelToModify.PanelName = newName;
-        }
-
-        if (!string.IsNullOrWhiteSpace(newDescription))
-        {
-            panelToModify.PanelDescription = newDescription;
-        }
-
-        if (newTeam != null)
-        {
-            if (!panelToModify.PanelTeam.ListUser.Contains(userRequestingChange))
-            {
-                throw new PanelLogicException("The user requesting the change does not belong to the team");
-            }
-
-            panelToModify.PanelTeam = newTeam;
-
-            _teamrepository.Update(newTeam);
-
-            _panelrepository.Update(panelToModify);
-        }
+        return panels.FirstOrDefault(p => 
+            p.PanelTeam.TeamName.ToLower() == teamOriginal.ToLower() && 
+            p.PanelName.ToLower() == nameOriginal.ToLower());
     }
+
+    public void UpdatePanel(User requester, PanelDto panel, string teamOriginal, string nameOriginal)
+    {
+        _userBusinessLogic.CheckPermissionsAdmin(requester);
+            Panel panelToModify = FindByTwoParameters(teamOriginal,nameOriginal);
+        teamToModify.TeamDescription = teamDto.Description;
+        teamToModify.MaxUsers = teamDto.MaxUsers;
+        teamToModify.ListUser = CreateListUsers(members);
+    }
+
 }

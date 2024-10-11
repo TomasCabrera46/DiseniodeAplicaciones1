@@ -1,4 +1,5 @@
 using Domain;
+using Dtos;
 
 namespace Repository;
 
@@ -55,5 +56,8 @@ public class PanelTasksRepositoryMemory : IRepository<PanelTask,string>
         {
             _tasks.Remove(existingItem);
             _tasks.Add(item);
-        }    }
+        }    
+    }
+    
+    
 }
