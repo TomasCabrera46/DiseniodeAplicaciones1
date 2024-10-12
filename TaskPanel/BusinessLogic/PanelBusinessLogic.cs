@@ -116,42 +116,48 @@ public class PanelBusinessLogic
         return errorMesagge;
     }
 
-
-    public void ModifyPanels(PanelDto panelToModify, string? newName, string? newDescription, Team? newTeam,
-        User userRequestingChange)//
+    public Panel FindByTwoParameters(string teamOriginal, string nameOriginal)
     {
-        
-        /*if (!string.IsNullOrWhiteSpace(newName))
-        {
-            if (newTeam != null && newTeam.ListPanel.Any(p =>
-                    p.PanelName != null && p.PanelName.ToLower()
-                        .Equals(newName.ToLower(), StringComparison.OrdinalIgnoreCase)))
-            {
-                throw new PanelLogicException($"Ya existe un panel con el nombre '{newName}' en este equipo.");
-            }
+        var panels = _panelrepository.GetList();
 
+        return panels.FirstOrDefault(p => 
+            p.PanelTeam.TeamName.ToLower() == teamOriginal.ToLower() && 
+            p.PanelName.ToLower() == nameOriginal.ToLower());
+    }
+    
+    
+    public void ModifyPanels(PanelDto panelDto, string? newName, string? newDescription, string? newTeam, 
+        User userRequestingChange, string teamOriginal, string nameOriginal)
+    {
+        Panel panelToModify = FindByTwoParameters(teamOriginal, nameOriginal);
+
+        Team teamToModify = _teamrepository.FindByParameter(panelDto.Team.Name);
+
+        bool isAdmin = userRequestingChange.IsAdmin;
+
+        bool isMember = teamToModify.ListUser.Contains(userRequestingChange);
+
+        if (!isAdmin && !isMember)
+        {
+            throw new UnauthorizedAccessException("El usuario no tiene permisos para modificar este panel.");
+        }
+        
+        if (!string.IsNullOrEmpty(newName))
+        {
             panelToModify.PanelName = newName;
         }
 
-        if (!string.IsNullOrWhiteSpace(newDescription))
+        if (!string.IsNullOrEmpty(newDescription))
         {
             panelToModify.PanelDescription = newDescription;
         }
 
-        if (newTeam != null)
+        if (!string.IsNullOrEmpty(newTeam))
         {
-            if (!panelToModify.PanelTeam.ListUser.Contains(userRequestingChange))
-            {
-                throw new PanelLogicException("The user requesting the change does not belong to the team");
-            }
-
-            panelToModify.PanelTeam = newTeam;
-
-            _teamrepository.Update(newTeam);
-
-            _panelrepository.Update(panelToModify);
-        }*/
+            panelToModify.PanelTeam = _teamrepository.FindByParameter(newTeam);
+        }
     }
+
 
     public List<PanelDto> ConvertListToDto(List<Panel> _panels)
     {
