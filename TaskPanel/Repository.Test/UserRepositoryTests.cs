@@ -1,8 +1,4 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Domain;
-using Repository;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace Repository.Test
 {
@@ -77,5 +73,61 @@ namespace Repository.Test
             Assert.IsTrue(result.Contains(user1));
             Assert.IsTrue(result.Contains(user2));
         }
+        
+        [TestMethod]
+        [ExpectedException(typeof(NotImplementedException))]
+        public void FindByName_Should_Throw_NotImplementedException()
+        {
+            _userRepository.FindByName("123");
+        }
+        
+        [TestMethod]
+        [ExpectedException(typeof(NotImplementedException))]
+        public void Exists_Should_Throw_NotImplementedException()
+        {
+            _userRepository.Exists("test@example.com");
+        }
+        
+        [TestMethod]
+        [ExpectedException(typeof(NotImplementedException))]
+        public void FindByName_Should_Throw_NotImplementedException_With_Valid_Id()
+        {
+            _userRepository.FindByName("valid-id");
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(NotImplementedException))]
+        public void FindByName_Should_Throw_NotImplementedException_With_Empty_Id()
+        {
+            _userRepository.FindByName("");
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(NotImplementedException))]
+        public void FindByName_Should_Throw_NotImplementedException_With_Null_Id()
+        {
+            _userRepository.FindByName(null);
+        }
+        [TestMethod]
+        [ExpectedException(typeof(NotImplementedException))]
+        public void Exists_Should_Throw_NotImplementedException_With_Valid_Key()
+        {
+            _userRepository.Exists("valid-key");
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(NotImplementedException))]
+        public void Exists_Should_Throw_NotImplementedException_With_Empty_Key()
+        {
+            _userRepository.Exists("");
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(NotImplementedException))]
+        public void Exists_Should_Throw_NotImplementedException_With_Null_Key()
+        {
+            _userRepository.Exists(null);
+        }
+
     }
 }
