@@ -26,10 +26,7 @@ public class PanelBusinessLogic
 
     public void CreatePanelToTeam(PanelDto newPanel, User user)
     {
-        Console.WriteLine($"antes");
-        
         Team team = _teamBusinessLogic.FindByParameter(newPanel.TeamName);
-        Console.WriteLine($"despues");
         if (team == null)
         {
             throw new PanelLogicException("Could not find team for Panel");
@@ -40,8 +37,6 @@ public class PanelBusinessLogic
             throw new PanelLogicException(
                 $"Name already exists for team '{newPanel.TeamName}'.");
         }
-        Console.WriteLine($"name: que ondaaa");
-
         newPanel.Creator = user;
         Panel panelNew = ConvertToDomain(newPanel);
         if (team.ListUser.Contains(user))
@@ -125,18 +120,13 @@ public class PanelBusinessLogic
             p.PanelName.ToLower() == nameOriginal.ToLower());
     }
     
-    
     public void ModifyPanels(PanelDto panelDto, string? newName, string? newDescription, string? newTeam, 
         User userRequestingChange, string teamOriginal, string nameOriginal)
     {
         Panel panelToModify = FindByTwoParameters(teamOriginal, nameOriginal);
-
         Team teamToModify = _teamrepository.FindByParameter(panelDto.Team.Name);
-
         bool isAdmin = userRequestingChange.IsAdmin;
-
         bool isMember = teamToModify.ListUser.Contains(userRequestingChange);
-
         if (!isAdmin && !isMember)
         {
             throw new UnauthorizedAccessException("El usuario no tiene permisos para modificar este panel.");

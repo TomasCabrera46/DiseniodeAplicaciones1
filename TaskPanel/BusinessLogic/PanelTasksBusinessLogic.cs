@@ -128,6 +128,16 @@ public class PanelTasksBusinessLogic
         _panelrepository.Update(panelToModify);
     }
 
+    public List<PanelTaskDto> ConvertListToDto(List<PanelTask> list)
+    {
+        List<PanelTaskDto> listDtos = new List<PanelTaskDto>();
+        foreach (var task in list)
+        {
+            listDtos.Add(ConvertToDto(task));
+        }
+        return listDtos;
+    }
+
     public PanelTaskDto ConvertToDto(PanelTask task)
     {
         if (task == null)
