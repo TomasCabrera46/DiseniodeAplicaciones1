@@ -1,0 +1,76 @@
+﻿@*@page "/panelTasks/add/{name}/{teamName}"
+
+@using Dtos
+@using BusinessLogic;
+
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject BusinessLogic.PanelBusinessLogic PanelBusinessLogic
+@inject BusinessLogic.PanelTasksBusinessLogic PanelTasksBusinessLogic
+@inject NavigationManager NavigationManager
+
+
+<h1>Create Task</h1>
+
+<form class="w-75 bg-white p-3 d-flex flex-column justify-content-between">
+    <div class="form w-75 d-flex flex-column justify-content-between ">
+        <div class="title">Task:</div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="name">Title:</label>
+            <input type="text" name="name" @bind="_task.Title"/>
+        </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="description">Description:</label>
+            <input type="text" name="description" @bind="_task.Description"/>
+        </div>
+    </div>
+    <div class="d-flex justify-content-end pd-2">
+        <button class="btn btn-primary" type="button" @onclick="CreateTask">Save</button>
+    </div>
+</form>
+
+@code {
+private PanelTaskDto _task = new PanelTaskDto();
+
+private String? _errorMessage;
+private String? _successMessage;
+
+[Parameter] public string name { get; set; }
+[Parameter] public string teamName { get; set; }
+
+
+protected override async Task OnInitializedAsync()
+{
+}
+
+private async Task CreateTask()
+{
+try
+{
+TeamsBusinessLogic.UpdateTeam(SessionBusinessLogic.GetSessionUser(), _team, _members);
+_errorMessage = string.Empty;
+_successMessage = $"Team {_team.Name} updated successfully";
+await Task.Delay(10000);
+NavigationManager.NavigateTo($"/teams/list");
+}
+catch (Exception ex)
+{
+_successMessage = string.Empty;
+_errorMessage = $"Error updating team {_team.Name}: {ex.Message}";
+}
+}
+
+}
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+<div class="alert alert-danger">
+    @_errorMessage
+</div>
+}
+
+@if (!string.IsNullOrEmpty(_successMessage))
+{
+<div class="alert alert-success">
+    @_successMessage
+</div>
+}*@

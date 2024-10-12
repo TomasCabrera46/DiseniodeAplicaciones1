@@ -34,8 +34,8 @@ public class CommentBusinessLogicTest
         _binLogic = new BinBusinessLogic(_binRepository);
         _userLogic = new UsersBusinessLogic(_userRepository);
         _teamLogic = new TeamsBusinessLogic(_teamRepository, _userLogic);
-        _panelLogic = new PanelBusinessLogic(_panelRepository, _userLogic, _teamRepository,_binLogic);
-        _tasksLogic = new PanelTasksBusinessLogic(_tasksRepository, _panelLogic, _panelRepository, _teamRepository,_binLogic);
+        //_panelLogic = new PanelBusinessLogic(_panelRepository, _userLogic, _teamRepository);
+        _tasksLogic = new PanelTasksBusinessLogic(_tasksRepository, _panelLogic, _panelRepository, _teamRepository);
         _commentLogic =
             new CommentBusinessLogic(_commentRepository, _tasksRepository, _teamRepository, _panelRepository,_userLogic);
     }

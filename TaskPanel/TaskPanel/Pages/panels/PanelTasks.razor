@@ -1,0 +1,135 @@
+﻿@page "/panels/paneltasks/{name}/{teamName}"
+
+<PageTitle>Panel Tasks</PageTitle>
+
+@using Dtos
+@using BusinessLogic;
+
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject BusinessLogic.PanelBusinessLogic PanelBusinessLogic
+@inject NavigationManager NavigationManager
+
+<h1>Task</h1>
+
+<a href="panelsTasks/add" class="btn btn-success btn-sm" style="float: right;margin-right: 40px;">Add +</a>
+
+@if (_panelTasks == null)
+{
+    <p>
+        <em>No Tasks found</em>
+    </p>
+}
+else
+{
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var task in _panelTasks)
+        { 
+            <tr>
+                <td>@task.Title</td>
+                <td>@task.Description</td>
+                <td>@task.Priority</td>
+                <td>@task.Status</td>
+                <td><button class="btn-primary" @onclick="() => NavigateToTask(task.Title)">Edit</button><button class="btn-primary" @onclick="() => DeleteTask(task.Title)">Delete</button></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+<h1>Expired Task</h1>
+
+@if (_panelTasksExpired == null)                                                   
+{
+<p>
+    <em>No Expired Tasks found</em>
+</p>
+}
+else
+{
+<table class="table">
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var task in _panelTasksExpired)
+    {
+        <tr>
+            <td>@task.Title</td>
+            <td>@task.Description</td>
+            <td>@task.Priority</td>
+            <td>@task.Status</td>
+            <td><button class="btn-primary" @onclick="() => NavigateToTask(task.Title)">Edit</button><button class="btn-primary" @onclick="() => DeleteTask(task.Title)">Delete</button></td>
+        </tr>
+    }
+    </tbody>
+</table>
+}
+
+@code {
+    private List<PanelTaskDto>? _panelTasks = new List<PanelTaskDto>();
+    private List<PanelTaskDto>? _panelTasksExpired = new List<PanelTaskDto>();
+    
+    private String? _errorMessage = string.Empty;
+
+    [Parameter] public string name { get; set; }
+    [Parameter] public string teamName { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var loggedUser = SessionBusinessLogic.GetSessionUser();
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"Error getting Panels: {ex.Message}";
+        }
+    }
+    
+    private void DeleteTask(string title)
+    {
+        try
+        {
+            var loggedUser = SessionBusinessLogic.GetSessionUser();
+            /*PanelBusinessLogic.DeletePanelFromTeam(name, loggedUser);
+            var teamDtoRemove = _Panels.FirstOrDefault(t => t.Name.ToLower().Equals(name.ToLower(), StringComparison.OrdinalIgnoreCase));
+            _Panels.Remove(teamDtoRemove);*/
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"Error deleting panel {name}: {ex.Message}";;
+        }
+    }
+    
+    private void NavigateToTask(string title)
+    {
+        string encodedName = Uri.EscapeDataString(name);
+        string encodedTeamName = Uri.EscapeDataString(teamName);
+        string encodedTitle = Uri.EscapeDataString(title);
+        NavigationManager.NavigateTo($"/panelsTasks/edit/{encodedName}/{encodedTeamName}/{encodedTitle}");
+    }
+
+}
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <div class="alert alert-danger">
+        @_errorMessage
+    </div>
+}
