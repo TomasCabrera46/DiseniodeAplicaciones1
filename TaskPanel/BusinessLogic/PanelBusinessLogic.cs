@@ -13,7 +13,6 @@ public class PanelBusinessLogic
     private readonly IRepository<Team, string> _teamrepository;
     private readonly TeamsBusinessLogic _teamBusinessLogic;
 
-
     public PanelBusinessLogic(IRepository<Panel, String> panelRepository, UsersBusinessLogic userBusinessLogic,
         IRepository<Team, String> teamRepository, TeamsBusinessLogic teamBusinessLogic)
     {
@@ -21,6 +20,7 @@ public class PanelBusinessLogic
         _userBusinessLogic = userBusinessLogic;
         _teamBusinessLogic = teamBusinessLogic;
         _teamrepository = teamRepository;
+        _binBusinessLogic = binBusinessLogic;
     }
 
 
@@ -98,7 +98,7 @@ public class PanelBusinessLogic
             _panelrepository.Remove(panelToDelete);
             if (!permanent)
             {
-                user.BinUser.AddPanel(panelToDelete);
+                _binBusinessLogic.AddPanelToBin(panelToDelete, user);
             }
 
             _teamrepository.Update(team);

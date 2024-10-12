@@ -9,21 +9,20 @@ public class PanelTasksBusinessLogic
 {
     private readonly IRepository<PanelTask, string> _taskrepository;
     private readonly PanelBusinessLogic _panelBusinessLogic;
-    private readonly IRepository<Panel, string> _panelrepository;
-    private readonly IRepository<Team, string> _teamrepository;
+    private readonly IRepository<Panel,string> _panelrepository;
+    private readonly IRepository<Team,string> _teamrepository;
+    private readonly BinBusinessLogic _binBusinessLogic;
 
-    /* private Timer _timer;
-     public List<PanelTask> TareasVencidas { get; private set; } = new List<PanelTask>(); */
-
-
-    public PanelTasksBusinessLogic(IRepository<PanelTask, String> panelTaskRepository,
-        PanelBusinessLogic panelBusinessLogic,
-        IRepository<Panel, String> panelrepository, IRepository<Team, string> teamrepository)
+//    public List<PanelTask> TareasVencidas { get; private set; } = new List<PanelTask>(); */
+    
+    public PanelTasksBusinessLogic(IRepository<PanelTask,String> panelTaskRepository, PanelBusinessLogic panelBusinessLogic, 
+        IRepository<Panel,String> panelrepository , IRepository<Team,string> teamrepository, BinBusinessLogic binBusinessLogic )
     {
         _taskrepository = panelTaskRepository;
         _panelBusinessLogic = panelBusinessLogic;
         _panelrepository = panelrepository;
         _teamrepository = teamrepository;
+        _binBusinessLogic = binBusinessLogic;
     }
 
 
@@ -57,11 +56,15 @@ public class PanelTasksBusinessLogic
                 errorMesagge = "The user no have permission to delete this panelTask";
             }
 
-            panel.ListPanelTask.Remove(taskToDelete);
-            _taskrepository.Remove(taskToDelete);
+            if (errorMesagge == string.Empty)
+            {
+                panel.ListPanelTask.Remove(taskToDelete);
+                _taskrepository.Remove(taskToDelete);
+            }
+
             if (!permanent)
             {
-                user.BinUser.AddTask(taskToDelete);
+                _binBusinessLogic.AddTaskToBin(taskToDelete, user);
             }
 
             _panelrepository.Update(panel);
