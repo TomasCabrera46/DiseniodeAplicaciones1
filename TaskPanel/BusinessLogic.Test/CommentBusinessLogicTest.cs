@@ -17,7 +17,7 @@ public class CommentBusinessLogicTest
     private CommentBusinessLogic _commentLogic;
     private UserRepositoryMemory _userRepository;
     private UsersBusinessLogic _userLogic;
-    private BinBusinessLogic _binLogic;
+    //private BinBusinessLogic _binLogic;
     private BinRepositoryMemory _binRepository;
 
 
@@ -31,11 +31,11 @@ public class CommentBusinessLogicTest
         _commentRepository = new CommentRepositoryMemory();
         _userRepository = new UserRepositoryMemory();
         _binRepository = new BinRepositoryMemory();
-        _binLogic = new BinBusinessLogic(_binRepository);
+        //_binLogic = new BinBusinessLogic(_binRepository);
         _userLogic = new UsersBusinessLogic(_userRepository);
         _teamLogic = new TeamsBusinessLogic(_teamRepository, _userLogic);
         //_panelLogic = new PanelBusinessLogic(_panelRepository, _userLogic, _teamRepository);
-        _tasksLogic = new PanelTasksBusinessLogic(_tasksRepository, _panelLogic, _panelRepository, _teamRepository);
+        _tasksLogic = new PanelTasksBusinessLogic(_tasksRepository, _panelLogic, _panelRepository, _teamRepository/*, _binLogic*/);
         _commentLogic =
             new CommentBusinessLogic(_commentRepository, _tasksRepository, _teamRepository, _panelRepository,_userLogic);
     }

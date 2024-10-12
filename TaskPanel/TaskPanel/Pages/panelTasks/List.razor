@@ -1,6 +1,6 @@
-﻿@page "/panels/paneltasks/{name}/{teamName}"
+﻿@page "/paneltasks/list/{name}/{teamName}"
 
-<PageTitle>Panel Tasks</PageTitle>
+<PageTitle>@name</PageTitle>
 
 @using Dtos
 @using BusinessLogic;
@@ -11,7 +11,7 @@
 
 <h1>Task</h1>
 
-<a href="panelsTasks/add" class="btn btn-success btn-sm" style="float: right;margin-right: 40px;">Add +</a>
+<a href="panelTasks/add/@name/@teamName" class="btn btn-success btn-sm" style="float: right;margin-right: 40px;">Add +</a>
 
 @if (_panelTasks == null)
 {
@@ -95,6 +95,8 @@ else
         try
         {
             var loggedUser = SessionBusinessLogic.GetSessionUser();
+            _panelTasks = PanelTasksBusinessLogic.GetTasksForPanel(name, teamName);
+            _panelTasksExpired = PanelTasksBusinessLogic.GetExpiredTasksForPanel(name, teamName);
         }
         catch (Exception ex)
         {

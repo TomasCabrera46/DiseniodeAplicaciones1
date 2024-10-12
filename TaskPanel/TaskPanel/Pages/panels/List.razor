@@ -27,6 +27,7 @@ else
             <th>Name</th>
             <th>Description</th>
             <th>Team Name</th>
+            <th>Tasks</th>
             <th>Actions</th>
         </tr>
         </thead>
@@ -37,7 +38,8 @@ else
                 <td>@panel.Name</td>
                 <td>@panel.Description</td>
                 <td>@panel.Team.Name</td>
-                <td><button class="btn-primary" @onclick="() => NavigateToPanel(panel.Name, panel.Team.Name)">Edit</button><button class="btn-primary" @onclick="() => DeleteTeam(panel.Name, panel.Team.Name)">Delete</button></td>
+                <td><button class="btn-primary" @onclick="() => NavigateTo(_panelTasks,panel.Name, panel.Team.Name)">Tasks</button></td>
+                <td><button class="btn-primary" @onclick="() => NavigateTo(_edit,panel.Name, panel.Team.Name)">Edit</button><button class="btn-primary" @onclick="() => DeletePanel(panel.Name, panel.Team.Name)">Delete</button></td>
             </tr>
         }
         </tbody>
@@ -48,6 +50,9 @@ else
     private List<PanelDto>? _panels = new List<PanelDto>();
     
     private String? _errorMessage = string.Empty;
+
+    private readonly string _edit = "panels/edit/";
+    private readonly string _panelTasks = "panelTasks/list/";
 
 
     protected override async Task OnInitializedAsync()
@@ -63,7 +68,7 @@ else
         }
     }
     
-    private void DeleteTeam(string name, string teamName)
+    private void DeletePanel(string name, string teamName)
     {
         try
         {
@@ -78,13 +83,15 @@ else
         }
     }
     
-    private void NavigateToPanel(string name, string teamName)
+    private void NavigateTo(string route, string name, string teamName)
     {
         string encodedName = Uri.EscapeDataString(name);
         string encodedTeamName = Uri.EscapeDataString(teamName);
         
-        NavigationManager.NavigateTo($"/panels/edit/{encodedName}/{encodedTeamName}");
+        NavigationManager.NavigateTo($"/{route}{encodedName}/{encodedTeamName}");
     }
+    
+    
 
 }
 

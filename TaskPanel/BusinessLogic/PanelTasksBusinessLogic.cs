@@ -11,18 +11,18 @@ public class PanelTasksBusinessLogic
     private readonly PanelBusinessLogic _panelBusinessLogic;
     private readonly IRepository<Panel,string> _panelrepository;
     private readonly IRepository<Team,string> _teamrepository;
-    private readonly BinBusinessLogic _binBusinessLogic;
+    //private readonly BinBusinessLogic _binBusinessLogic;
 
 //    public List<PanelTask> TareasVencidas { get; private set; } = new List<PanelTask>(); */
     
     public PanelTasksBusinessLogic(IRepository<PanelTask,String> panelTaskRepository, PanelBusinessLogic panelBusinessLogic, 
-        IRepository<Panel,String> panelrepository , IRepository<Team,string> teamrepository, BinBusinessLogic binBusinessLogic )
+        IRepository<Panel,String> panelrepository , IRepository<Team,string> teamrepository/*, BinBusinessLogic binBusinessLogic*/ )
     {
         _taskrepository = panelTaskRepository;
         _panelBusinessLogic = panelBusinessLogic;
         _panelrepository = panelrepository;
         _teamrepository = teamrepository;
-        _binBusinessLogic = binBusinessLogic;
+        //_binBusinessLogic = binBusinessLogic;
     }
 
 
@@ -36,6 +36,7 @@ public class PanelTasksBusinessLogic
                 $"Title '{taskDto.Title}' is already in use in this panel.");
         }
 
+        taskDto.Status = "active";
         PanelTask task = ConvertToDomain(taskDto);
         //task.Panel = getPanel
         _taskrepository.Add(task);
@@ -64,7 +65,7 @@ public class PanelTasksBusinessLogic
 
             if (!permanent)
             {
-                _binBusinessLogic.AddTaskToBin(taskToDelete, user);
+                //_binBusinessLogic.AddTaskToBin(taskToDelete, user);
             }
 
             _panelrepository.Update(panel);

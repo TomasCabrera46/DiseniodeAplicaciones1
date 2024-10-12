@@ -11,7 +11,7 @@ public class PanelTaskBusinessLogicTest
     private IRepository<PanelTask, string> _taskRepository;
     private IRepository<Panel, string> _panelRepository;
     private IRepository<Team, string> _teamRepository;
-    private BinBusinessLogic _binLogic;
+    //private BinBusinessLogic _binLogic;
     private BinRepositoryMemory _binRepository;
 
 
@@ -22,7 +22,7 @@ public class PanelTaskBusinessLogicTest
         _panelRepository = new PanelRepositoryMemory();
         _teamRepository = new TeamsRepositoryMemory();
         _binRepository = new BinRepositoryMemory();
-        _binLogic = new BinBusinessLogic(_binRepository);
+        //_binLogic = new BinBusinessLogic(_binRepository);
         var _userRepository = new UserRepositoryMemory();
 
         /*var panelBusinessLogic =
@@ -232,7 +232,7 @@ public class PanelTaskBusinessLogicTest
         for (int i = 0; i < 10; i++)
         {
             var panelTask = new Panel { CreatorUser = user, PanelName = $"Panel {i + 1}" };
-            _binLogic.AddTaskToBin(taskToDelete, user);
+            //_binLogic.AddTaskToBin(taskToDelete, user);
 
         }
 

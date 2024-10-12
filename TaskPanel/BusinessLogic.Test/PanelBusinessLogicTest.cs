@@ -14,7 +14,7 @@ public class PanelBusinessLogicTest
     private TeamsRepositoryMemory _teamRepository;
     private PanelBusinessLogic _panelLogic;
     private TeamsBusinessLogic _teamLogic;
-    private BinBusinessLogic _binLogic;
+    //private BinBusinessLogic _binLogic;
     private BinRepositoryMemory _binRepository;
 
 
@@ -26,7 +26,7 @@ public class PanelBusinessLogicTest
         _binRepository = new BinRepositoryMemory();
         var userRepository = new UserRepositoryMemory();
         var userBuisnessLogic = new UsersBusinessLogic(userRepository);
-        _binLogic = new BinBusinessLogic(_binRepository);
+        //_binLogic = new BinBusinessLogic(_binRepository);
         _teamLogic = new TeamsBusinessLogic(_teamRepository, userBuisnessLogic);
         //_panelLogic = new PanelBusinessLogic(_panelRepository,userBuisnessLogic,_teamRepository);
     }
@@ -196,7 +196,7 @@ public class PanelBusinessLogicTest
         for (int i = 0; i < 10; i++)
         {
             var panel = new Panel { CreatorUser = user, PanelName = $"Panel {i + 1}" };
-            _binLogic.AddPanelToBin(panel, user);
+            //_binLogic.AddPanelToBin(panel, user);
         }
         _teamRepository.Add(team);
         team.ListPanel.Add(panelToDelete);
