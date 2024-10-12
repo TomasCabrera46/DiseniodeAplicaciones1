@@ -9,9 +9,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Repository.Test/PanleTaskRepositoryTests.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository.Test/PanleRepositoryTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository.Test/PanleRepositoryTests.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Repository.Test/CommentRepositoryTests.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -174,38 +172,38 @@
       <expand>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 16% 2720/3226" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 5% 3126/3279" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 16% 2720/3226" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="Repository.Test 91% 21/243" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 5% 3126/3279" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository 25% 147/196" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 16% 2720/3226" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="Repository.Test 91% 21/243" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="Repository.Test 91% 21/243" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 5% 3126/3279" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository 25% 147/196" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository 25% 147/196" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 16% 2720/3226" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="Repository 74% 51/196" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 5% 3126/3279" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository.Test 18% 243/296" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 16% 2720/3226" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="Repository 74% 51/196" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="Repository 74% 51/196" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 5% 3126/3279" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository.Test 18% 243/296" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository.Test 2% 238/243" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 16% 2720/3226" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 5% 3126/3279" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
           <item name="BusinessLogic 0% 592/592" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 16% 2720/3226" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 5% 3126/3279" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
           <item name="BusinessLogic 0% 592/592" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
           <item name="BusinessLogic 0% 592/592" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
