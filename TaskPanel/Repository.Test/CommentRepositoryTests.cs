@@ -1,8 +1,6 @@
-
 using Domain;
-using Repository;
 
-namespace RepositoryTests
+namespace Repository.Test
 {
     [TestClass]
     public class CommentRepositoryMemoryTests
