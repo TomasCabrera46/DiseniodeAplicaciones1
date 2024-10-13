@@ -1,17 +1,18 @@
-﻿@page "/paneltasks/list/{name}/{teamName}"
+﻿@page "/paneltasks/list/{PanelName}/{TeamName}"
 
-<PageTitle>@name</PageTitle>
+<PageTitle>@PanelName</PageTitle>
 
 @using Dtos
 @using BusinessLogic;
 
 @inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
 @inject BusinessLogic.PanelBusinessLogic PanelBusinessLogic
+@inject BusinessLogic.PanelTasksBusinessLogic PanelTasksBusinessLogic
 @inject NavigationManager NavigationManager
 
 <h1>Task</h1>
 
-<a href="panelTasks/add/@name/@teamName" class="btn btn-success btn-sm" style="float: right;margin-right: 40px;">Add +</a>
+<a href="panelTasks/add/@PanelName/@TeamName" class="btn btn-success btn-sm" style="float: right;margin-right: 40px;">Add +</a>
 
 @if (_panelTasks == null)
 {
@@ -28,6 +29,7 @@ else
             <th>Description</th>
             <th>Priority</th>
             <th>Status</th>
+            <th>Comments</th>
             <th>Actions</th>
         </tr>
         </thead>
@@ -39,7 +41,8 @@ else
                 <td>@task.Description</td>
                 <td>@task.Priority</td>
                 <td>@task.Status</td>
-                <td><button class="btn-primary" @onclick="() => NavigateToTask(task.Title)">Edit</button><button class="btn-primary" @onclick="() => DeleteTask(task.Title)">Delete</button></td>
+                <td><button class="btn btn-primary" @*@onclick="() => OpenComents()"*@>Comments</button></td>
+                <td><button class="btn btn-primary" @onclick="() => NavigateToTask(task.Title)">Edit</button><button class="btn-primary" @onclick="() => DeleteTask(task.Title)">Delete</button></td>
             </tr>
         }
         </tbody>
@@ -74,7 +77,7 @@ else
             <td>@task.Description</td>
             <td>@task.Priority</td>
             <td>@task.Status</td>
-            <td><button class="btn-primary" @onclick="() => NavigateToTask(task.Title)">Edit</button><button class="btn-primary" @onclick="() => DeleteTask(task.Title)">Delete</button></td>
+            <td><button class="btn-primary" @onclick="() => NavigateToTask(task.Title)">Edit</button><button class="btn btn-primary" @onclick="() => DeleteTask(task.Title)">Delete</button></td>
         </tr>
     }
     </tbody>
@@ -87,20 +90,19 @@ else
     
     private String? _errorMessage = string.Empty;
 
-    [Parameter] public string name { get; set; }
-    [Parameter] public string teamName { get; set; }
+    [Parameter] public string? PanelName { get; set; }
+    [Parameter] public string? TeamName { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
         try
         {
-            var loggedUser = SessionBusinessLogic.GetSessionUser();
-            _panelTasks = PanelTasksBusinessLogic.GetTasksForPanel(name, teamName);
-            _panelTasksExpired = PanelTasksBusinessLogic.GetExpiredTasksForPanel(name, teamName);
+            _panelTasks = PanelTasksBusinessLogic.GetTasksForPanel(PanelName, TeamName);
+            _panelTasksExpired = PanelTasksBusinessLogic.GetExpiredTasksForPanel(PanelName, TeamName);
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Error getting Panels: {ex.Message}";
+            _errorMessage = $"Error getting Tasks for Panel {PanelName} : {ex.Message}";
         }
     }
     
@@ -109,22 +111,22 @@ else
         try
         {
             var loggedUser = SessionBusinessLogic.GetSessionUser();
-            /*PanelBusinessLogic.DeletePanelFromTeam(name, loggedUser);
-            var teamDtoRemove = _Panels.FirstOrDefault(t => t.Name.ToLower().Equals(name.ToLower(), StringComparison.OrdinalIgnoreCase));
+            /*PanelBusinessLogic.DeletePanelFromTeam(PanelName, loggedUser);
+            var teamDtoRemove = _Panels.FirstOrDefault(t => t.PanelName.ToLower().Equals(PanelName.ToLower(), StringComparison.OrdinalIgnoreCase));
             _Panels.Remove(teamDtoRemove);*/
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Error deleting panel {name}: {ex.Message}";;
+            _errorMessage = $"Error deleting panel {PanelName}: {ex.Message}";;
         }
     }
     
     private void NavigateToTask(string title)
     {
-        string encodedName = Uri.EscapeDataString(name);
-        string encodedTeamName = Uri.EscapeDataString(teamName);
+        string encodedName = Uri.EscapeDataString(PanelName);
+        string encodedTeamName = Uri.EscapeDataString(TeamName);
         string encodedTitle = Uri.EscapeDataString(title);
-        NavigationManager.NavigateTo($"/panelsTasks/edit/{encodedName}/{encodedTeamName}/{encodedTitle}");
+        NavigationManager.NavigateTo($"/panelTasks/edit/{encodedName}/{encodedTeamName}/{encodedTitle}");
     }
 
 }

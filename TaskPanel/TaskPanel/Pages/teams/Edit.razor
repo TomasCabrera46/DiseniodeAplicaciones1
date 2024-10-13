@@ -92,8 +92,8 @@
             TeamsBusinessLogic.UpdateTeam(SessionBusinessLogic.GetSessionUser(), _team, _members);
             _errorMessage = string.Empty;
             _successMessage = $"Team {_team.Name} updated successfully";
-            await Task.Delay(10000);
-            NavigationManager.NavigateTo($"/teams/list");
+            await Task.Delay(3000);
+            NavigationManager.NavigateTo("/teams/list");
         }
         catch (Exception ex)
         {

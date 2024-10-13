@@ -35,6 +35,7 @@
         <div class=" w-75 d-flex flex-column px-3 py-3">
             <label for="Rol">Rol:</label>
             <select name="" id="Rol" @bind="user.Rol">
+                <option disabled="" selected="">Select a Rol</option>
                 <option value="administrator">Administrador</option>
                 <option value="user">User</option>
             </select>
@@ -63,7 +64,7 @@
             UsersBusinessLogic.AddUser(loggedUser, user);
             _errorMessage = string.Empty;
             _successMessage = $"User {user.Name + " " + user.LastName} created successfully";
-            await Task.Delay(15000);
+            await Task.Delay(3000);
             NavigationManager.NavigateTo($"/users/list");
         }
         catch (Exception ex)

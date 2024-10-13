@@ -87,7 +87,6 @@ else
     {
         string encodedName = Uri.EscapeDataString(name);
         string encodedTeamName = Uri.EscapeDataString(teamName);
-        
         NavigationManager.NavigateTo($"/{route}{encodedName}/{encodedTeamName}");
     }
     
