@@ -1,4 +1,4 @@
-using Domain;
+/*using Domain;
 using Repository;
 
 namespace BusinessLogic;
@@ -83,6 +83,4 @@ public class BinBusinessLogic
 
         return ret;
     }
-    
-    
-}
+}*/

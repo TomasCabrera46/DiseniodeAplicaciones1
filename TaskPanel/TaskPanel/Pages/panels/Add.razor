@@ -64,8 +64,8 @@
             PanelBusinessLogic.CreatePanelToTeam(_panel,loggedUser);
             _errorMessage = string.Empty;
             _successMessage = $"Panel {_panel.Name} created successfully";
-            await Task.Delay(10000);
-            NavigationManager.NavigateTo($"/teams/list");
+            await Task.Delay(4000);
+            NavigationManager.NavigateTo($"/panels/list");
         }
         catch (Exception ex)
         {
