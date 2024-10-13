@@ -1,6 +1,7 @@
 using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
 using Repository;
+using Dtos;
 
 namespace BusinessLogic;
 
@@ -88,11 +89,27 @@ public class CommentBusinessLogic
         if (errorMesagge == string.Empty)
         {
             commentToResolve.CommentResolved = true;
-            commentToResolve.CommentResolvedBy = user.Name;
+            //commentToResolve.CommentResolvedBy = user.Name;
             commentToResolve.CommentResolvedDate = DateTime.Now;
             _commentRepository.Update(commentToResolve);
         }
 
         return errorMesagge;
+    }
+
+    public CommentDto ConvertToDto(Comment comment)
+    {
+        if (comment == null)
+        {
+            throw new CommentLogicException("Comment can not be null");
+        }
+
+        return new CommentDto()
+        {
+            Title = comment.CommentTitle,
+            Body = comment.CommentBody,
+            CreationDate = comment.CommentDate,
+            
+        };
     }
 }
