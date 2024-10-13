@@ -24,6 +24,7 @@
         <div class=" w-75 d-flex flex-column px-3 py-3">
             <label for="Team">Team:</label>
             <select name="Team" id="Team" @bind="_panel.TeamName">
+                <option disabled="" selected="" >Select a team</option>
                 @foreach (var team in _teams)
                 {
                     <option value="@team.Name">@team.Name</option>
@@ -64,7 +65,7 @@
             PanelBusinessLogic.CreatePanelToTeam(_panel,loggedUser);
             _errorMessage = string.Empty;
             _successMessage = $"Panel {_panel.Name} created successfully";
-            await Task.Delay(4000);
+            await Task.Delay(3000);
             NavigationManager.NavigateTo($"/panels/list");
         }
         catch (Exception ex)

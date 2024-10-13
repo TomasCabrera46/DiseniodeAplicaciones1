@@ -25,6 +25,7 @@
         <div class=" w-75 d-flex flex-column px-3 py-3">
             <label for="priority">Priority:</label>
             <select name="priority" id="priority" @bind="_task.Priority">
+                <option disabled="" selected="">Select a Priority</option>
                 <option value="high">High</option>
                 <option value="medium">Medium</option>
                 <option value="low">Low</option>
@@ -62,10 +63,10 @@
             PanelTasksBusinessLogic.CreatePanelTaskToPanel(_task, panelName, panelTeamName);
             _errorMessage = string.Empty;
             _successMessage = $"Task {_task.Title} created successfully";
-            await Task.Delay(5000);
+            await Task.Delay(3000);
             string encodedPanelName = Uri.EscapeDataString(panelName);
             string encodedPanelTeamName = Uri.EscapeDataString(panelTeamName);
-            NavigationManager.NavigateTo($"/panels/panelTasks/{encodedPanelName}/{encodedPanelTeamName}");
+            NavigationManager.NavigateTo($"panelTasks/list/{encodedPanelName}/{encodedPanelTeamName}");
         }
         catch (Exception ex)
         {
