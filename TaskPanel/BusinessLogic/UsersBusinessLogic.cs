@@ -16,20 +16,17 @@ public class UsersBusinessLogic
 
     public List<User> GetListUsers(User user)
     {
-        try
+        if (user.IsAdmin)
         {
-            CheckPermissionsAdmin(user);
             return _userRepository.GetList().ToList();
-        }
-        catch (Exception e)
-        {
+        }else{
             return new List<User>(){user};
         }
     }
     
     public List<UserDto> GetListUsersDto(User user)
     {
-        List<User> users = _userRepository.GetList().ToList();
+        List<User> users = GetListUsers(user);
         return ConvertListToDto(users);
     }
 
@@ -45,7 +42,11 @@ public class UsersBusinessLogic
     public void AddUser(User administrator, UserDto newUser) // revisar test
     {
         CheckPermissionsAdmin(administrator);
+        if (newUser == null)
+            throw new UserLogicException("Please fill in the user inputs.");
         User user = ConvertDtoToDomain(newUser);
+        if (user == null)
+            throw new UserLogicException("Could not create new user.");
         _userRepository.Add(user);
     }
 
@@ -73,7 +74,6 @@ public class UsersBusinessLogic
             userToModify.LastName = updatedUser.LastName;
             userToModify.DateOfBirth = updatedUser.DateOfBirth;
             userToModify.Password = updatedUser.Password;
-            //_userRepository.Update(userToModify);
         }
         else
         {
