@@ -28,8 +28,8 @@ public class PanelBusinessLogic
 
     public void CreatePanelToTeam(PanelDto newPanel, User user)
     {
-        _userBusinessLogic.CheckPermissionsAdmin(user);
-        if (!team.ListUser.Contains(user) && !user.IsAdmin)
+        Team team = _teamBusinessLogic.FindByParameter(newPanel.TeamName);
+        if (team == null)
         {
             throw new PanelLogicException("Could not find team for Panel");
         }
@@ -86,38 +86,12 @@ public class PanelBusinessLogic
         return ConvertToDto(panel);
     }
 
-    public void DeletePanelFromTeam(User user, string panelName, string panelTeamName)
-    
-    public List<Panel> GetPanelsForTeam(Team team, User user)
+    public void DeletePanelFromTeam(User user, PanelDto panelDto)
     {
-        List<Panel> _panels = new List<Panel>();
-
-        try
-        {
-            _userBusinessLogic.CheckPermissionsAdmin(user);
-        }
-        catch (Exception e)
-        {
-            throw new UnauthorizedAccessException("User does not have permission to view panels for this team.", e);
-        }
-
-        var panels = _panelrepository.GetList().ToList();
-
-        _panels = panels.Where(p => p.PanelTeam.TeamName != null && 
-                                    p.PanelTeam.TeamName.Equals(team.TeamName, StringComparison.OrdinalIgnoreCase))
-            .ToList();
-
-        return _panels;
-    }
-    
-    
-
-    public string DeletePanelFromTeam(Panel panelToDelete, User user, bool permanent)
-    {
-        Panel panel = FindByTwoParameters(panelName, panelTeamName);
+        Panel panel = FindByTwoParameters(panelDto.TeamName, panelDto.Name);
         if (panel == null)
         {
-            throw new PanelLogicException($"No panel by name: {panelName} was found.");
+            throw new PanelLogicException($"No panel by name: {panelDto.Name} was found.");
         }
 
         if (!user.IsAdmin && panel.CreatorUser.EmailAddress.ToLower() != user.EmailAddress.ToLower())
