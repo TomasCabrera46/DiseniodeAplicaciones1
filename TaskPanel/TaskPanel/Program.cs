@@ -25,6 +25,7 @@ builder.Services.AddSingleton<TeamsBusinessLogic>();
 builder.Services.AddSingleton<PanelBusinessLogic>();
 builder.Services.AddSingleton<PanelTasksBusinessLogic>();
 builder.Services.AddSingleton<CommentBusinessLogic>();
+builder.Services.AddSingleton<ImportBusinessLogic>();
 
 builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
