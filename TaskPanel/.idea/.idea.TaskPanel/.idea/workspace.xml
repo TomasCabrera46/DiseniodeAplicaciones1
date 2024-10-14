@@ -11,19 +11,29 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/BusinessLogic/ExceptionBusinessLogic/SessionLogicException.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/BinBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/BinBusinessLogicTest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/CommentBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/CommentBusinessLogicTest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/PanelBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/PanelBusinessLogicTest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/PanelTaskBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/PanelTaskBusinessLogicTest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/BinBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/BinBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/SessionBussinesLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/SessionBussinesLogicTest.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/PanelTasksBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/PanelTasksBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic/SessionBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/SessionBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic/TeamsBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/TeamsBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/UserRepositoryMemory.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/UserRepositoryMemory.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/Counter.razor" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/FetchData.razor" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/Index.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/Index.razor" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/comments/Add.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/comments/Add.razor" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/Add.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/Add.razor" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/Edit.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/Edit.razor" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/panels/Add.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/panels/Add.razor" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/panels/Edit.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/panels/Edit.razor" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/panels/List.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/panels/List.razor" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/panels/PanelTasks.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/List.razor" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/teams/Add.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/teams/Add.razor" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/teams/Edit.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/teams/Edit.razor" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/users/Add.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/users/Add.razor" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/users/Edit.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/users/Edit.razor" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/users/Login.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/users/Login.razor" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Shared/NavMenu.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Shared/NavMenu.razor" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,6 +67,7 @@
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/575c31ecc35a636b6f962cb71d53992552941a18982aae1c8e6c16305cc3761b/ExceptionDispatchInfo.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/IRepository.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
+  <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 7
 }</component>
@@ -156,6 +167,8 @@
       <workItem from="1727400753522" duration="876000" />
       <workItem from="1727401656807" duration="8100000" />
       <workItem from="1727789834225" duration="12582000" />
+      <workItem from="1728776775280" duration="105000" />
+      <workItem from="1728834034627" duration="25607000" />
     </task>
     <servers />
   </component>
@@ -188,6 +201,7 @@
       <select />
     </coverage-tree-state>
   </component>
+  <component name="UnityCheckinConfiguration" checkUnsavedScenes="true" />
   <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
   <component name="Vcs.Log.Tabs.Properties">
     <option name="TAB_STATES">
