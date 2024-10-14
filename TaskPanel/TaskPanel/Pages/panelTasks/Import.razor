@@ -8,7 +8,7 @@
 
 <h3>Import Tasks</h3>
 
-<InputFile OnChange="OnInputFileChange"/>
+<InputFile OnChange="OnInputFileChange" accept=".csv"/>
 <button class="btn btn-primary" @onclick="ProcessFile" disabled="@(!_fileLoaded)">Process File</button>
 
 @if (!string.IsNullOrEmpty(_errorMessage))
@@ -55,6 +55,11 @@
 
     private void ProcessFile()
     {
+        if (_fileLines == null)
+        {
+            _errorMessage = "Please load a file.";
+            return;
+        }
         if (!_fileLines.Any())
         {
             _errorMessage = "Please load a file.";
@@ -63,7 +68,7 @@
         try
         {
             var loggedUser = SessionBusinessLogic.GetSessionUser();
-            ImportBusinessLogic.ImportTasks2(_fileLines, loggedUser);
+            ImportBusinessLogic.ImportTasks(_fileLines, loggedUser);
             _successMessage = "Tasks imported succesfully.";
             _errorMessage = string.Empty;
         }

@@ -105,7 +105,7 @@ public class BinBusinessLogic
 
         return new PanelTaskDto()
         {
-            Title = task?.TaskTitle ?? "Task title", // Si es null, asigna un string vacío
+            Title = task?.TaskTitle ?? "Task title",
             Description = task?.TaskDescription ?? "Task Description",
             Status = task?.TaskStatus ?? string.Empty,
             Priority = task?.TaskPriority ?? "low",

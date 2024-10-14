@@ -43,7 +43,7 @@
     {
         try
         {
-            SessionBusinessLogic.Login(_user.Email, _user.Password);
+            SessionBusinessLogic.Login(_user);
             NavigationManager.NavigateTo("/",  true);
         }
         catch (Exception ex)

@@ -1,4 +1,5 @@
 ﻿@using BusinessLogic
+@using Dtos
 
 @inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
 @inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
@@ -16,16 +17,16 @@
 
 <div class="@NavMenuCssClass" @onclick="ToggleNavMenu">
     <nav class="flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="/" Match="NavLinkMatch.All">
-                <span class="oi oi-home" aria-hidden="true"></span> Home
-            </NavLink>
-        </div>
         @if (inSession())
         {
             <div class="nav-item px-3">
+                <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                    @loggedUser.Name
+                </NavLink>
+            </div>
+            <div class="nav-item px-3">
                 <NavLink class="nav-link" href="users/list" Match="NavLinkMatch.All">
-                    <span class="oi oi-home" aria-hidden="true"></span> Users
+                    <span class="oi oi-person" aria-hidden="true"></span> Users
                 </NavLink>
             </div>
             @if (isAdmin())
@@ -39,17 +40,17 @@
 
             <div class="nav-item px-3">
                 <NavLink class="nav-link" href="panels/list" Match="NavLinkMatch.All">
-                    <span class="oi oi-home" aria-hidden="true"></span> Panels
+                    <span class="oi oi-basket" aria-hidden="true"></span> Panels
                 </NavLink>
             </div>
             <div class="nav-item px-3">
                 <NavLink class="nav-link" href="panelTasks/import" Match="NavLinkMatch.All">
-                    <span class="oi oi-home" aria-hidden="true"></span> Import Tasks
+                    <span class="oi oi-task" aria-hidden="true"></span> Import Tasks
                 </NavLink>
             </div>
             <div class="nav-item px-3">
                 <NavLink class="nav-link" href="trash/list" Match="NavLinkMatch.All">
-                    <span class="oi oi-home" aria-hidden="true"></span> Bin
+                    <span class="oi oi-trash" aria-hidden="true"></span> Bin
                 </NavLink>
             </div>
             <div class="nav-item px-3">
@@ -61,9 +62,24 @@
 
 @code {
     private bool _collapseNavMenu = true;
-
+    private UserDto loggedUser = new UserDto();
     private string? NavMenuCssClass => _collapseNavMenu ? "collapse" : null;
 
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var user = SessionBusinessLogic.GetSessionUser();
+            loggedUser = UsersBusinessLogic.ConvertToDto(user);
+
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw;
+        }
+    }
+    
     private void ToggleNavMenu()
     {
         _collapseNavMenu = !_collapseNavMenu;
@@ -92,7 +108,8 @@
     {
         try
         {
-            UsersBusinessLogic.CheckPermissionsAdmin(SessionBusinessLogic.GetSessionUser());
+            var loggedUser = SessionBusinessLogic.GetSessionUser();
+            UsersBusinessLogic.CheckPermissionsAdmin(loggedUser);
             return true;
         }
         catch (Exception e)

@@ -24,14 +24,11 @@ namespace BusinessLogic
             _panelBusinessLogic = panelBusinessLogic;
         }
 
-        public void ImportTasks2(string[] lines, User loggedUser)
+        public void ImportTasks(string[] lines, User loggedUser)
         {
-            Console.WriteLine($"entre");
             var projectDirectory = Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName;
             var logFileName = $"ErrorsImport-{loggedUser.Name}.txt";
-            Console.WriteLine($"pd:{projectDirectory}");
             var logFilePath = Path.Combine(projectDirectory, logFileName);
-            Console.WriteLine($"path:{logFilePath}");
             if (!lines.Any())
             {
                 var errorMsg = $"{DateTime.Now}: Imported file empty.";
@@ -115,7 +112,7 @@ namespace BusinessLogic
             }
         }
 
-        public void ImportTasks(string csvFilePath, User loggedUser /*, bool hasHeader = true*/)
+        /*public void ImportTasks(string csvFilePath, User loggedUser /*, bool hasHeader = true#1#)
         {
             var projectDirectory = Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName;
             var logFileName = $"ErrorsImport-{loggedUser.Name}.txt";
@@ -137,7 +134,7 @@ namespace BusinessLogic
                 {
                     LogError(string.Empty, "The file does not contain valid data after the header", logFilePath);
                     throw new ImportLogicException("The CSV file has no data after the header.");
-                }*/
+                }#1#
 
                 var dataLines = lines;
 
@@ -211,7 +208,7 @@ namespace BusinessLogic
                 LogError(string.Empty, $"Unexpected error: {ex.Message}", logFilePath);
                 throw new ImportLogicException($"Unexpected error during import: {ex.Message}");
             }
-        }
+        }*/
 
         private void LogError(string originalLine, string errorMessage, string logFilePath)
         {

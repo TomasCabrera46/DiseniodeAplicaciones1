@@ -11,7 +11,7 @@ public class TeamsBusinessLogic
 {
     private readonly IRepository<Team, string> _teamrepository;
     private readonly UsersBusinessLogic _userBusinessLogic;
-    private readonly IRepository<Panel, string> _panelRepository; 
+    private readonly IRepository<Panel, string> _panelRepository;
 
 
     public TeamsBusinessLogic(IRepository<Team, String> teamRepository, UsersBusinessLogic userBusinessLogic,
@@ -80,26 +80,6 @@ public class TeamsBusinessLogic
         return _teamrepository.FindByParameter(name);
     }
 
-
-    public User AddUserToTeam(User user, User isAdministrator, Team team)
-    {
-        _userBusinessLogic.CheckPermissionsAdmin(isAdministrator);
-        if (team.ListUser.Any(u =>
-                u.EmailAddress.ToLower().Equals(user.EmailAddress.ToLower(), StringComparison.OrdinalIgnoreCase)))
-        {
-            throw new UserLogicException("El usuario ya está en el equipo.");
-        }
-
-        if (team.ListUser.Count < team.MaxUsers)
-        {
-            team.ListUser.Add(user);
-            _teamrepository.Update(team);
-            return user;
-        }
-
-        return null;
-    }
-
     public List<TeamDto> GetAll(User admin) //faltan TESTS
     {
         _userBusinessLogic.CheckPermissionsAdmin(admin);
@@ -121,17 +101,15 @@ public class TeamsBusinessLogic
     public List<Panel> TeamPanels(Team team)
     {
         List<Panel> panels = _panelRepository.GetList().ToList();
-        List<Panel> teamPanels = panels.FindAll(p=>p.PanelTeam.TeamName.ToLower().Equals(team.TeamName.ToLower(),StringComparison.Ordinal));
+        List<Panel> teamPanels = panels.FindAll(p =>
+            p.PanelTeam.TeamName.ToLower().Equals(team.TeamName.ToLower(), StringComparison.Ordinal));
         return teamPanels;
     }
+
     public List<TeamDto> GetTeamsForUser(User user)
     {
-        List<Team> _teams = new List<Team>();
-        try
-        {
-            _userBusinessLogic.CheckPermissionsAdmin(user);
-        }
-        catch (Exception e)
+        List<Team> _teams = _teamrepository.GetList().ToList();
+        if (!user.IsAdmin)
         {
             var teams = _teamrepository.GetList().ToList();
             _teams = teams.Where(t =>
@@ -140,18 +118,6 @@ public class TeamsBusinessLogic
         }
 
         return ConvertListToDto(_teams);
-    }
-
-    public void RemoveUserFromTeam(User userToRemove, User isAdmin, Team team)
-    {
-        _userBusinessLogic.CheckPermissionsAdmin(isAdmin);
-        if (!team.ListUser.Contains(userToRemove))
-        {
-            throw new TeamLogicException("El usuario no es parte del equipo.");
-        }
-
-        _teamrepository.Update(team);
-        team.ListUser.Remove(userToRemove);
     }
 
     public List<TeamDto> ConvertListToDto(List<Team> teams) //faltan TESTS

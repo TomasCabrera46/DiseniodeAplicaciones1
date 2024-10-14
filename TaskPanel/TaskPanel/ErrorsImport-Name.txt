@@ -8,3 +8,6 @@
 2024-10-14T20:42:00.8172040Z | Error: Unexpected error: 1 errors were logged in log file: ErrorsImport-Name.txt | Línea: 
 2024-10-14T20:42:36.8228370Z | Error: Panel 'InvalidPanel' not found | Línea: Task 1,Description 1,2024-12-31,InvalidPanel,Team3
 2024-10-14T20:42:36.8236648Z | Error: Unexpected error: 1 errors were logged in log file: ErrorsImport-Name.txt | Línea: 
+2024-10-14T20:52:30.1386310Z | Error: Panel 'Panel1' not found | Línea: Task 1,Description 1,2024-12-31,Panel1,Team1
+2024-10-14T20:52:30.1419501Z | Error: Panel 'Panel1' not found | Línea: Task 2,Description 2,2024-12-31,Panel1,Team1
+2024-10-14T20:52:30.1442530Z | Error: Unexpected error: 2 errors were logged in log file: ErrorsImport-Name.txt | Línea: 
