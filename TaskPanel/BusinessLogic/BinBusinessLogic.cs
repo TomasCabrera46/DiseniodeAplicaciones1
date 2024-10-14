@@ -98,13 +98,13 @@ public class BinBusinessLogic
 
         return new PanelTaskDto()
         {
-            Title = task?.TaskTitle ?? string.Empty, // Si es null, asigna un string vacío
-            Description = task?.TaskDescription ?? string.Empty,
+            Title = task?.TaskTitle ?? "Task title", // Si es null, asigna un string vacío
+            Description = task?.TaskDescription ?? "Task Description",
             Status = task?.TaskStatus ?? string.Empty,
-            Priority = task?.TaskPriority ?? default, // Si es null, asigna un valor por defecto
-            ExpirationDate = task?.TaskExpirationDate ?? DateTime.MinValue, // Valor mínimo para fechas
-            PanelName = task?.Panel?.PanelName ?? string.Empty, // Verifica si task.Panel es null
-            PanelTeam = task?.Panel?.PanelTeam?.TeamName ?? string.Empty // Verifica si PanelTeam es null
+            Priority = task?.TaskPriority ?? "low",
+            ExpirationDate = task?.TaskExpirationDate ?? DateTime.MinValue, 
+            PanelName = task?.Panel?.PanelName ?? "Panel Name",
+            PanelTeam = task?.Panel?.PanelTeam?.TeamName ?? "Team Name"
         };
 
     }

@@ -19,7 +19,7 @@ public class UserRepositoryMemory : IRepository<User,string>
         _users = new List<User>(userPreLoad);
         var adminUser = _users.FirstOrDefault(u => u.EmailAddress.Equals("emailadmin@gmail.com", StringComparison.OrdinalIgnoreCase));
 
-        if (adminUser != null)
+        /*if (adminUser != null)
         {
             var task1 = new PanelTask()
             {
@@ -43,7 +43,7 @@ public class UserRepositoryMemory : IRepository<User,string>
             adminUser.BinUser.AddTask(task1);
             adminUser.BinUser.AddTask(task2);
             adminUser.BinUser.CantAct = 2;  // Actualizar la cantidad actual de tareas en la papelera
-        }
+        }*/
     }
     
     public User Add(User u)
