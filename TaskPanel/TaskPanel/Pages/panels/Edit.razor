@@ -41,10 +41,10 @@
 @code {
     private PanelDto? _panel = new PanelDto();
     private List<TeamDto>? _teams = new List<TeamDto>();
-    private String? _successMessage;
-    private String? _errorMessage;
-    [Parameter] public string Name { get; set; }
-    [Parameter] public string TeamName { get; set; }
+    private String? _successMessage = string.Empty;
+    private String? _errorMessage = string.Empty;
+    [Parameter] public string? Name { get; set; }
+    [Parameter] public string? TeamName { get; set; }
 
 
     protected override async Task OnInitializedAsync()

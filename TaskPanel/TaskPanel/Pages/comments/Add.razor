@@ -29,8 +29,8 @@
 
 @code {
     private CommentDto _comment = new CommentDto();
-    private String? _errorMessage;
-    private String? _successMessage;
+    private String? _errorMessage = string.Empty;
+    private String? _successMessage = string.Empty;
 
     [Parameter] public string PanelName { get; set; }
     [Parameter] public string PanelTeamName { get; set; }

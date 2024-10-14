@@ -31,7 +31,8 @@
                 <option value="low">Low</option>
             </select>
         </div>
-        @if(_task.ExpirationDate < DateTime.Today){
+        @if (_task.ExpirationDate < DateTime.Today)
+        {
             <div class=" w-75 d-flex flex-column px-3 py-3">
                 <label for="expirationDate">Status:</label>
                 <p>Expired</p>
@@ -50,8 +51,8 @@
 @code {
     private PanelTaskDto _task = new PanelTaskDto();
     private DateTime _today = DateTime.Today;
-    private String? _errorMessage;
-    private String? _successMessage;
+    private String? _errorMessage = string.Empty;
+    private String? _successMessage = string.Empty;
 
     [Parameter] public string TaskTitle { get; set; }
     [Parameter] public string PanelName { get; set; }
@@ -59,7 +60,7 @@
 
     protected override async Task OnInitializedAsync()
     {
-        _task =  PanelTasksBusinessLogic.GetTaskForFront(PanelName, TeamName, TaskTitle);
+        _task = PanelTasksBusinessLogic.GetTaskForFront(PanelName, TeamName, TaskTitle);
     }
 
     private async Task SaveTask()
@@ -79,6 +80,7 @@
             _errorMessage = $"Error updating Task {TaskTitle}: {ex.Message}";
         }
     }
+
 }
 
 @if (!string.IsNullOrEmpty(_errorMessage))

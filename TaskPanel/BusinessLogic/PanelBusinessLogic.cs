@@ -15,7 +15,8 @@ public class PanelBusinessLogic
     //private readonly BinBusinessLogic _binBusinessLogic;
 
     public PanelBusinessLogic(IRepository<Panel, String> panelRepository, UsersBusinessLogic userBusinessLogic,
-        IRepository<Team, String> teamRepository, TeamsBusinessLogic teamBusinessLogic/*,BinBusinessLogic binBusinessLogic*/)
+        IRepository<Team, String> teamRepository,
+        TeamsBusinessLogic teamBusinessLogic /*,BinBusinessLogic binBusinessLogic*/)
     {
         _panelrepository = panelRepository;
         _userBusinessLogic = userBusinessLogic;
@@ -32,12 +33,14 @@ public class PanelBusinessLogic
         {
             throw new PanelLogicException("Could not find team for Panel");
         }
+
         if (team.ListPanel.Any(p =>
                 p.PanelName.ToLower().Equals(newPanel.TeamName.ToLower(), StringComparison.OrdinalIgnoreCase)))
         {
             throw new PanelLogicException(
                 $"Name already exists for team '{newPanel.TeamName}'.");
         }
+
         newPanel.Creator = user;
         Panel panelNew = ConvertToDomain(newPanel);
         if (team.ListUser.Contains(user))
@@ -73,6 +76,7 @@ public class PanelBusinessLogic
                 .Where(p => teams.Any(t => t.Name.Equals(p.PanelTeam.TeamName, StringComparison.OrdinalIgnoreCase)))
                 .ToList();
         }
+
         return ConvertListToDto(panels);
     }
 
@@ -81,48 +85,34 @@ public class PanelBusinessLogic
         Panel panel = FindByTwoParameters(teamName, name);
         return ConvertToDto(panel);
     }
-    public string DeletePanelFromTeam(Panel panelToDelete, User user, bool permanent)
+
+    public void DeletePanelFromTeam(User user, string panelName, string panelTeamName)
     {
-        string errorMesagge = string.Empty;
-        if (user.BinUser.CantAct < user.BinUser.CantMax || permanent)
+        Panel panel = FindByTwoParameters(panelName, panelTeamName);
+        if (panel == null)
         {
-            Team team = _teamrepository.GetList().FirstOrDefault(t => t.ListPanel.Contains(panelToDelete));
-            bool isAdmin = user.IsAdmin;
-
-            if (!isAdmin && panelToDelete.CreatorUser != user)
-            {
-                errorMesagge = "Solo el creador del panel o un administrador del sistema pueden eliminar este panel.";
-            }
-
-            team.ListPanel.Remove(panelToDelete);
-            _panelrepository.Remove(panelToDelete);
-            if (!permanent)
-            {
-                //_binBusinessLogic.AddPanelToBin(panelToDelete, user);
-            }
-
-            _teamrepository.Update(team);
-        }
-        else
-        {
-            errorMesagge = "You cannot delete this panel, the capacity is full";
+            throw new PanelLogicException($"No panel by name: {panelName} was found.");
         }
 
-        return errorMesagge;
+        if (!user.IsAdmin && panel.CreatorUser.EmailAddress.ToLower() != user.EmailAddress.ToLower())
+        {
+            throw new PanelLogicException("Only administrators or the creator of a panel can delete one.");
+        }
+
+        _panelrepository.Remove(panel);
     }
 
     public Panel FindByTwoParameters(string teamOriginal, string nameOriginal)
     {
         var panels = _panelrepository.GetList();
 
-        return panels.FirstOrDefault(p => 
-            p.PanelTeam.TeamName.ToLower() == teamOriginal.ToLower() && 
+        return panels.FirstOrDefault(p =>
+            p.PanelTeam.TeamName.ToLower() == teamOriginal.ToLower() &&
             p.PanelName.ToLower() == nameOriginal.ToLower());
     }
-    
+
     public void ModifyPanels(PanelDto panelDto, User userRequestingChange, string teamOriginal, string nameOriginal)
     {
-        
         Panel panelToModify = FindByTwoParameters(teamOriginal, nameOriginal);
         Team teamToModify = _teamrepository.FindByParameter(teamOriginal);
         bool isAdmin = userRequestingChange.IsAdmin;
@@ -156,6 +146,7 @@ public class PanelBusinessLogic
         {
             throw new PanelLogicException("Panel dto can not be null");
         }
+
         Console.WriteLine($"name: {dto.Name}");
         return new Panel
         {

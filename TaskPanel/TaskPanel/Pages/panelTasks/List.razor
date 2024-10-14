@@ -35,14 +35,18 @@ else
         </thead>
         <tbody>
         @foreach (var task in _panelTasks)
-        { 
+        {
             <tr>
                 <td>@task.Title</td>
                 <td>@task.Description</td>
                 <td>@task.Priority</td>
                 <td>@task.Status</td>
-                <td><button class="btn btn-primary" @onclick="() => NavigateToTask(task.Title, _comments)">Comments</button></td>
-                <td><button class="btn btn-primary" @onclick="() => NavigateToTask(task.Title, _edit)">Edit</button><button class="btn-primary" @onclick="() => DeleteTask(task.Title)">Delete</button></td>
+                <td>
+                    <button class="btn btn-primary" @onclick="() => NavigateToTask(task.Title, _comments)">Comments</button>
+                </td>
+                <td>
+                    <button class="btn btn-primary mx-1" @onclick="() => NavigateToTask(task.Title, _edit)">Edit</button><button class="btn btn-primary" @onclick="() => DeleteTask(task.Title)">Delete</button>
+                </td>
             </tr>
         }
         </tbody>
@@ -51,39 +55,43 @@ else
 
 <h1>Expired Task</h1>
 
-@if (_panelTasksExpired == null)                                                   
+@if (_panelTasksExpired == null)
 {
-<p>
-    <em>No Expired Tasks found</em>
-</p>
+    <p>
+        <em>No Expired Tasks found</em>
+    </p>
 }
 else
 {
-<table class="table">
-    <thead>
-    <tr>
-        <th>Title</th>
-        <th>Description</th>
-        <th>Priority</th>
-        <th>Status</th>
-        <th>Comments</th>
-        <th>Actions</th>
-    </tr>
-    </thead>
-    <tbody>
-    @foreach (var task in _panelTasksExpired)
-    {
+    <table class="table">
+        <thead>
         <tr>
-            <td>@task.Title</td>
-            <td>@task.Description</td>
-            <td>@task.Priority</td>
-            <td>@task.Status</td>
-            <td><button class="btn btn-primary" @onclick="() => NavigateToTask(task.Title, _comments)">Comments</button></td>
-            <td><button class="btn-primary" @onclick="() => NavigateToTask(task.Title, _edit)">Edit</button><button class="btn btn-primary" @onclick="() => DeleteTask(task.Title)">Delete</button></td>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Comments</th>
+            <th>Actions</th>
         </tr>
-    }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+        @foreach (var task in _panelTasksExpired)
+        {
+            <tr>
+                <td>@task.Title</td>
+                <td>@task.Description</td>
+                <td>@task.Priority</td>
+                <td>@task.Status</td>
+                <td>
+                    <button class="btn btn-primary" @onclick="() => NavigateToTask(task.Title, _comments)">Comments</button>
+                </td>
+                <td>
+                    <button class="btn btn-primary mx-1" @onclick="() => NavigateToTask(task.Title, _edit)">Edit</button><button class="btn btn-primary" @onclick="() => DeleteTask(task.Title)">Delete</button>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
 }
 
 @code {
@@ -98,6 +106,11 @@ else
 
     protected override async Task OnInitializedAsync()
     {
+        LoadTasks();
+    }
+
+    private void LoadTasks()
+    {
         try
         {
             _panelTasks = PanelTasksBusinessLogic.GetTasksForPanel(PanelName, TeamName);
@@ -108,7 +121,7 @@ else
             _errorMessage = $"Error getting Tasks for Panel {PanelName} : {ex.Message}";
         }
     }
-    
+
     private void DeleteTask(string title)
     {
         try
@@ -117,13 +130,15 @@ else
             /*PanelBusinessLogic.DeletePanelFromTeam(PanelName, loggedUser);
             var teamDtoRemove = _Panels.FirstOrDefault(t => t.PanelName.ToLower().Equals(PanelName.ToLower(), StringComparison.OrdinalIgnoreCase));
             _Panels.Remove(teamDtoRemove);*/
+            LoadTasks();
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Error deleting panel {PanelName}: {ex.Message}";;
+            _errorMessage = $"Error deleting panel {PanelName}: {ex.Message}";
+            ;
         }
     }
-    
+
     private void NavigateToTask(string title, string route)
     {
         string encodedName = Uri.EscapeDataString(PanelName);

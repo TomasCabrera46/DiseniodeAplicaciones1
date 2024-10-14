@@ -14,10 +14,23 @@ public class UsersBusinessLogic
         _userRepository = userRepository;
     }
 
-    public IList<User> GetListUsers(User user)
+    public List<User> GetListUsers(User user)
     {
-        CheckPermissionsAdmin(user);
-        return _userRepository.GetList();
+        try
+        {
+            CheckPermissionsAdmin(user);
+            return _userRepository.GetList().ToList();
+        }
+        catch (Exception e)
+        {
+            return new List<User>(){user};
+        }
+    }
+    
+    public List<UserDto> GetListUsersDto(User user)
+    {
+        List<User> users = _userRepository.GetList().ToList();
+        return ConvertListToDto(users);
     }
 
     public void CheckPermissionsAdmin(User user)

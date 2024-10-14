@@ -24,7 +24,7 @@
         <div class=" w-75 d-flex flex-column px-3 py-3">
             <label for="Team">Team:</label>
             <select name="Team" id="Team" @bind="_panel.TeamName">
-                <option disabled="" selected="" >Select a team</option>
+                <option disabled="" selected="">Select a team</option>
                 @foreach (var team in _teams)
                 {
                     <option value="@team.Name">@team.Name</option>
@@ -39,9 +39,9 @@
 
 @code {
     private PanelDto _panel = new PanelDto();
-    private List<TeamDto> ? _teams;
-    private String? _successMessage;
-    private String? _errorMessage;
+    private List<TeamDto>? _teams;
+    private String? _successMessage = string.Empty;
+    private String? _errorMessage = string.Empty;
 
     protected override async Task OnInitializedAsync()
     {
@@ -55,14 +55,14 @@
             _errorMessage = $"Error getting teams: {ex.Message}";
         }
     }
-    
+
 
     private async Task CreatePanel()
     {
         try
         {
             var loggedUser = SessionBusinessLogic.GetSessionUser();
-            PanelBusinessLogic.CreatePanelToTeam(_panel,loggedUser);
+            PanelBusinessLogic.CreatePanelToTeam(_panel, loggedUser);
             _errorMessage = string.Empty;
             _successMessage = $"Panel {_panel.Name} created successfully";
             await Task.Delay(1000);
@@ -79,9 +79,9 @@
 
 @if (!string.IsNullOrEmpty(_successMessage))
 {
-<div class="alert alert-success">
-    @_successMessage
-</div>
+    <div class="alert alert-success">
+        @_successMessage
+    </div>
 }
 
 @if (!string.IsNullOrEmpty(_errorMessage))
@@ -90,4 +90,3 @@
         @_errorMessage
     </div>
 }
-

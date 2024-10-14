@@ -44,9 +44,8 @@
 @code {
     private PanelTaskDto _task = new PanelTaskDto();
     private DateTime today = DateTime.Today;
-    private String? _errorMessage;
-    private String? _successMessage;
-
+    private String? _errorMessage = string.Empty;
+    private String? _successMessage = string.Empty;
     [Parameter] public string panelName { get; set; }
     [Parameter] public string panelTeamName { get; set; }
 
@@ -84,7 +83,7 @@
     </div>
 }
 
-@if (!string.IsNullOrEmpty(_successMessage)) 
+@if (!string.IsNullOrEmpty(_successMessage))
 {
     <div class="alert alert-success">
         @_successMessage
