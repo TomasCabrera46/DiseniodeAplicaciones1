@@ -2,27 +2,29 @@ using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
 using Repository;
 using BusinessLogic;
+using Dtos;
 
 namespace BusinessLogic.Test;
-[TestClass]
 
+[TestClass]
 public class SessionBussinesLogicTest
 {
     private UserRepositoryMemory _userRepository;
     private SessionBusinessLogic _sessionLogic;
-    
+
     [TestInitialize]
     public void Setup()
     {
         _userRepository = new UserRepositoryMemory();
-       // _sessionLogic = new SessionBusinessLogic(_userRepository);
+        // _sessionLogic = new SessionBusinessLogic(_userRepository);
     }
-    
+
     [TestMethod]
     public void Logout()
     {
         _sessionLogic.Logout();
     }
+
     [TestMethod]
     public void LogoutWithLoginFirst()
     {
@@ -30,35 +32,55 @@ public class SessionBussinesLogicTest
         _sessionLogic.Logout();
         Assert.IsFalse(_sessionLogic.CheckSession());
     }
-    
+
     [TestMethod]
     public void Login()
     {
-        _sessionLogic.Login("emailadmin@gmail.com", "Gg8-ttttt");
+        UserDto dto = new UserDto
+        {
+            Email = "emailadmin@gmail.com",
+            Password = "Gg8-ttttt"
+        };
+        _sessionLogic.Login(dto);
         bool result = _sessionLogic.CheckSession();
         Assert.IsTrue(result);
     }
+
     [TestMethod]
-    
     public void LoginWrongEmail()
     {
-        _sessionLogic.Login("emailfake@gmail.com", "Gg8-ttttt");
-        bool result = _sessionLogic.CheckSession();
-        Assert.IsTrue(result);
-    }
-    [TestMethod]
-    
-    public void LoginWrongPassword()
-    {
-        _sessionLogic.Login("emailadmin@gmail.com", "password");
+        UserDto dto = new UserDto
+        {
+            Email = "XXXemailadmin@gmail.com",
+            Password = "Gg8-ttttt"
+        };
+        _sessionLogic.Login(dto);
         bool result = _sessionLogic.CheckSession();
         Assert.IsFalse(result);
     }
+
     [TestMethod]
-    
+    public void LoginWrongPassword()
+    {
+        UserDto dto = new UserDto
+        {
+            Email = "emailadmin@gmail.com",
+            Password = "Gg8-tttttXXX",
+        };
+        _sessionLogic.Login(dto);
+        bool result = _sessionLogic.CheckSession();
+        Assert.IsFalse(result);
+    }
+
+    [TestMethod]
     public void LoginWrongEmailAndPassword()
     {
-        _sessionLogic.Login("Fakeemailadmin@gmail.com", "fakeGg8-ttttt");
+        UserDto dto = new UserDto
+        {
+            Email = "XXXemailadmin@gmail.com",
+            Password = "Gg8-tttttXXX",
+        };
+        _sessionLogic.Login(dto);
         bool result = _sessionLogic.CheckSession();
         Assert.IsFalse(result);
     }
@@ -69,7 +91,7 @@ public class SessionBussinesLogicTest
         User user = _sessionLogic.GetSessionUser();
         Assert.IsNull(user);
     }
-    
+
     [TestMethod]
     public void GetLoggedUserWithLogin()
     {
@@ -79,7 +101,7 @@ public class SessionBussinesLogicTest
         Assert.IsNotNull(user);
         Assert.AreEqual(user, u);
     }
-    
+
     [TestMethod]
     public void CheckSessionWithLogin()
     {
@@ -87,7 +109,7 @@ public class SessionBussinesLogicTest
         bool logged = _sessionLogic.CheckSession();
         Assert.IsFalse(logged);
     }
-    
+
     [TestMethod]
     public void CheckSession()
     {

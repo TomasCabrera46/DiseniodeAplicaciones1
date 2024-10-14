@@ -1,5 +1,6 @@
 using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
+using Dtos;
 using Repository;
 namespace BusinessLogic;
 
@@ -17,15 +18,15 @@ public class SessionBusinessLogic
 
     }
 
-    public void Login(string email, string password)
+    public void Login(UserDto userDto)
     {
-        User user = _usersRepository.FindByParameter(email);
+        User user = _usersRepository.FindByParameter(userDto.Email);
         if (user == null)
         {
             throw new SessionLogicException($"Could not find user.");
         }
         byte[] userPasswordBytes = System.Text.Encoding.UTF8.GetBytes(user.Password.Trim());
-        byte[] inputPasswordBytes = System.Text.Encoding.UTF8.GetBytes(password.Trim());
+        byte[] inputPasswordBytes = System.Text.Encoding.UTF8.GetBytes(userDto.Password.Trim());
 
         if (userPasswordBytes.SequenceEqual(inputPasswordBytes))
         {
