@@ -9,14 +9,14 @@ public class PanelTask
     private String? _taskPriority;
     private String? _taskDescription;
     private DateTime _taskExpirationDate;
-    private String? _taskStatus; 
-    private Comment _taskComment;
-    private List<PanelTask> _panelTasksExpired;
+    private String? _taskStatus;
+    private List<Comment> _listComents;
+    private bool _expired;
     private Panel? _panel;
     private Match? _matchTaskTitle;
     private static readonly Regex RegexTaskTitle = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
-    
-    
+
+
     public string? TaskTitle
     {
         get { return _taskTitle; }
@@ -27,7 +27,6 @@ public class PanelTask
             ValidateTaskTitle(value);
             _taskTitle = value;
         }
-         
     }
 
     public string? TaskPriority
@@ -41,6 +40,7 @@ public class PanelTask
             _taskPriority = value;
         }
     }
+
     public string? TaskDescription
     {
         get { return _taskDescription; }
@@ -68,7 +68,7 @@ public class PanelTask
             _taskExpirationDate = value;
         }
     }
-    
+
 
     public string? TaskStatus
     {
@@ -81,63 +81,72 @@ public class PanelTask
             _taskStatus = value.ToLower();
         }
     }
-    
-    public List<Comment> ListComments { get; set; } = new List<Comment>();
+
+    public List<Comment> ListComments
+    {
+        get { return _listComents; }
+        set { _listComents = value; }
+    }
+
     public Panel Panel
-    {
-        get { return _panel; }
-        set => _panel = value ?? throw new PanelException("The panelTask must have a panel associated");
+        {
+            get {
+                return _panel;
+            }
+            set => _panel = value ?? throw new PanelException("The panelTask must have a panel associated");
+        }
+
+    public bool IsInBin { get; set; } = false; 
+
+        public PanelTask()
+        {
+            
     }
 
+        public PanelTask(string taskTitle, string taskPriority, string taskDescription, DateTime taskExpirationDate,
+            Panel panel, List<Comment> listComments, string taskStatus)
+        {
+            TaskTitle = taskTitle;
+            TaskPriority = taskPriority;
+            TaskDescription = taskDescription;
+            Panel = panel;
+            TaskExpirationDate = taskExpirationDate;
+            //ListComments = listComments;
+            TaskStatus = taskStatus;
+        }
 
-    public PanelTask()
-    {
-        
-    }
-   
-    public PanelTask(string taskTitle,string taskPriority, string taskDescription, DateTime taskExpirationDate,Panel panel,List<Comment> listComments,string taskStatus )
-    {
-        TaskTitle = taskTitle;
-        TaskPriority = taskPriority;
-        TaskDescription = taskDescription;
-        Panel = panel;
-        TaskExpirationDate = taskExpirationDate;
-        ListComments = listComments;
-        TaskStatus = taskStatus;
-        
-    }
-    
     private void ValidateTaskTitle(String taskTitle)
     {
         _matchTaskTitle = RegexTaskTitle.Match(taskTitle);
-        
+
         if (taskTitle == "") throw new TaskException("The task title can not be empty");
     }
-    
+
     private void ValidateTaskPriority(String taskPriority)
     {
         var lowerValue = taskPriority.ToLower();
-    
+
         if (lowerValue != "high" && lowerValue != "medium" && lowerValue != "low")
         {
             throw new TaskException("The role must be 'high' or 'medium' or 'low'");
         }
     }
+
     private void ValidateTaskDescription(String taskDescription)
     {
         if (taskDescription == "") throw new TaskException("The task description can not be empty");
     }
-    
+
     private void ValidateTaskStatus(String taskStatus)
     {
         var lowerValue = taskStatus.ToLower();
-    
+
         if (lowerValue != "active" && lowerValue != "expired")
         {
             throw new TaskException("The status must be 'active' or 'expired'");
         }
     }
-    
+
     public bool IsExpired()
     {
         return _taskExpirationDate < DateTime.Now;

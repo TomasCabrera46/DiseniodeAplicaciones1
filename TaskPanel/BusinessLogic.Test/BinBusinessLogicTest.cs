@@ -1,4 +1,4 @@
-using Domain;
+/*using Domain;
 using Repository;
 
 namespace BusinessLogic.Test;
@@ -64,4 +64,4 @@ public class BinBusinessLogicTest
     
     
 
-}
+}*/

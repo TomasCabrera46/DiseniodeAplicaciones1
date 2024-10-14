@@ -31,6 +31,8 @@ public class PanelRepositoryMemory : IRepository<Panel,string>
         _panels.Remove(item);    
     }
 
+   
+    
     public Panel FindByParameter(string t)
     {
         if (string.IsNullOrWhiteSpace(t))
@@ -39,6 +41,13 @@ public class PanelRepositoryMemory : IRepository<Panel,string>
         }
 
         return _panels.FirstOrDefault(u => u.PanelName.ToLower().Equals(t.ToLower(), StringComparison.OrdinalIgnoreCase));
+    }
+    
+    public Panel FindByTwoParameters(string teamOriginal, string nameOriginal)
+    {
+        return _panels.FirstOrDefault(p => 
+            p.PanelTeam.TeamName.ToLower() == teamOriginal.ToLower() && 
+            p.PanelName.ToLower() == nameOriginal.ToLower());
     }
 
     public IList<Panel> GetList()
@@ -60,4 +69,6 @@ public class PanelRepositoryMemory : IRepository<Panel,string>
             _panels.Add(item);
         }
     } 
+    
+   
 }

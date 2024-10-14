@@ -6,6 +6,7 @@
 @inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
 @inject BusinessLogic.TeamsBusinessLogic TeamsBusinessLogic
 @inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject NavigationManager NavigationManager
 
 
 <h1>Create Team</h1>
@@ -63,7 +64,7 @@
         }
     }
 
-    private void Createteam()
+    private async Task Createteam()
     {
         try
         {
@@ -71,7 +72,8 @@
             TeamsBusinessLogic.CreateTeamToRepo(loggedUser, _team, _members);
             _errorMessage = string.Empty;
             _successMessage = $"Team {_team.Name} created successfully";
-
+            await Task.Delay(3000);
+            NavigationManager.NavigateTo("/teams/list");
         }
         catch (Exception ex)
         {

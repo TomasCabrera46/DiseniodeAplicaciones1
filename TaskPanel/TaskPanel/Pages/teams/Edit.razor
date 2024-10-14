@@ -61,11 +61,17 @@
 
     private void LoadTeam()
     {
-        var result = TeamsBusinessLogic.getTeamForFront(name);
-        if (result.Item1 != null && result.Item2 != null)
+        try
         {
+            var result = TeamsBusinessLogic.getTeamForFront(name);
             _team = result.Item1;
             _members = result.Item2;
+
+        }
+        catch (Exception ex)
+        {
+            _successMessage = string.Empty;
+            _errorMessage = $"Error updating team {_team.Name}: {ex.Message}";
         }
     }
 
@@ -86,8 +92,8 @@
             TeamsBusinessLogic.UpdateTeam(SessionBusinessLogic.GetSessionUser(), _team, _members);
             _errorMessage = string.Empty;
             _successMessage = $"Team {_team.Name} updated successfully";
-            await Task.Delay(30000);
-            NavigationManager.NavigateTo($"/teams/list");
+            await Task.Delay(3000);
+            NavigationManager.NavigateTo("/teams/list");
         }
         catch (Exception ex)
         {

@@ -2,6 +2,8 @@ using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
 using Dtos;
 using Repository;
+using System.Linq;
+
 
 namespace BusinessLogic;
 
@@ -30,7 +32,6 @@ public class TeamsBusinessLogic
     public void UpdateTeam(User admin, TeamDto teamDto, List<string> members)
     {
         _userBusinessLogic.CheckPermissionsAdmin(admin);
-        string errorMessage = string.Empty;
         Team teamToModify = _teamrepository.FindByParameter(teamDto.Name);
         teamToModify.TeamDescription = teamDto.Description;
         teamToModify.MaxUsers = teamDto.MaxUsers;
@@ -61,11 +62,16 @@ public class TeamsBusinessLogic
             {
                 return (teamDto, members);
             }
+            else
+            {
+                throw new TeamLogicException("Could not process team.");
+            }
 
-            return (null, null);
         }
-
-        return (null, null);
+        else
+        {
+            throw new TeamLogicException("Could not find team.");
+        }
     }
 
     public Team FindByParameter(string name)
@@ -109,6 +115,22 @@ public class TeamsBusinessLogic
             throw new TeamLogicException("No se puede eliminar el equipo porque tiene paneles asociados.");
         }
         _teamrepository.Remove(team);
+    }
+
+    public List<TeamDto> GetTeamsForUser(User user)
+    {
+        List<Team> _teams = new List<Team>();
+        try
+        {
+            _userBusinessLogic.CheckPermissionsAdmin(user);
+            
+        }
+        catch (Exception e)
+        {
+            var teams = _teamrepository.GetList().ToList();
+            _teams = teams.Where(t => t.ListUser.Any(u => u.EmailAddress.Equals(user.EmailAddress, StringComparison.OrdinalIgnoreCase))).ToList();
+        }
+        return  ConvertListToDto(_teams);
     }
 
     public void RemoveUserFromTeam(User userToRemove, User isAdmin, Team team)

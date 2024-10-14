@@ -13,6 +13,7 @@
 
     <ItemGroup>
       <AdditionalFiles Include="Pages\panels\Edit.razor" />
+      <AdditionalFiles Include="Pages\panelTasks\Edit.razor" />
       <AdditionalFiles Include="Pages\teams\Add.razor" />
       <AdditionalFiles Include="Pages\teams\List.razor" />
     </ItemGroup>
