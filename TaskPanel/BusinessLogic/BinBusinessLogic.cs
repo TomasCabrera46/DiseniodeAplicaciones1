@@ -1,3 +1,4 @@
+using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
 using Dtos;
 using Repository;
@@ -6,137 +7,111 @@ namespace BusinessLogic;
 
 public class BinBusinessLogic
 {
-    private readonly IRepository<Bin,string> _binRepository;
-    private readonly IRepository<PanelTask,string> _taskRepository;
-
-
-    public BinBusinessLogic(IRepository<Bin, string> binRepository, IRepository<PanelTask, string> taskRepository)
+    public BinBusinessLogic()
     {
-        _binRepository = binRepository;
-        _taskRepository = taskRepository;
     }
-    
+
     public bool IsBinFull(User user)
     {
         return user.BinUser.CantAct >= user.BinUser.CantMax;
     }
-    
-     public string AddTaskToBin(PanelTask task, User user)
-     {
-         task.IsInBin = true;
 
-         if (user.BinUser.CantAct >= 10)
-         {
-             return "Papelera llena"; 
-         }
-
-         user.BinUser.AddTask(task);
-         user.BinUser.CantAct++;
-         return "Task added to the recycle bin.";
-     }
-
-    public string DeleteTask(PanelTask task, User user)
+    public void AddTaskToBin(PanelTask task, User user)
     {
-        string ret = string.Empty;
+        task.IsInBin = true;
+        if (user.BinUser.CantAct >= 10)
+        {
+            throw new BinLogicException("Papelera llena");
+        }
 
-        var taskInBin = user.BinUser.Tasks.FirstOrDefault(t => t.TaskTitle == task.TaskTitle);
+        user.BinUser.AddTask(task);
+        user.BinUser.CantAct++;
+    }
 
+    public void DeleteTask(PanelTaskDto task, User loggedUser)
+    {
+        PanelTask taskInBin = loggedUser.BinUser.Tasks.FirstOrDefault(t =>
+            t.TaskTitle.ToLower().Equals(task.Title.ToLower(), StringComparison.Ordinal) &&
+            t.Panel.PanelName.ToLower().Equals(task.PanelName.ToLower(), StringComparison.Ordinal));
         if (taskInBin != null)
         {
-            user.BinUser.RemoveTask(taskInBin);
-            user.BinUser.CantAct--;
-
-            var taskInRepo = _taskRepository.FindByParameter(task.TaskTitle);  
-            if (taskInRepo != null)
-            {
-                _taskRepository.Remove(taskInRepo);  
-            }
-
-            ret = "Task removed from the recycle bin and repository.";
+            loggedUser.BinUser.RemoveTask(taskInBin);
+            loggedUser.BinUser.CantAct--;
         }
         else
         {
-            ret = "Task not found in the recycle bin.";
+            throw new BinLogicException("Task not found in the recycle bin.");
         }
-
-        return ret;
     }
-
-
 
     public List<PanelTaskDto> GetUserBinTasks(User loggedUser)
     {
+        if (loggedUser == null)
+        {
+            throw new BinLogicException("Please sign in.");
+        }
+
+        if (loggedUser.BinUser == null)
+        {
+            throw new BinLogicException("The Bin is null.");
+        }
+
+        if (loggedUser.BinUser.Tasks == null)
+        {
+            throw new BinLogicException("The Bin tasks is null.");
+        }
+
         if (loggedUser.BinUser.Tasks.Count == 0)
         {
-            throw new Exception("La papelera está vacía.");
+            throw new BinLogicException("The Bin is empty.");
         }
 
         return ConvertListToDto(loggedUser.BinUser.Tasks.ToList());
     }
 
+    public void DeleteAllTasks(User loogedUser)
+    {
+        if (loogedUser == null)
+        {
+            throw new BinLogicException("Please login to delete bin.");
+        }
+
+        loogedUser.BinUser.Tasks = new List<PanelTask>();
+    }
+
     public List<PanelTaskDto> ConvertListToDto(List<PanelTask> list)
     {
-        return list.Select(task => ConvertToDto(task)).ToList();
+        if (list == null)
+        {
+            throw new BinLogicException("Bin is null.");
+        }
+
+        List<PanelTaskDto> dtos = new List<PanelTaskDto>();
+        foreach (var panelTask in list)
+        {
+            PanelTaskDto panelTaskDto = ConvertToDto(panelTask);
+            dtos.Add(panelTaskDto);
+        }
+
+        return dtos;
     }
 
     public PanelTaskDto ConvertToDto(PanelTask task)
     {
         if (task == null)
         {
-            throw new ArgumentNullException(nameof(task), "Task cannot be null.");
+            throw new ArgumentNullException(nameof(task), "TeamDto can not be null.");
         }
 
         return new PanelTaskDto()
         {
-            Title = task.TaskTitle,
-            Description = task.TaskDescription,
-            Status = task.TaskStatus,
-            Priority = task.TaskPriority,
-            ExpirationDate = task.TaskExpirationDate,
-            PanelName = task.Panel?.PanelName ?? "No Panel",  // Manejo de nulos
-            PanelTeam = task.Panel?.PanelTeam?.TeamName ?? "No Team"  // Manejo de nulos
+            Title = task?.TaskTitle ?? "Task title", // Si es null, asigna un string vacío
+            Description = task?.TaskDescription ?? "Task Description",
+            Status = task?.TaskStatus ?? string.Empty,
+            Priority = task?.TaskPriority ?? "low",
+            ExpirationDate = task?.TaskExpirationDate ?? DateTime.MinValue,
+            PanelName = task?.Panel?.PanelName ?? "Panel Name",
+            PanelTeam = task?.Panel?.PanelTeam?.TeamName ?? "Team Name"
         };
-    }
-
-
-    public PanelTask ConvertToDomain(PanelTaskDto taskDto)
-    {
-        if (taskDto == null)
-        {
-            throw new ArgumentNullException(nameof(taskDto), "TaskDto cannot be null.");
-        }
-
-        return new PanelTask()
-        {
-            TaskTitle = taskDto.Title,
-            TaskDescription = taskDto.Description,
-            TaskStatus = taskDto.Status,
-            TaskPriority = taskDto.Priority,
-            TaskExpirationDate = taskDto.ExpirationDate,
-            ListComments = null
-        };
-    }
-    
-    public string PermanentlyDeleteTask(PanelTask task, User user)
-    {
-        // Buscar la tarea en el repositorio (puedes buscar por título o un ID único si tienes uno)
-        var taskInRepo = _taskRepository.FindByParameter(task.TaskTitle);  // Suponiendo que buscas por título, si tienes un ID es mejor buscar por ID
-    
-        if (taskInRepo != null)
-        {
-            // Eliminar la tarea permanentemente del repositorio
-            _taskRepository.Remove(taskInRepo);
-
-            // También podrías eliminarla del "BinUser" del usuario si es necesario
-            var taskInBin = user.BinUser.Tasks.FirstOrDefault(t => t.TaskTitle == task.TaskTitle);
-            if (taskInBin != null)
-            {
-                user.BinUser.RemoveTask(taskInBin);
-            }
-
-            return "Task permanently deleted.";
-        }
-
-        return "Task not found for permanent deletion.";
     }
 }

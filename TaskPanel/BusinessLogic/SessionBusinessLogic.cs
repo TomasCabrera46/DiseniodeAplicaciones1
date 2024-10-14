@@ -1,3 +1,4 @@
+using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
 using Repository;
 namespace BusinessLogic;
@@ -5,43 +6,49 @@ namespace BusinessLogic;
 public class SessionBusinessLogic
 {
     private readonly IRepository<User, string> _usersRepository;
+    private readonly UsersBusinessLogic UsersBusinessLogic;
     
-    private User? _user;
+    private User? _loggedUser;
 
     public SessionBusinessLogic(IRepository<User, string> usersRepository)
     {
         _usersRepository = usersRepository;
-        _user = _usersRepository.GetList().FirstOrDefault();
+        _loggedUser = _usersRepository.GetList().FirstOrDefault();
 
     }
 
-    public bool Login(string email, string password)
+    public void Login(string email, string password)
     {
-        var user = _usersRepository.FindByParameter(email);
+        User user = _usersRepository.FindByParameter(email);
         if (user == null)
         {
-            return false;
-        }  
-        if (user.Password == password)
-        {
-            _user = user;
-            return true;
+            throw new SessionLogicException($"Could not find user.");
         }
-        return false;
+        byte[] userPasswordBytes = System.Text.Encoding.UTF8.GetBytes(user.Password.Trim());
+        byte[] inputPasswordBytes = System.Text.Encoding.UTF8.GetBytes(password.Trim());
+
+        if (userPasswordBytes.SequenceEqual(inputPasswordBytes))
+        {
+            _loggedUser = user;
+        }
+        else
+        {
+            throw new SessionLogicException("Incorrect password.");
+        }
     }
 
     public void Logout()
     {
-        _user = null;
+        _loggedUser = null;
     }
 
     public bool CheckSession()
     {
-        return _user != null;
+        return _loggedUser != null;
     }
 
     public User GetSessionUser()
     {
-        return _user;
+        return _loggedUser;
     }    
 }

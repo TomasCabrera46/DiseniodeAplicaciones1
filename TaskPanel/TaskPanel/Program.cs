@@ -16,6 +16,7 @@ builder.Services.AddSingleton<IRepository<Bin, string>, BinRepositoryMemory>();
 builder.Services.AddSingleton<IRepository<Team, string>, TeamsRepositoryMemory>();
 builder.Services.AddSingleton<IRepository<Panel, string>, PanelRepositoryMemory>();
 builder.Services.AddSingleton<IRepository<PanelTask, string>, PanelTasksRepositoryMemory>();
+builder.Services.AddSingleton<IRepository<Comment, string>, CommentRepositoryMemory>();
     
 builder.Services.AddSingleton<SessionBusinessLogic>();
 builder.Services.AddSingleton<BinBusinessLogic>();
@@ -23,9 +24,11 @@ builder.Services.AddSingleton<UsersBusinessLogic>();
 builder.Services.AddSingleton<TeamsBusinessLogic>();
 builder.Services.AddSingleton<PanelBusinessLogic>();
 builder.Services.AddSingleton<PanelTasksBusinessLogic>();
-/*
-builder.Services.AddSingleton<TeamsBusinessLogic>();
-*/
+builder.Services.AddSingleton<CommentBusinessLogic>();
+
+builder.Logging.ClearProviders();
+builder.Logging.AddConsole();
+builder.Logging.SetMinimumLevel(LogLevel.Debug);
 
 var app = builder.Build();
 

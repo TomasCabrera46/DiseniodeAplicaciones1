@@ -7,17 +7,30 @@ namespace BusinessLogic;
 
 public class UsersBusinessLogic
 {
-    private readonly IRepository<User, String> _userrepository;
+    private readonly IRepository<User, String> _userRepository;
 
     public UsersBusinessLogic(IRepository<User, String> userRepository)
     {
-        _userrepository = userRepository;
+        _userRepository = userRepository;
     }
 
-    public IList<User> GetListUsers(User user)
+    public List<User> GetListUsers(User user)
     {
-        CheckPermissionsAdmin(user);
-        return _userrepository.GetList();
+        try
+        {
+            CheckPermissionsAdmin(user);
+            return _userRepository.GetList().ToList();
+        }
+        catch (Exception e)
+        {
+            return new List<User>(){user};
+        }
+    }
+    
+    public List<UserDto> GetListUsersDto(User user)
+    {
+        List<User> users = _userRepository.GetList().ToList();
+        return ConvertListToDto(users);
     }
 
     public void CheckPermissionsAdmin(User user)
@@ -33,7 +46,7 @@ public class UsersBusinessLogic
     {
         CheckPermissionsAdmin(administrator);
         User user = ConvertDtoToDomain(newUser);
-        _userrepository.Add(user);
+        _userRepository.Add(user);
     }
 
     public void DeleteUser(User administrator, string email)
@@ -42,13 +55,13 @@ public class UsersBusinessLogic
         User userToDelete = FindUserByEmail(email);
         if (userToDelete == null)
             throw new UserLogicException("User not found.");
-        _userrepository.Remove(userToDelete);
+        _userRepository.Remove(userToDelete);
     }
 
 
     public void Update(User administrator, UserDto updatedUser)
     {
-        User userToModify = _userrepository.FindByParameter(updatedUser.Email);
+        User userToModify = _userRepository.FindByParameter(updatedUser.Email);
         if (userToModify != null)
         {
             if (userToModify.EmailAddress.ToLower() != administrator.EmailAddress.ToLower())
@@ -60,7 +73,7 @@ public class UsersBusinessLogic
             userToModify.LastName = updatedUser.LastName;
             userToModify.DateOfBirth = updatedUser.DateOfBirth;
             userToModify.Password = updatedUser.Password;
-            //_userrepository.Update(userToModify);
+            //_userRepository.Update(userToModify);
         }
         else
         {
@@ -69,7 +82,7 @@ public class UsersBusinessLogic
     }
     public User FindUserByEmail(string email)
     {
-        User user = _userrepository.FindByParameter(email);
+        User user = _userRepository.FindByParameter(email);
         return user;
     }
 

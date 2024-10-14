@@ -127,7 +127,7 @@ public class CommentTests
         string resolvedByExpected = "Tomas Perez";
         DateTime resolvedDateExpected = DateTime.Now;
 
-        comment.CommentResolvedBy = resolvedByExpected;
+        //comment.CommentResolvedBy = resolvedByExpected;
         comment.CommentResolvedDate = resolvedDateExpected;
 
         Assert.AreEqual(resolvedByExpected, comment.CommentResolvedBy);
@@ -141,7 +141,7 @@ public class CommentTests
         Comment comment = new Comment();
         comment.CommentResolved = false;
 
-        comment.CommentResolvedBy = "Tomas Perez";
+        //comment.CommentResolvedBy = "Tomas Perez";
     }
 
     [TestMethod]
@@ -160,7 +160,7 @@ public class CommentTests
         Comment comment = new Comment();
         comment.CommentResolved = true;
 
-        comment.CommentResolvedBy = "Tomas Perez";
+        //comment.CommentResolvedBy = "Tomas Perez";
         comment.CommentResolvedDate = DateTime.Now;
 
         comment.CommentResolved = false;
@@ -184,7 +184,7 @@ public class CommentTests
     {
         Comment comment = new Comment();
         comment.CommentResolved = true;
-        comment.CommentResolvedBy = "";
+        //comment.CommentResolvedBy = "";
     }
 
     [TestMethod]

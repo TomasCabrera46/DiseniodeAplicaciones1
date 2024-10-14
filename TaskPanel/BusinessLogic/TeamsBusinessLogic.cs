@@ -27,10 +27,11 @@ public class TeamsBusinessLogic
         _teamrepository.Add(team);
     }
 
-    public void UpdateTeam(User admin, TeamDto teamDto, List<string> members)
+    public void UpdateTeam(User admin, TeamDto teamDto, List<string> members, string orignalName)
     {
         _userBusinessLogic.CheckPermissionsAdmin(admin);
-        Team teamToModify = _teamrepository.FindByParameter(teamDto.Name);
+        Team teamToModify = _teamrepository.FindByParameter(orignalName);
+        teamToModify.TeamName = teamDto.Name;
         teamToModify.TeamDescription = teamDto.Description;
         teamToModify.MaxUsers = teamDto.MaxUsers;
         teamToModify.ListUser = CreateListUsers(members);
@@ -100,7 +101,8 @@ public class TeamsBusinessLogic
     public List<TeamDto> GetAll(User admin) //faltan TESTS
     {
         _userBusinessLogic.CheckPermissionsAdmin(admin);
-        return ConvertListToDto(_teamrepository.GetList().ToList());
+        List<Team> teams = _teamrepository.GetList().ToList();
+        return ConvertListToDto(teams);
     }
 
 

@@ -1,0 +1,127 @@
+﻿@page "/comments/list/{PanelName}/{TeamName}/{TaskTitle}"
+
+<PageTitle>@TaskTitle</PageTitle>
+
+@using Dtos
+@using BusinessLogic;
+
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject BusinessLogic.PanelTasksBusinessLogic PanelTasksBusinessLogic
+@inject BusinessLogic.CommentBusinessLogic CommentBusinessLogic
+@inject NavigationManager NavigationManager
+
+<h1>Task</h1>
+
+<a href="comments/add/@PanelName/@TeamName/@TaskTitle" class="btn btn-success btn-sm" style="float: right;margin-right: 40px;">Add +</a>
+
+@if (_comments == null)
+{
+    <p>
+        <em>No Comments found</em>
+    </p>
+}
+else
+{
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Title</th>
+            <th>Body</th>
+            <th>Status</th>
+            <th>Resvolved By</th>
+            <th>ResolvedDate</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var comment in _comments)
+        {
+            <tr>
+                <td>@comment.Title</td>
+                <td>@comment.Body</td>
+                @if (@comment.Resolved)
+                {
+                    <td>Resolved</td>
+                    <td>@comment.UserResolvedEmail</td>
+                    <td>@comment.ResolvedDate.ToString()</td>
+                }
+                else
+                {
+                    <td>
+                        <button class="btn btn-primary" @onclick="() => ResolveComment(comment.Title)">Resolve</button>
+                    </td>
+                    <td>-</td>
+                    <td>-</td>
+                }
+                <td>
+                    <button class="btn btn-primary" @onclick="() => DeleteComment(comment.Title)">Delete</button>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+
+@code {
+    private List<CommentDto>? _comments = new List<CommentDto>();
+
+    private String? _errorMessage = string.Empty;
+
+    [Parameter] public string? PanelName { get; set; }
+    [Parameter] public string? TeamName { get; set; }
+    [Parameter] public string? TaskTitle { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        updateComments();
+    }
+
+    private void updateComments()
+    {
+        try
+        {
+            _comments = CommentBusinessLogic.GetCommentsFromTasks(PanelName, TeamName, TaskTitle);
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"Error getting comments for Tasks {TaskTitle} : {ex.Message}";
+        }
+    }
+
+    protected void ResolveComment(string title)
+    {
+        try
+        {
+            var loggedUser = SessionBusinessLogic.GetSessionUser();
+            CommentBusinessLogic.ResolvedComment(loggedUser, PanelName, TeamName, TaskTitle, title);
+            updateComments();
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"Error resolving Comment: {title}: {ex.Message}";
+        }
+    }
+
+    private void DeleteComment(string title)
+    {
+        try
+        {
+            var loggedUser = SessionBusinessLogic.GetSessionUser();
+            CommentBusinessLogic.DeleteCommentFromPanelTask(loggedUser, PanelName, TeamName, TaskTitle, title);
+            updateComments();
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"Error deleting panel {PanelName}: {ex.Message}";
+        }
+    }
+
+}
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <div class="alert alert-danger">
+        @_errorMessage
+    </div>
+}

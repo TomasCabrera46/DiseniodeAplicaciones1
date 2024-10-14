@@ -40,7 +40,7 @@ else
                 <td>@user.Email</td>
                 <td>@user.DateOfBirth.ToShortDateString()</td>
                 <td>
-                    <button class="btn-primary" @onclick="() => NavigateToUser(user.Email)">Edit</button><button class="btn-primary" @onclick="() => DeleteUser(user.Email)">Delete</button>
+                    <button class="btn btn-primary mx-1" @onclick="() => NavigateToUser(user.Email)">Edit</button><button class="btn btn-primary" @onclick="() => DeleteUser(user.Email)">Delete</button>
                 </td>
             </tr>
         }
@@ -54,13 +54,18 @@ else
 
     protected override async Task OnInitializedAsync()
     {
-        _users = UsersBusinessLogic.ConvertListToDto(UsersBusinessLogic.GetListUsers(SessionBusinessLogic.GetSessionUser()).ToList());
+        LoadUsers();
+    }
+
+    private void LoadUsers()
+    {
+        var loogedUser = SessionBusinessLogic.GetSessionUser();
+        _users = UsersBusinessLogic.GetListUsersDto(loogedUser);
     }
 
     private void NavigateToUser(string email)
     {
         string encodedEmail = Uri.EscapeDataString(email);
-
         NavigationManager.NavigateTo($"/users/edit/{encodedEmail}");
     }
 
@@ -70,8 +75,7 @@ else
         {
             var loggedUser = SessionBusinessLogic.GetSessionUser();
             UsersBusinessLogic.DeleteUser(loggedUser, email);
-            var userDtoRemove = _users.FirstOrDefault(u => u.Email.ToLower().Equals(email.ToLower(), StringComparison.OrdinalIgnoreCase));
-            _users.Remove(userDtoRemove);
+            LoadUsers();
         }
         catch (Exception ex)
         {
