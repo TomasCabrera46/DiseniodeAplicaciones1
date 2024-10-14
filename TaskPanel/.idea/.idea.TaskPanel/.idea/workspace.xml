@@ -13,6 +13,8 @@
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic/BinBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/BinBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Bin.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Bin.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/trash/List.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/trash/List.razor" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -64,7 +66,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    ".NET Launch Settings Profile.TaskPanel: BlazorApp1.executor": "Debug",
+    ".NET Launch Settings Profile.TaskPanel: BlazorApp1.executor": "Run",
     "0d3e656a-949c-401d-896c-af2361a45917.executor": "Debug",
     "1017c624-340b-4f1c-ae58-9214abd9ad6d.executor": "Debug",
     "12972f54-50ce-45fa-b694-8e643d9a1913.executor": "Debug",

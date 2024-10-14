@@ -9,6 +9,7 @@ public class Bin
     public List<PanelTask> Tasks
     {
         get { return _tasks; }
+        set { _tasks = value;}
     }
 
     public int CantMax

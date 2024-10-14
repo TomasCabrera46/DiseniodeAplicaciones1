@@ -64,22 +64,26 @@
         LoadDeletedTasks();
     }
 
-    private void LoadDeletedTasks()
+    private void  LoadDeletedTasks()
     {
         try
         {
             var loggedUser = ChechSession();
+            _panelTasks = new List<PanelTaskDto>();
             _panelTasks = BinBusinessLogic.GetUserBinTasks(loggedUser);
-            if (_panelTasks == null || !_panelTasks.Any())
-            {
-                _errorMessage = string.Empty;
-                _successMessage = "Panel Task bin is empty.";
-            }
         }
         catch (Exception ex)
         {
-            _successMessage = string.Empty;
-            _errorMessage = $"Error getting panel tasks bin: {ex.Message}";
+            if (ex.Message.Equals("The Bin is empty."))
+            {
+                _successMessage = ex.Message;
+                _errorMessage = string.Empty;
+            }
+            else
+            {
+                _successMessage = string.Empty;
+                _errorMessage = $"Error getting panel tasks bin: {ex.Message}";    
+            }
         }
     }
 
@@ -98,6 +102,7 @@
         {
             var loggedUser = ChechSession();
             BinBusinessLogic.DeleteTask(taskDto, loggedUser);
+            LoadDeletedTasks();
         }
         catch (Exception ex)
         {
