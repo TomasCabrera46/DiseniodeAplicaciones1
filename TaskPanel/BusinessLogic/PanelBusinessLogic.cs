@@ -78,13 +78,6 @@ public class PanelBusinessLogic
         return ConvertListToDto(panels);
     }
 
-    public List<Panel> GetPanelsForTeam(User loggedUser, Team team)
-    {
-        List<Panel> panels = _panelrepository.GetList().ToList();
-        List<Panel> teamPanels = panels.Where(p=>p.PanelTeam.TeamName.ToLower().Equals(team.TeamName.ToLower(), StringComparison.Ordinal)).ToList();
-        return teamPanels;
-    }
-
     public PanelDto GetPanel(string name, string teamName)
     {
         Panel panel = FindByTwoParameters(teamName, name);

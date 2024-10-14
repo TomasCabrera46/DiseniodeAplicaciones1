@@ -48,7 +48,7 @@ else
                     <button class="btn btn-primary" @onclick="() => NavigateTo(task.Title, _comments)">Comments</button>
                 </td>
                 <td>
-                    <button class="btn btn-primary mx-1" @onclick="() => NavigateTo(task.Title, _edit)">Edit</button><button class="btn btn-primary" @onclick="() => DeleteTask(task.Title)">Delete</button>
+                    <button class="btn btn-primary mx-1" @onclick="() => NavigateTo(task.Title, _edit)">Edit</button><button class="btn btn-primary" @onclick="() => DeleteTask(task)">Delete</button>
                 </td>
             </tr>
         }
@@ -89,7 +89,7 @@ else
                     <button class="btn btn-primary" @onclick="() => NavigateTo(task.Title, _comments)">Comments</button>
                 </td>
                 <td>
-                    <button class="btn btn-primary mx-1" @onclick="() => NavigateTo(task.Title, _edit)">Edit</button><button class="btn btn-primary" @onclick="() => DeleteTask(task.Title)">Delete</button>
+                    <button class="btn btn-primary mx-1" @onclick="() => NavigateTo(task.Title, _edit)">Edit</button><button class="btn btn-danger" @onclick="() => DeleteTask(task)">Delete</button>
                 </td>
             </tr>
         }
@@ -102,7 +102,6 @@ else
     private List<PanelTaskDto>? _panelTasksExpired = new List<PanelTaskDto>();
     private string _edit = "panelTasks/edit";
     private string _comments = "comments/list";
-    private PanelTaskDto? _taskToBeDeleted;
 
     private String? _errorMessage = string.Empty;
 
@@ -127,7 +126,7 @@ else
         }
     }
 
-    private async Task DeleteTask(string taskTitle)
+    private async Task DeleteTask(PanelTaskDto dto)
     {
         try
         {
@@ -139,7 +138,7 @@ else
             bool confirmed = false;
             try
             {
-                PanelTasksBusinessLogic.DeletePanelTask(loggedUser, PanelName, TeamName,taskTitle, confirmed);
+                PanelTasksBusinessLogic.DeletePanelTask(loggedUser, PanelName, TeamName,dto.Title, confirmed);
                 LoadTasks();
             }
             catch (Exception ex)
@@ -155,13 +154,13 @@ else
                 }
                 else
                 {
-                    _errorMessage = $"Error deleting task {taskTitle}: {ex.Message}";
+                    _errorMessage = $"Error deleting task {dto.Title}: {ex.Message}";
                 }
             }
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Error deleting task {taskTitle}: {ex.Message}";
+            _errorMessage = $"Error deleting task {dto.Title}: {ex.Message}";
         }
     }
 
