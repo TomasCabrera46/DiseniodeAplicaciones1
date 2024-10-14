@@ -97,4 +97,9 @@ public class UserRepositoryMemory : IRepository<User,string>
         }
     }
     
+    public void Clear()
+    {
+        _users.Clear();  // Limpia la lista de usuarios
+    }
+    
 }

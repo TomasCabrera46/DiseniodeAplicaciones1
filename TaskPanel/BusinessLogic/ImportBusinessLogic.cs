@@ -24,8 +24,10 @@ namespace BusinessLogic
 
         public void ImportTasks(string csvFilePath, string userName, bool hasHeader = true)
         {
+            var projectDirectory = Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName;
             var logFileName = $"ErrorsImport-{userName}.txt";
-            var logFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, logFileName);
+            var logFilePath = Path.Combine(projectDirectory, logFileName);
+            
             var errorCount = 0;
 
             try
@@ -34,7 +36,10 @@ namespace BusinessLogic
 
                 if (lines.Length == 0)
                 {
-                    throw new ImportLogicException("The csv file imported is empty.");
+                    var errorMsg = $"{DateTime.Now}: Imported file empty.";
+                    LogError(string.Empty, errorMsg, logFilePath);
+                    Console.WriteLine("The CSV file is empty, no tasks were imported.");
+                    return;
                 }
 
                 if ((hasHeader && lines.Length <= 1) || (!hasHeader && lines.Length == 0))
@@ -106,7 +111,11 @@ namespace BusinessLogic
 
                 if (errorCount > 0)
                 {
-                    throw new ImportLogicException($"{errorCount} errors were logged in log file: {logFileName}");
+                    Console.WriteLine($"{errorCount} errors were logged in log file: {logFileName}");
+                }
+                else
+                {
+                    Console.WriteLine("Import completed without errors.");
                 }
             }
             catch (ImportLogicException ex)
@@ -115,11 +124,10 @@ namespace BusinessLogic
             }
             catch (Exception ex)
             {
+                Console.WriteLine($"Unexpected error during import: {ex.Message}");
                 LogError(string.Empty, $"Unexpected error: {ex.Message}", logFilePath);
-                throw new ImportLogicException($"Unexpected error during import: {ex.Message}");
             }
         }
-
         private void LogError(string originalLine, string errorMessage, string logFilePath)
         {
             var logMessage = $"{DateTime.UtcNow:O} | Error: {errorMessage} | Línea: {originalLine}";

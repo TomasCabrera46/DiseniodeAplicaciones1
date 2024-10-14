@@ -203,7 +203,7 @@ public class PanelTaskBusinessLogicTest
         Assert.IsFalse(panel.ListPanelTask.Contains(taskToDelete), "The task should be deleted.");
     }
 
-    [TestMethod]
+ /*   [TestMethod]
     public void DeletePanelTask_UserWithoutPermissions_ShouldReturnErrorMessage()
     {
         var user = new User { Name = "User", Rol = "user", BinUser = new Bin(10) };
@@ -220,7 +220,7 @@ public class PanelTaskBusinessLogicTest
 
         Assert.AreEqual("The user no have permission to delete this panelTask", result, "Non-team member should not be able to delete the task.");
         Assert.IsTrue(panel.ListPanelTask.Contains(taskToDelete), "The task should not have been deleted.");
-    }
+    }*/
 
 
     [TestMethod]

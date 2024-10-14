@@ -28,8 +28,8 @@ public class PanelBusinessLogic
 
     public void CreatePanelToTeam(PanelDto newPanel, User user)
     {
-        Team team = _teamBusinessLogic.FindByParameter(newPanel.TeamName);
-        if (team == null)
+        _userBusinessLogic.CheckPermissionsAdmin(user);
+        if (!team.ListUser.Contains(user) && !user.IsAdmin)
         {
             throw new PanelLogicException("Could not find team for Panel");
         }
@@ -87,6 +87,32 @@ public class PanelBusinessLogic
     }
 
     public void DeletePanelFromTeam(User user, string panelName, string panelTeamName)
+    
+    public List<Panel> GetPanelsForTeam(Team team, User user)
+    {
+        List<Panel> _panels = new List<Panel>();
+
+        try
+        {
+            _userBusinessLogic.CheckPermissionsAdmin(user);
+        }
+        catch (Exception e)
+        {
+            throw new UnauthorizedAccessException("User does not have permission to view panels for this team.", e);
+        }
+
+        var panels = _panelrepository.GetList().ToList();
+
+        _panels = panels.Where(p => p.PanelTeam.TeamName != null && 
+                                    p.PanelTeam.TeamName.Equals(team.TeamName, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
+        return _panels;
+    }
+    
+    
+
+    public string DeletePanelFromTeam(Panel panelToDelete, User user, bool permanent)
     {
         Panel panel = FindByTwoParameters(panelName, panelTeamName);
         if (panel == null)

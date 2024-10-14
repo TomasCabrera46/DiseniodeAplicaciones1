@@ -11,12 +11,14 @@ public class TeamsBusinessLogic
 {
     private readonly IRepository<Team, string> _teamrepository;
     private readonly UsersBusinessLogic _userBusinessLogic;
+    private readonly PanelBusinessLogic _panelBusinessLogic;
 
 
-    public TeamsBusinessLogic(IRepository<Team, String> teamRepository, UsersBusinessLogic userBusinessLogic)
+    public TeamsBusinessLogic(IRepository<Team, String> teamRepository, UsersBusinessLogic userBusinessLogic,PanelBusinessLogic panelBusinessLogic)
     {
         _teamrepository = teamRepository;
         _userBusinessLogic = userBusinessLogic;
+        _panelBusinessLogic = panelBusinessLogic;
     }
 
     public void CreateTeamToRepo(User administrator, TeamDto newTeam, List<string> members) //faltan TESTS
@@ -109,13 +111,11 @@ public class TeamsBusinessLogic
     public void RemoveTeam(string name, User requester)
     {
         _userBusinessLogic.CheckPermissionsAdmin(requester);
-        //refactoriar esto para que busque los q si tiene paneles
-        /*if (team.ListPanel.Any())
-        {
-            //revisar esto. Cambiamos logica
-            throw new TeamLogicException("No se puede eliminar el equipo porque tiene paneles asociados.");
-        }*/
         Team team = FindByParameter(name);
+        if (_panelBusinessLogic.GetPanelsForTeam(team,requester).Any())
+        {
+            throw new TeamLogicException("No se puede eliminar el equipo porque tiene paneles asociados.");
+        }
         _teamrepository.Remove(team);
     }
 
