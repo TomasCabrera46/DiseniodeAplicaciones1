@@ -4,10 +4,14 @@
 
 @using Dtos
 @using BusinessLogic;
+@using Domain
+
+@inject IJSRuntime JS
 
 @inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
 @inject BusinessLogic.PanelBusinessLogic PanelBusinessLogic
 @inject BusinessLogic.PanelTasksBusinessLogic PanelTasksBusinessLogic
+@inject BusinessLogic.BinBusinessLogic BinBusinessLogic
 @inject NavigationManager NavigationManager
 
 <h1>Task</h1>
@@ -99,6 +103,8 @@ else
     private List<PanelTaskDto>? _panelTasksExpired = new List<PanelTaskDto>();
     private string _edit = "panelTasks/edit";
     private string _comments = "comments/list";
+    private PanelTaskDto? _taskToBeDeleted; 
+
     private String? _errorMessage = string.Empty;
 
     [Parameter] public string? PanelName { get; set; }
@@ -123,23 +129,65 @@ else
     }
 
     private void DeleteTask(string title)
+{
+    var loggedUser = SessionBusinessLogic.GetSessionUser();
+    if (loggedUser == null)
     {
-        try
-        {
-            var loggedUser = SessionBusinessLogic.GetSessionUser();
-            /*PanelBusinessLogic.DeletePanelFromTeam(PanelName, loggedUser);
-            var teamDtoRemove = _Panels.FirstOrDefault(t => t.PanelName.ToLower().Equals(PanelName.ToLower(), StringComparison.OrdinalIgnoreCase));
-            _Panels.Remove(teamDtoRemove);*/
-            LoadTasks();
-        }
-        catch (Exception ex)
-        {
-            _errorMessage = $"Error deleting panel {PanelName}: {ex.Message}";
-            ;
-        }
+        _errorMessage = "No se pudo obtener el usuario logueado.";
+        return;
     }
 
-    private void NavigateToTask(string title, string route)
+    // Verificar si la papelera del usuario está llena
+    if (BinBusinessLogic.IsBinFull(loggedUser)) 
+    {
+        // Preguntar al usuario si desea eliminar la tarea definitivamente usando `window.confirm()`
+        bool confirmed = await JS.InvokeAsync<bool>("confirm", $"La papelera está llena. ¿Desea eliminar el elemento '{taskTitle}' definitivamente?");
+
+        if (confirmed)
+        {
+            // Si el usuario confirma, eliminamos la tarea permanentemente
+            var taskToDelete = _panelTasks.FirstOrDefault(t => t.Title == taskTitle);
+            if (taskToDelete != null)
+            {
+                PanelTask domainTask = PanelTasksBusinessLogic.ConvertToDomain(taskToDelete);
+                var result = BinBusinessLogic.PermanentlyDeleteTask(domainTask, loggedUser);
+
+                if (result == "Task permanently deleted.")
+                {
+                    _panelTasks.Remove(taskToDelete); // Actualizar la lista de tareas
+                    StateHasChanged(); // Refrescar UI
+                }
+                else
+                {
+                    _errorMessage = result;
+                }
+            }
+        }
+    }
+    else
+    {
+        // Mover la tarea a la papelera si no está llena
+        var result = PanelTasksBusinessLogic.MoveTaskToBin(taskTitle, loggedUser);
+
+        if (result == "Task successfully moved to the recycle bin.")
+        {
+            var taskToRemove = _panelTasks.FirstOrDefault(t => t.Title == taskTitle);
+            if (taskToRemove != null)
+            {
+                _panelTasks.Remove(taskToRemove); // Actualizar la lista de tareas
+                StateHasChanged(); // Refrescar UI
+            }
+        }
+        else
+        {
+            _errorMessage = result;
+        }
+    }
+}
+    
+    
+
+    private void NavigateToTask(string title)
     {
         string encodedName = Uri.EscapeDataString(PanelName);
         string encodedTeamName = Uri.EscapeDataString(TeamName);
