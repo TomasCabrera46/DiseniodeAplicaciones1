@@ -1,4 +1,6 @@
-/*using Domain;
+using BusinessLogic.ExceptionBusinessLogic;
+using Domain;
+using Dtos;
 using Repository;
 
 namespace BusinessLogic.Test;
@@ -14,54 +16,278 @@ public class BinBusinessLogicTest
     public void Setup()
     {
         _binRepository = new BinRepositoryMemory();
-        _binLogic = new BinBusinessLogic(_binRepository);
+        _binLogic = new BinBusinessLogic();
     }
-    
+   
     [TestMethod]
-    public void AddPanelToBin_WhenCapacityIsLessThan10_ShouldAddPanelSuccessfully()
+    public void IsBinFull_BinNotFull_ReturnsFalse()
     {
-        User user = new User {Name = "Test", BinUser = new Bin() };  
-        Panel panel = new Panel {PanelName = "Test Panel 1" };
-
-        string result = _binLogic.AddPanelToBin(panel, user);
-
-        Assert.AreEqual(1, user.BinUser.CantAct);  
-        Assert.AreEqual("Panel added to the recycle bin.", result);  
-        Assert.IsTrue(user.BinUser.Panels.Contains(panel));  
-    }
-
-    [TestMethod]
-    public void AddPanelToBin_WhenCapacityIsExactly10_ShouldFailToAddPanel()
-    {
-        User user = new User {Name = "Test", BinUser = new Bin() };  
-        Panel panel = new Panel {PanelName = "Test Panel 1" };
-        
-        for (int i = 0; i < 10; i++)
+        var user = new User
         {
-            var panelsUser = new Panel { CreatorUser = user, PanelName = $"Panel {i + 1}" };
-            _binLogic.AddPanelToBin(panelsUser, user);
-        }
-        string result = _binLogic.AddPanelToBin(panel, user);
+            BinUser = new Bin
+            {
+                CantMax = 10,
+                CantAct = 5,
+                Tasks = new List<PanelTask>()
+            }
+        };
 
-        Assert.AreEqual(10, user.BinUser.CantAct);  
-        Assert.AreEqual("Maximum capacity reached. The panel will be permanently deleted.", result);  
-        Assert.IsFalse(user.BinUser.Panels.Contains(panel));  
+        var result = _binLogic.IsBinFull(user);
+
+        Assert.IsFalse(result);
+    }
+
+    [TestMethod]
+    public void IsBinFull_BinFull_ReturnsTrue()
+    {
+        var user = new User
+        {
+            BinUser = new Bin
+            {
+                CantMax = 10,
+                CantAct = 10,
+                Tasks = new List<PanelTask>()
+            }
+        };
+
+        var result = _binLogic.IsBinFull(user);
+
+        Assert.IsTrue(result);
+    }
+
+    [TestMethod]
+    public void AddTaskToBin_ValidTask_AddsTaskToBin()
+    {
+        var user = new User
+        {
+            BinUser = new Bin
+            {
+                CantMax = 10,
+                CantAct = 0,
+                Tasks = new List<PanelTask>()
+            }
+        };
+        var task = new PanelTask { TaskTitle = "Task 1", IsInBin = false };
+
+        _binLogic.AddTaskToBin(task, user);
+
+        Assert.IsTrue(task.IsInBin);
+        Assert.AreEqual(1, user.BinUser.CantAct);
+        Assert.AreEqual(1, user.BinUser.Tasks.Count);
+        Assert.AreEqual("Task 1", user.BinUser.Tasks[0].TaskTitle);
     }
     
     [TestMethod]
-    public void AddPanelToBin_ShouldIncreaseCantAct_WhenPanelIsAdded()
+    [ExpectedException(typeof(BinLogicException))]
+    public void AddTaskToBin_BinFull_ThrowsException()
     {
-        User user = new User {Name = "Test", BinUser = new Bin() };  
-        Panel panel = new Panel {PanelName = "Test Panel 1" };
+        
+        var user = new User
+        {
+            BinUser = new Bin
+            {
+                CantMax = 10,
+                CantAct = 10, 
+                Tasks = new List<PanelTask>()
+            }
+        };
+        var task = new PanelTask { TaskTitle = "Task 1" };
 
-        string result = _binLogic.AddPanelToBin(panel, user);
+        _binLogic.AddTaskToBin(task, user);
+    }
+    
+    
+    [TestMethod]
+    public void DeleteTask_ValidTask_RemovesTaskFromBin()
+    {
+        var user = new User
+        {
+            BinUser = new Bin
+            {
+                CantMax = 10,
+                CantAct = 1,
+                Tasks = new List<PanelTask>
+                {
+                    new PanelTask { TaskTitle = "Task 1", Panel = new Panel { PanelName = "Panel A" } }
+                }
+            }
+        };
+        var taskDto = new PanelTaskDto { Title = "Task 1", PanelName = "Panel A" };
 
-        Assert.AreEqual(1, user.BinUser.CantAct);  
-        Assert.AreEqual("Panel added to the recycle bin.", result);  
-        Assert.IsTrue(user.BinUser.Panels.Contains(panel));  
+        _binLogic.DeleteTask(taskDto, user);
+
+        Assert.AreEqual(0, user.BinUser.Tasks.Count);
+        Assert.AreEqual(0, user.BinUser.CantAct);
+    }
+    
+    
+    [TestMethod]
+    [ExpectedException(typeof(BinLogicException))]
+    public void DeleteTask_TaskNotFound_ThrowsException()
+    {
+        var user = new User
+        {
+            BinUser = new Bin
+            {
+                CantMax = 10,
+                CantAct = 1,
+                Tasks = new List<PanelTask>
+                {
+                    new PanelTask { TaskTitle = "Task 1", Panel = new Panel { PanelName = "Panel A" } }
+                }
+            }
+        };
+        var taskDto = new PanelTaskDto { Title = "Nonexistent Task", PanelName = "Panel A" };
+
+        _binLogic.DeleteTask(taskDto, user);
+    }
+    
+    
+    [TestMethod]
+    public void GetUserBinTasks_ValidUser_ReturnsTasks()
+    {
+        var user = new User
+        {
+            BinUser = new Bin
+            {
+                CantMax = 10,
+                CantAct = 2,
+                Tasks = new List<PanelTask>
+                {
+                    new PanelTask { TaskTitle = "Task 1", Panel = new Panel { PanelName = "Panel A" } },
+                    new PanelTask { TaskTitle = "Task 2", Panel = new Panel { PanelName = "Panel B" } }
+                }
+            }
+        };
+
+        var result = _binLogic.GetUserBinTasks(user);
+
+        Assert.AreEqual(2, result.Count);
+        Assert.AreEqual("Task 1", result[0].Title);
+        Assert.AreEqual("Task 2", result[1].Title);
+    }
+    
+    
+    [TestMethod]
+    [ExpectedException(typeof(BinLogicException))]
+    public void GetUserBinTasks_NullUser_ThrowsException()
+    {
+        _binLogic.GetUserBinTasks(null);
+    }
+    
+    
+    
+    [TestMethod]
+    [ExpectedException(typeof(BinLogicException))]
+    public void GetUserBinTasks_EmptyBin_ThrowsException()
+    {
+        var user = new User
+        {
+            BinUser = new Bin
+            {
+                CantMax = 10,
+                CantAct = 0,
+                Tasks = new List<PanelTask>()
+            }
+        };
+
+        _binLogic.GetUserBinTasks(user);
+    }
+    
+    
+    [TestMethod]
+    public void DeleteAllTasks_ValidUser_DeletesAllTasks()
+    {
+        var user = new User
+        {
+            BinUser = new Bin
+            {
+                CantMax = 10,
+                CantAct = 2,
+                Tasks = new List<PanelTask>
+                {
+                    new PanelTask { TaskTitle = "Task 1" },
+                    new PanelTask { TaskTitle = "Task 2" }
+                }
+            }
+        };
+
+        
+        _binLogic.DeleteAllTasks(user);
+
+        Assert.AreEqual(0, user.BinUser.Tasks.Count);
+        Assert.AreEqual(0, user.BinUser.CantAct);
+    }
+    
+    
+    [TestMethod]
+    [ExpectedException(typeof(BinLogicException))]
+    public void DeleteAllTasks_NullUser_ThrowsException()
+    {
+        _binLogic.DeleteAllTasks(null);
+    }
+    
+    
+    [TestMethod]
+    public void ConvertListToDto_ValidList_ReturnsDtoList()
+    {
+        var tasks = new List<PanelTask>
+        {
+            new PanelTask { TaskTitle = "Task 1", Panel = new Panel { PanelName = "Panel A" } },
+            new PanelTask { TaskTitle = "Task 2", Panel = new Panel { PanelName = "Panel B" } }
+        };
+
+        var dtos = _binLogic.ConvertListToDto(tasks);
+
+        Assert.AreEqual(2, dtos.Count);
+        Assert.AreEqual("Task 1", dtos[0].Title);
+        Assert.AreEqual("Panel A", dtos[0].PanelName);
+        Assert.AreEqual("Task 2", dtos[1].Title);
+        Assert.AreEqual("Panel B", dtos[1].PanelName);
+    }
+    
+    
+    
+    [TestMethod]
+    [ExpectedException(typeof(BinLogicException))]
+    public void ConvertListToDto_NullList_ThrowsException()
+    {
+        _binLogic.ConvertListToDto(null);
+    }
+    
+    
+    
+    [TestMethod]
+    public void ConvertToDto_ValidTask_ReturnsDto()
+    {
+        var task = new PanelTask
+        {
+            TaskTitle = "Task 1",
+            TaskDescription = "Task description",
+            TaskStatus = "active",
+            TaskPriority = "high",
+            TaskExpirationDate = DateTime.Now.AddDays(5),
+            Panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } }
+        };
+
+        var dto = _binLogic.ConvertToDto(task);
+
+        Assert.IsNotNull(dto);
+        Assert.AreEqual("Task 1", dto.Title);
+        Assert.AreEqual("Task description", dto.Description);
+        Assert.AreEqual("active", dto.Status);
+        Assert.AreEqual("high", dto.Priority);
+        Assert.AreEqual("Panel A", dto.PanelName);
+        Assert.AreEqual("Team A", dto.PanelTeam);
+    }
+    
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void ConvertToDto_NullTask_ThrowsException()
+    {
+        _binLogic.ConvertToDto(null);
     }
 
-    
-    
 
-}*/
+}

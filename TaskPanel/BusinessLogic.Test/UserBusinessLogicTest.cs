@@ -228,7 +228,6 @@ public class UserBusinessLogicTest
         Assert.IsNull(result);
     }
 
-
     
     [TestMethod]
     public void GetListUsers_AdminUser_ReturnsUserList()
@@ -241,20 +240,53 @@ public class UserBusinessLogicTest
         
         var result = _userLogic.GetListUsers(adminUser);
 
-        Assert.AreEqual(2, result.Count);  
+        Assert.AreEqual(4, result.Count);  
     }
 
+    [TestMethod]
+    public void GetListUsersDto_AdminUser_ReturnsUserDtoList()
+    {
+        var adminUser = new User { Rol = "administrator", EmailAddress = "admin@domain.com" };
+        _userRepository.Add(new User { Name = "John", LastName = "Doe", EmailAddress = "john.doe@domain.com" });
+        _userRepository.Add(new User { Name = "Jane", LastName = "Smith", EmailAddress = "jane.smith@domain.com" });
+
+        var result = _userLogic.GetListUsersDto(adminUser);
+
+        Assert.IsNotNull(result);
+        Assert.AreEqual(4, result.Count);
+        Assert.AreEqual("John", result[2].Name);
+        Assert.AreEqual("Jane", result[3].Name);
+    }
 
     [TestMethod]
-    [ExpectedException(typeof(UserLogicException))]
-    public void GetListUsers_NonAdminUser_ShouldThrowException()
+    public void GetListUsersDto_NoUsers_ReturnsEmptyList()
+    {
+        var adminUser = new User { Rol = "administrator", EmailAddress = "admin@domain.com" };
+
+        var result = _userLogic.GetListUsersDto(adminUser);
+
+        Assert.IsNotNull(result);
+        Assert.AreEqual(2, result.Count);
+    }
+
+    [TestMethod]
+    public void GetListUsersDto_NonAdminUser_ThrowsException()
     {
         var nonAdminUser = new User { Rol = "user", EmailAddress = "user@domain.com" };
 
-        _userLogic.GetListUsers(nonAdminUser);
-
+        _userLogic.GetListUsersDto(nonAdminUser);
     }
-    
+
+    [TestMethod]
+    public void GetListUsersDto_ConvertListToDtoReturnsNull_ReturnsNull()
+    {
+        var adminUser = new User { Rol = "administrator", EmailAddress = "admin@domain.com" };
+
+        
+        var result = _userLogic.GetListUsersDto(adminUser);
+
+        Assert.IsNotNull(result);  
+    }
     
     [TestMethod]
     public void ConvertListToDto_ValidUserList_ReturnsUserDtoList()

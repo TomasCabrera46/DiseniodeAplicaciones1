@@ -12,6 +12,7 @@ public class PanelBusinessLogic
     private readonly UsersBusinessLogic _userBusinessLogic;
     private readonly IRepository<Team, string> _teamrepository;
     private readonly TeamsBusinessLogic _teamBusinessLogic;
+    
 
     public PanelBusinessLogic(IRepository<Panel, String> panelRepository, UsersBusinessLogic userBusinessLogic,
         IRepository<Team, String> teamRepository,
@@ -32,11 +33,12 @@ public class PanelBusinessLogic
             throw new PanelLogicException("Could not find team for Panel");
         }
 
-        if (team.ListPanel.Any(p =>
-                p.PanelName.ToLower().Equals(newPanel.TeamName.ToLower(), StringComparison.OrdinalIgnoreCase)))
+        if (_panelrepository.GetList().Any(p =>
+                p.PanelName.ToLower().Equals(newPanel.Name.ToLower(), StringComparison.OrdinalIgnoreCase) &&
+                p.PanelTeam.TeamName.Equals(newPanel.TeamName, StringComparison.OrdinalIgnoreCase)))
         {
             throw new PanelLogicException(
-                $"Name already exists for team '{newPanel.TeamName}'.");
+                $"A panel with the name '{newPanel.Name}' already exists in the team '{newPanel.TeamName}'.");
         }
 
         newPanel.Creator = user;

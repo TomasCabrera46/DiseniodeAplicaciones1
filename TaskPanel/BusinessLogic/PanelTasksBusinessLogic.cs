@@ -39,7 +39,6 @@ public class PanelTasksBusinessLogic
         taskDto.Status = "active";
         PanelTask task = ConvertToDomain(taskDto);
         task.Panel = _panelBusinessLogic.FindByTwoParameters(panelTeamName, panelName);
-        //task.Panel = getPanel
         _taskrepository.Add(task);
     }
 

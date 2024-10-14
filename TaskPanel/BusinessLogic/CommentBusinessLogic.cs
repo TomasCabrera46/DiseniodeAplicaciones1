@@ -133,12 +133,12 @@ public class CommentBusinessLogic
             Body = comment.CommentBody,
             CreationDate = comment.CommentDate,
             ResolvedDate = comment.CommentResolvedDate,
-            Resolved = comment.CommentResolved, // Asignar falso si null
-            TaskTitle = comment.PanelTask?.TaskTitle ?? "Unknown Task", // Manejar null en PanelTask
-            PanelName = comment.PanelTask?.Panel?.PanelName ?? "Unknown Panel", // Manejar null en Panel
-            PanelTeam = comment.PanelTask?.Panel?.PanelTeam?.TeamName ?? "Unknown Team", // Manejar null en PanelTeam
+            Resolved = comment.CommentResolved, 
+            TaskTitle = comment.PanelTask?.TaskTitle ?? "Unknown Task", 
+            PanelName = comment.PanelTask?.Panel?.PanelName ?? "Unknown Panel", 
+            PanelTeam = comment.PanelTask?.Panel?.PanelTeam?.TeamName ?? "Unknown Team", 
             UserResolvedEmail =
-                comment.CommentResolvedBy?.EmailAddress ?? "Unresolved" // Manejar null en Usuario Resolvedor
+                comment.CommentResolvedBy?.EmailAddress ?? "Unresolved" 
         };
     }
 
