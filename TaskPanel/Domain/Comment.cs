@@ -118,11 +118,11 @@ public class Comment
         CommentResolvedBy = null;
         CommentResolvedDate = null;
     }
-    public Comment(string commentTitle, string commentBody, DateTime commentDate, PanelTask taskPanel)
+    public Comment(string commentTitle, string commentBody, PanelTask taskPanel)
     {
         CommentTitle = commentTitle;
         CommentBody = commentBody;
-        CommentDate = commentDate;
+        CommentDate = DateTime.Today;
         PanelTask = taskPanel;
         CommentResolved = false;
         CommentResolvedBy = null;

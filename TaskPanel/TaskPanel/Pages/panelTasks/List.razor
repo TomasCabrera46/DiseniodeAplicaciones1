@@ -41,8 +41,8 @@ else
                 <td>@task.Description</td>
                 <td>@task.Priority</td>
                 <td>@task.Status</td>
-                <td><button class="btn btn-primary" @*@onclick="() => OpenComents()"*@>Comments</button></td>
-                <td><button class="btn btn-primary" @onclick="() => NavigateToTask(task.Title)">Edit</button><button class="btn-primary" @onclick="() => DeleteTask(task.Title)">Delete</button></td>
+                <td><button class="btn btn-primary" @onclick="() => NavigateToTask(task.Title, _comments)">Comments</button></td>
+                <td><button class="btn btn-primary" @onclick="() => NavigateToTask(task.Title, _edit)">Edit</button><button class="btn-primary" @onclick="() => DeleteTask(task.Title)">Delete</button></td>
             </tr>
         }
         </tbody>
@@ -66,6 +66,7 @@ else
         <th>Description</th>
         <th>Priority</th>
         <th>Status</th>
+        <th>Comments</th>
         <th>Actions</th>
     </tr>
     </thead>
@@ -77,7 +78,8 @@ else
             <td>@task.Description</td>
             <td>@task.Priority</td>
             <td>@task.Status</td>
-            <td><button class="btn-primary" @onclick="() => NavigateToTask(task.Title)">Edit</button><button class="btn btn-primary" @onclick="() => DeleteTask(task.Title)">Delete</button></td>
+            <td><button class="btn btn-primary" @onclick="() => NavigateToTask(task.Title, _comments)">Comments</button></td>
+            <td><button class="btn-primary" @onclick="() => NavigateToTask(task.Title, _edit)">Edit</button><button class="btn btn-primary" @onclick="() => DeleteTask(task.Title)">Delete</button></td>
         </tr>
     }
     </tbody>
@@ -87,7 +89,8 @@ else
 @code {
     private List<PanelTaskDto>? _panelTasks = new List<PanelTaskDto>();
     private List<PanelTaskDto>? _panelTasksExpired = new List<PanelTaskDto>();
-    
+    private string _edit = "panelTasks/edit";
+    private string _comments = "comments/list";
     private String? _errorMessage = string.Empty;
 
     [Parameter] public string? PanelName { get; set; }
@@ -121,12 +124,12 @@ else
         }
     }
     
-    private void NavigateToTask(string title)
+    private void NavigateToTask(string title, string route)
     {
         string encodedName = Uri.EscapeDataString(PanelName);
         string encodedTeamName = Uri.EscapeDataString(TeamName);
         string encodedTitle = Uri.EscapeDataString(title);
-        NavigationManager.NavigateTo($"/panelTasks/edit/{encodedName}/{encodedTeamName}/{encodedTitle}");
+        NavigationManager.NavigateTo($"/{route}/{encodedName}/{encodedTeamName}/{encodedTitle}");
     }
 
 }
