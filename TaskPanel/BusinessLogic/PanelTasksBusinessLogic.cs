@@ -11,18 +11,18 @@ public class PanelTasksBusinessLogic
     private readonly PanelBusinessLogic _panelBusinessLogic;
     private readonly IRepository<Panel,string> _panelrepository;
     private readonly IRepository<Team,string> _teamrepository;
-    //private readonly BinBusinessLogic _binBusinessLogic;
+    private readonly BinBusinessLogic _binBusinessLogic;
 
 //    public List<PanelTask> TareasVencidas { get; private set; } = new List<PanelTask>(); */
     
     public PanelTasksBusinessLogic(IRepository<PanelTask,String> panelTaskRepository, PanelBusinessLogic panelBusinessLogic, 
-        IRepository<Panel,String> panelrepository , IRepository<Team,string> teamrepository/*, BinBusinessLogic binBusinessLogic*/ )
+        IRepository<Panel,String> panelrepository , IRepository<Team,string> teamrepository, BinBusinessLogic binBusinessLogic )
     {
         _taskrepository = panelTaskRepository;
         _panelBusinessLogic = panelBusinessLogic;
         _panelrepository = panelrepository;
         _teamrepository = teamrepository;
-        //_binBusinessLogic = binBusinessLogic;
+        _binBusinessLogic = binBusinessLogic;
     }
 
 
@@ -43,42 +43,29 @@ public class PanelTasksBusinessLogic
         _taskrepository.Add(task);
     }
 
-    public string DeletePanelTask(PanelTask taskToDelete, User user, bool permanent)
+    // Método para eliminar una tarea y moverla a la papelera
+    public string MoveTaskToBin(string taskTitle, User loggedUser)
     {
-        string errorMesagge = string.Empty;
-        if (user.BinUser.CantAct < user.BinUser.CantMax || permanent)
+        // Buscar la tarea en el repositorio por el título
+        var task = _taskrepository.FindByParameter(taskTitle);
+        if (task == null)
         {
-            Panel panel = _panelrepository.GetList().FirstOrDefault(p => p.ListPanelTask.Contains(taskToDelete));
-            Team team = _teamrepository.GetList().FirstOrDefault(t => t.ListPanel.Contains(panel));
-            bool isAdmin = user.IsAdmin;
-            bool contentUser = team.ListUser.Contains(user);
-
-            if (!contentUser && !isAdmin)
-            {
-                errorMesagge = "The user no have permission to delete this panelTask";
-            }
-
-            if (errorMesagge == string.Empty)
-            {
-                panel.ListPanelTask.Remove(taskToDelete);
-                _taskrepository.Remove(taskToDelete);
-            }
-
-            if (!permanent)
-            {
-                //_binBusinessLogic.AddTaskToBin(taskToDelete, user);
-            }
-
-            _panelrepository.Update(panel);
-        }
-        else
-        {
-            errorMesagge = "You cannot delete this panelTask, the capacity is full";
+            return "Task not found.";
         }
 
-        return errorMesagge;
+        // Mover la tarea a la papelera
+        var result = _binBusinessLogic.AddTaskToBin(task, loggedUser);
+        if (result == "Task added to the recycle bin.")
+        {
+            // Eliminar la tarea del repositorio del panel
+            _taskrepository.Remove(task);
+            return "Task successfully moved to the recycle bin.";
+        }
+
+        return "Error moving the task to the recycle bin.";
     }
-
+    
+    
     public List<PanelTask> GetAllTasksFromPanel(string name, string teamName)
     {
         List<PanelTask> x = _taskrepository.GetList().ToList();
@@ -89,13 +76,15 @@ public class PanelTasksBusinessLogic
             .ToList();
     }
     
-    public List<PanelTaskDto> GetTasksForPanel (string name, string teamName)
+    public List<PanelTaskDto> GetTasksForPanel(string name, string teamName)
     {
         List<PanelTask> allTasks = GetAllTasksFromPanel(name, teamName);
-        List<PanelTask> activeTasks =  allTasks.FindAll(task => task.TaskExpirationDate >= DateTime.Now);
+
+        List<PanelTask> activeTasks = allTasks.FindAll(task => !task.IsInBin && task.TaskExpirationDate >= DateTime.Now);
+
         return ConvertListToDto(activeTasks);
     }
-    
+        
     public List<PanelTaskDto> GetExpiredTasksForPanel (string name, string teamName)
     {
         List<PanelTask> allTasks = GetAllTasksFromPanel(name, teamName);
