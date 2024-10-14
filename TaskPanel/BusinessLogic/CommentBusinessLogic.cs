@@ -1,6 +1,7 @@
 using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
 using Repository;
+using Dtos;
 
 namespace BusinessLogic;
 
@@ -11,88 +12,144 @@ public class CommentBusinessLogic
     private readonly IRepository<Team, string> _teamRepository;
     private readonly IRepository<Panel, string> _panelRepository;
     private readonly UsersBusinessLogic _userBusinessLogic;
-
+    private readonly PanelTasksBusinessLogic _panelTasksBusinessLogic;
 
     public CommentBusinessLogic(IRepository<Comment, string> commentRepository,
         IRepository<PanelTask, string> taskRepository
         , IRepository<Team, string> teamRepository, IRepository<Panel, string> panelRepository,
-        UsersBusinessLogic userBusinessLogic)
+        UsersBusinessLogic userBusinessLogic, PanelTasksBusinessLogic panelTasksBusinessLogic)
     {
         _commentRepository = commentRepository;
         _taskRepository = taskRepository;
         _teamRepository = teamRepository;
         _panelRepository = panelRepository;
         _userBusinessLogic = userBusinessLogic;
+        _panelTasksBusinessLogic = panelTasksBusinessLogic;
     }
 
-    public void CreateCommentToPanelTask(Comment newComment, Panel panel, User user, PanelTask taskPanel, Team team)
+    public List<CommentDto> GetCommentsFromTasks(string panelName, string teamName, string taskTitle)
     {
+        List<Comment> allComments = _commentRepository.GetList().ToList();
+        List<Comment> taskComments = allComments.FindAll(comment =>
+            comment.PanelTask.TaskTitle.Trim().Equals(taskTitle.Trim(), StringComparison.OrdinalIgnoreCase) &&
+            comment.PanelTask.Panel.PanelName.Trim().Equals(panelName.Trim(), StringComparison.OrdinalIgnoreCase) &&
+            comment.PanelTask.Panel.PanelTeam.TeamName.Trim()
+                .Equals(teamName.Trim(), StringComparison.OrdinalIgnoreCase)
+        ).ToList();
+        return ConvertListToDto(taskComments);
+    }
+
+    public void CreateCommentToPanelTask(CommentDto newComment, User user, string panelName, string panelTeamName,
+        string taskTitle)
+    {
+        Team team = _teamRepository.FindByParameter(panelTeamName);
         if (!team.ListUser.Contains(user) && !user.IsAdmin)
         {
             throw new CommentLogicException(
-                "Solo los usuarios que pertenecen al equipo o los administradores del sistema pueden modificar un panel.");
+                "Only administrators or team members can make comments on tasks.");
         }
 
-        if (taskPanel.ListComments.Any(c =>
-                c.CommentTitle.ToLower().Equals(newComment.CommentTitle.ToLower(), StringComparison.OrdinalIgnoreCase)))
+        PanelTask taskPanel = _panelTasksBusinessLogic.GetTask(panelName, panelTeamName, taskTitle);
+        List<CommentDto> comments = GetCommentsFromTasks(panelName, panelTeamName, taskTitle);
+        if (comments.Any(c =>
+                c.Title.ToLower().Equals(newComment.Title.ToLower(), StringComparison.OrdinalIgnoreCase)))
         {
             throw new CommentLogicException(
-                $"Ya existe un panel con el nombre '{newComment.CommentTitle}' en este equipo.");
+                $"There is already a comment by this title in this task:'{newComment.Title}' .");
         }
 
-        taskPanel.ListComments.Add(newComment);
-        panel.ListPanelTask.Add(taskPanel);
-        _commentRepository.Add(newComment);
-        _taskRepository.Update(taskPanel);
-        _panelRepository.Update(panel);
+        Comment comment = ConvertToDomain(newComment, taskPanel);
+        _commentRepository.Add(comment);
     }
 
-    public string DeleteCommentFromPanelTask(Comment commentToDelete, User user, PanelTask task, Team team)
+    public void DeleteCommentFromPanelTask(User user, string panelName, string panelTeamName, string taskTitle,
+        string commentTitle)
     {
-        string errorMesagge = string.Empty;
-
-        if (!task.ListComments.Contains(commentToDelete))
+        Team team = _teamRepository.FindByParameter(panelTeamName);
+        if (!team.ListUser.Contains(user) && !user.IsAdmin)
         {
-            errorMesagge = "El comment no pertenece a la tarea.";
+            throw new CommentLogicException(
+                "Only administrators or team members can delete comments on tasks.");
         }
 
-        _userBusinessLogic.CheckPermissionsAdmin(user);
-        if (!team.ListUser.Contains(user))
-        {
-            errorMesagge = "Solo el creador del panel o un administrador del sistema pueden eliminar este panel.";
-        }
-
-        task.ListComments.Remove(commentToDelete);
-        _commentRepository.Remove(commentToDelete);
-        _taskRepository.Update(task);
-
-        return errorMesagge;
+        Comment comment = GetComment(panelName, panelTeamName, taskTitle, commentTitle);
+        _commentRepository.Remove(comment);
     }
 
 
-    public string ResolvedComment(User user, Comment commentToResolve, PanelTask panelTask)
+    public void ResolvedComment(User user, string panelName, string panelTeamName, string taskTitle,
+        string commentTitle)
     {
-        string errorMesagge = string.Empty;
-
-        if (!panelTask.Panel.PanelTeam.ListUser.Contains(user) && !user.IsAdmin)
+        Team team = _teamRepository.FindByParameter(panelTeamName);
+        if (!team.ListUser.Contains(user) && !user.IsAdmin)
         {
-            errorMesagge =
-                "Solo los usuarios que pertenecen al equipo o los administradores del sistema pueden modificar un comentario.";
+            throw new CommentLogicException(
+                "Only administrators or team members can edit comments on tasks.");
         }
 
-        if (commentToResolve.CommentResolved)
+        Comment comment = GetComment(panelName, panelTeamName, taskTitle, commentTitle);
+        if (comment.CommentResolved)
         {
-            errorMesagge = "Este comentario ya ha sido marcado como resuelto.";
+            throw new CommentLogicException("This Comment has already been resolved.");
         }
 
-        if (errorMesagge == string.Empty)
+        comment.CommentResolved = true;
+        comment.CommentResolvedBy = user;
+        comment.CommentResolvedDate = DateTime.Now;
+    }
+
+    public Comment GetComment(string panelName, string panelTeamName, string taskTitle, string commentTitle)
+    {
+        List<Comment> allComments = _commentRepository.GetList().ToList();
+        return allComments.FirstOrDefault(comment =>
+            comment.PanelTask?.Panel?.PanelName == panelName &&
+            comment.PanelTask?.Panel?.PanelTeam?.TeamName == panelTeamName &&
+            comment.PanelTask?.TaskTitle == taskTitle &&
+            comment.CommentTitle == commentTitle);
+    }
+
+    public List<CommentDto> ConvertListToDto(List<Comment> coments)
+    {
+        List<CommentDto> comentsDtos = new List<CommentDto>();
+        foreach (var comment in coments)
         {
-            commentToResolve.CommentResolved = true;
-            commentToResolve.CommentResolvedBy = user.Name;
-            commentToResolve.CommentResolvedDate = DateTime.Now;
-            _commentRepository.Update(commentToResolve);
+            var dto = ConvertToDto(comment);
+            comentsDtos.Add(dto);
         }
 
-        return errorMesagge;
+        return comentsDtos;
+    }
+
+    public CommentDto ConvertToDto(Comment comment)
+    {
+        if (comment == null)
+        {
+            throw new CommentLogicException("Comment can not be null");
+        }
+
+        return new CommentDto()
+        {
+            Title = comment.CommentTitle,
+            Body = comment.CommentBody,
+            CreationDate = comment.CommentDate,
+            ResolvedDate = comment.CommentResolvedDate,
+            Resolved = comment.CommentResolved, // Asignar falso si null
+            TaskTitle = comment.PanelTask?.TaskTitle ?? "Unknown Task", // Manejar null en PanelTask
+            PanelName = comment.PanelTask?.Panel?.PanelName ?? "Unknown Panel", // Manejar null en Panel
+            PanelTeam = comment.PanelTask?.Panel?.PanelTeam?.TeamName ?? "Unknown Team", // Manejar null en PanelTeam
+            UserResolvedEmail =
+                comment.CommentResolvedBy?.EmailAddress ?? "Unresolved" // Manejar null en Usuario Resolvedor
+        };
+    }
+
+    public Comment ConvertToDomain(CommentDto commentDto, PanelTask
+        taskPanel)
+    {
+        if (commentDto == null)
+        {
+            throw new CommentLogicException("Comment can not be null");
+        }
+
+        return new Comment(commentDto.Title, commentDto.Body, taskPanel);
     }
 }

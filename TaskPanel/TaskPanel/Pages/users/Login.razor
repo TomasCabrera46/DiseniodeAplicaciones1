@@ -6,21 +6,21 @@
 
 @inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
 @inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
-@*@inject NavigationManager NavigationManager*@
+@inject NavigationManager NavigationManager
 
 
-<div id="LoginCover" class="w-100 h 100 bg-white " >
+<div id="LoginCover" class="w-100 h 100 bg-white ">
     <h1>Login:</h1>
 
     <form class="w-75 bg-white p-3 d-flex flex-column justify-content-between">
         <div class="form w-75 d-flex flex-column justify-content-between ">
             <div class=" w-75 d-flex flex-column px-3 py-3">
-                <label for="Email">Email:</label>
-                <input type="text" name="Email" id="email" @bind="user.Email" />
+                <label for="email">Email:</label>
+                <input type="text" name="Email" id="email" @bind="_user.Email"/>
             </div>
             <div class=" w-75 d-flex flex-column px-3 py-3">
-                <label for="Password">Password:</label>
-                <input type="text" name="Password" id="password" @bind="user.Password" />
+                <label for="password">Password:</label>
+                <input type="password" name="Password" id="password" @bind="_user.Password"/>
             </div>
 
         </div>
@@ -29,10 +29,11 @@
         </div>
     </form>
 </div>
-@code {
-    private UserDto? user;
 
-    private string? errorMessage;
+@code {
+    private UserDto? _user = new UserDto();
+
+    private string? _errorMessage;
 
     protected override async Task OnInitializedAsync()
     {
@@ -40,22 +41,23 @@
 
     private void LogIn()
     {
-        bool success = SessionBusinessLogic.Login(user.Name, user.Password);
-        if (success)
+        try
         {
-            //NavigationManager.NavigateTo("/", true);
+            SessionBusinessLogic.Login(_user.Email, _user.Password);
+            NavigationManager.NavigateTo("/",  true);
         }
-        else
+        catch (Exception ex)
         {
-            errorMessage = "User and/or password are incorrect.";
+            _errorMessage = $"Could not login: {ex.Message}";
         }
+
     }
 
 }
 
-@if (!string.IsNullOrEmpty(errorMessage))
+@if (!string.IsNullOrEmpty(_errorMessage))
 {
     <div class="alert alert-danger">
-        @errorMessage
+        @_errorMessage
     </div>
 }

@@ -11,14 +11,15 @@ public class TeamsBusinessLogic
 {
     private readonly IRepository<Team, string> _teamrepository;
     private readonly UsersBusinessLogic _userBusinessLogic;
-    private readonly PanelBusinessLogic _panelBusinessLogic;
+    private readonly IRepository<Panel, string> _panelRepository; 
 
 
-    public TeamsBusinessLogic(IRepository<Team, String> teamRepository, UsersBusinessLogic userBusinessLogic,PanelBusinessLogic panelBusinessLogic)
+    public TeamsBusinessLogic(IRepository<Team, String> teamRepository, UsersBusinessLogic userBusinessLogic,
+        IRepository<Panel, String> panelRepository)
     {
         _teamrepository = teamRepository;
         _userBusinessLogic = userBusinessLogic;
-        _panelBusinessLogic = panelBusinessLogic;
+        _panelRepository = panelRepository;
     }
 
     public void CreateTeamToRepo(User administrator, TeamDto newTeam, List<string> members) //faltan TESTS
@@ -29,10 +30,11 @@ public class TeamsBusinessLogic
         _teamrepository.Add(team);
     }
 
-    public void UpdateTeam(User admin, TeamDto teamDto, List<string> members)
+    public void UpdateTeam(User admin, TeamDto teamDto, List<string> members, string orignalName)
     {
         _userBusinessLogic.CheckPermissionsAdmin(admin);
-        Team teamToModify = _teamrepository.FindByParameter(teamDto.Name);
+        Team teamToModify = _teamrepository.FindByParameter(orignalName);
+        teamToModify.TeamName = teamDto.Name;
         teamToModify.TeamDescription = teamDto.Description;
         teamToModify.MaxUsers = teamDto.MaxUsers;
         teamToModify.ListUser = CreateListUsers(members);
@@ -66,7 +68,6 @@ public class TeamsBusinessLogic
             {
                 throw new TeamLogicException("Could not process team.");
             }
-
         }
         else
         {
@@ -102,35 +103,43 @@ public class TeamsBusinessLogic
     public List<TeamDto> GetAll(User admin) //faltan TESTS
     {
         _userBusinessLogic.CheckPermissionsAdmin(admin);
-        return ConvertListToDto(_teamrepository.GetList().ToList());
+        List<Team> teams = _teamrepository.GetList().ToList();
+        return ConvertListToDto(teams);
     }
 
 
-    public void RemoveTeam(string name, User requester)
+    public void RemoveTeam(TeamDto teamDto, User requester)
     {
         _userBusinessLogic.CheckPermissionsAdmin(requester);
-        Team team = FindByParameter(name);
-        if (_panelBusinessLogic.GetPanelsForTeam(team,requester).Any())
-        {
-            throw new TeamLogicException("No se puede eliminar el equipo porque tiene paneles asociados.");
-        }
+        Team team = FindByParameter(teamDto.Name);
+        List<Panel> teamPanels = TeamPanels(team);
+        if (teamPanels.Any())
+            throw new TeamLogicException("Cannot delete a team if there are panels in this team.");
         _teamrepository.Remove(team);
     }
 
+    public List<Panel> TeamPanels(Team team)
+    {
+        List<Panel> panels = _panelRepository.GetList().ToList();
+        List<Panel> teamPanels = panels.FindAll(p=>p.PanelTeam.TeamName.ToLower().Equals(team.TeamName.ToLower(),StringComparison.Ordinal));
+        return teamPanels;
+    }
     public List<TeamDto> GetTeamsForUser(User user)
     {
         List<Team> _teams = new List<Team>();
         try
         {
             _userBusinessLogic.CheckPermissionsAdmin(user);
-            
         }
         catch (Exception e)
         {
             var teams = _teamrepository.GetList().ToList();
-            _teams = teams.Where(t => t.ListUser.Any(u => u.EmailAddress.Equals(user.EmailAddress, StringComparison.OrdinalIgnoreCase))).ToList();
+            _teams = teams.Where(t =>
+                    t.ListUser.Any(u => u.EmailAddress.Equals(user.EmailAddress, StringComparison.OrdinalIgnoreCase)))
+                .ToList();
         }
-        return  ConvertListToDto(_teams);
+
+        return ConvertListToDto(_teams);
     }
 
     public void RemoveUserFromTeam(User userToRemove, User isAdmin, Team team)

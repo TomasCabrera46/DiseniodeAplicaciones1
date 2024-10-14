@@ -5,8 +5,9 @@
 @using Dtos
 @using BusinessLogic;
 
-@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic 
 @inject BusinessLogic.PanelBusinessLogic PanelBusinessLogic
+@inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
 @inject NavigationManager NavigationManager
 
 <h1>List Panels</h1>
@@ -33,13 +34,21 @@ else
         </thead>
         <tbody>
         @foreach (var panel in _panels)
-        { 
+        {
             <tr>
                 <td>@panel.Name</td>
                 <td>@panel.Description</td>
                 <td>@panel.Team.Name</td>
-                <td><button class="btn-primary" @onclick="() => NavigateTo(_panelTasks,panel.Name, panel.Team.Name)">Tasks</button></td>
-                <td><button class="btn-primary" @onclick="() => NavigateTo(_edit,panel.Name, panel.Team.Name)">Edit</button><button class="btn-primary" @onclick="() => DeletePanel(panel.Name, panel.Team.Name)">Delete</button></td>
+                <td>
+                    <button class="btn btn-primary" @onclick="() => NavigateTo(_panelTasks, panel.Name, panel.Team.Name)">Tasks</button>
+                </td>
+                <td>
+                    <button class="btn btn-primary mx-1" @onclick="() => NavigateTo(_edit, panel.Name, panel.Team.Name)">Edit</button>
+                    @if (CanDelete(panel.Creator.EmailAddress))
+                    {
+                        <button class="btn btn-primary" @onclick="() => DeletePanel(panel)">Delete</button>
+                    }
+                </td>
             </tr>
         }
         </tbody>
@@ -48,7 +57,7 @@ else
 
 @code {
     private List<PanelDto>? _panels = new List<PanelDto>();
-    
+
     private String? _errorMessage = string.Empty;
 
     private readonly string _edit = "panels/edit/";
@@ -56,6 +65,11 @@ else
 
 
     protected override async Task OnInitializedAsync()
+    {
+        LoadUsers();
+    }
+
+    private void LoadUsers()
     {
         try
         {
@@ -67,30 +81,41 @@ else
             _errorMessage = $"Error getting Panels: {ex.Message}";
         }
     }
-    
-    private void DeletePanel(string name, string teamName)
+
+    private bool CanDelete(string creatorEmail)
+    {
+        var loggedUser = SessionBusinessLogic.GetSessionUser();
+        try
+        {
+            UsersBusinessLogic.CheckPermissionsAdmin(loggedUser);
+            return true;
+        }
+        catch (Exception e)
+        {
+            return creatorEmail.ToLower().Equals(loggedUser.EmailAddress.ToLower(), StringComparison.Ordinal);
+        }
+    }
+
+    private void DeletePanel(PanelDto panel)
     {
         try
         {
             var loggedUser = SessionBusinessLogic.GetSessionUser();
-            /*PanelBusinessLogic.DeletePanelFromTeam(name, loggedUser);
-            var teamDtoRemove = _Panels.FirstOrDefault(t => t.Name.ToLower().Equals(name.ToLower(), StringComparison.OrdinalIgnoreCase));
-            _Panels.Remove(teamDtoRemove);*/
+            PanelBusinessLogic.DeletePanelFromTeam(loggedUser, panel);
+            LoadUsers();
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Error deleting panel {name}: {ex.Message}";;
+            _errorMessage = $"Error deleting panel {panel.Name}: {ex.Message}";
         }
     }
-    
+
     private void NavigateTo(string route, string name, string teamName)
     {
         string encodedName = Uri.EscapeDataString(name);
         string encodedTeamName = Uri.EscapeDataString(teamName);
         NavigationManager.NavigateTo($"/{route}{encodedName}/{encodedTeamName}");
     }
-    
-    
 
 }
 

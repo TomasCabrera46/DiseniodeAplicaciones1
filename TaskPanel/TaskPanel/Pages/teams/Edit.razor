@@ -1,4 +1,4 @@
-﻿@page "/teams/edit/{name}"
+﻿@page "/teams/edit/{Name}"
 
 @using Dtos
 @using BusinessLogic;
@@ -9,7 +9,7 @@
 @inject NavigationManager NavigationManager
 
 
-<h1>Create Team</h1>
+<h1>Edit Team</h1>
 
 <form class="w-75 bg-white p-3 d-flex flex-column justify-content-between">
     <div class="form w-75 d-flex flex-column justify-content-between ">
@@ -45,7 +45,7 @@
     private String? _errorMessage;
     private String? _successMessage;
 
-    [Parameter] public string name { get; set; }
+    [Parameter] public string Name { get; set; }
 
 
     protected override async Task OnInitializedAsync()
@@ -63,7 +63,7 @@
     {
         try
         {
-            var result = TeamsBusinessLogic.getTeamForFront(name);
+            var result = TeamsBusinessLogic.getTeamForFront(Name);
             _team = result.Item1;
             _members = result.Item2;
 
@@ -89,10 +89,10 @@
     {
         try
         {
-            TeamsBusinessLogic.UpdateTeam(SessionBusinessLogic.GetSessionUser(), _team, _members);
+            TeamsBusinessLogic.UpdateTeam(SessionBusinessLogic.GetSessionUser(), _team, _members, Name);
             _errorMessage = string.Empty;
             _successMessage = $"Team {_team.Name} updated successfully";
-            await Task.Delay(3000);
+            await Task.Delay(1000);
             NavigationManager.NavigateTo("/teams/list");
         }
         catch (Exception ex)

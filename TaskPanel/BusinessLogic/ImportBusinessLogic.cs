@@ -15,7 +15,8 @@ namespace BusinessLogic
         private readonly IRepository<Panel, string> _panelRepository;
         private readonly IRepository<PanelTask, string> _panelTaskRepository;
 
-        public ImportBusinessLogic(IRepository<Panel, string> panelRepository, IRepository<PanelTask, string> panelTaskRepository)
+        public ImportBusinessLogic(IRepository<Panel, string> panelRepository,
+            IRepository<PanelTask, string> panelTaskRepository)
         {
             _panelRepository = panelRepository;
             _panelTaskRepository = panelTaskRepository;

@@ -34,28 +34,32 @@ public class SessionBussinesLogicTest
     [TestMethod]
     public void Login()
     {
-        bool result = _sessionLogic.Login("emailadmin@gmail.com", "Gg8-ttttt");
+        _sessionLogic.Login("emailadmin@gmail.com", "Gg8-ttttt");
+        bool result = _sessionLogic.CheckSession();
         Assert.IsTrue(result);
     }
     [TestMethod]
     
     public void LoginWrongEmail()
     {
-        bool result = _sessionLogic.Login("emailfake@gmail.com", "Gg8-ttttt");
+        _sessionLogic.Login("emailfake@gmail.com", "Gg8-ttttt");
+        bool result = _sessionLogic.CheckSession();
         Assert.IsTrue(result);
     }
     [TestMethod]
     
     public void LoginWrongPassword()
     {
-        bool result = _sessionLogic.Login("emailadmin@gmail.com", "password");
+        _sessionLogic.Login("emailadmin@gmail.com", "password");
+        bool result = _sessionLogic.CheckSession();
         Assert.IsFalse(result);
     }
     [TestMethod]
     
     public void LoginWrongEmailAndPassword()
     {
-        bool result = _sessionLogic.Login("Fakeemailadmin@gmail.com", "fakeGg8-ttttt");
+        _sessionLogic.Login("Fakeemailadmin@gmail.com", "fakeGg8-ttttt");
+        bool result = _sessionLogic.CheckSession();
         Assert.IsFalse(result);
     }
 

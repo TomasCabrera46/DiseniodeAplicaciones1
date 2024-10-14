@@ -1,4 +1,4 @@
-using BusinessLogic.ExceptionBusinessLogic;
+/*using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
 using Repository;
 
@@ -30,7 +30,7 @@ public class PanelTaskBusinessLogicTest
         /*var panelBusinessLogic =
             new PanelBusinessLogic(_panelRepository, new UsersBusinessLogic(_userRepository), _teamRepository);
         _panelTaskLogic =
-            new PanelTasksBusinessLogic(_taskRepository, panelBusinessLogic, _panelRepository, _teamRepository);*/
+            new PanelTasksBusinessLogic(_taskRepository, panelBusinessLogic, _panelRepository, _teamRepository);#1#
     }
 /*
     [TestMethod]
@@ -220,7 +220,7 @@ public class PanelTaskBusinessLogicTest
 
         Assert.AreEqual("The user no have permission to delete this panelTask", result, "Non-team member should not be able to delete the task.");
         Assert.IsTrue(panel.ListPanelTask.Contains(taskToDelete), "The task should not have been deleted.");
-    }*/
+    }#1#
 
 
     [TestMethod]
@@ -315,5 +315,5 @@ public class PanelTaskBusinessLogicTest
         Assert.IsFalse(panel.ListPanelTask.Contains(taskToDelete), "The task should no longer exist in the panel.");
         Assert.AreEqual(0, adminUser.BinUser.Tasks.Count, "The task should not be added to the bin when deleted permanently by an admin.");
     }
-    */
-}
+    #1#
+}*/

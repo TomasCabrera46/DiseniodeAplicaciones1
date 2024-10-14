@@ -9,7 +9,6 @@ public class BinRepositoryMemory : IRepository<Bin, string>
         _bins = new List<Bin>();
     }
 
-
     public Bin Add(Bin item)
     {
         throw new NotImplementedException();

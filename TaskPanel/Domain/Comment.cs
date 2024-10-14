@@ -8,7 +8,7 @@ public class Comment
     private string _commentBody;
     private DateTime _commentDate;
     private bool _commentResolved;
-    private string? _commentResolvedBy;
+    private User? _commentResolvedBy;
     private DateTime? _commentResolvedDate; 
     private PanelTask? _panelTask;
 
@@ -67,14 +67,14 @@ public class Comment
         }
     }
 
-    public String? CommentResolvedBy
+    public User? CommentResolvedBy
     {
         get { return _commentResolvedBy; }
         set
         {
             if (CommentResolved)
             {
-                if (string.IsNullOrWhiteSpace(value))
+                if (value == null)
                     throw new CommentException("The comment cannot be resolved by a null or empty user.");
                 _commentResolvedBy = value;
             }
@@ -118,11 +118,11 @@ public class Comment
         CommentResolvedBy = null;
         CommentResolvedDate = null;
     }
-    public Comment(string commentTitle, string commentBody, DateTime commentDate, PanelTask taskPanel)
+    public Comment(string commentTitle, string commentBody, PanelTask taskPanel)
     {
         CommentTitle = commentTitle;
         CommentBody = commentBody;
-        CommentDate = commentDate;
+        CommentDate = DateTime.Today;
         PanelTask = taskPanel;
         CommentResolved = false;
         CommentResolvedBy = null;

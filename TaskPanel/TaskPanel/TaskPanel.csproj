@@ -12,6 +12,8 @@
     </ItemGroup>
 
     <ItemGroup>
+      <AdditionalFiles Include="Pages\comments\Add.razor" />
+      <AdditionalFiles Include="Pages\comments\List.razor" />
       <AdditionalFiles Include="Pages\panels\Edit.razor" />
       <AdditionalFiles Include="Pages\panelTasks\Edit.razor" />
       <AdditionalFiles Include="Pages\teams\Add.razor" />
