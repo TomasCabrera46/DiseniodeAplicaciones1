@@ -39,7 +39,7 @@ else
                 <td>@team.CreationDate.ToShortDateString()</td>
                 <td>@team.Description</td>
                 <td>@team.MaxUsers</td>
-                <td><button class="btn btn-primary mx-1" @onclick="() => NavigateToUser(team.Name)">Edit</button><button class="btn btn-primary" @onclick="() => DeleteTeam(team.Name)">Delete</button></td>
+                <td><button class="btn btn-primary mx-1" @onclick="() => NavigateToUser(team)">Edit</button><button class="btn btn-primary" @onclick="() => DeleteTeam(team)">Delete</button></td>
             </tr>
         }
         </tbody>
@@ -71,24 +71,23 @@ else
         }
     }
     
-    private void DeleteTeam(string name)
+    private void DeleteTeam(TeamDto teamDto)
     {
         try
         {
             var loggedUser = SessionBusinessLogic.GetSessionUser();
-            TeamsBusinessLogic.RemoveTeam(name, loggedUser);
+            TeamsBusinessLogic.RemoveTeam(teamDto, loggedUser);
             LoadTeams();
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Error deleting team {name}: {ex.Message}";;
+            _errorMessage = $"Error deleting team {teamDto.Name}: {ex.Message}";;
         }
     }
     
-    private void NavigateToUser(string name)
+    private void NavigateToUser(TeamDto teamDto)
     {
-        string encodedName = Uri.EscapeDataString(name);
-        
+        string encodedName = Uri.EscapeDataString(teamDto.Name);
         NavigationManager.NavigateTo($"/teams/edit/{encodedName}");
     }
 

@@ -12,17 +12,15 @@ public class PanelBusinessLogic
     private readonly UsersBusinessLogic _userBusinessLogic;
     private readonly IRepository<Team, string> _teamrepository;
     private readonly TeamsBusinessLogic _teamBusinessLogic;
-    //private readonly BinBusinessLogic _binBusinessLogic;
 
     public PanelBusinessLogic(IRepository<Panel, String> panelRepository, UsersBusinessLogic userBusinessLogic,
         IRepository<Team, String> teamRepository,
-        TeamsBusinessLogic teamBusinessLogic /*,BinBusinessLogic binBusinessLogic*/)
+        TeamsBusinessLogic teamBusinessLogic )
     {
         _panelrepository = panelRepository;
         _userBusinessLogic = userBusinessLogic;
         _teamBusinessLogic = teamBusinessLogic;
         _teamrepository = teamRepository;
-        //_binBusinessLogic = binBusinessLogic;
     }
 
 
