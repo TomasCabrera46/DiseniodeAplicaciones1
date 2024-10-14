@@ -99,19 +99,20 @@ public class PanelTask
 
         public PanelTask()
         {
+            
     }
 
-    public PanelTask(string taskTitle, string taskPriority, string taskDescription, DateTime taskExpirationDate,
-        Panel panel, List<Comment> listComments, string taskStatus)
-    {
-        TaskTitle = taskTitle;
-        TaskPriority = taskPriority;
-        TaskDescription = taskDescription;
-        Panel = panel;
-        TaskExpirationDate = taskExpirationDate;
-        ListComments = listComments;
-        TaskStatus = taskStatus;
-    }
+        public PanelTask(string taskTitle, string taskPriority, string taskDescription, DateTime taskExpirationDate,
+            Panel panel, List<Comment> listComments, string taskStatus)
+        {
+            TaskTitle = taskTitle;
+            TaskPriority = taskPriority;
+            TaskDescription = taskDescription;
+            Panel = panel;
+            TaskExpirationDate = taskExpirationDate;
+            //ListComments = listComments;
+            TaskStatus = taskStatus;
+        }
 
     private void ValidateTaskTitle(String taskTitle)
     {

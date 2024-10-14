@@ -12,11 +12,13 @@ builder.Services.AddRazorPages();
 builder.Services.AddServerSideBlazor();
 
 builder.Services.AddSingleton<IRepository<User, string>, UserRepositoryMemory>();
+builder.Services.AddSingleton<IRepository<Bin, string>, BinRepositoryMemory>();
 builder.Services.AddSingleton<IRepository<Team, string>, TeamsRepositoryMemory>();
 builder.Services.AddSingleton<IRepository<Panel, string>, PanelRepositoryMemory>();
 builder.Services.AddSingleton<IRepository<PanelTask, string>, PanelTasksRepositoryMemory>();
     
 builder.Services.AddSingleton<SessionBusinessLogic>();
+builder.Services.AddSingleton<BinBusinessLogic>();
 builder.Services.AddSingleton<UsersBusinessLogic>();
 builder.Services.AddSingleton<TeamsBusinessLogic>();
 builder.Services.AddSingleton<PanelBusinessLogic>();

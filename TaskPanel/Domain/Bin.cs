@@ -44,20 +44,13 @@ public class Bin
         _cantAct = 0;
     }
 
-    public void RemovePanel(Panel panel)
-    {
-        Panels.Remove(panel);
-    }
+
 
     public void RemoveTask(PanelTask task)
     {
         Tasks.Remove(task);
     }
 
-    public void AddPanel(Panel panel)
-    {
-        Panels.Add(panel);
-    }
 
     public void AddTask(PanelTask task)
     {
