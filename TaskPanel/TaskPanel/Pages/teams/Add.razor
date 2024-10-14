@@ -72,7 +72,7 @@
             TeamsBusinessLogic.CreateTeamToRepo(loggedUser, _team, _members);
             _errorMessage = string.Empty;
             _successMessage = $"Team {_team.Name} created successfully";
-            await Task.Delay(3000);
+            await Task.Delay(1000);
             NavigationManager.NavigateTo("/teams/list");
         }
         catch (Exception ex)

@@ -74,7 +74,7 @@
             UsersBusinessLogic.Update(SessionBusinessLogic.GetSessionUser(), user);
             successMessage = $"User {user.Name + " " + user.LastName} updated correctly";
             errorMessage = string.Empty;
-            await Task.Delay(3000);
+            await Task.Delay(1000);
             NavigationManager.NavigateTo($"/users/list");
         }
         catch (Exception e)

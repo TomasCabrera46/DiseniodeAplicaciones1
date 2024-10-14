@@ -49,6 +49,10 @@ public class UserRepositoryMemory : IRepository<User,string>
 
     public User FindByParameter(string email)
     {
+        if (string.IsNullOrEmpty(email))
+        {
+            throw new ArgumentException("Email cannot be null or empty", nameof(email));
+        }
         return _users.FirstOrDefault(u => u.EmailAddress.ToLower().Equals(email.ToLower(), StringComparison.OrdinalIgnoreCase));
     }
 

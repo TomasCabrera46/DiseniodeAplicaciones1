@@ -38,8 +38,8 @@ else
                 <td>@panel.Name</td>
                 <td>@panel.Description</td>
                 <td>@panel.Team.Name</td>
-                <td><button class="btn-primary" @onclick="() => NavigateTo(_panelTasks,panel.Name, panel.Team.Name)">Tasks</button></td>
-                <td><button class="btn-primary" @onclick="() => NavigateTo(_edit,panel.Name, panel.Team.Name)">Edit</button><button class="btn-primary" @onclick="() => DeletePanel(panel.Name, panel.Team.Name)">Delete</button></td>
+                <td><button class="btn btn-primary" @onclick="() => NavigateTo(_panelTasks,panel.Name, panel.Team.Name)">Tasks</button></td>
+                <td><button class="btn btn-primary" @onclick="() => NavigateTo(_edit,panel.Name, panel.Team.Name)">Edit</button><button class="btn btn-primary" @onclick="() => DeletePanel(panel.Name, panel.Team.Name)">Delete</button></td>
             </tr>
         }
         </tbody>
@@ -89,9 +89,6 @@ else
         string encodedTeamName = Uri.EscapeDataString(teamName);
         NavigationManager.NavigateTo($"/{route}{encodedName}/{encodedTeamName}");
     }
-    
-    
-
 }
 
 @if (!string.IsNullOrEmpty(_errorMessage))

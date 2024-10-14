@@ -70,7 +70,7 @@
             PanelTasksBusinessLogic.ModifyPanelTask(loggedUser, _task, PanelName, TeamName, TaskTitle);
             _errorMessage = string.Empty;
             _successMessage = $"Task {_task.PanelName} updated successfully";
-            await Task.Delay(3000);
+            await Task.Delay(1000);
             NavigationManager.NavigateTo($"/panelTasks/list/{PanelName}/{TeamName}");
         }
         catch (Exception ex)

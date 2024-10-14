@@ -2,6 +2,8 @@
 
 @inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
 @inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
+@inject NavigationManager NavigationManager
+
 
 <div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
@@ -19,27 +21,30 @@
                 <span class="oi oi-home" aria-hidden="true"></span> Home
             </NavLink>
         </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="users/list" Match="NavLinkMatch.All">
-                <span class="oi oi-home" aria-hidden="true"></span> Users
-            </NavLink>
-        </div>
-        @if (isAdmin())
+        @if (inSession())
         {
             <div class="nav-item px-3">
-                <NavLink class="nav-link" href="teams/list" Match="NavLinkMatch.All">
-                    <span class="oi oi-home" aria-hidden="true"></span> Teams
+                <NavLink class="nav-link" href="users/list" Match="NavLinkMatch.All">
+                    <span class="oi oi-home" aria-hidden="true"></span> Users
                 </NavLink>
             </div>
+            @if (isAdmin())
+            {
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="teams/list" Match="NavLinkMatch.All">
+                        <span class="oi oi-home" aria-hidden="true"></span> Teams
+                    </NavLink>
+                </div>
+            }
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="panels/list" Match="NavLinkMatch.All">
+                    <span class="oi oi-home" aria-hidden="true"></span> Panels
+                </NavLink>
+            </div>
+            <div class="nav-item px-3">
+                <button class="btn btn-primary" @onclick="Logout">Logout</button>
+            </div>
         }
-        else
-        {
-        }
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="panels/list" Match="NavLinkMatch.All">
-                <span class="oi oi-home" aria-hidden="true"></span> Panels
-            </NavLink>
-        </div>
     </nav>
 </div>
 
@@ -51,6 +56,25 @@
     private void ToggleNavMenu()
     {
         _collapseNavMenu = !_collapseNavMenu;
+    }
+
+    private void Logout()
+    {
+        try
+        {
+            SessionBusinessLogic.Logout();
+            NavigationManager.NavigateTo("/users/login", true);
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw;
+        }
+    }
+
+    private bool inSession()
+    {
+        return SessionBusinessLogic.CheckSession();
     }
 
     private bool isAdmin()

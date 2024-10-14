@@ -48,7 +48,7 @@
             CommentBusinessLogic.CreateCommentToPanelTask(_comment, loggedUser, PanelName, PanelTeamName, TaskTitle);
             _errorMessage = string.Empty;
             _successMessage = $"Comment {_comment.Title} created successfully";
-            await Task.Delay(1500);
+            await Task.Delay(1000);
             string encodedPanelName = Uri.EscapeDataString(PanelName);
             string encodedPanelTeamName = Uri.EscapeDataString(PanelTeamName);
             string encodedTaskTitle = Uri.EscapeDataString(TaskTitle);

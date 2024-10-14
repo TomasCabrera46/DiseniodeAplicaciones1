@@ -64,7 +64,7 @@
             UsersBusinessLogic.AddUser(loggedUser, user);
             _errorMessage = string.Empty;
             _successMessage = $"User {user.Name + " " + user.LastName} created successfully";
-            await Task.Delay(3000);
+            await Task.Delay(1000);
             NavigationManager.NavigateTo($"/users/list");
         }
         catch (Exception ex)
