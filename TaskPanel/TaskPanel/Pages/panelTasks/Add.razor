@@ -63,7 +63,6 @@
             PanelTasksBusinessLogic.CreatePanelTaskToPanel(_task, panelName, panelTeamName);
             _errorMessage = string.Empty;
             _successMessage = $"Task {_task.Title} created successfully";
-            await Task.Delay(3000);
             string encodedPanelName = Uri.EscapeDataString(panelName);
             string encodedPanelTeamName = Uri.EscapeDataString(panelTeamName);
             NavigationManager.NavigateTo($"panelTasks/list/{encodedPanelName}/{encodedPanelTeamName}");

@@ -44,8 +44,6 @@ public class Bin
         _cantAct = 0;
     }
 
-
-
     public void RemoveTask(PanelTask task)
     {
         Tasks.Remove(task);

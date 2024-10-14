@@ -16,44 +16,40 @@ public class BinBusinessLogic
         _taskRepository = taskRepository;
     }
     
-     // Método para añadir una tarea a la papelera
-    public string AddTaskToBin(PanelTask task, User user)
+    public bool IsBinFull(User user)
     {
-        string ret = string.Empty;
-
-        if (user.BinUser.CantAct < 10)
-        {
-            user.BinUser.AddTask(task);
-            user.BinUser.CantAct++;
-            ret = "Task added to the recycle bin.";
-        }
-        else
-        {
-            ret = "Maximum capacity reached. The task will be permanently deleted.";
-        }
-
-        return ret;
+        return user.BinUser.CantAct >= user.BinUser.CantMax;
     }
+    
+     public string AddTaskToBin(PanelTask task, User user)
+     {
+         task.IsInBin = true;
 
-    // Método para eliminar una tarea de la papelera
+         if (user.BinUser.CantAct >= 10)
+         {
+             return "Papelera llena"; 
+         }
+
+         user.BinUser.AddTask(task);
+         user.BinUser.CantAct++;
+         return "Task added to the recycle bin.";
+     }
+
     public string DeleteTask(PanelTask task, User user)
     {
         string ret = string.Empty;
 
-        // Buscar la tarea en la papelera del usuario por título u otro identificador único
         var taskInBin = user.BinUser.Tasks.FirstOrDefault(t => t.TaskTitle == task.TaskTitle);
 
         if (taskInBin != null)
         {
-            // Elimina la tarea de la papelera
             user.BinUser.RemoveTask(taskInBin);
             user.BinUser.CantAct--;
 
-            // Elimina la tarea también del repositorio de tareas
-            var taskInRepo = _taskRepository.FindByParameter(task.TaskTitle);  // Encuentra la tarea en el repositorio
+            var taskInRepo = _taskRepository.FindByParameter(task.TaskTitle);  
             if (taskInRepo != null)
             {
-                _taskRepository.Remove(taskInRepo);  // Eliminar la tarea del repositorio
+                _taskRepository.Remove(taskInRepo);  
             }
 
             ret = "Task removed from the recycle bin and repository.";
@@ -68,26 +64,21 @@ public class BinBusinessLogic
 
 
 
-    // Método para obtener las tareas de la papelera en formato DTO
     public List<PanelTaskDto> GetUserBinTasks(User loggedUser)
     {
-        // Verificar si el usuario tiene tareas en su papelera
         if (loggedUser.BinUser.Tasks.Count == 0)
         {
             throw new Exception("La papelera está vacía.");
         }
 
-        // Convertir las tareas a DTO y devolverlas
         return ConvertListToDto(loggedUser.BinUser.Tasks.ToList());
     }
 
-    // Convierte una lista de tareas de dominio a DTO
     public List<PanelTaskDto> ConvertListToDto(List<PanelTask> list)
     {
         return list.Select(task => ConvertToDto(task)).ToList();
     }
 
-    // Convierte una tarea de dominio a DTO
     public PanelTaskDto ConvertToDto(PanelTask task)
     {
         if (task == null)
@@ -108,7 +99,6 @@ public class BinBusinessLogic
     }
 
 
-    // Convierte un DTO a una tarea de dominio
     public PanelTask ConvertToDomain(PanelTaskDto taskDto)
     {
         if (taskDto == null)
@@ -125,5 +115,28 @@ public class BinBusinessLogic
             TaskExpirationDate = taskDto.ExpirationDate,
             ListComments = null
         };
+    }
+    
+    public string PermanentlyDeleteTask(PanelTask task, User user)
+    {
+        // Buscar la tarea en el repositorio (puedes buscar por título o un ID único si tienes uno)
+        var taskInRepo = _taskRepository.FindByParameter(task.TaskTitle);  // Suponiendo que buscas por título, si tienes un ID es mejor buscar por ID
+    
+        if (taskInRepo != null)
+        {
+            // Eliminar la tarea permanentemente del repositorio
+            _taskRepository.Remove(taskInRepo);
+
+            // También podrías eliminarla del "BinUser" del usuario si es necesario
+            var taskInBin = user.BinUser.Tasks.FirstOrDefault(t => t.TaskTitle == task.TaskTitle);
+            if (taskInBin != null)
+            {
+                user.BinUser.RemoveTask(taskInBin);
+            }
+
+            return "Task permanently deleted.";
+        }
+
+        return "Task not found for permanent deletion.";
     }
 }
