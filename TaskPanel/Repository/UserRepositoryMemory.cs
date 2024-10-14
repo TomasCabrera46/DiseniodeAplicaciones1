@@ -6,7 +6,6 @@ public class UserRepositoryMemory : IRepository<User,string>
 {
     private readonly List<User> _users;
     
-    
     public static List<User> userPreLoad = new List<User>()
     {
         new User("Name", "Lastname", "emailadmin@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
@@ -18,13 +17,10 @@ public class UserRepositoryMemory : IRepository<User,string>
     public UserRepositoryMemory()
     {
         _users = new List<User>(userPreLoad);
-
-        // Obtener el primer usuario (administrador)
         var adminUser = _users.FirstOrDefault(u => u.EmailAddress.Equals("emailadmin@gmail.com", StringComparison.OrdinalIgnoreCase));
 
         if (adminUser != null)
         {
-            // Crear tareas de ejemplo
             var task1 = new PanelTask()
             {
                 TaskTitle = "Task 1",

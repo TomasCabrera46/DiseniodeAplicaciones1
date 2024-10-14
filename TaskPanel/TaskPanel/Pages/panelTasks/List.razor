@@ -11,7 +11,6 @@
 @inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
 @inject BusinessLogic.PanelBusinessLogic PanelBusinessLogic
 @inject BusinessLogic.PanelTasksBusinessLogic PanelTasksBusinessLogic
-@inject BusinessLogic.BinBusinessLogic BinBusinessLogic
 @inject NavigationManager NavigationManager
 
 <h1>Task</h1>
@@ -46,10 +45,10 @@ else
                 <td>@task.Priority</td>
                 <td>@task.Status</td>
                 <td>
-                    <button class="btn btn-primary" @onclick="() => NavigateToTask(task.Title, _comments)">Comments</button>
+                    <button class="btn btn-primary" @onclick="() => NavigateTo(task.Title, _comments)">Comments</button>
                 </td>
                 <td>
-                    <button class="btn btn-primary mx-1" @onclick="() => NavigateToTask(task.Title, _edit)">Edit</button><button class="btn btn-primary" @onclick="() => DeleteTask(task.Title)">Delete</button>
+                    <button class="btn btn-primary mx-1" @onclick="() => NavigateTo(task.Title, _edit)">Edit</button><button class="btn btn-primary" @onclick="() => DeleteTask(task.Title)">Delete</button>
                 </td>
             </tr>
         }
@@ -87,10 +86,10 @@ else
                 <td>@task.Priority</td>
                 <td>@task.Status</td>
                 <td>
-                    <button class="btn btn-primary" @onclick="() => NavigateToTask(task.Title, _comments)">Comments</button>
+                    <button class="btn btn-primary" @onclick="() => NavigateTo(task.Title, _comments)">Comments</button>
                 </td>
                 <td>
-                    <button class="btn btn-primary mx-1" @onclick="() => NavigateToTask(task.Title, _edit)">Edit</button><button class="btn btn-primary" @onclick="() => DeleteTask(task.Title)">Delete</button>
+                    <button class="btn btn-primary mx-1" @onclick="() => NavigateTo(task.Title, _edit)">Edit</button><button class="btn btn-primary" @onclick="() => DeleteTask(task.Title)">Delete</button>
                 </td>
             </tr>
         }
@@ -103,7 +102,7 @@ else
     private List<PanelTaskDto>? _panelTasksExpired = new List<PanelTaskDto>();
     private string _edit = "panelTasks/edit";
     private string _comments = "comments/list";
-    private PanelTaskDto? _taskToBeDeleted; 
+    private PanelTaskDto? _taskToBeDeleted;
 
     private String? _errorMessage = string.Empty;
 
@@ -128,66 +127,46 @@ else
         }
     }
 
-    private void DeleteTask(string title)
-{
-    var loggedUser = SessionBusinessLogic.GetSessionUser();
-    if (loggedUser == null)
+    private async Task DeleteTask(string taskTitle)
     {
-        _errorMessage = "No se pudo obtener el usuario logueado.";
-        return;
-    }
-
-    // Verificar si la papelera del usuario está llena
-    if (BinBusinessLogic.IsBinFull(loggedUser)) 
-    {
-        // Preguntar al usuario si desea eliminar la tarea definitivamente usando `window.confirm()`
-        bool confirmed = await JS.InvokeAsync<bool>("confirm", $"La papelera está llena. ¿Desea eliminar el elemento '{taskTitle}' definitivamente?");
-
-        if (confirmed)
+        try
         {
-            // Si el usuario confirma, eliminamos la tarea permanentemente
-            var taskToDelete = _panelTasks.FirstOrDefault(t => t.Title == taskTitle);
-            if (taskToDelete != null)
+            var loggedUser = SessionBusinessLogic.GetSessionUser();
+            if (loggedUser == null)
             {
-                PanelTask domainTask = PanelTasksBusinessLogic.ConvertToDomain(taskToDelete);
-                var result = BinBusinessLogic.PermanentlyDeleteTask(domainTask, loggedUser);
-
-                if (result == "Task permanently deleted.")
+                throw new Exception("Please sign in to delete tasks.");
+            }
+            bool confirmed = false;
+            try
+            {
+                PanelTasksBusinessLogic.DeletePanelTask(loggedUser, PanelName, TeamName,taskTitle, confirmed);
+                LoadTasks();
+            }
+            catch (Exception ex)
+            {
+                if (ex.Message == "Bin is full")
                 {
-                    _panelTasks.Remove(taskToDelete); // Actualizar la lista de tareas
-                    StateHasChanged(); // Refrescar UI
+                    confirmed = await JS.InvokeAsync<bool>("confirm", "The bin is full. Do you want to permanently delete this task?");
+                    if (confirmed)
+                    {
+                        PanelTasksBusinessLogic.DeletePanelTask(loggedUser, "panelName", "panelTeamName", "taskTitle", confirmed);
+                        LoadTasks();
+                    }
                 }
                 else
                 {
-                    _errorMessage = result;
+                    _errorMessage = $"Error deleting task {taskTitle}: {ex.Message}";
                 }
             }
         }
-    }
-    else
-    {
-        // Mover la tarea a la papelera si no está llena
-        var result = PanelTasksBusinessLogic.MoveTaskToBin(taskTitle, loggedUser);
-
-        if (result == "Task successfully moved to the recycle bin.")
+        catch (Exception ex)
         {
-            var taskToRemove = _panelTasks.FirstOrDefault(t => t.Title == taskTitle);
-            if (taskToRemove != null)
-            {
-                _panelTasks.Remove(taskToRemove); // Actualizar la lista de tareas
-                StateHasChanged(); // Refrescar UI
-            }
-        }
-        else
-        {
-            _errorMessage = result;
+            _errorMessage = $"Error deleting task {taskTitle}: {ex.Message}";
         }
     }
-}
-    
-    
 
-    private void NavigateToTask(string title)
+
+    private void NavigateTo(string title, string route)
     {
         string encodedName = Uri.EscapeDataString(PanelName);
         string encodedTeamName = Uri.EscapeDataString(TeamName);

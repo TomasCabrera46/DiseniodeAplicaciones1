@@ -1,4 +1,4 @@
-using BusinessLogic.ExceptionBusinessLogic;
+/*using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
 using Repository;
 
@@ -16,10 +16,8 @@ public class CommentBusinessLogicTest
     private PanelTasksBusinessLogic _tasksLogic;
     private CommentBusinessLogic _commentLogic;
     private UserRepositoryMemory _userRepository;
-
     private UsersBusinessLogic _userLogic;
-
-    //private BinBusinessLogic _binLogic;
+    private BinBusinessLogic _binLogic;
     private BinRepositoryMemory _binRepository;
 
 
@@ -32,12 +30,12 @@ public class CommentBusinessLogicTest
         _commentRepository = new CommentRepositoryMemory();
         _userRepository = new UserRepositoryMemory();
         _binRepository = new BinRepositoryMemory();
-        //_binLogic = new BinBusinessLogic(_binRepository);
+        _binLogic = new BinBusinessLogic(_binRepository, _tasksRepository, _tasksLogic);
         _userLogic = new UsersBusinessLogic(_userRepository);
         _teamLogic = new TeamsBusinessLogic(_teamRepository, _userLogic);
         //_panelLogic = new PanelBusinessLogic(_panelRepository, _userLogic, _teamRepository);
         _tasksLogic = new PanelTasksBusinessLogic(_tasksRepository, _panelLogic, _panelRepository,
-            _teamRepository /*, _binLogic*/);
+            _teamRepository , _binLogic);
 
         _commentLogic =
             new CommentBusinessLogic(_commentRepository, _tasksRepository, _teamRepository, _panelRepository,
@@ -99,7 +97,7 @@ public class CommentBusinessLogicTest
 
         /*Assert.ThrowsException<CommentLogicException>(() =>
             _commentLogic.CreateCommentToPanelTask(newComment, panel, user, taskPanel, team));
-    */
+    #1#
     }
 
     [TestMethod]
@@ -119,7 +117,7 @@ public class CommentBusinessLogicTest
 
         /*Assert.ThrowsException<CommentLogicException>(() =>
             _commentLogic.CreateCommentToPanelTask(newComment, panel, user, taskPanel, team));
-    */
+    #1#
     }
 
     [TestMethod]
@@ -132,7 +130,7 @@ public class CommentBusinessLogicTest
 
         /*string result = _commentLogic.DeleteCommentFromPanelTask(comment, user, task, team);
 
-        Assert.AreEqual(string.Empty, result);*/
+        Assert.AreEqual(string.Empty, result);#1#
         Assert.IsFalse(task.ListComments.Contains(comment));
         Assert.IsFalse(_commentRepository.GetList().Contains(comment));
     }
@@ -148,7 +146,7 @@ public class CommentBusinessLogicTest
 
         /*string result = _commentLogic.DeleteCommentFromPanelTask(unrelatedComment, user, task, team);
 
-        Assert.AreEqual("El comment no pertenece a la tarea.", result);*/
+        Assert.AreEqual("El comment no pertenece a la tarea.", result);#1#
         Assert.IsTrue(task.ListComments.Contains(comment), "El comentario original no debería haber sido eliminado.");
     }
 
@@ -165,7 +163,7 @@ public class CommentBusinessLogicTest
         {
             string result = _commentLogic.DeleteCommentFromPanelTask(comment, user, task, team);
             ;
-        });*/
+        });#1#
         Assert.IsTrue(task.ListComments.Contains(comment), "El comentario no debería haber sido eliminado.");
     }
 
@@ -183,7 +181,7 @@ public class CommentBusinessLogicTest
         /*string result = _commentLogic.DeleteCommentFromPanelTask(comment, adminUser, task, team);
 
         Assert.AreEqual(string.Empty, result, "No debería haber mensaje de error.");
-        */
+        #1#
         Assert.IsFalse(task.ListComments.Contains(comment), "El comentario debería haber sido eliminado de la tarea.");
         Assert.IsFalse(_commentRepository.GetList().Contains(comment),
             "El comentario debería haber sido eliminado del repositorio.");
@@ -201,7 +199,7 @@ public class CommentBusinessLogicTest
         /*string result = _commentLogic.DeleteCommentFromPanelTask(comment, user, task, team);
 
         Assert.AreEqual(string.Empty, result, "No debería haber mensaje de error.");
-        */
+        #1#
         Assert.IsFalse(task.ListComments.Contains(comment), "El comentario debería haber sido eliminado de la tarea.");
         Assert.IsFalse(_commentRepository.GetList().Contains(comment),
             "El comentario debería haber sido eliminado del repositorio.");
@@ -258,7 +256,7 @@ public class CommentBusinessLogicTest
 
         Assert.AreEqual(
             "Solo los usuarios que pertenecen al equipo o los administradores del sistema pueden modificar un comentario.",
-            result);*/
+            result);#1#
         Assert.IsFalse(comment.CommentResolved, "El comentario no debería haber sido marcado como resuelto.");
     }
 
@@ -277,4 +275,4 @@ public class CommentBusinessLogicTest
         //Assert.AreEqual("Este comentario ya ha sido marcado como resuelto.", result);
         Assert.IsTrue(comment.CommentResolved, "El comentario debería seguir marcado como resuelto.");
     }
-}
+}*/

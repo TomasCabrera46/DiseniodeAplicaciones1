@@ -220,7 +220,7 @@ public class PanelBusinessLogicTest
         for (int i = 0; i < 10; i++)
         {
             var panel = new Panel { CreatorUser = user, PanelName = $"Panel {i + 1}" };
-            user.BinUser.AddPanel(panel);
+            //user.BinUser.AddPanel(panel);
         }
         _teamRepository.Add(team);
         team.ListPanel.Add(panelToDelete);

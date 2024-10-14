@@ -25,9 +25,10 @@ builder.Services.AddSingleton<TeamsBusinessLogic>();
 builder.Services.AddSingleton<PanelBusinessLogic>();
 builder.Services.AddSingleton<PanelTasksBusinessLogic>();
 builder.Services.AddSingleton<CommentBusinessLogic>();
-/*
-builder.Services.AddSingleton<TeamsBusinessLogic>();
-*/
+
+builder.Logging.ClearProviders();
+builder.Logging.AddConsole();
+builder.Logging.SetMinimumLevel(LogLevel.Debug);
 
 var app = builder.Build();
 

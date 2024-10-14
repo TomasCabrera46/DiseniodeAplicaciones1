@@ -2,15 +2,9 @@ using Domain;
 
 public class Bin
 {
-    private List<Panel> _panels = new List<Panel>();
     private List<PanelTask> _tasks = new List<PanelTask>();
     private int _cantMax;
     private int _cantAct;
-
-    public List<Panel> Panels
-    {
-        get { return _panels; }
-    }
 
     public List<PanelTask> Tasks
     {
@@ -38,7 +32,6 @@ public class Bin
 
     public Bin(int cantMax)
     {
-        _panels = new List<Panel>();
         _tasks = new List<PanelTask>();
         _cantMax = 10;
         _cantAct = 0;
