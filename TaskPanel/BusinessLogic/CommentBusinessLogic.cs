@@ -30,10 +30,10 @@ public class CommentBusinessLogic
     public List<CommentDto> GetCommentsFromTasks(string panelName, string teamName, string taskTitle)
     {
         List<Comment> allComments = _commentRepository.GetList().ToList();
-        List<Comment> taskComments = allComments.FindAll(comment =>
-            comment.PanelTask.TaskTitle.Trim().Equals(taskTitle.Trim(), StringComparison.OrdinalIgnoreCase) &&
-            comment.PanelTask.Panel.PanelName.Trim().Equals(panelName.Trim(), StringComparison.OrdinalIgnoreCase) &&
-            comment.PanelTask.Panel.PanelTeam.TeamName.Trim()
+        List<Comment> taskComments = allComments.FindAll(c =>
+            c.PanelTask.TaskTitle.Trim().Equals(taskTitle.Trim(), StringComparison.OrdinalIgnoreCase) &&
+            c.PanelTask.Panel.PanelName.Trim().Equals(panelName.Trim(), StringComparison.OrdinalIgnoreCase) &&
+            c.PanelTask.Panel.PanelTeam.TeamName.Trim()
                 .Equals(teamName.Trim(), StringComparison.OrdinalIgnoreCase)
         ).ToList();
         return ConvertListToDto(taskComments);
@@ -101,11 +101,16 @@ public class CommentBusinessLogic
     public Comment GetComment(string panelName, string panelTeamName, string taskTitle, string commentTitle)
     {
         List<Comment> allComments = _commentRepository.GetList().ToList();
-        return allComments.FirstOrDefault(comment =>
+        Comment comment = allComments.FirstOrDefault(comment =>
+            comment.PanelTask != null &&
+            comment.PanelTask.Panel != null &&
             comment.PanelTask?.Panel?.PanelName == panelName &&
             comment.PanelTask?.Panel?.PanelTeam?.TeamName == panelTeamName &&
             comment.PanelTask?.TaskTitle == taskTitle &&
             comment.CommentTitle == commentTitle);
+        if (comment == null)
+            throw new CommentLogicException("Clould not find comment");
+        return comment;
     }
 
     public List<CommentDto> ConvertListToDto(List<Comment> coments)
@@ -129,8 +134,8 @@ public class CommentBusinessLogic
 
         return new CommentDto()
         {
-            Title = comment.CommentTitle,
-            Body = comment.CommentBody,
+            Title = comment.CommentTitle ?? "Unknown Title",
+            Body = comment.CommentBody ?? "Unknown Body",
             CreationDate = comment.CommentDate,
             ResolvedDate = comment.CommentResolvedDate,
             Resolved = comment.CommentResolved, 

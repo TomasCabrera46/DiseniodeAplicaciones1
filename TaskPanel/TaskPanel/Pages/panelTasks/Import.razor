@@ -1,82 +1,81 @@
 ﻿@page "/panelTasks/import"
-
-<PageTitle>Import Panel Tasks</PageTitle>
-
-@using Dtos
 @using BusinessLogic;
+@using Domain
 
-@inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
 @inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject BusinessLogic.ImportBusinessLogic ImportBusinessLogic
 @inject NavigationManager NavigationManager
 
-<h1>Import</h1>
+<h3>Import Tasks</h3>
 
-<form class="w-75 bg-white p-3 d-flex flex-column justify-content-between">
-    <div class="form w-75 d-flex flex-column justify-content-between ">
-        <div class="title">Panel Tasks:</div>
-        <div class=" w-75 d-flex flex-column px-3 py-3">
-            <label for="title">File (csv):</label>
-            <InputFile OnChange="HandleSelectedFile" />
-            <button @onclick="UploadCsvFile" class="btn btn-primary">Upload</button>
-        </div>
-    </div>
-</form>
-@code {
-    private IBrowserFile? csvFile;
+<InputFile OnChange="OnInputFileChange" accept=".csv"/>
+<button class="btn btn-primary" @onclick="ProcessFile" disabled="@(!_fileLoaded)">Process File</button>
 
-    private String? _errorMessage = string.Empty;
-    private String? _successMessage = string.Empty;
-
-    protected override async Task OnInitializedAsync()
-    {
-    }
-    
-    private void HandleSelectedFile(InputFileChangeEventArgs e)
-    {
-        csvFile = e.File;
-    }
-
-    private async Task UploadCsvFile()
-    {
-        try
-        {
-            if (csvFile == null)
-            {
-                throw new Exception("Please upload a file.");
-            }
-            /*using var stream = csvFile.OpenReadStream();
-            var content = new MultipartFormDataContent();
-            content.Add(new StreamContent(stream), "file", csvFile.Name);
-
-            var response = await Http.PostAsync("/api/upload/csv", content);
-
-            if (response.IsSuccessStatusCode)
-            {
-                uploadMessage = "File uploaded successfully!";
-            }
-            else
-            {
-                uploadMessage = "File upload failed.";
-            }*/
-        }
-        catch (Exception ex)
-        {
-            _errorMessage = $"An error occurred uploading file: {ex.Message}";
-        }
-    }
-
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <div class="alert alert-danger">@_errorMessage</div>
 }
 
 @if (!string.IsNullOrEmpty(_successMessage))
 {
-    <div class="alert alert-success">
-        @_successMessage
-    </div>
+    <div class="alert alert-success">@_successMessage</div>
 }
 
-@if (!string.IsNullOrEmpty(_errorMessage))
-{
-    <div class="alert alert-danger">
-        @_errorMessage
-    </div>
+@code {
+    private string? _errorMessage = string.Empty;
+    private string? _successMessage = string.Empty;
+    private bool _fileLoaded = false; // Para habilitar el botón
+    private string[]? _fileLines; // Almacena las líneas del archivo
+
+    private async Task OnInputFileChange(InputFileChangeEventArgs e)
+    {
+        try
+        {
+            var file = e.File;
+            if (file == null)
+            {
+                _errorMessage = "No file was uploaded.";
+                _fileLoaded = false;
+                return;
+            }
+
+            using var stream = file.OpenReadStream();
+            using var reader = new StreamReader(stream);
+            var fileContent = await reader.ReadToEndAsync();
+            _fileLines = fileContent.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+            _fileLoaded = true;
+            _errorMessage = string.Empty;
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"{ex.Message}";
+            _fileLoaded = false;
+        }
+    }
+
+    private void ProcessFile()
+    {
+        if (_fileLines == null)
+        {
+            _errorMessage = "Please load a file.";
+            return;
+        }
+        if (!_fileLines.Any())
+        {
+            _errorMessage = "Please load a file.";
+            return;
+        }
+        try
+        {
+            var loggedUser = SessionBusinessLogic.GetSessionUser();
+            ImportBusinessLogic.ImportTasks(_fileLines, loggedUser);
+            _successMessage = "Tasks imported succesfully.";
+            _errorMessage = string.Empty;
+        }
+        catch (Exception ex)
+        {
+            _successMessage = string.Empty;
+            _errorMessage = ex.Message;
+        }
+    }
 }
