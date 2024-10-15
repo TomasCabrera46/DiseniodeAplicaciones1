@@ -12,6 +12,7 @@ public class PanelBusinessLogic
     private readonly UsersBusinessLogic _userBusinessLogic;
     private readonly IRepository<Team, string> _teamrepository;
     private readonly TeamsBusinessLogic _teamBusinessLogic;
+    
 
     public PanelBusinessLogic(IRepository<Panel, String> panelRepository, UsersBusinessLogic userBusinessLogic,
         IRepository<Team, String> teamRepository,
@@ -32,11 +33,12 @@ public class PanelBusinessLogic
             throw new PanelLogicException("Could not find team for Panel");
         }
 
-        if (team.ListPanel.Any(p =>
-                p.PanelName.ToLower().Equals(newPanel.TeamName.ToLower(), StringComparison.OrdinalIgnoreCase)))
+        if (_panelrepository.GetList().Any(p =>
+                p.PanelName.ToLower().Equals(newPanel.Name.ToLower(), StringComparison.OrdinalIgnoreCase) &&
+                p.PanelTeam.TeamName.Equals(newPanel.TeamName, StringComparison.OrdinalIgnoreCase)))
         {
             throw new PanelLogicException(
-                $"Name already exists for team '{newPanel.TeamName}'.");
+                $"A panel with the name '{newPanel.Name}' already exists in the team '{newPanel.TeamName}'.");
         }
 
         newPanel.Creator = user;
@@ -78,13 +80,6 @@ public class PanelBusinessLogic
         return ConvertListToDto(panels);
     }
 
-    public List<Panel> GetPanelsForTeam(User loggedUser, Team team)
-    {
-        List<Panel> panels = _panelrepository.GetList().ToList();
-        List<Panel> teamPanels = panels.Where(p=>p.PanelTeam.TeamName.ToLower().Equals(team.TeamName.ToLower(), StringComparison.Ordinal)).ToList();
-        return teamPanels;
-    }
-
     public PanelDto GetPanel(string name, string teamName)
     {
         Panel panel = FindByTwoParameters(teamName, name);
@@ -112,6 +107,9 @@ public class PanelBusinessLogic
         var panels = _panelrepository.GetList();
 
         return panels.FirstOrDefault(p =>
+            p.PanelTeam != null && 
+            !string.IsNullOrEmpty(p.PanelTeam.TeamName) && 
+            p.PanelName != null && 
             p.PanelTeam.TeamName.ToLower() == teamOriginal.ToLower() &&
             p.PanelName.ToLower() == nameOriginal.ToLower());
     }

@@ -17,33 +17,6 @@ public class UserRepositoryMemory : IRepository<User,string>
     public UserRepositoryMemory()
     {
         _users = new List<User>(userPreLoad);
-        var adminUser = _users.FirstOrDefault(u => u.EmailAddress.Equals("emailadmin@gmail.com", StringComparison.OrdinalIgnoreCase));
-
-        /*if (adminUser != null)
-        {
-            var task1 = new PanelTask()
-            {
-                TaskTitle = "Task 1",
-                TaskDescription = "First task description",
-                TaskStatus = "active",
-                TaskPriority = "high",
-                TaskExpirationDate = DateTime.Now.AddDays(7) // expira en 7 días
-            };
-
-            var task2 = new PanelTask()
-            {
-                TaskTitle = "Task 2",
-                TaskDescription = "Second task description",
-                TaskStatus = "active",
-                TaskPriority = "medium",
-                TaskExpirationDate = DateTime.Now.AddDays(14) // expira en 14 días
-            };
-
-            // Añadir las tareas a la papelera del usuario
-            adminUser.BinUser.AddTask(task1);
-            adminUser.BinUser.AddTask(task2);
-            adminUser.BinUser.CantAct = 2;  // Actualizar la cantidad actual de tareas en la papelera
-        }*/
     }
     
     public User Add(User u)

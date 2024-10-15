@@ -30,7 +30,7 @@
         </div>
         <div class=" w-75 d-flex flex-column px-3 py-3">
             <label for="Password">Password:</label>
-            <input type="text" name="Password" id="password" @bind="user.Password"/>
+            <input type="password" name="Password" id="password" @bind="user.Password"/>
         </div>
         <div class=" w-75 d-flex flex-column px-3 py-3">
             <label for="Rol">Rol:</label>
@@ -75,7 +75,7 @@
             successMessage = $"User {user.Name + " " + user.LastName} updated correctly";
             errorMessage = string.Empty;
             await Task.Delay(1000);
-            NavigationManager.NavigateTo($"/users/list");
+            NavigationManager.NavigateTo($"/users/list", true);
         }
         catch (Exception e)
         {

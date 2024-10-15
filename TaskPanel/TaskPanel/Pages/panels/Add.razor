@@ -39,7 +39,7 @@
 
 @code {
     private PanelDto _panel = new PanelDto();
-    private List<TeamDto>? _teams;
+    private List<TeamDto>? _teams = new List<TeamDto>();
     private String? _successMessage = string.Empty;
     private String? _errorMessage = string.Empty;
 
@@ -48,7 +48,7 @@
         try
         {
             var loggedUser = SessionBusinessLogic.GetSessionUser();
-            _teams = TeamsBusinessLogic.GetAll(loggedUser);
+            _teams = TeamsBusinessLogic.GetTeamsForUser(loggedUser);
         }
         catch (Exception ex)
         {

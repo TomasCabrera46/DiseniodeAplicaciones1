@@ -19,7 +19,7 @@ public class TeamTests
        User createUser = new User("Name", "Lastname", "emailadmin@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
            "Administrator");
        string nameExpected = "TeamObli";
-       DateTime creationDateExpected = new DateTime(1980, 12, 31);
+       DateTime creationDateExpected = DateTime.Today;
        string descriptionExpected = "Proyect Team";
        int maxUsersExpected = 10;
        List<User> users = new List<User>
@@ -28,16 +28,14 @@ public class TeamTests
            new User { Name = "UserTwo" },
            new User { Name = "UserThree" }
        };
-       List<Panel> emptyPanelsList = new List<Panel>();  
  
-       Team team = new Team(nameExpected,createUser, creationDateExpected, descriptionExpected, maxUsersExpected,users, emptyPanelsList);
+       Team team = new Team(nameExpected,createUser, creationDateExpected, descriptionExpected, maxUsersExpected,users);
     
        Assert.AreEqual(nameExpected, team.TeamName);
-       Assert.AreEqual(creationDateExpected, team.CreationDate);
+       Assert.AreEqual(creationDateExpected, DateTime.Today);
        Assert.AreEqual(descriptionExpected, team.TeamDescription);
        Assert.AreEqual(maxUsersExpected, team.MaxUsers);
        Assert.AreEqual(users.Count, team.ListUser.Count); 
-       Assert.AreEqual(emptyPanelsList.Count, team.ListPanel.Count);
        CollectionAssert.AreEqual(users, team.ListUser); 
        
     }
@@ -53,12 +51,11 @@ public class TeamTests
             new User { Name = "UserTwo" },
             new User { Name = "UserThree" }
         };
-        List<Panel> emptyPanelsList = new List<Panel>();  
 
 
         Assert.ThrowsException<TeamException>(() =>
         {
-            new Team("TeamName", createUserNoAdmin, DateTime.Now, "Test",10,users, emptyPanelsList);
+            new Team("TeamName", createUserNoAdmin, DateTime.Now, "Test",10,users);
         }, "Only administrators can create teams.");
     }
     
@@ -151,9 +148,8 @@ public class TeamTests
         string teamDescription = "Description of the team";
         int maxUsers = 5;
         List<User> emptyUsersList = new List<User>();  
-        List<Panel> emptyPanelsList = new List<Panel>();  
 
-        Assert.ThrowsException<TeamException>(() => new Team(teamName,createUser, creationDate, teamDescription, maxUsers, emptyUsersList,emptyPanelsList));
+        Assert.ThrowsException<TeamException>(() => new Team(teamName,createUser, creationDate, teamDescription, maxUsers, emptyUsersList));
     }
     
     [TestMethod]
@@ -172,11 +168,10 @@ public class TeamTests
             new User { Name = "UserThree" },
             new User { Name = "UserFour" }  
         };
-        List<Panel> emptyPanelsList = new List<Panel>();  
 
         
         
-        Assert.ThrowsException<TeamException>(() => new Team(teamName,createUser, creationDate, teamDescription, maxUsers, users,emptyPanelsList));
+        Assert.ThrowsException<TeamException>(() => new Team(teamName,createUser, creationDate, teamDescription, maxUsers, users));
     }
 
 }

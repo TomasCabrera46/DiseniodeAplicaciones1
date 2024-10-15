@@ -20,4 +20,8 @@
       <AdditionalFiles Include="Pages\teams\List.razor" />
     </ItemGroup>
 
+    <ItemGroup>
+      <_ContentIncludedByDefault Remove="Pages\bin\List.razor" />
+    </ItemGroup>
+
 </Project>

@@ -31,7 +31,7 @@ else
             <th>Title</th>
             <th>Description</th>
             <th>Priority</th>
-            <th>Status</th>
+            <th>Expiration Date</th>
             <th>Comments</th>
             <th>Actions</th>
         </tr>
@@ -43,12 +43,12 @@ else
                 <td>@task.Title</td>
                 <td>@task.Description</td>
                 <td>@task.Priority</td>
-                <td>@task.Status</td>
+                <td>@task.ExpirationDate.ToString("yyyy-MM-dd")</td>
                 <td>
                     <button class="btn btn-primary" @onclick="() => NavigateTo(task.Title, _comments)">Comments</button>
                 </td>
                 <td>
-                    <button class="btn btn-primary mx-1" @onclick="() => NavigateTo(task.Title, _edit)">Edit</button><button class="btn btn-primary" @onclick="() => DeleteTask(task.Title)">Delete</button>
+                    <button class="btn btn-primary mx-1" @onclpick="() => NavigateTo(task.Title, _edit)">Edit</button><button class="btn btn-danger" @onclick="() => DeleteTask(task)">Delete</button>
                 </td>
             </tr>
         }
@@ -72,7 +72,7 @@ else
             <th>Title</th>
             <th>Description</th>
             <th>Priority</th>
-            <th>Status</th>
+            <th>Expiration Date</th>
             <th>Comments</th>
             <th>Actions</th>
         </tr>
@@ -84,12 +84,13 @@ else
                 <td>@task.Title</td>
                 <td>@task.Description</td>
                 <td>@task.Priority</td>
-                <td>@task.Status</td>
+                <td>@task.ExpirationDate.ToString("yyyy-MM-dd")</td>
                 <td>
                     <button class="btn btn-primary" @onclick="() => NavigateTo(task.Title, _comments)">Comments</button>
                 </td>
                 <td>
-                    <button class="btn btn-primary mx-1" @onclick="() => NavigateTo(task.Title, _edit)">Edit</button><button class="btn btn-primary" @onclick="() => DeleteTask(task.Title)">Delete</button>
+                    <button class="btn btn-primary mx-1" @onclick="() => NavigateTo(task.Title, _edit)">Reactivate</button> 
+                    <button class="btn btn-danger" @onclick="() => DeleteTask(task)">Delete</button>
                 </td>
             </tr>
         }
@@ -102,7 +103,6 @@ else
     private List<PanelTaskDto>? _panelTasksExpired = new List<PanelTaskDto>();
     private string _edit = "panelTasks/edit";
     private string _comments = "comments/list";
-    private PanelTaskDto? _taskToBeDeleted;
 
     private String? _errorMessage = string.Empty;
 
@@ -127,7 +127,7 @@ else
         }
     }
 
-    private async Task DeleteTask(string taskTitle)
+    private async Task DeleteTask(PanelTaskDto dto)
     {
         try
         {
@@ -139,7 +139,7 @@ else
             bool confirmed = false;
             try
             {
-                PanelTasksBusinessLogic.DeletePanelTask(loggedUser, PanelName, TeamName,taskTitle, confirmed);
+                PanelTasksBusinessLogic.DeletePanelTask(loggedUser, PanelName, TeamName,dto.Title, confirmed);
                 LoadTasks();
             }
             catch (Exception ex)
@@ -149,19 +149,19 @@ else
                     confirmed = await JS.InvokeAsync<bool>("confirm", "The bin is full. Do you want to permanently delete this task?");
                     if (confirmed)
                     {
-                        PanelTasksBusinessLogic.DeletePanelTask(loggedUser, "panelName", "panelTeamName", "taskTitle", confirmed);
+                        PanelTasksBusinessLogic.DeletePanelTask(loggedUser, PanelName, TeamName, dto.Title, confirmed);
                         LoadTasks();
                     }
                 }
                 else
                 {
-                    _errorMessage = $"Error deleting task {taskTitle}: {ex.Message}";
+                    _errorMessage = $"Error deleting task {dto.Title}: {ex.Message}";
                 }
             }
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Error deleting task {taskTitle}: {ex.Message}";
+            _errorMessage = $"Error deleting task {dto.Title}: {ex.Message}";
         }
     }
 

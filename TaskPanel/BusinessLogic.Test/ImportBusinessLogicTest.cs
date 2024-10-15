@@ -1,3 +1,4 @@
+
 using BusinessLogic;
 using Domain;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -17,134 +18,206 @@ namespace BusinessLogic.Test
         private ImportBusinessLogic _importLogic;
         private IRepository<Panel, string> _panelRepository;
         private IRepository<PanelTask, string> _panelTaskRepository;
+        private IRepository<User, string> _userRepository;
+        private IRepository<Team, string> _teamRepository;
+        private PanelBusinessLogic _panelLogic;
+        private UsersBusinessLogic _usersLogic;
+        private TeamsBusinessLogic _teamsLogic;
+        private User _loggedUser;
+
 
         [TestInitialize]
         public void Setup()
         {
             _panelRepository = new PanelRepositoryMemory();
             _panelTaskRepository = new PanelTasksRepositoryMemory();
+            _userRepository = new UserRepositoryMemory();
+            _teamRepository = new TeamsRepositoryMemory();
+            _usersLogic = new UsersBusinessLogic(_userRepository);
+            _teamsLogic = new TeamsBusinessLogic(_teamRepository, _usersLogic, _panelRepository);
+            _panelLogic = new PanelBusinessLogic(_panelRepository, _usersLogic, _teamRepository, _teamsLogic);
+            _importLogic = new ImportBusinessLogic(_panelRepository, _panelTaskRepository, _panelLogic);
 
-            _importLogic = new ImportBusinessLogic(_panelRepository, _panelTaskRepository);
-            
-            var initialPanel = new Panel { PanelName = "Panel1", ListPanelTask = new List<PanelTask>() };
-            _panelRepository.Add(initialPanel);
-        }
 
-        [TestMethod]
-        public void ImportTasks_ValidFile_ShouldImportSuccessfully()
-        {
-            var projectDirectory = Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName;
-            var csvFilePath = Path.Combine(projectDirectory, "CsvTest", "ValidFile.csv");
-            var initialPanel = new Panel { PanelName = "Panel1", ListPanelTask = new List<PanelTask>() };
-            _panelRepository.Add(initialPanel);
+            var team = new Team { TeamName = "Team1" };
+            _teamRepository.Add(team);
 
-            _importLogic.ImportTasks(csvFilePath, "testUser");
-
-            var importedTasks = _panelTaskRepository.GetList();
-            Assert.AreEqual(2, importedTasks.Count(), "Expected 2 tasks to be imported.");
-
-            var task1 = importedTasks.FirstOrDefault(t => t.TaskTitle == "Task 1");
-            Assert.IsNotNull(task1, "Task 1 was not imported.");
-            Assert.AreEqual("Description 1", task1.TaskDescription);
-            Assert.AreEqual(new DateTime(2024, 12, 31), task1.TaskExpirationDate);
-
-            var task2 = importedTasks.FirstOrDefault(t => t.TaskTitle == "Task 2");
-            Assert.IsNotNull(task2, "Task 2 was not imported.");
-            Assert.AreEqual("Description 2", task2.TaskDescription);
-            Assert.AreEqual(new DateTime(2024, 12, 31), task2.TaskExpirationDate);
-            
-        }
-        
-        [TestMethod]
-        public void ImportTasks_FileWithOnlyHeader_ShouldThrowException()
-        {
-            string user = "Nacho";
-            var projectDirectory = Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName;
-            var csvFilePathWithHeaderOnly = Path.Combine(projectDirectory, "CsvTest", "FileWithOnlyHeader.csv");
-
-            var exception = Assert.ThrowsException<ImportLogicException>(() => _importLogic.ImportTasks(csvFilePathWithHeaderOnly, user));
-            Assert.AreEqual("The CSV file has no data after the header.", exception.Message);
-
-            var logFilePath = Path.Combine(projectDirectory, $"ErrorsImport-{user}.txt");
-            Assert.IsTrue(File.Exists(logFilePath), "The log file was not created.");
-
-            var logContent = File.ReadAllText(logFilePath);
-            Assert.IsTrue(logContent.Contains("The file does not contain valid data after the header"),
-                $"The log content does not contain the expected message. Log: {logContent}");
-
-        }
-
-        [TestMethod]
-        public void ImportTasks_InvalidPanel_ShouldLogErrorWithoutException()
-        {
-            string user = "Nacho";
-            var projectDirectory = Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName;
-            var csvFilePathWithInvalidPanel =  Path.Combine(projectDirectory, "CsvTest", "FileWithInvalidPanel.csv");
-            _importLogic.ImportTasks(csvFilePathWithInvalidPanel, user, hasHeader: false);
-            var logFilePath = Path.Combine(projectDirectory, $"ErrorsImport-{user}.txt");
-            Assert.IsTrue(File.Exists(logFilePath), "The log file was not created.");
-            var logContent = File.ReadAllText(logFilePath);
-            Assert.IsTrue(logContent.Contains("Panel 'InvalidPanel' not found"), 
-                $"The log content does not contain the expected message. Log: {logContent}");
-            
-        }
-
-        [TestMethod]
-        public void ImportTasks_EmptyFile_ShouldDoNothing()
-        {
-            string user = "Nacho";
-            var projectDirectory = Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName;
-            var csvFilePathEmptyFile =  Path.Combine(projectDirectory, "CsvTest", "EmptyFile.csv");
-            _importLogic.ImportTasks(csvFilePathEmptyFile, user);
-            var logFilePath = Path.Combine(projectDirectory, $"ErrorsImport-{user}.txt");
-            Assert.IsTrue(File.Exists(logFilePath), "The log file was not created.");
-            var importedTasks = _panelTaskRepository.GetList();
-            var logContent = File.ReadAllText(logFilePath);
-            Assert.IsTrue(logContent.Contains(""),
-                $"The log content does not contain the expected message. Log: {logContent}");
-            Assert.AreEqual(0, importedTasks.Count(), "No imported task expected for empty file.");
-
-        }
-
-        [TestMethod]
-        public void ImportTasks_DuplicateTaskTitle_ShouldThrowException()
-        {
-            string user = "Nacho";
-            var existingPanel = new Panel { PanelName = "PanelDuplicateTaskTitle", ListPanelTask = new List<PanelTask>() };
-            _panelRepository.Add(existingPanel);
-
-            var existingTask = new PanelTask
+            var initialPanel = new Panel
             {
-                TaskTitle = "Task 1",
-                TaskDescription = "Description 1",
-                TaskExpirationDate = new DateTime(2024, 12, 31),
-                TaskPriority = "medium",
-                TaskStatus = "active",
-                Panel = existingPanel
+                PanelName = "Panel1",
+                PanelTeam = team,
+                ListPanelTask = new List<PanelTask>()
             };
-    
-            _panelTaskRepository.Add(existingTask);
-            existingPanel.ListPanelTask.Add(existingTask);
+            _panelRepository.Add(initialPanel);
 
-            Assert.IsTrue(existingPanel.ListPanelTask.Any(t => t.TaskTitle == "Task 1"),
-                "The original task was not added to the panel.");
+            _loggedUser = new User { Name = "TestUser" };
+        }
 
-            var projectDirectory = Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName;
-            var csvFilePathDuplicateTask =  Path.Combine(projectDirectory, "CsvTest", "FileWithDuplicateTask.csv");
-            
-            ImportLogicException exception = Assert.ThrowsException<ImportLogicException>(() =>
+        [TestMethod]
+        public void ImportTasksImportSuccessfullyWhenDataIsValid()
+        {
+            string[] lines = new string[]
             {
-                _importLogic.ImportTasks(csvFilePathDuplicateTask, user);
-            });
-            Assert.AreEqual("A task with title 'Task 1' already exists in panel 'PanelDuplicateTaskTitle'", exception.Message);
-            
-            var logFilePath = Path.Combine(projectDirectory, $"ErrorsImport-{user}.txt");
+                "Task 1,Description 1,2024-12-31,Panel1,Team1"
+            };
+
+            _importLogic.ImportTasks(lines, _loggedUser);
+
+            var panel = _panelRepository.FindByParameter("Panel1");
+            Assert.IsNotNull(panel);
+            Assert.IsNotNull(panel.ListPanelTask);
+            Assert.AreEqual(1, panel.ListPanelTask.Count);
+            Assert.AreEqual("Task 1", panel.ListPanelTask.First().TaskTitle);
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(ImportLogicException))]
+        public void ImportTasksThrowExceptionWhenFileIsEmpty()
+        {
+
+            string[] lines = Array.Empty<string>();
+
+            _importLogic.ImportTasks(lines, _loggedUser);
+        }
+
+        [TestMethod]
+        public void ImportTasksLogErrorWhenLineHasIncorrectNumberOfColumns()
+        {
+            string[] lines = new string[]
+            {
+                "Task 1,Description 1,2024-12-31,Panel1"
+            };
+
+            var logFileName = $"ErrorsImport-{_loggedUser.Name}.txt";
+            var logFilePath =
+                Path.Combine(Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName,
+                    logFileName);
+
+            if (File.Exists(logFilePath))
+            {
+                File.Delete(logFilePath);
+            }
+
+            try
+            {
+                _importLogic.ImportTasks(lines, _loggedUser);
+            }
+            catch (ImportLogicException ex)
+            {
+                Assert.IsTrue(ex.Message.Contains("errors were logged"),
+                    $"The exception message was: {ex.Message}");
+            }
+
+            var panel = _panelRepository.FindByParameter("Panel1");
+            Assert.AreEqual(1, panel.ListPanelTask.Count);
+
             Assert.IsTrue(File.Exists(logFilePath), "The log file was not created.");
 
             var logContent = File.ReadAllText(logFilePath);
-            Assert.IsTrue(logContent.Contains("A task with title 'Task 1' already exists in panel 'PanelDuplicateTaskTitle'"),
-                "The log content does not contain the expected duplicate task error. Log content: " + logContent);
-            
+            Assert.IsTrue(logContent.Contains("Wrong number of columns"),
+                $"The content of the log was: {logContent}");
         }
+
+        [TestMethod]
+        public void ImportTasksLogErrorWhenDateFormatIsInvalid()
+        {
+            string[] lines = new string[]
+            {
+                "Task 1,Description 1,invalid-date,Panel1,Team1"
+            };
+
+            var logFileName = $"ErrorsImport-{_loggedUser.Name}.txt";
+            var logFilePath =
+                Path.Combine(Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName,
+                    logFileName);
+
+            if (File.Exists(logFilePath))
+            {
+                File.Delete(logFilePath);
+            }
+
+            try
+            {
+                _importLogic.ImportTasks(lines, _loggedUser);
+            }
+            catch (ImportLogicException ex)
+            {
+                Assert.IsTrue(ex.Message.Contains("errors were logged"),
+                    $"The exception message was: {ex.Message}");
+            }
+
+            var panel = _panelRepository.FindByParameter("Panel1");
+            Assert.AreEqual(1, panel.ListPanelTask.Count, "No tasks should have been added to the dashboard.");
+
+            Assert.IsTrue(File.Exists(logFilePath), "The log file was not created.");
+
+            var logContent = File.ReadAllText(logFilePath);
+            Assert.IsTrue(logContent.Contains("Invalid date format"),
+                $"The content of the log was: {logContent}");
+        }
+
+
+
+        [TestMethod]
+        public void ImportTasksLogErrorWhenPanelNotFound()
+        {
+            string[] lines = new string[]
+            {
+                "Task 1,Description 1,2024-12-31,NonExistentPanel,Team1"
+            };
+
+            var logFileName = $"ErrorsImport-{_loggedUser.Name}.txt";
+            var logFilePath =
+                Path.Combine(Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName,
+                    logFileName);
+
+            if (File.Exists(logFilePath))
+            {
+                File.Delete(logFilePath);
+            }
+
+            try
+            {
+                _importLogic.ImportTasks(lines, _loggedUser);
+            }
+            catch (ImportLogicException ex)
+            {
+                Assert.IsTrue(ex.Message.Contains("errors were logged"),
+                    $"The exception message was: {ex.Message}");
+            }
+
+            var panel = _panelRepository.FindByParameter("NonExistentPanel");
+            Assert.IsNull(panel, "The non-existent panel should not have been found.");
+
+            Assert.IsTrue(File.Exists(logFilePath), "The log file was not created.");
+
+            var logContent = File.ReadAllText(logFilePath);
+            Assert.IsTrue(logContent.Contains("Panel 'NonExistentPanel' not found"),
+                $"The content of the log was: {logContent}");
+        }
+
+
+        [TestMethod]
+        public void ImportTasksLogErrorWhenTaskAlreadyExistsInPanel()
+        {
+            string[] lines = new string[]
+            {
+                "Task 1,Description 1,2024-12-31,Panel1,Team1"
+            };
+
+            try
+            {
+                _importLogic.ImportTasks(lines, _loggedUser);
+            }
+            catch (ImportLogicException ex)
+            {
+                Assert.IsTrue(ex.Message.Contains("A task with title 'Task 1' already exists in panel 'Panel1'"));
+            }
+
+            var panel = _panelRepository.FindByParameter("Panel1");
+            Assert.AreEqual(1, panel.ListPanelTask.Count);
+        }
+
     }
 }
+

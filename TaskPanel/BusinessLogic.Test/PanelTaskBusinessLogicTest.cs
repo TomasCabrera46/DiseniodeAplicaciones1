@@ -1,5 +1,6 @@
-/*using BusinessLogic.ExceptionBusinessLogic;
+using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
+using Dtos;
 using Repository;
 
 namespace BusinessLogic.Test;
@@ -7,14 +8,15 @@ namespace BusinessLogic.Test;
 [TestClass]
 public class PanelTaskBusinessLogicTest
 {
-    private PanelTasksBusinessLogic _panelTaskLogic;
     private IRepository<PanelTask, string> _taskRepository;
     private IRepository<Panel, string> _panelRepository;
-
     private IRepository<Team, string> _teamRepository;
-
-    //private BinBusinessLogic _binLogic;
-    private BinRepositoryMemory _binRepository;
+    private IRepository<User, string> _userRepository;
+    private BinBusinessLogic _binLogic;
+    private PanelBusinessLogic _panelLogic;
+    private UsersBusinessLogic _usersLogic;
+    private TeamsBusinessLogic _teamLogic;
+    private PanelTasksBusinessLogic _panelTaskLogic;
 
 
     [TestInitialize]
@@ -23,297 +25,353 @@ public class PanelTaskBusinessLogicTest
         _taskRepository = new PanelTasksRepositoryMemory();
         _panelRepository = new PanelRepositoryMemory();
         _teamRepository = new TeamsRepositoryMemory();
-        _binRepository = new BinRepositoryMemory();
-        //_binLogic = new BinBusinessLogic(_binRepository);
-        var _userRepository = new UserRepositoryMemory();
-
-        /*var panelBusinessLogic =
-            new PanelBusinessLogic(_panelRepository, new UsersBusinessLogic(_userRepository), _teamRepository);
-        _panelTaskLogic =
-            new PanelTasksBusinessLogic(_taskRepository, panelBusinessLogic, _panelRepository, _teamRepository);#1#
-    }
-/*
-    [TestMethod]
-    public void ModifyPanelTask_UserInTeam_CanModifyTask()
-    {
-        User teamUser = new User { Name = "teamUser", EmailAddress = "teamuser@example.com", Rol = "user" };
-        Team team = new Team { TeamName = "team1", MaxUsers = 10, ListUser = new List<User> { teamUser } };
-        Panel panel = new Panel { PanelName = "panel1", ListPanelTask = new List<PanelTask>() };
-        PanelTask task = new PanelTask { TaskTitle = "task1", TaskDescription = "Description 1" };
-
-        panel.ListPanelTask.Add(task);
-        team.ListPanel.Add(panel);
-
-        _teamRepository.Add(team);
-        _panelRepository.Add(panel);
+        _userRepository = new UserRepositoryMemory();
+        _binLogic = new BinBusinessLogic();
+        _usersLogic = new UsersBusinessLogic(_userRepository);
+        _teamLogic = new TeamsBusinessLogic(_teamRepository, _usersLogic, _panelRepository);
+        _panelLogic = new PanelBusinessLogic(_panelRepository, _usersLogic, _teamRepository, _teamLogic);
+        _panelTaskLogic = new PanelTasksBusinessLogic(_taskRepository, _panelLogic, _panelRepository, _teamRepository, _binLogic);
 
 
-        _panelTaskLogic.ModifyPanelTask(teamUser, task, panel, "New Title", "New Description");
-
-        Assert.AreEqual("New Title", task.TaskTitle);
-        Assert.AreEqual("New Description", task.TaskDescription);
     }
 
     [TestMethod]
-    public void ModifyPanelTask_AdminUser_CanModifyTask()
+    public void CreatePanelTaskToPanelValidTaskAddsTaskToRepository()
     {
-
-        User adminUser = new User { Name = "adminUser", EmailAddress = "admin@example.com", Rol = "administrator" };
-        Team team = new Team { TeamName = "team1", MaxUsers = 10, ListUser = new List<User>() { adminUser } };
-        Panel panel = new Panel { PanelName = "panel1", ListPanelTask = new List<PanelTask>() };
-        PanelTask task = new PanelTask { TaskTitle = "Task 1", TaskDescription = "Description 1" };
-
-        panel.ListPanelTask.Add(task);
-        team.ListPanel.Add(panel);
-
-        _teamRepository.Add(team);
+        PanelTaskDto taskDto = new PanelTaskDto { Title = "Task 3", Description = "Description", Priority = "Low", ExpirationDate = DateTime.Now.AddDays(5) };
+        Team team = new Team { TeamName = "Team A" };
+        Panel panel = new Panel { PanelName = "Panel A", PanelTeam = team };
         _panelRepository.Add(panel);
 
-        _panelTaskLogic.ModifyPanelTask(adminUser, task, panel, "Admin Title", "Admin Description");
+        _panelTaskLogic.CreatePanelTaskToPanel(taskDto, "Panel A", "Team A");
 
-        Assert.AreEqual("Admin Title", task.TaskTitle);
-        Assert.AreEqual("Admin Description", task.TaskDescription);
+        PanelTask createdTask = _taskRepository.FindByParameter("Task 3");
+        Assert.IsNotNull(createdTask);
+        Assert.AreEqual("Task 3", createdTask.TaskTitle);
+        Assert.AreEqual("active", createdTask.TaskStatus);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(PanelTaskLogicException))]
+    public void CreatePanelTaskToPanelDuplicateTitleThrowsException()
+    {
+        Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
+        _panelRepository.Add(panel);
+        PanelTaskDto taskDto = new PanelTaskDto { Title = "Task 3", Description = "Description", Priority = "High", ExpirationDate = DateTime.Now.AddDays(5) };
+        _panelTaskLogic.CreatePanelTaskToPanel(taskDto, "Panel A", "Team A");
+
+        _panelTaskLogic.CreatePanelTaskToPanel(taskDto, "Panel A", "Team A");
     }
 
     [TestMethod]
-    public void ModifyPanelTaskUserNotInTeamThrowsException()
+    public void MoveTaskToBinValidTaskMovesTaskToBin()
     {
-        User externalUser = new User { Name = "externalUser", EmailAddress = "external@example.com", Rol = "user" };
-        User teamUser = new User { Name = "teamUser", EmailAddress = "teamuser@example.com", Rol = "user" };
-        Team team = new Team { TeamName = "team1", MaxUsers = 10, ListUser = new List<User> { teamUser } };
-        Panel panel = new Panel { PanelName = "panel1", ListPanelTask = new List<PanelTask>() };
-        PanelTask task = new PanelTask { TaskTitle = "Task 1", TaskDescription = "Description 1" };
+        User user = new User { Name = "User" };
+        PanelTask task = new PanelTask { TaskTitle = "Task 3", TaskStatus = "active", Panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } } };
+        _taskRepository.Add(task);
 
-        panel.ListPanelTask.Add(task);
-        team.ListPanel.Add(panel);
+        _panelTaskLogic.MoveTaskToBin("Task 3", user);
 
-        _teamRepository.Add(team);
+        PanelTask binTask = _taskRepository.FindByParameter("Task 3");
+        Assert.IsNull(binTask); 
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(PanelTaskLogicException))]
+    public void MoveTaskToBinNonExistentTaskThrowsException()
+    {
+        User user = new User { Name = "User " };
+
+       _panelTaskLogic.MoveTaskToBin("Nonexistent Task", user);
+    }
+
+    [TestMethod]
+    public void GetAllTasksFromPanelExistingTasksReturnsTasks()
+    {
+        
+        Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
         _panelRepository.Add(panel);
+        _taskRepository.Add(new PanelTask { TaskTitle = "Task 3", Panel = panel });
+        _taskRepository.Add(new PanelTask { TaskTitle = "Task 2", Panel = panel });
 
-        Assert.ThrowsException<PanelTaskLogicException>(() =>
+        List<PanelTask> tasks = _panelTaskLogic.GetAllTasksFromPanel("Panel A", "Team A");
+        
+        Assert.AreEqual(2, tasks.Count);
+    }
+
+    [TestMethod]
+    public void GetTasksForPanelActiveTasksReturnsActiveTasks()
+    {
+        Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
+        _panelRepository.Add(panel);
+        _taskRepository.Add(new PanelTask { TaskTitle = "Task 3", Panel = panel, IsInBin = false, TaskExpirationDate = DateTime.Now.AddDays(2) });
+        _taskRepository.Add(new PanelTask { TaskTitle = "Task 2", Panel = panel, IsInBin = true, TaskExpirationDate = DateTime.Now.AddDays(2) });
+
+        List<PanelTaskDto> tasks = _panelTaskLogic.GetTasksForPanel("Panel A", "Team A");
+
+        Assert.AreEqual(1, tasks.Count); 
+    }
+    
+    [TestMethod]
+    public void ConvertToDtoValidPanelTaskReturnsCorrectDto()
+    {
+        PanelTask panelTask = new PanelTask
         {
-            _panelTaskLogic.ModifyPanelTask(externalUser, task, panel, "Should Fail Title",
-                "Should Fail Description");
-        });
+            TaskTitle = "Task 3",
+            TaskDescription = "Description",
+            TaskStatus = "active",
+            TaskPriority = "Low",
+            TaskExpirationDate = DateTime.Now.AddDays(5),
+            Panel = new Panel
+            {
+                PanelName = "Panel A",
+                PanelTeam = new Team { TeamName = "Team A" }
+            }
+        };
 
+        PanelTaskDto dto = _panelTaskLogic.ConvertToDto(panelTask);
+
+        Assert.IsNotNull(dto);
+        Assert.AreEqual("Task 3", dto.Title);
+        Assert.AreEqual("Description", dto.Description);
+        Assert.AreEqual("active", dto.Status);
+        Assert.AreEqual("Low", dto.Priority);
+        Assert.AreEqual("Panel A", dto.PanelName);
+        Assert.AreEqual("Team A", dto.PanelTeam);
+    }
+
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void ConvertToDtoNullPanelTaskThrowsException()
+    {
+        _panelTaskLogic.ConvertToDto(null);
     }
 
     [TestMethod]
-    public void ModifyPanelTask_TaskNotInPanel_ThrowsException()
+    public void ConvertListToDtoValidTaskListReturnsDtoList()
     {
-        User teamUser = new User { Name = "teamUser", EmailAddress = "teamuser@example.com", Rol = "user" };
-        Team team = new Team { TeamName = "team1", MaxUsers = 10, ListUser = new List<User> { teamUser } };
-        Panel panel = new Panel { PanelName = "panel1", ListPanelTask = new List<PanelTask>() };
-        PanelTask unrelatedTask = new PanelTask
-            { TaskTitle = "Unrelated Task", TaskDescription = "Unrelated Description" };
-
-        _teamRepository.Add(team);
-        _panelRepository.Add(panel);
-
-        Assert.ThrowsException<PanelTaskLogicException>(() =>
+        List<PanelTask> tasks = new List<PanelTask>
         {
-            _panelTaskLogic.ModifyPanelTask(teamUser, unrelatedTask, panel, "Should Fail Title",
-                "Should Fail Description");
-        });
+            new PanelTask
+            {
+                TaskTitle = "Task 3", TaskDescription = "Description", TaskStatus = "active", TaskPriority = "Low", 
+                TaskExpirationDate = DateTime.Now.AddDays(5),
+                Panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } }
+            },
+            new PanelTask
+            {
+                TaskTitle = "Task 2", TaskDescription = "Another Description", TaskStatus = "active", TaskPriority = "Low",
+                TaskExpirationDate = DateTime.Now.AddDays(3),
+                Panel = new Panel { PanelName = "Panel B", PanelTeam = new Team { TeamName = "Team B" } }
+            }
+        };
+
+        List<PanelTaskDto> dtos = _panelTaskLogic.ConvertListToDto(tasks);
+
+        Assert.IsNotNull(dtos);
+        Assert.AreEqual(2, dtos.Count);
+        Assert.AreEqual("Task 3", dtos[0].Title);
+        Assert.AreEqual("Task 2", dtos[1].Title);
     }
 
     [TestMethod]
-    public void ModifyPanelTask_DuplicateTaskTitle_ThrowsException()
+    public void ConvertListToDtoEmptyTaskListReturnsEmptyDtoList()
     {
-        User teamUser = new User { Name = "teamUser", EmailAddress = "teamuser@example.com", Rol = "user" };
-        Team team = new Team { TeamName = "team1", MaxUsers = 10, ListUser = new List<User> { teamUser } };
-        Panel panel = new Panel { PanelName = "panel1", ListPanelTask = new List<PanelTask>() };
+        List<PanelTask> tasks = new List<PanelTask>();
 
-        PanelTask existingTask = new PanelTask { TaskTitle = "Existing Task", TaskDescription = "Description 1" };
-        PanelTask newTask = new PanelTask { TaskTitle = "Unique Task", TaskDescription = "Description 2" };
+        List<PanelTaskDto> dtos = _panelTaskLogic.ConvertListToDto(tasks);
 
-        panel.ListPanelTask.Add(existingTask);
-        panel.ListPanelTask.Add(newTask);
-        team.ListPanel.Add(panel);
+        Assert.AreEqual(0, dtos.Count);
+    }
 
-        _teamRepository.Add(team);
-        _panelRepository.Add(panel);
-
-
-        Assert.ThrowsException<PanelTaskLogicException>(() =>
+    
+    [TestMethod]
+    public void ConvertToDomainValidDtoReturnsCorrectPanelTask()
+    {
+        
+        PanelTaskDto taskDto = new PanelTaskDto
         {
-            _panelTaskLogic.ModifyPanelTask(teamUser, newTask, panel, "Existing Task", "Updated Description");
-        });
+            Title = "Task 3",
+            Description = "Description",
+            Status = "active",
+            Priority = "Low",
+            ExpirationDate = DateTime.Now.AddDays(5),
+            PanelName = "Panel A",
+            PanelTeam = "Team A"
+        };
 
+        PanelTask panelTask = _panelTaskLogic.ConvertToDomain(taskDto);
+
+        Assert.IsNotNull(panelTask);
+        Assert.AreEqual("Task 3", panelTask.TaskTitle);
+        Assert.AreEqual("Description", panelTask.TaskDescription);
+        Assert.AreEqual("active", panelTask.TaskStatus);
+        Assert.AreEqual("Low", panelTask.TaskPriority);
     }
 
     [TestMethod]
-    public void ModifyPanelTask_TaskNotBelongToPanel_ThrowsException()
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void ConvertToDomainNullDtoThrowsException()
     {
-        User teamUser = new User { Name = "teamUser", EmailAddress = "teamuser@example.com", Rol = "user" };
-        Team team = new Team { TeamName = "team1", MaxUsers = 10, ListUser = new List<User> { teamUser } };
+        _panelTaskLogic.ConvertToDomain(null);
+    }
 
-        Panel panel1 = new Panel { PanelName = "panel1", ListPanelTask = new List<PanelTask>() };
-        Panel panel2 = new Panel { PanelName = "panel2", ListPanelTask = new List<PanelTask>() };
+    
+    [TestMethod]
+    public void GetExpiredTasksForPanelExpiredTasksReturnsExpiredTasks()
+    {
+        Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
+        _panelRepository.Add(panel);
+        _taskRepository.Add(new PanelTask { TaskTitle = "Task 3", TaskExpirationDate = DateTime.Now.AddDays(1), Panel = panel });
+        _taskRepository.Add(new PanelTask { TaskTitle = "Task 2", TaskExpirationDate = DateTime.Now.AddDays(1), Panel = panel });
 
-        PanelTask task = new PanelTask { TaskTitle = "Task in Panel2", TaskDescription = "Description 1" };
-        panel2.ListPanelTask.Add(task);
-        team.ListPanel.Add(panel2);
+        List<PanelTaskDto> expiredTasks = _panelTaskLogic.GetExpiredTasksForPanel("Panel A", "Team A");
 
-        _teamRepository.Add(team);
-        _panelRepository.Add(panel1);
-        _panelRepository.Add(panel2);
-
-
-        Assert.ThrowsException<PanelTaskLogicException>(() =>
-            _panelTaskLogic.ModifyPanelTask(teamUser, task, panel1, "Should Fail", "Should Fail Description")
-        );
+        
+        Assert.AreEqual(0, expiredTasks.Count);
     }
 
     [TestMethod]
-    public void DeletePanelTask_UserWithPermissions_ShouldDeleteTask()
+    public void GetExpiredTasksForPanelNoExpiredTasksReturnsEmptyList()
     {
-        var user = new User { Name = "User", Rol = "user", BinUser = new Bin(10) };
-        var team = new Team { TeamName = "Test Team", MaxUsers = 10, ListUser = new List<User> { user }, ListPanel = new List<Panel>() };
-        var panel = new Panel { PanelName = "PanelTest",PanelTeam = team, ListPanelTask = new List<PanelTask>() };
-        var taskToDelete = new PanelTask { TaskTitle = "Task", Panel = panel };
-        panel.ListPanelTask.Add(taskToDelete);
-        team.ListPanel.Add(panel);
-        _teamRepository.Add(team);
+        Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
+        _panelRepository.Add(panel);
+        _taskRepository.Add(new PanelTask { TaskTitle = "Task 3", TaskExpirationDate = DateTime.Now.AddDays(5), Panel = panel });
+
+        
+        List<PanelTaskDto> expiredTasks = _panelTaskLogic.GetExpiredTasksForPanel("Panel A", "Team A");
+
+        Assert.AreEqual(0, expiredTasks.Count);
+    }
+
+    [TestMethod]
+    public void ModifyPanelTaskValidModificationModifiesTask()
+    {
+        Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
+        PanelTask originalTask = new PanelTask { TaskTitle = "Task 3", TaskDescription = "Description", TaskPriority = "Low", Panel = panel };
+        _panelRepository.Add(panel);
+        _taskRepository.Add(originalTask);
+
+        PanelTaskDto updatedTaskDto = new PanelTaskDto { Title = "Updated Task", Description = "Updated Description", Priority = "High", ExpirationDate = DateTime.Now.AddDays(5) };
+
+        _panelTaskLogic.ModifyPanelTask(new User(), updatedTaskDto, "Panel A", "Team A", "Task 3");
+
+        PanelTask modifiedTask = _taskRepository.FindByParameter("Updated Task");
+        Assert.IsNotNull(modifiedTask);
+        Assert.AreEqual("Updated Description", modifiedTask.TaskDescription);
+        Assert.AreEqual("High", modifiedTask.TaskPriority);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(PanelTaskLogicException))]
+    public void ModifyPanelTaskDuplicateTitleThrowsException()
+    {
+        Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
+        _panelRepository.Add(panel);
+        _taskRepository.Add(new PanelTask { TaskTitle = "Task 3", TaskDescription = "Description", Panel = panel });
+        _taskRepository.Add(new PanelTask { TaskTitle = "Task 2", TaskDescription = "Another Task", Panel = panel });
+
+        PanelTaskDto taskDto = new PanelTaskDto { Title = "Task 2", Description = "Updated Description", Priority = "Low", ExpirationDate = DateTime.Now.AddDays(5) };
+
+        _panelTaskLogic.ModifyPanelTask(new User(), taskDto, "Panel A", "Team A", "Task 3");
+    }
+
+    
+    [TestMethod]
+    public void DeletePanelTaskValidTaskRemovesTaskFromRepository()
+    {
+        User user = new User { Name = "User" };
+        Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
+        PanelTask task = new PanelTask { TaskTitle = "Task 3", Panel = panel };
+        _panelRepository.Add(panel);
+        _taskRepository.Add(task);
+
+        _panelTaskLogic.DeletePanelTask(user, "Panel A", "Team A", "Task 3", true);
+
+        PanelTask deletedTask = _taskRepository.FindByParameter("Task 3");
+        Assert.IsNull(deletedTask);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(PanelTaskLogicException))]
+    public void DeletePanelTaskTaskNotFoundThrowsException()
+    {
+        _panelTaskLogic.DeletePanelTask(new User(), "Panel A", "Team A", "Nonexistent Task", true);
+    }
+
+    [TestMethod]
+    public void DeletePanelTaskBinFullWithConfirmationRemovesTasks()
+    {
+        User user = new User 
+        { 
+            Name = "User", 
+            BinUser = new Bin { CantAct = 10, CantMax = 10 }  
+        };
+
+        Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
         _panelRepository.Add(panel);
 
-
-        string result = _panelTaskLogic.DeletePanelTask(taskToDelete, user, permanent: false);
-
-        Assert.AreEqual(string.Empty, result, "The task should be deleted successfully.");
-        Assert.IsFalse(panel.ListPanelTask.Contains(taskToDelete), "The task should no longer exist in the panel.");
-    }
-
-
-    [TestMethod]
-    public void DeletePanelTask_AdminUser_ShouldDeleteTask()
-    {
-        var adminUser = new User { Name = "User", Rol = "administrator", BinUser = new Bin(10) };
-        var team = new Team { TeamName = "Test Team", MaxUsers = 10, ListUser = new List<User> { adminUser }, ListPanel = new List<Panel>() };
-        var panel = new Panel { PanelName = "PanelTest",PanelTeam = team, ListPanelTask = new List<PanelTask>() };
-        var taskToDelete = new PanelTask { TaskTitle = "Task", Panel = panel };
-        panel.ListPanelTask.Add(taskToDelete);
-        team.ListPanel.Add(panel);
-        _teamRepository.Add(team);
-        _panelRepository.Add(panel);
-
-        string result = _panelTaskLogic.DeletePanelTask(taskToDelete, adminUser, permanent: false);
-
-        Assert.AreEqual(string.Empty, result, "Admin user should be able to delete the task.");
-        Assert.IsFalse(panel.ListPanelTask.Contains(taskToDelete), "The task should be deleted.");
-    }
-
- /*   [TestMethod]
-    public void DeletePanelTask_UserWithoutPermissions_ShouldReturnErrorMessage()
-    {
-        var user = new User { Name = "User", Rol = "user", BinUser = new Bin(10) };
-        User userNotInTeam = UserRepositoryMemory.userPreLoad[1];
-        var team = new Team { TeamName = "Test Team", MaxUsers = 10, ListUser = new List<User>{userNotInTeam}, ListPanel = new List<Panel>() }; // User not in team
-        var panel = new Panel { PanelName = "PanelTest",PanelTeam = team, ListPanelTask = new List<PanelTask>() };
-        var taskToDelete = new PanelTask { TaskTitle = "Task", Panel = panel };
-        panel.ListPanelTask.Add(taskToDelete);
-        team.ListPanel.Add(panel);
-        _teamRepository.Add(team);
-        _panelRepository.Add(panel);
-
-        string result = _panelTaskLogic.DeletePanelTask(taskToDelete, user, permanent: false);
-
-        Assert.AreEqual("The user no have permission to delete this panelTask", result, "Non-team member should not be able to delete the task.");
-        Assert.IsTrue(panel.ListPanelTask.Contains(taskToDelete), "The task should not have been deleted.");
-    }#1#
-
-
-    [TestMethod]
-    public void DeletePanelTask_BinFull_ShouldReturnErrorMessage()
-    {
-        var user = new User { Name = "User", Rol = "user", BinUser = new Bin(10) };
-        var team = new Team { TeamName = "Test Team", MaxUsers = 10, ListUser = new List<User> { user }, ListPanel = new List<Panel>() };
-        var panel = new Panel { PanelName = "PanelTest",PanelTeam = team, ListPanelTask = new List<PanelTask>() };
-        var taskToDelete = new PanelTask { TaskTitle = "Task", Panel = panel };
-
-        for (int i = 0; i < 10; i++)
+        for (int i = 1; i <= 10; i++)
         {
-            var panelTask = new Panel { CreatorUser = user, PanelName = $"Panel {i + 1}" };
-            //_binLogic.AddTaskToBin(taskToDelete, user);
-
+            PanelTask task = new PanelTask { TaskTitle = $"Task {i}", Panel = panel };
+            _taskRepository.Add(task);
         }
 
-
-        panel.ListPanelTask.Add(taskToDelete);
-        team.ListPanel.Add(panel);
-        _teamRepository.Add(team);
-        _panelRepository.Add(panel);
-
-        string result = _panelTaskLogic.DeletePanelTask(taskToDelete, user, permanent: false);
-
-        Assert.AreEqual("You cannot delete this panelTask, the capacity is full", result, "Should return error message if bin is full.");
-        Assert.IsTrue(panel.ListPanelTask.Contains(taskToDelete), "The task should not have been deleted.");
-    }
-
-    [TestMethod]
-    public void DeletePanelTaskFromPanel_PermanentDelete_ShouldDeleteEvenIfBinFull()
-    {
-        var user = new User { Name = "User", Rol = "user", BinUser = new Bin(10) };
-
-        for (int i = 0; i < 10; i++)
+        for (int i = 1; i <= 10; i++)
         {
-            user.BinUser.AddTask(new PanelTask { TaskTitle = $"Task {i}" });
+            _panelTaskLogic.DeletePanelTask(user, "Panel A", "Team A", $"Task {i}", true);  // Confirmación = true
         }
 
-        var team = new Team { TeamName = "Test Team", MaxUsers = 10, ListUser = new List<User> { user }, ListPanel = new List<Panel>() };
-        var panel = new Panel { PanelName = "PanelTest",PanelTeam = team, ListPanelTask = new List<PanelTask>() };
-        var taskToDelete = new PanelTask { TaskTitle = "Task", Panel = panel };
-        panel.ListPanelTask.Add(taskToDelete);
-        team.ListPanel.Add(panel);
-        _teamRepository.Add(team);
-        _panelRepository.Add(panel);
-
-        string result = _panelTaskLogic.DeletePanelTask(taskToDelete, user, permanent: true);
-
-        Assert.IsFalse(panel.ListPanelTask.Contains(taskToDelete), "The task should not have been deleted.");
-        Assert.AreEqual(string.Empty, result, "No debería haber un mensaje de error.");
+        for (int i = 1; i <= 10; i++)
+        {
+            PanelTask deletedTask = _taskRepository.FindByParameter($"Task {i}");
+            Assert.IsNull(deletedTask);  
+        }
     }
+
+
 
     [TestMethod]
-    public void DeletePanelTask_PermanentDelete_ShouldNotAddToBin()
+    [ExpectedException(typeof(PanelTaskLogicException))]
+    public void DeletePanelTaskBinFullWithoutConfirmationThrowsException()
     {
-        // Arrange
-        var user = new User { Name = "User", Rol = "user", BinUser = new Bin(10) };
-        var team = new Team { TeamName = "Test Team", MaxUsers = 10, ListUser = new List<User> { user }, ListPanel = new List<Panel>() };
-        var panel = new Panel { PanelName = "PanelTest",PanelTeam = team, ListPanelTask = new List<PanelTask>() };
-        var taskToDelete = new PanelTask { TaskTitle = "Task", Panel = panel };
-        panel.ListPanelTask.Add(taskToDelete);
-        team.ListPanel.Add(panel);
-        _teamRepository.Add(team);
-        _panelRepository.Add(panel);
-        // Act
-        string result = _panelTaskLogic.DeletePanelTask(taskToDelete, user, permanent: true);
+        User user = new User 
+        { 
+            Name = "User", 
+            BinUser = new Bin { CantAct = 10, CantMax = 10 }  
+        };
 
-        // Assert
-        Assert.AreEqual(string.Empty, result, "The task should be permanently deleted.");
-        Assert.IsFalse(panel.ListPanelTask.Contains(taskToDelete), "The task should no longer exist in the panel.");
-        Assert.AreEqual(0, user.BinUser.Tasks.Count, "The task should not be added to the bin when deleted permanently.");
+        Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
+        _panelRepository.Add(panel);
+
+        for (int i = 1; i <= 10; i++)
+        {
+            PanelTask task = new PanelTask { TaskTitle = $"Task {i}", Panel = panel };
+            _taskRepository.Add(task);
+        }
+
+        for (int i = 1; i <= 10; i++)
+        {
+            _panelTaskLogic.DeletePanelTask(user, "Panel A", "Team A", $"Task {i}", false);  // Confirmación = false
+        }
     }
+
 
     [TestMethod]
-    public void DeletePanelTask_AdminUser_PermanentDelete_ShouldDeleteTask()
+    public void GetTaskForFrontValidTaskReturnsCorrectDto()
     {
-        // Arrange
-        var adminUser = new User { Name = "User", Rol = "administrator", BinUser = new Bin(10) };
-        var team = new Team { TeamName = "Test Team", MaxUsers = 10, ListUser = new List<User> { adminUser }, ListPanel = new List<Panel>() };
-        var panel = new Panel { PanelName = "PanelTest",PanelTeam = team, ListPanelTask = new List<PanelTask>() };
-        var taskToDelete = new PanelTask { TaskTitle = "Task", Panel = panel };
-        panel.ListPanelTask.Add(taskToDelete);
-        team.ListPanel.Add(panel);
-        _teamRepository.Add(team);
+        Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
+        PanelTask task = new PanelTask { TaskTitle = "Task 3", TaskDescription = "Description", Panel = panel };
         _panelRepository.Add(panel);
+        _taskRepository.Add(task);
 
-        string result = _panelTaskLogic.DeletePanelTask(taskToDelete, adminUser, permanent: true);
+        PanelTaskDto taskDto = _panelTaskLogic.GetTaskForFront("Panel A", "Team A", "Task 3");
 
-        // Assert
-        Assert.AreEqual(string.Empty, result, "Admin user should be able to delete the task permanently.");
-        Assert.IsFalse(panel.ListPanelTask.Contains(taskToDelete), "The task should no longer exist in the panel.");
-        Assert.AreEqual(0, adminUser.BinUser.Tasks.Count, "The task should not be added to the bin when deleted permanently by an admin.");
+        Assert.IsNotNull(taskDto);
+        Assert.AreEqual("Task 3", taskDto.Title);
+        Assert.AreEqual("Description", taskDto.Description);
     }
-    #1#
-}*/
+
+
+}

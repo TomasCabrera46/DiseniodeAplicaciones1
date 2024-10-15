@@ -39,7 +39,6 @@ public class PanelTasksBusinessLogic
         taskDto.Status = "active";
         PanelTask task = ConvertToDomain(taskDto);
         task.Panel = _panelBusinessLogic.FindByTwoParameters(panelTeamName, panelName);
-        //task.Panel = getPanel
         _taskrepository.Add(task);
     }
 
@@ -71,7 +70,7 @@ public class PanelTasksBusinessLogic
         List<PanelTask> allTasks = GetAllTasksFromPanel(name, teamName);
 
         List<PanelTask> activeTasks =
-            allTasks.FindAll(task => !task.IsInBin && task.TaskExpirationDate >= DateTime.Now);
+            allTasks.FindAll(task => !task.IsInBin && task.TaskExpirationDate >= DateTime.Now.Date);
 
         return ConvertListToDto(activeTasks);
     }
@@ -79,7 +78,7 @@ public class PanelTasksBusinessLogic
     public List<PanelTaskDto> GetExpiredTasksForPanel(string name, string teamName)
     {
         List<PanelTask> allTasks = GetAllTasksFromPanel(name, teamName);
-        List<PanelTask> activeTasks = allTasks.FindAll(task => task.TaskExpirationDate < DateTime.Now);
+        List<PanelTask> activeTasks = allTasks.FindAll(task => task.TaskExpirationDate < DateTime.Now.Date);
         return ConvertListToDto(activeTasks);
     }
 
@@ -111,7 +110,7 @@ public class PanelTasksBusinessLogic
         PanelTask panelTask = GetTask(panelName, panelTeamName, taskTitle);
         if (panelTask == null)
         {
-            throw new PanelTaskLogicException("Task to delete was not found");
+            throw new PanelTaskLogicException("Task to delete was not found.");
         }
 
         if (_binBusinessLogic.IsBinFull(loggedUser))
@@ -134,7 +133,7 @@ public class PanelTasksBusinessLogic
 
     public PanelTask GetTask(string panelName, string teamName, string title)
     {
-        var tasks = _taskrepository.GetList();
+        var tasks = _taskrepository.GetList().ToList();
         var task = tasks
             .Where(t => t.TaskTitle.Equals(title, StringComparison.OrdinalIgnoreCase) &&
                         t.Panel.PanelName.Equals(panelName, StringComparison.OrdinalIgnoreCase) &&
