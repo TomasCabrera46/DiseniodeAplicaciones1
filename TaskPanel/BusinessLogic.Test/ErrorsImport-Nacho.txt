@@ -1,0 +1,63 @@
+<<<<<<< HEAD
+2024-10-11T21:51:59.5752276Z | Error: The file does not contain valid data after the header | Línea: 
+2024-10-11T21:51:59.5806453Z | Error: Invalid date format | Línea: TaskTitle,TaskDescription,ExpirationDate,Panel
+2024-10-11T21:51:59.5812528Z | Error: Panel 'InvalidPanel' not found | Línea: Task 1,Description 1,2024-12-31,InvalidPanel
+2024-10-11T21:51:59.5901631Z | Error: 11/10/2024 18:51:59: Imported file empty. | Línea: 
+2024-10-11T21:51:59.5935731Z | Error: A task with title 'Task 1' already exists in panel 'PanelDuplicateTaskTitle' | Línea: Task 1,Description 2,2024-12-31,PanelDuplicateTaskTitle
+2024-10-12T12:55:34.9582802Z | Error: The file does not contain valid data after the header | Línea: 
+2024-10-12T12:55:34.9630762Z | Error: Invalid date format | Línea: TaskTitle,TaskDescription,ExpirationDate,Panel
+2024-10-12T12:55:34.9637044Z | Error: Panel 'InvalidPanel' not found | Línea: Task 1,Description 1,2024-12-31,InvalidPanel
+2024-10-12T12:55:34.9737596Z | Error: 12/10/2024 9:55:34: Imported file empty. | Línea: 
+2024-10-12T12:55:34.9785019Z | Error: A task with title 'Task 1' already exists in panel 'PanelDuplicateTaskTitle' | Línea: Task 1,Description 2,2024-12-31,PanelDuplicateTaskTitle
+2024-10-14T18:35:38.8430169Z | Error: The file does not contain valid data after the header | Línea: 
+2024-10-14T18:35:38.8463603Z | Error: Invalid date format | Línea: TaskTitle,TaskDescription,ExpirationDate,Panel
+2024-10-14T18:35:38.8466845Z | Error: Panel 'InvalidPanel' not found | Línea: Task 1,Description 1,2024-12-31,InvalidPanel
+2024-10-14T18:35:38.8546285Z | Error: 14/10/2024 15:35:38: Imported file empty. | Línea: 
+2024-10-14T18:35:38.8584724Z | Error: A task with title 'Task 1' already exists in panel 'PanelDuplicateTaskTitle' | Línea: Task 1,Description 2,2024-12-31,PanelDuplicateTaskTitle
+2024-10-14T18:36:07.9302200Z | Error: The file does not contain valid data after the header | Línea: 
+2024-10-14T18:36:07.9324807Z | Error: Invalid date format | Línea: TaskTitle,TaskDescription,ExpirationDate,Panel
+2024-10-14T18:36:07.9327728Z | Error: Panel 'InvalidPanel' not found | Línea: Task 1,Description 1,2024-12-31,InvalidPanel
+2024-10-14T18:36:07.9373792Z | Error: 14/10/2024 15:36:07: Imported file empty. | Línea: 
+2024-10-14T18:36:07.9405747Z | Error: A task with title 'Task 1' already exists in panel 'PanelDuplicateTaskTitle' | Línea: Task 1,Description 2,2024-12-31,PanelDuplicateTaskTitle
+2024-10-14T20:53:08.2169653Z | Error: The file does not contain valid data after the header | Línea: 
+2024-10-14T20:53:08.2199797Z | Error: Invalid date format | Línea: TaskTitle,TaskDescription,ExpirationDate,Panel
+2024-10-14T20:53:08.2201819Z | Error: Panel 'InvalidPanel' not found | Línea: Task 1,Description 1,2024-12-31,InvalidPanel
+2024-10-14T20:53:08.2244071Z | Error: 14/10/2024 17:53:08: Imported file empty. | Línea: 
+2024-10-14T20:53:08.2291503Z | Error: A task with title 'Task 1' already exists in panel 'PanelDuplicateTaskTitle' | Línea: Task 1,Description 2,2024-12-31,PanelDuplicateTaskTitle
+2024-10-14T23:21:31.1866846Z | Error: The file does not contain valid data after the header | Línea: 
+2024-10-14T23:21:31.1894522Z | Error: Invalid date format | Línea: TaskTitle,TaskDescription,ExpirationDate,Panel
+2024-10-14T23:21:31.1898082Z | Error: Panel 'InvalidPanel' not found | Línea: Task 1,Description 1,2024-12-31,InvalidPanel
+2024-10-14T23:21:31.1933353Z | Error: 14/10/2024 20:21:31: Imported file empty. | Línea: 
+2024-10-14T23:21:31.1955801Z | Error: A task with title 'Task 1' already exists in panel 'PanelDuplicateTaskTitle' | Línea: Task 1,Description 2,2024-12-31,PanelDuplicateTaskTitle
+2024-10-14T23:22:38.7227271Z | Error: The file does not contain valid data after the header | Línea: 
+2024-10-14T23:22:38.7248534Z | Error: Invalid date format | Línea: TaskTitle,TaskDescription,ExpirationDate,Panel
+2024-10-14T23:22:38.7250806Z | Error: Panel 'InvalidPanel' not found | Línea: Task 1,Description 1,2024-12-31,InvalidPanel
+2024-10-14T23:22:38.7299407Z | Error: 14/10/2024 20:22:38: Imported file empty. | Línea: 
+2024-10-14T23:22:38.7327649Z | Error: A task with title 'Task 1' already exists in panel 'PanelDuplicateTaskTitle' | Línea: Task 1,Description 2,2024-12-31,PanelDuplicateTaskTitle
+2024-10-14T23:41:46.2772575Z | Error: The file does not contain valid data after the header | Línea: 
+2024-10-14T23:41:46.2798600Z | Error: Invalid date format | Línea: TaskTitle,TaskDescription,ExpirationDate,Panel
+2024-10-14T23:41:46.2801114Z | Error: Panel 'InvalidPanel' not found | Línea: Task 1,Description 1,2024-12-31,InvalidPanel
+2024-10-14T23:41:46.2852070Z | Error: 14/10/2024 20:41:46: Imported file empty. | Línea: 
+2024-10-14T23:41:46.2880117Z | Error: A task with title 'Task 1' already exists in panel 'PanelDuplicateTaskTitle' | Línea: Task 1,Description 2,2024-12-31,PanelDuplicateTaskTitle
+2024-10-14T23:49:17.6274940Z | Error: The file does not contain valid data after the header | Línea: 
+2024-10-14T23:49:17.6298754Z | Error: Invalid date format | Línea: TaskTitle,TaskDescription,ExpirationDate,Panel
+2024-10-14T23:49:17.6301691Z | Error: Panel 'InvalidPanel' not found | Línea: Task 1,Description 1,2024-12-31,InvalidPanel
+2024-10-14T23:49:17.6352464Z | Error: 14/10/2024 20:49:17: Imported file empty. | Línea: 
+2024-10-14T23:49:17.6383295Z | Error: A task with title 'Task 1' already exists in panel 'PanelDuplicateTaskTitle' | Línea: Task 1,Description 2,2024-12-31,PanelDuplicateTaskTitle
+2024-10-14T23:49:42.3114279Z | Error: The file does not contain valid data after the header | Línea: 
+2024-10-14T23:49:42.3137977Z | Error: Invalid date format | Línea: TaskTitle,TaskDescription,ExpirationDate,Panel
+2024-10-14T23:49:42.3140789Z | Error: Panel 'InvalidPanel' not found | Línea: Task 1,Description 1,2024-12-31,InvalidPanel
+2024-10-14T23:49:42.3198785Z | Error: 14/10/2024 20:49:42: Imported file empty. | Línea: 
+2024-10-14T23:49:42.3229791Z | Error: A task with title 'Task 1' already exists in panel 'PanelDuplicateTaskTitle' | Línea: Task 1,Description 2,2024-12-31,PanelDuplicateTaskTitle
+2024-10-15T00:51:38.7847279Z | Error: The file does not contain valid data after the header | Línea: 
+2024-10-15T00:51:38.7879149Z | Error: Invalid date format | Línea: TaskTitle,TaskDescription,ExpirationDate,Panel
+2024-10-15T00:51:38.7882016Z | Error: Panel 'InvalidPanel' not found | Línea: Task 1,Description 1,2024-12-31,InvalidPanel
+2024-10-15T00:51:38.7925026Z | Error: 14/10/2024 21:51:38: Imported file empty. | Línea: 
+2024-10-15T00:51:38.7950538Z | Error: A task with title 'Task 1' already exists in panel 'PanelDuplicateTaskTitle' | Línea: Task 1,Description 2,2024-12-31,PanelDuplicateTaskTitle
+2024-10-15T01:04:59.3292251Z | Error: The file does not contain valid data after the header | Línea: 
+2024-10-15T01:04:59.3323978Z | Error: Invalid date format | Línea: TaskTitle,TaskDescription,ExpirationDate,Panel
+2024-10-15T01:04:59.3326578Z | Error: Panel 'InvalidPanel' not found | Línea: Task 1,Description 1,2024-12-31,InvalidPanel
+2024-10-15T01:04:59.3378249Z | Error: 14/10/2024 22:04:59: Imported file empty. | Línea: 
+2024-10-15T01:04:59.3415397Z | Error: A task with title 'Task 1' already exists in panel 'PanelDuplicateTaskTitle' | Línea: Task 1,Description 2,2024-12-31,PanelDuplicateTaskTitle
+=======
+>>>>>>> develop

@@ -22,7 +22,7 @@ public class TeamsBusinessLogic
         _panelRepository = panelRepository;
     }
 
-    public void CreateTeamToRepo(User administrator, TeamDto newTeam, List<string> members) //faltan TESTS
+    public void CreateTeamToRepo(User administrator, TeamDto newTeam, List<string> members) 
     {
         _userBusinessLogic.CheckPermissionsAdmin(administrator);
         Team team = ConvertDtoToDomain(newTeam, members);
@@ -30,10 +30,10 @@ public class TeamsBusinessLogic
         _teamrepository.Add(team);
     }
 
-    public void UpdateTeam(User admin, TeamDto teamDto, List<string> members, string orignalName)
+    public void UpdateTeam(User admin, TeamDto teamDto, List<string> members, string originalName)
     {
         _userBusinessLogic.CheckPermissionsAdmin(admin);
-        Team teamToModify = _teamrepository.FindByParameter(orignalName);
+        Team teamToModify = _teamrepository.FindByParameter(originalName);
         teamToModify.TeamName = teamDto.Name;
         teamToModify.TeamDescription = teamDto.Description;
         teamToModify.MaxUsers = teamDto.MaxUsers;
@@ -80,7 +80,7 @@ public class TeamsBusinessLogic
         return _teamrepository.FindByParameter(name);
     }
 
-    public List<TeamDto> GetAll(User admin) //faltan TESTS
+    public List<TeamDto> GetAll(User admin) 
     {
         _userBusinessLogic.CheckPermissionsAdmin(admin);
         List<Team> teams = _teamrepository.GetList().ToList();
@@ -132,7 +132,7 @@ public class TeamsBusinessLogic
         return teamDtos;
     }
 
-    public TeamDto ConvertToDto(Team team) //faltan TESTS
+    public TeamDto ConvertToDto(Team team) 
     {
         if (team == null)
         {
@@ -149,7 +149,7 @@ public class TeamsBusinessLogic
         };
     }
 
-    public Team? ConvertDtoToDomain(TeamDto teamDto, List<string> members) //faltan TESTS
+    public Team? ConvertDtoToDomain(TeamDto teamDto, List<string> members) 
     {
         if (teamDto == null)
         {
@@ -166,12 +166,15 @@ public class TeamsBusinessLogic
         };
     }
 
-    public List<User> CreateListUsers(List<string> members) //hacer tests
+    public List<User> CreateListUsers(List<string> members) 
     {
         List<User> users = new List<User>();
+
         foreach (var email in members)
         {
             User u = _userBusinessLogic.FindUserByEmail(email);
+            
+
             users.Add(u);
         }
 
