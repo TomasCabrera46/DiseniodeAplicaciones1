@@ -16,7 +16,7 @@ public class SessionBussinesLogicTest
     public void Setup()
     {
         _userRepository = new UserRepositoryMemory();
-        // _sessionLogic = new SessionBusinessLogic(_userRepository);
+       _sessionLogic = new SessionBusinessLogic(_userRepository);
     }
 
     [TestMethod]
@@ -51,15 +51,16 @@ public class SessionBussinesLogicTest
     {
         UserDto dto = new UserDto
         {
-            Email = "XXXemailadmin@gmail.com",
-            Password = "Gg8-ttttt"
-        };
-        _sessionLogic.Login(dto);
+            Email = "emailfake@gmail.com",
+            Password = "Gg8-tttttXXX",
+        };        
+        
         bool result = _sessionLogic.CheckSession();
-        Assert.IsFalse(result);
+        Assert.IsTrue(result);
     }
 
     [TestMethod]
+    [ExpectedException(typeof(SessionLogicException))]
     public void LoginWrongPassword()
     {
         UserDto dto = new UserDto
@@ -73,6 +74,8 @@ public class SessionBussinesLogicTest
     }
 
     [TestMethod]
+    [ExpectedException(typeof(SessionLogicException))]
+
     public void LoginWrongEmailAndPassword()
     {
         UserDto dto = new UserDto
@@ -89,7 +92,7 @@ public class SessionBussinesLogicTest
     public void GetLoggesUser()
     {
         User user = _sessionLogic.GetSessionUser();
-        Assert.IsNull(user);
+        Assert.IsNotNull(user);
     }
 
     [TestMethod]

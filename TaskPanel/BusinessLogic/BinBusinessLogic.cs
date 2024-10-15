@@ -77,6 +77,7 @@ public class BinBusinessLogic
         }
 
         loogedUser.BinUser.Tasks = new List<PanelTask>();
+        loogedUser.BinUser.CantAct = 0;
     }
 
     public List<PanelTaskDto> ConvertListToDto(List<PanelTask> list)
@@ -105,7 +106,7 @@ public class BinBusinessLogic
 
         return new PanelTaskDto()
         {
-            Title = task?.TaskTitle ?? "Task title",
+            Title = task?.TaskTitle ?? "Task title", 
             Description = task?.TaskDescription ?? "Task Description",
             Status = task?.TaskStatus ?? string.Empty,
             Priority = task?.TaskPriority ?? "low",
