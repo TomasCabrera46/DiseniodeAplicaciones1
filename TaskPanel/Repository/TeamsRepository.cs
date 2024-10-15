@@ -9,12 +9,12 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
 
     public static List<Team> teamsPreLoad = new List<Team>()
     {
-        new Team("FristTeam", UserRepositoryMemory.userPreLoad.FirstOrDefault(), DateTime.Today, "Team loaded in preload.", 10, UserRepositoryMemory.userPreLoad)
+        new Team("Team1", UserRepositoryMemory.userPreLoad[0], DateTime.Today, "Team loaded in preload.", 10, UserRepositoryMemory.userPreLoad)
     };
     
     public TeamsRepositoryMemory()
     {
-        _teams = new List<Team>();
+        _teams = new List<Team>(teamsPreLoad);
     }
 
     public Team Add(Team team)
