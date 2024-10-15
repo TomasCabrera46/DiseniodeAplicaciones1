@@ -1,0 +1,81 @@
+﻿@page "/panelTasks/import"
+@using BusinessLogic;
+@using Domain
+
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject BusinessLogic.ImportBusinessLogic ImportBusinessLogic
+@inject NavigationManager NavigationManager
+
+<h3>Import Tasks</h3>
+
+<InputFile OnChange="OnInputFileChange" accept=".csv"/>
+<button class="btn btn-primary" @onclick="ProcessFile" disabled="@(!_fileLoaded)">Process File</button>
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <div class="alert alert-danger">@_errorMessage</div>
+}
+
+@if (!string.IsNullOrEmpty(_successMessage))
+{
+    <div class="alert alert-success">@_successMessage</div>
+}
+
+@code {
+    private string? _errorMessage = string.Empty;
+    private string? _successMessage = string.Empty;
+    private bool _fileLoaded = false; // Para habilitar el botón
+    private string[]? _fileLines; // Almacena las líneas del archivo
+
+    private async Task OnInputFileChange(InputFileChangeEventArgs e)
+    {
+        try
+        {
+            var file = e.File;
+            if (file == null)
+            {
+                _errorMessage = "No file was uploaded.";
+                _fileLoaded = false;
+                return;
+            }
+
+            using var stream = file.OpenReadStream();
+            using var reader = new StreamReader(stream);
+            var fileContent = await reader.ReadToEndAsync();
+            _fileLines = fileContent.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+            _fileLoaded = true;
+            _errorMessage = string.Empty;
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"{ex.Message}";
+            _fileLoaded = false;
+        }
+    }
+
+    private void ProcessFile()
+    {
+        if (_fileLines == null)
+        {
+            _errorMessage = "Please load a file.";
+            return;
+        }
+        if (!_fileLines.Any())
+        {
+            _errorMessage = "Please load a file.";
+            return;
+        }
+        try
+        {
+            var loggedUser = SessionBusinessLogic.GetSessionUser();
+            ImportBusinessLogic.ImportTasks(_fileLines, loggedUser);
+            _successMessage = "Tasks imported succesfully.";
+            _errorMessage = string.Empty;
+        }
+        catch (Exception ex)
+        {
+            _successMessage = string.Empty;
+            _errorMessage = ex.Message;
+        }
+    }
+}

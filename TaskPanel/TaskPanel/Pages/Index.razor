@@ -1,0 +1,39 @@
+﻿@page "/"
+
+
+@using Dtos
+@using BusinessLogic;
+
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject NavigationManager NavigationManager
+
+
+<h1>¡Welcome!</h1>
+
+<div class="w-75 bg-white p-3 d-flex flex-column justify-content-between">
+    @if (!inSession())
+    {
+        <div class="d-flex justify-content-end pd-2">
+            <button class="btn btn-primary" type="button" @onclick="NavigateToLogin">Login</button>
+        </div>    
+    }
+    <h1>¡Use our interface to navigate where you want to go!</h1>
+</div>
+
+@code {
+
+    protected override async Task OnInitializedAsync()
+    {
+    }
+    
+    private bool inSession()
+    {
+        return SessionBusinessLogic.CheckSession();
+    }
+    
+    private async Task NavigateToLogin()
+    {
+            NavigationManager.NavigateTo("/users/login", true);
+    }
+
+}

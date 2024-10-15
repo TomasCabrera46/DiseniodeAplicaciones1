@@ -1,0 +1,197 @@
+using BusinessLogic.ExceptionBusinessLogic;
+using Domain;
+using Dtos;
+using Repository;
+
+namespace BusinessLogic;
+
+public class PanelTasksBusinessLogic
+{
+    private readonly IRepository<PanelTask, string> _taskrepository;
+    private readonly PanelBusinessLogic _panelBusinessLogic;
+    private readonly IRepository<Panel, string> _panelrepository;
+    private readonly IRepository<Team, string> _teamrepository;
+    private readonly BinBusinessLogic _binBusinessLogic;
+
+    public PanelTasksBusinessLogic(IRepository<PanelTask, String> panelTaskRepository,
+        PanelBusinessLogic panelBusinessLogic,
+        IRepository<Panel, String> panelrepository, IRepository<Team, string> teamrepository,
+        BinBusinessLogic binBusinessLogic)
+    {
+        _taskrepository = panelTaskRepository;
+        _panelBusinessLogic = panelBusinessLogic;
+        _panelrepository = panelrepository;
+        _teamrepository = teamrepository;
+        _binBusinessLogic = binBusinessLogic;
+    }
+
+
+    public void CreatePanelTaskToPanel(PanelTaskDto taskDto, string panelName, string panelTeamName)
+    {
+        List<PanelTask> panelTasks = GetAllTasksFromPanel(panelName, panelTeamName);
+        if (panelTasks.Any(p =>
+                p.TaskTitle.ToLower().Equals(taskDto.Title.ToLower(), StringComparison.OrdinalIgnoreCase)))
+        {
+            throw new PanelTaskLogicException(
+                $"Title '{taskDto.Title}' is already in use in this panel.");
+        }
+
+        taskDto.Status = "active";
+        PanelTask task = ConvertToDomain(taskDto);
+        task.Panel = _panelBusinessLogic.FindByTwoParameters(panelTeamName, panelName);
+        _taskrepository.Add(task);
+    }
+
+    public void MoveTaskToBin(string taskTitle, User loggedUser)
+    {
+        var task = _taskrepository.FindByParameter(taskTitle);
+        if (task == null)
+        {
+            throw new PanelTaskLogicException("Task not found.");
+        }
+
+        _binBusinessLogic.AddTaskToBin(task, loggedUser);
+        _taskrepository.Remove(task);
+    }
+
+
+    public List<PanelTask> GetAllTasksFromPanel(string name, string teamName)
+    {
+        List<PanelTask> x = _taskrepository.GetList().ToList();
+        return x.Where(pt => pt.Panel != null
+                             && pt.Panel.PanelTeam != null
+                             && pt.Panel.PanelName.Equals(name, StringComparison.OrdinalIgnoreCase)
+                             && pt.Panel.PanelTeam.TeamName.Equals(teamName, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+    }
+
+    public List<PanelTaskDto> GetTasksForPanel(string name, string teamName)
+    {
+        List<PanelTask> allTasks = GetAllTasksFromPanel(name, teamName);
+
+        List<PanelTask> activeTasks =
+            allTasks.FindAll(task => !task.IsInBin && task.TaskExpirationDate >= DateTime.Now.Date);
+
+        return ConvertListToDto(activeTasks);
+    }
+
+    public List<PanelTaskDto> GetExpiredTasksForPanel(string name, string teamName)
+    {
+        List<PanelTask> allTasks = GetAllTasksFromPanel(name, teamName);
+        List<PanelTask> activeTasks = allTasks.FindAll(task => task.TaskExpirationDate < DateTime.Now.Date);
+        return ConvertListToDto(activeTasks);
+    }
+
+    public void ModifyPanelTask(User user, PanelTaskDto taskDto, string panelName, string panelTeamName,
+        string originalTitle)
+    {
+        List<PanelTask> panelTasks = GetAllTasksFromPanel(panelName, panelTeamName);
+        PanelTask taskToModify = GetTask(panelName, panelTeamName, originalTitle);
+        if (taskToModify.TaskTitle != taskDto.Title && panelTasks.Any(p =>
+                p.TaskTitle.ToLower().Equals(taskDto.Title.ToLower(), StringComparison.OrdinalIgnoreCase)))
+        {
+            throw new PanelTaskLogicException(
+                $"Title '{taskDto.Title}' is already in use in this panel.");
+        }
+
+
+        taskToModify.TaskTitle = taskDto.Title;
+        taskToModify.TaskDescription = taskDto.Description;
+        taskToModify.TaskPriority = taskDto.Priority;
+        if (taskDto.ExpirationDate != taskDto.ExpirationDate)
+        {
+            taskDto.ExpirationDate = taskDto.ExpirationDate;
+        }
+    }
+
+    public void DeletePanelTask(User loggedUser, string panelName, string panelTeamName, string taskTitle,
+        bool confirmed)
+    {
+        PanelTask panelTask = GetTask(panelName, panelTeamName, taskTitle);
+        if (panelTask == null)
+        {
+            throw new PanelTaskLogicException("Task to delete was not found.");
+        }
+
+        if (_binBusinessLogic.IsBinFull(loggedUser))
+        {
+            if (confirmed)
+            {
+                _taskrepository.Remove(panelTask);
+            }
+            else
+            {
+                throw new PanelTaskLogicException("Bin is full");
+            }
+        }
+        else
+        {
+            MoveTaskToBin(taskTitle, loggedUser);
+            _taskrepository.Remove(panelTask);
+        }
+    }
+
+    public PanelTask GetTask(string panelName, string teamName, string title)
+    {
+        var tasks = _taskrepository.GetList().ToList();
+        var task = tasks
+            .Where(t => t.TaskTitle.Equals(title, StringComparison.OrdinalIgnoreCase) &&
+                        t.Panel.PanelName.Equals(panelName, StringComparison.OrdinalIgnoreCase) &&
+                        t.Panel.PanelTeam.TeamName.Equals(teamName, StringComparison.OrdinalIgnoreCase))
+            .FirstOrDefault();
+        return task;
+    }
+
+    public PanelTaskDto GetTaskForFront(string panelName, string teamName, string title)
+    {
+        PanelTask task = GetTask(panelName, teamName, title);
+        return ConvertToDto(task);
+    }
+
+    public List<PanelTaskDto> ConvertListToDto(List<PanelTask> list)
+    {
+        List<PanelTaskDto> dtos = new List<PanelTaskDto>();
+        foreach (var panelTask in list)
+        {
+            PanelTaskDto panelTaskDto = ConvertToDto(panelTask);
+            dtos.Add(panelTaskDto);
+        }
+        return list.Select(task => ConvertToDto(task)).ToList();
+    }
+
+    public PanelTaskDto ConvertToDto(PanelTask task)
+    {
+        if (task == null)
+        {
+            throw new ArgumentNullException(nameof(task), "TeamDto can not be null.");
+        }
+
+        return new PanelTaskDto()
+        {
+            Title = task.TaskTitle,
+            Description = task.TaskDescription,
+            Status = task.TaskStatus,
+            Priority = task.TaskPriority,
+            ExpirationDate = task.TaskExpirationDate,
+            PanelName = task.Panel.PanelName,
+            PanelTeam = task.Panel.PanelTeam.TeamName
+        };
+    }
+
+    public PanelTask ConvertToDomain(PanelTaskDto taskDto)
+    {
+        if (taskDto == null)
+        {
+            throw new ArgumentNullException(nameof(taskDto), "TeamDto can not be null.");
+        }
+
+        return new PanelTask()
+        {
+            TaskTitle = taskDto.Title,
+            TaskDescription = taskDto.Description,
+            TaskStatus = taskDto.Status,
+            TaskPriority = taskDto.Priority,
+            TaskExpirationDate = taskDto.ExpirationDate
+        };
+    }
+}

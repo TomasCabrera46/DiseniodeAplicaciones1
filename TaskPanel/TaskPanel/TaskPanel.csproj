@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net6.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\BusinessLogic\BusinessLogic.csproj" />
+      <ProjectReference Include="..\Dtos\Dtos.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <AdditionalFiles Include="Pages\comments\Add.razor" />
+      <AdditionalFiles Include="Pages\comments\List.razor" />
+      <AdditionalFiles Include="Pages\panels\Edit.razor" />
+      <AdditionalFiles Include="Pages\panelTasks\Edit.razor" />
+      <AdditionalFiles Include="Pages\teams\Add.razor" />
+      <AdditionalFiles Include="Pages\teams\List.razor" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <_ContentIncludedByDefault Remove="Pages\bin\List.razor" />
+    </ItemGroup>
+
+</Project>

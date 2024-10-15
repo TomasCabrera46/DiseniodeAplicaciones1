@@ -11,7 +11,7 @@ namespace Domain;
      private DateTime _dateOfBirth;
      private String? _password;
      private String? _rol;
-     private static List<User> ListUser { get; set; } = new List<User>();
+     private List<Bin> _binUser = new List<Bin>(10);
      private static readonly Regex RegexName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
      private static readonly Regex RegexLastName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
      private static readonly Regex RegexEmail = new Regex(@"^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$");
@@ -24,6 +24,8 @@ namespace Domain;
      private Match? _matchRole;
      private const int maxCaractersOfEmail = 80;
      private const int minCaractersOfPassword = 8;
+
+     
 
      public string? Name
      {
@@ -113,34 +115,26 @@ namespace Domain;
          }
      }     
      
+     public bool IsAdmin => Rol.ToLower() == "administrator";
+     
+     public Bin BinUser { get; set; }
+
 
      public User()
      {
-         
+         BinUser = new Bin(10); 
+
      }
-     public User(string name, string lastName)
+   
+     public User(String name, String lastName, String emailAddress, DateTime dateOfBirth, String password, String rol)
      {
          Name = name;
          LastName = lastName;
-     }
-     public User(String name, String lastName, String emailAddress):this(name,lastName)
-     {
          EmailAddress = emailAddress;
-     }
-     
-     public User(String name, String lastName, String emailAddress, DateTime dateOfBirth):this(name,lastName,emailAddress)
-     {
          DateOfBirth = dateOfBirth;
-     }
-     
-     public User(String name, String lastName, String emailAddress, DateTime dateOfBirth, String password):this(name,lastName,emailAddress,dateOfBirth)
-     {
          Password = password;
-     }
-     
-     public User(String name, String lastName, String emailAddress, DateTime dateOfBirth, String password, String rol):this(name,lastName,emailAddress,dateOfBirth, password)
-     {
          Rol = rol;
+         BinUser = new Bin(10);
      }
      
      
@@ -187,4 +181,21 @@ namespace Domain;
              throw new UserException("The role must be 'Administrator' or 'User'");
          }
      }
+     
+     
+     
+     public override bool Equals(object obj)
+     {
+         if (obj is User otherUser)
+         {
+             return this.EmailAddress.Equals(otherUser.EmailAddress, StringComparison.OrdinalIgnoreCase);
+         }
+         return false;
+     }
+
+     public override int GetHashCode()
+     {
+         return this.EmailAddress.ToLowerInvariant().GetHashCode();
+     }
+     
  }

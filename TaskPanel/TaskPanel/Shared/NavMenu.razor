@@ -1,0 +1,121 @@
+﻿@using BusinessLogic
+@using Dtos
+
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
+@inject NavigationManager NavigationManager
+
+
+<div class="top-row ps-3 navbar navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="">Task Panel</a>
+        <button title="Navigation menu" class="navbar-toggler" @onclick="ToggleNavMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    </div>
+</div>
+
+<div class="@NavMenuCssClass" @onclick="ToggleNavMenu">
+    <nav class="flex-column">
+        @if (inSession())
+        {
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                    @loggedUser.Name
+                </NavLink>
+            </div>
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="users/list" Match="NavLinkMatch.All">
+                    <span class="oi oi-person" aria-hidden="true"></span> Users
+                </NavLink>
+            </div>
+            @if (isAdmin())
+            {
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="teams/list" Match="NavLinkMatch.All">
+                        <span class="oi oi-home" aria-hidden="true"></span> Teams
+                    </NavLink>
+                </div>
+            }
+
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="panels/list" Match="NavLinkMatch.All">
+                    <span class="oi oi-basket" aria-hidden="true"></span> Panels
+                </NavLink>
+            </div>
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="panelTasks/import" Match="NavLinkMatch.All">
+                    <span class="oi oi-task" aria-hidden="true"></span> Import Tasks
+                </NavLink>
+            </div>
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="trash/list" Match="NavLinkMatch.All">
+                    <span class="oi oi-trash" aria-hidden="true"></span> Bin
+                </NavLink>
+            </div>
+            <div class="nav-item px-3">
+                <button class="btn btn-primary" @onclick="Logout">Logout</button>
+            </div>
+        }
+    </nav>
+</div>
+
+@code {
+    private bool _collapseNavMenu = true;
+    private UserDto loggedUser = new UserDto();
+    private string? NavMenuCssClass => _collapseNavMenu ? "collapse" : null;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var user = SessionBusinessLogic.GetSessionUser();
+            loggedUser = UsersBusinessLogic.ConvertToDto(user);
+
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw;
+        }
+    }
+    
+    private void ToggleNavMenu()
+    {
+        _collapseNavMenu = !_collapseNavMenu;
+    }
+
+    private void Logout()
+    {
+        try
+        {
+            SessionBusinessLogic.Logout();
+            NavigationManager.NavigateTo("/users/login", true);
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw;
+        }
+    }
+
+    private bool inSession()
+    {
+        return SessionBusinessLogic.CheckSession();
+    }
+
+    private bool isAdmin()
+    {
+        try
+        {
+            var loggedUser = SessionBusinessLogic.GetSessionUser();
+            UsersBusinessLogic.CheckPermissionsAdmin(loggedUser);
+            return true;
+        }
+        catch (Exception e)
+        {
+            return false;
+        }
+    }
+
+}

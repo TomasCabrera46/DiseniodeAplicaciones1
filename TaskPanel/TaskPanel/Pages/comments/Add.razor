@@ -1,0 +1,78 @@
+﻿@page "/comments/add/{PanelName}/{PanelTeamName}/{TaskTitle}"
+
+@using Dtos
+@using BusinessLogic;
+
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject BusinessLogic.CommentBusinessLogic CommentBusinessLogic
+@inject NavigationManager NavigationManager
+
+
+<h1>Create Comment</h1>
+
+<form class="w-75 bg-white p-3 d-flex flex-column justify-content-between">
+    <div class="form w-75 d-flex flex-column justify-content-between ">
+        <div class="title">Comment:</div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="title">Title:</label>
+            <input type="text" name="title" id="title" @bind="_comment.Title"/>
+        </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="body">Body:</label>
+            <textarea @bind="_comment.Body" name="body" id="body" rows="5" cols="40"></textarea>
+        </div>
+    </div>
+    <div class="d-flex justify-content-end pd-2">
+        <button class="btn btn-primary" type="button" @onclick="CreateComment">Create</button>
+    </div>
+</form>
+
+@code {
+    private CommentDto _comment = new CommentDto();
+    private String? _errorMessage = string.Empty;
+    private String? _successMessage = string.Empty;
+
+    [Parameter] public string PanelName { get; set; }
+    [Parameter] public string PanelTeamName { get; set; }
+    [Parameter] public string TaskTitle { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+    }
+
+    private async Task CreateComment()
+    {
+        try
+        {
+            var loggedUser = SessionBusinessLogic.GetSessionUser();
+            CommentBusinessLogic.CreateCommentToPanelTask(_comment, loggedUser, PanelName, PanelTeamName, TaskTitle);
+            _errorMessage = string.Empty;
+            _successMessage = $"Comment {_comment.Title} created successfully";
+            await Task.Delay(1000);
+            string encodedPanelName = Uri.EscapeDataString(PanelName);
+            string encodedPanelTeamName = Uri.EscapeDataString(PanelTeamName);
+            string encodedTaskTitle = Uri.EscapeDataString(TaskTitle);
+            NavigationManager.NavigateTo($"comments/list/{encodedPanelName}/{encodedPanelTeamName}/{encodedTaskTitle}");
+        }
+        catch (Exception ex)
+        {
+            _successMessage = string.Empty;
+            _errorMessage = $"Error creating comment {_comment.Title}: {ex.Message}";
+        }
+    }
+
+}
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <div class="alert alert-danger">
+        @_errorMessage
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(_successMessage))
+{
+    <div class="alert alert-success">
+        @_successMessage
+    </div>
+}

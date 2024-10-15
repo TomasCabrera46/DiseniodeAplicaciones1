@@ -1,0 +1,153 @@
+﻿@page "/trash/list"
+
+<PageTitle>Bin</PageTitle>
+
+@using Dtos
+@using BusinessLogic;
+@using Repository
+@using Domain
+
+@inject IJSRuntime JS
+@inject BusinessLogic.BinBusinessLogic BinBusinessLogic
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject BusinessLogic.PanelTasksBusinessLogic TaskLogic
+@inject NavigationManager NavigationManager
+
+<h1>Bin Tasks</h1>
+
+<button class="btn btn-danger" style="float: right;margin-right: 40px;" @onclick="DeleteAllTasks">Delete All</button>
+
+@if (_panelTasks != null && _panelTasks.Any())
+{
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Priority</th>
+            <th>Expiration Date</th>
+            <th>Panel</th>
+            <th>Team</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var task in _panelTasks)
+        {
+            <tr>
+                <td>@task.Title</td>
+                <td>@task.Description</td>
+                <td>@task.Priority</td>
+                <td>@task.ExpirationDate.ToShortDateString()</td>
+                <td>@task.PanelName</td>
+                <td>@task.PanelTeam</td>
+                <td>@task.Status</td>
+                <td>
+                    <button class="btn btn-danger" @onclick="() => ConfirmDeleteTask(task)">Delete</button>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+
+@code {
+    private List<PanelTaskDto>? _panelTasks = new List<PanelTaskDto>();
+    private string? _errorMessage = string.Empty;
+    private string? _successMessage = string.Empty;
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        LoadDeletedTasks();
+    }
+
+    private void  LoadDeletedTasks()
+    {
+        try
+        {
+            var loggedUser = ChechSession();
+            _panelTasks = new List<PanelTaskDto>();
+            _panelTasks = BinBusinessLogic.GetUserBinTasks(loggedUser);
+        }
+        catch (Exception ex)
+        {
+            if (ex.Message.Equals("The Bin is empty."))
+            {
+                _successMessage = ex.Message;
+                _errorMessage = string.Empty;
+            }
+            else
+            {
+                _successMessage = string.Empty;
+                _errorMessage = $"Error getting panel tasks bin: {ex.Message}";    
+            }
+        }
+    }
+
+    private async Task ConfirmDeleteTask(PanelTaskDto task)
+    {
+        bool confirmed = await JS.InvokeAsync<bool>("confirm", $"¿Estás seguro de que deseas eliminar la tarea: {task.Title}?");
+        if (confirmed)
+        {
+            DeleteTask(task);
+        }
+    }
+
+    private void DeleteTask(PanelTaskDto taskDto)
+    {
+        try
+        {
+            var loggedUser = ChechSession();
+            BinBusinessLogic.DeleteTask(taskDto, loggedUser);
+            LoadDeletedTasks();
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"Error deleting task {taskDto.Title}: {ex.Message}";
+        }
+    }
+
+    private User ChechSession()
+    {
+        var loggedUser = SessionBusinessLogic.GetSessionUser();
+        if (loggedUser == null)
+        {
+            throw new Exception("Please sign in.");
+        }
+
+        return loggedUser;
+    }
+
+    private void DeleteAllTasks()
+    {
+        try
+        {
+            var loggedUser = ChechSession();
+            BinBusinessLogic.DeleteAllTasks(loggedUser);
+            LoadDeletedTasks();
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"Error deleting all tasks: {ex.Message}";
+            _successMessage = string.Empty;
+        }
+    }
+
+}
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <div class="alert alert-danger">
+        @_errorMessage
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(_successMessage))
+{
+    <div class="alert alert-success">
+        @_successMessage
+    </div>
+}
