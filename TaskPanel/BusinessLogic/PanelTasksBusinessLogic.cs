@@ -70,7 +70,7 @@ public class PanelTasksBusinessLogic
         List<PanelTask> allTasks = GetAllTasksFromPanel(name, teamName);
 
         List<PanelTask> activeTasks =
-            allTasks.FindAll(task => !task.IsInBin && task.TaskExpirationDate >= DateTime.Now);
+            allTasks.FindAll(task => !task.IsInBin && task.TaskExpirationDate >= DateTime.Now.Date);
 
         return ConvertListToDto(activeTasks);
     }
@@ -78,7 +78,7 @@ public class PanelTasksBusinessLogic
     public List<PanelTaskDto> GetExpiredTasksForPanel(string name, string teamName)
     {
         List<PanelTask> allTasks = GetAllTasksFromPanel(name, teamName);
-        List<PanelTask> activeTasks = allTasks.FindAll(task => task.TaskExpirationDate < DateTime.Now);
+        List<PanelTask> activeTasks = allTasks.FindAll(task => task.TaskExpirationDate < DateTime.Now.Date);
         return ConvertListToDto(activeTasks);
     }
 
