@@ -38,7 +38,7 @@ public class TeamBusinessLogicTest
     }
     
     [TestMethod]
-    public void CreateTeamToRepo_AdminUser_CreatesTeam()
+    public void CreateTeamToRepoAdminUserCreatesTeam()
     {
         User admin = new User { Rol = "administrator" };
         TeamDto newTeam = new TeamDto { Name = "Team A", Description = "Description", MaxUsers = 5 };
@@ -53,7 +53,7 @@ public class TeamBusinessLogicTest
 
     [TestMethod]
     [ExpectedException(typeof(TeamLogicException))]
-    public void CreateTeamToRepo_TeamNameAlreadyExists_ThrowsException()
+    public void CreateTeamToRepoTeamNameAlreadyExistsThrowsException()
     {
 
         User admin = new User { Rol = "administrator" };
@@ -67,10 +67,8 @@ public class TeamBusinessLogicTest
 
     
     [TestMethod]
-    public void UpdateTeam_AdminUser_UpdatesTeam()
+    public void UpdateTeamAdminUserUpdatesTeam()
     {
-
-    
         User admin = new User { Rol = "administrator" };
         TeamDto teamDto = new TeamDto { Name = "Team A", Description = "Updated Description", MaxUsers = 10 };
         List<string> members = new List<string> { "user1@example.com", "user2@example.com" };
@@ -88,10 +86,8 @@ public class TeamBusinessLogicTest
 
     [TestMethod]
     [ExpectedException(typeof(UserLogicException))]
-    public void UpdateTeam_NonAdminUser_ThrowsException()
+    public void UpdateTeamNonAdminUserThrowsException()
     {
-       
-
         User nonAdmin = new User { Rol = "user" };
         TeamDto teamDto = new TeamDto { Name = "Team A", Description = "Updated Description" };
         List<string> members = new List<string> { "user1@example.com" };
@@ -100,7 +96,7 @@ public class TeamBusinessLogicTest
     }
 
     [TestMethod]
-    public void checkUniqueName_UniqueName_DoesNotThrowException()
+    public void checkUniqueNameUniqueNameDoesNotThrowException()
     {
         string uniqueName = "UniqueTeamName";
 
@@ -110,7 +106,7 @@ public class TeamBusinessLogicTest
     
     [TestMethod]
     [ExpectedException(typeof(TeamLogicException))]
-    public void checkUniqueName_DuplicateName_ThrowsException()
+    public void checkUniqueNameDuplicateNameThrowsException()
     {
         string duplicateName = "Team A";
         
@@ -121,7 +117,7 @@ public class TeamBusinessLogicTest
 
     
     [TestMethod]
-    public void getTeamForFront_ExistingTeam_ReturnsTeamAndMembers()
+    public void getTeamForFrontExistingTeamReturnsTeamAndMembers()
     {
         UserDto userDto = new UserDto { 
             Name = "test", LastName = "testtest",
@@ -149,7 +145,7 @@ public class TeamBusinessLogicTest
     [TestMethod]
     [ExpectedException(typeof(TeamLogicException))]
 
-    public void getTeamForFront_NonExistingTeam_ReturnsNull()
+    public void getTeamForFrontNonExistingTeamReturnsNull()
     {
     
         string nonExistingTeamName = "NonExistingTeam";
@@ -159,7 +155,7 @@ public class TeamBusinessLogicTest
     }
     
     [TestMethod]
-    public void AddUsersToTeam_AdminUser_AddsUsersToTeam()
+    public void AddUsersToTeamAdminUserAddsUsersToTeam()
     {
         UserDto userDto = new UserDto 
         { 
@@ -198,7 +194,7 @@ public class TeamBusinessLogicTest
     }
     
     [TestMethod]
-    public void RemoveTeam_AdminUser_RemovesTeam()
+    public void RemoveTeamAdminUserRemovesTeam()
     {
         User admin = new User { Rol = "administrator" };
         TeamDto team = new TeamDto { Name = "Team A", Description = "description",MaxUsers = 10};
@@ -214,7 +210,7 @@ public class TeamBusinessLogicTest
 
     [TestMethod]
     [ExpectedException(typeof(TeamLogicException))]
-    public void RemoveTeam_TeamHasPanels_ThrowsException()
+    public void RemoveTeamTeamHasPanelsThrowsException()
     {
        
         User admin = new User { Rol = "administrator" };

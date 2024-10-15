@@ -30,7 +30,7 @@ public class UserBusinessLogicTest
     
     [TestMethod]
     [ExpectedException(typeof(UserLogicException))]
-    public void CheckPermissionsAdmin_NonAdminUser_ShouldThrowException()
+    public void CheckPermissionsAdminNonAdminUserThrowException()
     {
         User nonAdminUser = new User { Rol = "user" };
 
@@ -39,7 +39,7 @@ public class UserBusinessLogicTest
     }
 
     [TestMethod]
-    public void CheckPermissionsAdmin_AdminUser_ShouldNotThrowException()
+    public void CheckPermissionsAdminAdminUser()
     {
         User adminUser = new User { Rol = "administrator" };
 
@@ -47,7 +47,7 @@ public class UserBusinessLogicTest
     }
     
     [TestMethod]
-    public void AddUser_AdminUser_ShouldAddUser()
+    public void AddUserAdminUser()
     {
         User adminUser = new User { Rol = "administrator", EmailAddress = "admin@domain.com" };
         UserDto newUserDto = new UserDto
@@ -72,7 +72,7 @@ public class UserBusinessLogicTest
 
     [TestMethod]
     [ExpectedException(typeof(UserLogicException))]
-    public void AddUser_NonAdminUser_ShouldThrowException()
+    public void AddUserNonAdminUserThrowException()
     {
         User nonAdminUser = new User { Rol = "user", EmailAddress = "user@domain.com" };
         UserDto newUserDto = new UserDto
@@ -90,7 +90,7 @@ public class UserBusinessLogicTest
     } 
     
     [TestMethod]
-    public void Update_AdminUser_ShouldUpdateUser()
+    public void UpdateAdminUser()
     {
         User adminUser = new User { Rol = "administrator", EmailAddress = "admin@domain.com" };
         User existingUser = new User
@@ -123,7 +123,7 @@ public class UserBusinessLogicTest
 
     [TestMethod]
     [ExpectedException(typeof(UserLogicException))]
-    public void Update_NonAdminUser_ShouldThrowException()
+    public void UpdateNonAdminUserThrowException()
     {
         User nonAdminUser = new User { Rol = "user", EmailAddress = "nonadmin@domain.com" };
         User existingUser = new User
@@ -153,7 +153,7 @@ public class UserBusinessLogicTest
 
     [TestMethod]
     [ExpectedException(typeof(UserLogicException))]
-    public void DeleteUser_NonAdminUser_ShouldThrowException()
+    public void DeleteUserNonAdminUserThrowException()
     {
         User nonAdminUser = new User { Rol = "user", EmailAddress = "regular@domain.com" };
         User userToDelete = new User { EmailAddress = "user@domain.com" };
@@ -164,7 +164,7 @@ public class UserBusinessLogicTest
     }
 
     [TestMethod]
-    public void DeleteUser_AdminUser_ShouldDeleteUser()
+    public void DeleteUserAdminUser()
     {
         User adminUser = new User { Rol = "administrator", EmailAddress = "admin@domain.com" };
         User userToDelete = new User { EmailAddress = "user@domain.com" };
@@ -178,7 +178,7 @@ public class UserBusinessLogicTest
     
     
     [TestMethod]
-    public void ConvertToDto_User_ShouldReturnUserDto()
+    public void ConvertToDtoUser()
     {
         User user = new User
         {
@@ -199,7 +199,7 @@ public class UserBusinessLogicTest
     }
 
     [TestMethod]
-    public void ConvertDtoToDomain_UserDto_ShouldReturnUser()
+    public void ConvertDtoToDomainUserDto()
     {
         UserDto userDto = new UserDto
         {
@@ -220,7 +220,7 @@ public class UserBusinessLogicTest
     }
    
     [TestMethod]
-    public void ConvertToDto_NullUser_ReturnsNull()
+    public void ConvertToDtoNullUserReturnsNull()
     {
         UserDto result = _userLogic.ConvertToDto(null);
         
@@ -229,7 +229,7 @@ public class UserBusinessLogicTest
 
     
     [TestMethod]
-    public void GetListUsers_AdminUser_ReturnsUserList()
+    public void GetListUsersAdminUser()
     {
         User adminUser = new User { Rol = "administrator", EmailAddress = "admin@domain.com" };
         _userRepository.Add(new User { Name = "John", LastName = "Doe", EmailAddress = "john.doe@domain.com" });
@@ -243,7 +243,7 @@ public class UserBusinessLogicTest
     }
 
     [TestMethod]
-    public void GetListUsersDto_AdminUser_ReturnsUserDtoList()
+    public void GetListUsersDtoAdminUser()
     {
         var adminUser = new User { Rol = "administrator", EmailAddress = "admin@domain.com" };
         _userRepository.Add(new User { Name = "John", LastName = "Doe", EmailAddress = "john.doe@domain.com" });
@@ -258,7 +258,7 @@ public class UserBusinessLogicTest
     }
 
     [TestMethod]
-    public void GetListUsersDto_NoUsers_ReturnsEmptyList()
+    public void GetListUsersDtoNoUsers()
     {
         User adminUser = new User { Rol = "administrator", EmailAddress = "admin@domain.com" };
 
@@ -269,7 +269,7 @@ public class UserBusinessLogicTest
     }
 
     [TestMethod]
-    public void GetListUsersDto_NonAdminUser_ThrowsException()
+    public void GetListUsersDtoNonAdminUserThrowsException()
     {
         User nonAdminUser = new User { Rol = "user", EmailAddress = "user@domain.com" };
 
@@ -277,7 +277,7 @@ public class UserBusinessLogicTest
     }
 
     [TestMethod]
-    public void GetListUsersDto_ConvertListToDtoReturnsNull_ReturnsNull()
+    public void GetListUsersDtoConvertListToDtoReturnsNull()
     {
         User adminUser = new User { Rol = "administrator", EmailAddress = "admin@domain.com" };
 
@@ -288,7 +288,7 @@ public class UserBusinessLogicTest
     }
     
     [TestMethod]
-    public void ConvertListToDto_ValidUserList_ReturnsUserDtoList()
+    public void ConvertListToDtoValidUserList()
     {
         var users = new List<User>
         {
@@ -305,7 +305,7 @@ public class UserBusinessLogicTest
     }
 
     [TestMethod]
-    public void ConvertListToDto_EmptyUserList_ReturnsEmptyDtoList()
+    public void ConvertListToDtoEmptyUserList()
     {
         List<User> users = new List<User>();
 
@@ -317,7 +317,7 @@ public class UserBusinessLogicTest
    
     [TestMethod]
     [ExpectedException(typeof(UserLogicException))]
-    public void Update_AdminUpdatesAnotherUser_ShouldThrowExceptionIfNonAdmin()
+    public void Update_AdminUpdatesAnotherUserThrowExceptionIfNonAdmin()
     {
         User nonAdminUser = new User { Rol = "user", EmailAddress = "nonadmin@domain.com" };
         UserDto updatedUserDto = new UserDto { Email = "john.doe@domain.com" };

@@ -37,7 +37,7 @@ public class PanelBusinessLogicTest
      
     
     [TestMethod]
-    public void CreatePanel_AdminUser_CreatesPanel()
+    public void CreatePanelAdminUserCreatesPanel()
     {
         User admin = new User { Rol = "administrator" };
         TeamDto teamDto = new TeamDto { Name = "Team A", Description = "Team description", MaxUsers = 5 };
@@ -56,7 +56,7 @@ public class PanelBusinessLogicTest
 
     [TestMethod]
     [ExpectedException(typeof(PanelLogicException))]
-    public void CreatePanel_PanelNameAlreadyExists_ThrowsException()
+    public void CreatePanelPanelNameAlreadyExistsThrowsException()
     {
         User admin = new User { Rol = "administrator" };
         TeamDto teamDto = new TeamDto { Name = "Team A", Description = "Team description", MaxUsers = 5 };
@@ -71,7 +71,7 @@ public class PanelBusinessLogicTest
     }
 
     [TestMethod]
-    public void GetPanelsForUserDto_UserWithPanels_ReturnsPanels()
+    public void GetPanelsForUserDtoUserWithPanelsReturnsPanels()
     {
         User admin = new User {Name="admin", LastName = "test", DateOfBirth = new DateTime(1990, 1, 1), Rol = "administrator", EmailAddress = "admin@example.com", Password = "aaaaSSSSS22222----"};
         UserDto user = new UserDto {Name = "UserDto", LastName = "test",  DateOfBirth = new DateTime(1990, 1, 1),Email = "user1@example.com", Rol = "user", Password = "aaaaaSSSSS22222----"};
@@ -90,7 +90,7 @@ public class PanelBusinessLogicTest
     
 
     [TestMethod]
-    public void GetPanel_ExistingPanel_ReturnsPanel()
+    public void GetPanelExistingPanelReturnsPanel()
     {
         User admin = new User { Rol = "administrator" };
         TeamDto teamDto = new TeamDto { Name = "Team A", Description = "Team description", MaxUsers = 5 };
@@ -105,7 +105,7 @@ public class PanelBusinessLogicTest
     }
 
     [TestMethod]
-    public void DeletePanelFromTeam_AdminUser_DeletesPanel()
+    public void DeletePanelFromTeamAdminUserDeletesPanel()
     {
         User admin = new User { Rol = "administrator" };
         TeamDto teamDto = new TeamDto { Name = "Team A", Description = "Team description", MaxUsers = 5 };
@@ -123,7 +123,7 @@ public class PanelBusinessLogicTest
 
     [TestMethod]
     [ExpectedException(typeof(PanelLogicException))]
-    public void DeletePanelFromTeam_TeamDoesNotExist_ThrowsException()
+    public void DeletePanelFromTeamTeamDoesNotExistThrowsException()
     {
         User admin = new User { Rol = "administrator" };
         PanelDto panelDto = new PanelDto { Name = "Panel A", TeamName = "NonExistingTeam", Description = "Panel description", Creator = admin };
@@ -132,7 +132,7 @@ public class PanelBusinessLogicTest
     }
 
     [TestMethod]
-    public void FindByTwoParameters_ValidParams_ReturnsPanel()
+    public void FindByTwoParametersValidParamsReturnsPanel()
     {
         User admin = new User { Rol = "administrator" };
         PanelDto panelDto = new PanelDto { Name = "Panel A", TeamName = "Team A", Description = "Panel description", Creator = admin };
@@ -147,7 +147,7 @@ public class PanelBusinessLogicTest
     }
 
     [TestMethod]
-    public void ModifyPanels_AdminUser_ModifiesPanel()
+    public void ModifyPanelsAdminUserModifiesPanel()
     {
         User admin = new User { Rol = "administrator" };
         PanelDto panelDto = new PanelDto { Name = "Panel A", TeamName = "Team A", Description = "Old description", Creator = admin };
@@ -165,7 +165,7 @@ public class PanelBusinessLogicTest
     }
 
     [TestMethod]
-    public void ConvertListToDto_ConvertsDomainListToDtoList()
+    public void ConvertListToDtoConvertsDomainListToDtoList()
     {
         User admin = new User { Rol = "administrator" };
         Team teamDom = new Team { TeamName = "Team A", TeamDescription = "Team description", MaxUsers = 5 };
@@ -178,7 +178,7 @@ public class PanelBusinessLogicTest
     }
 
     [TestMethod]
-    public void ConvertToDomain_ConvertsPanelDtoToDomain()
+    public void ConvertToDomainConvertsPanelDtoToDomain()
     {
         User admin = new User { Rol = "administrator" };
         PanelDto panelDto = new PanelDto { Name = "Panel A", Description = "description", Creator = admin, TeamName = "Team A" };
@@ -192,7 +192,7 @@ public class PanelBusinessLogicTest
     }
 
     [TestMethod]
-    public void ConvertToDto_ConvertsPanelToDto()
+    public void ConvertToDtoConvertsPanelToDto()
     {
         User admin = new User { Rol = "administrator" };
         Team teamDom = new Team { TeamName = "Team A", TeamDescription = "Team description", MaxUsers = 5 };

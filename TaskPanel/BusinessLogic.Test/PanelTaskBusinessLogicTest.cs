@@ -36,7 +36,7 @@ public class PanelTaskBusinessLogicTest
     }
 
     [TestMethod]
-    public void CreatePanelTaskToPanel_ValidTask_AddsTaskToRepository()
+    public void CreatePanelTaskToPanelValidTaskAddsTaskToRepository()
     {
         PanelTaskDto taskDto = new PanelTaskDto { Title = "Task 1", Description = "Description", Priority = "Low", ExpirationDate = DateTime.Now.AddDays(5) };
         Team team = new Team { TeamName = "Team A" };
@@ -53,7 +53,7 @@ public class PanelTaskBusinessLogicTest
     
     [TestMethod]
     [ExpectedException(typeof(PanelTaskLogicException))]
-    public void CreatePanelTaskToPanel_DuplicateTitle_ThrowsException()
+    public void CreatePanelTaskToPanelDuplicateTitleThrowsException()
     {
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
         _panelRepository.Add(panel);
@@ -64,7 +64,7 @@ public class PanelTaskBusinessLogicTest
     }
 
     [TestMethod]
-    public void MoveTaskToBin_ValidTask_MovesTaskToBin()
+    public void MoveTaskToBinValidTaskMovesTaskToBin()
     {
         User user = new User { Name = "User" };
         PanelTask task = new PanelTask { TaskTitle = "Task 1", TaskStatus = "active", Panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } } };
@@ -78,7 +78,7 @@ public class PanelTaskBusinessLogicTest
 
     [TestMethod]
     [ExpectedException(typeof(PanelTaskLogicException))]
-    public void MoveTaskToBin_NonExistentTask_ThrowsException()
+    public void MoveTaskToBinNonExistentTaskThrowsException()
     {
         User user = new User { Name = "User " };
 
@@ -86,7 +86,7 @@ public class PanelTaskBusinessLogicTest
     }
 
     [TestMethod]
-    public void GetAllTasksFromPanel_ExistingTasks_ReturnsTasks()
+    public void GetAllTasksFromPanelExistingTasksReturnsTasks()
     {
         
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
@@ -100,7 +100,7 @@ public class PanelTaskBusinessLogicTest
     }
 
     [TestMethod]
-    public void GetTasksForPanel_ActiveTasks_ReturnsActiveTasks()
+    public void GetTasksForPanelActiveTasksReturnsActiveTasks()
     {
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
         _panelRepository.Add(panel);
@@ -113,7 +113,7 @@ public class PanelTaskBusinessLogicTest
     }
     
     [TestMethod]
-    public void ConvertToDto_ValidPanelTask_ReturnsCorrectDto()
+    public void ConvertToDtoValidPanelTaskReturnsCorrectDto()
     {
         PanelTask panelTask = new PanelTask
         {
@@ -143,13 +143,13 @@ public class PanelTaskBusinessLogicTest
     
     [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
-    public void ConvertToDto_NullPanelTask_ThrowsException()
+    public void ConvertToDtoNullPanelTaskThrowsException()
     {
         _panelTaskLogic.ConvertToDto(null);
     }
 
     [TestMethod]
-    public void ConvertListToDto_ValidTaskList_ReturnsDtoList()
+    public void ConvertListToDtoValidTaskListReturnsDtoList()
     {
         List<PanelTask> tasks = new List<PanelTask>
         {
@@ -176,7 +176,7 @@ public class PanelTaskBusinessLogicTest
     }
 
     [TestMethod]
-    public void ConvertListToDto_EmptyTaskList_ReturnsEmptyDtoList()
+    public void ConvertListToDtoEmptyTaskListReturnsEmptyDtoList()
     {
         List<PanelTask> tasks = new List<PanelTask>();
 
@@ -187,7 +187,7 @@ public class PanelTaskBusinessLogicTest
 
     
     [TestMethod]
-    public void ConvertToDomain_ValidDto_ReturnsCorrectPanelTask()
+    public void ConvertToDomainValidDtoReturnsCorrectPanelTask()
     {
         
         PanelTaskDto taskDto = new PanelTaskDto
@@ -212,14 +212,14 @@ public class PanelTaskBusinessLogicTest
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
-    public void ConvertToDomain_NullDto_ThrowsException()
+    public void ConvertToDomainNullDtoThrowsException()
     {
         _panelTaskLogic.ConvertToDomain(null);
     }
 
     
     [TestMethod]
-    public void GetExpiredTasksForPanel_ExpiredTasks_ReturnsExpiredTasks()
+    public void GetExpiredTasksForPanelExpiredTasksReturnsExpiredTasks()
     {
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
         _panelRepository.Add(panel);
@@ -233,7 +233,7 @@ public class PanelTaskBusinessLogicTest
     }
 
     [TestMethod]
-    public void GetExpiredTasksForPanel_NoExpiredTasks_ReturnsEmptyList()
+    public void GetExpiredTasksForPanelNoExpiredTasksReturnsEmptyList()
     {
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
         _panelRepository.Add(panel);
@@ -246,7 +246,7 @@ public class PanelTaskBusinessLogicTest
     }
 
     [TestMethod]
-    public void ModifyPanelTask_ValidModification_ModifiesTask()
+    public void ModifyPanelTaskValidModificationModifiesTask()
     {
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
         PanelTask originalTask = new PanelTask { TaskTitle = "Task 1", TaskDescription = "Description", TaskPriority = "Low", Panel = panel };
@@ -265,7 +265,7 @@ public class PanelTaskBusinessLogicTest
 
     [TestMethod]
     [ExpectedException(typeof(PanelTaskLogicException))]
-    public void ModifyPanelTask_DuplicateTitle_ThrowsException()
+    public void ModifyPanelTaskDuplicateTitleThrowsException()
     {
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
         _panelRepository.Add(panel);
@@ -279,7 +279,7 @@ public class PanelTaskBusinessLogicTest
 
     
     [TestMethod]
-    public void DeletePanelTask_ValidTask_RemovesTaskFromRepository()
+    public void DeletePanelTaskValidTaskRemovesTaskFromRepository()
     {
         User user = new User { Name = "User" };
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
@@ -295,13 +295,13 @@ public class PanelTaskBusinessLogicTest
 
     [TestMethod]
     [ExpectedException(typeof(PanelTaskLogicException))]
-    public void DeletePanelTask_TaskNotFound_ThrowsException()
+    public void DeletePanelTaskTaskNotFoundThrowsException()
     {
         _panelTaskLogic.DeletePanelTask(new User(), "Panel A", "Team A", "Nonexistent Task", true);
     }
 
     [TestMethod]
-    public void DeletePanelTask_BinFullWithConfirmation_RemovesTasks()
+    public void DeletePanelTaskBinFullWithConfirmationRemovesTasks()
     {
         User user = new User 
         { 
@@ -334,7 +334,7 @@ public class PanelTaskBusinessLogicTest
 
     [TestMethod]
     [ExpectedException(typeof(PanelTaskLogicException))]
-    public void DeletePanelTask_BinFullWithoutConfirmation_ThrowsException()
+    public void DeletePanelTaskBinFullWithoutConfirmationThrowsException()
     {
         User user = new User 
         { 
@@ -359,7 +359,7 @@ public class PanelTaskBusinessLogicTest
 
 
     [TestMethod]
-    public void GetTaskForFront_ValidTask_ReturnsCorrectDto()
+    public void GetTaskForFrontValidTaskReturnsCorrectDto()
     {
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
         PanelTask task = new PanelTask { TaskTitle = "Task 1", TaskDescription = "Description", Panel = panel };

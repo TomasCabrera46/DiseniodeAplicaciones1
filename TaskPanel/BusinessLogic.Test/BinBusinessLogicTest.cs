@@ -20,7 +20,7 @@ public class BinBusinessLogicTest
     }
    
     [TestMethod]
-    public void IsBinFull_BinNotFull_ReturnsFalse()
+    public void IsBinFullBinNotFullReturnsFalse()
     {
         User user = new User
         {
@@ -38,7 +38,7 @@ public class BinBusinessLogicTest
     }
 
     [TestMethod]
-    public void IsBinFull_BinFull_ReturnsTrue()
+    public void IsBinFullBinFullReturnsTrue()
     {
         User user = new User
         {
@@ -56,7 +56,7 @@ public class BinBusinessLogicTest
     }
 
     [TestMethod]
-    public void AddTaskToBin_ValidTask_AddsTaskToBin()
+    public void AddTaskToBinValidTaskAddsTaskToBin()
     {
         User user = new User
         {
@@ -79,7 +79,7 @@ public class BinBusinessLogicTest
     
     [TestMethod]
     [ExpectedException(typeof(BinLogicException))]
-    public void AddTaskToBin_BinFull_ThrowsException()
+    public void AddTaskToBinBinFullThrowsException()
     {
         
         User user = new User
@@ -98,7 +98,7 @@ public class BinBusinessLogicTest
     
     
     [TestMethod]
-    public void DeleteTask_ValidTask_RemovesTaskFromBin()
+    public void DeleteTaskValidTaskRemovesTaskFromBin()
     {
         User user = new User
         {
@@ -124,7 +124,7 @@ public class BinBusinessLogicTest
     
     [TestMethod]
     [ExpectedException(typeof(BinLogicException))]
-    public void DeleteTask_TaskNotFound_ThrowsException()
+    public void DeleteTaskTaskNotFoundThrowsException()
     {
         User user = new User
         {
@@ -145,7 +145,7 @@ public class BinBusinessLogicTest
     
     
     [TestMethod]
-    public void GetUserBinTasks_ValidUser_ReturnsTasks()
+    public void GetUserBinTasksValidUserReturnsTasks()
     {
         User user = new User
         {
@@ -171,7 +171,7 @@ public class BinBusinessLogicTest
     
     [TestMethod]
     [ExpectedException(typeof(BinLogicException))]
-    public void GetUserBinTasks_NullUser_ThrowsException()
+    public void GetUserBinTasksNullUserThrowsException()
     {
         _binLogic.GetUserBinTasks(null);
     }
@@ -180,7 +180,7 @@ public class BinBusinessLogicTest
     
     [TestMethod]
     [ExpectedException(typeof(BinLogicException))]
-    public void GetUserBinTasks_EmptyBin_ThrowsException()
+    public void GetUserBinTasksEmptyBinThrowsException()
     {
         User user = new User
         {
@@ -197,7 +197,7 @@ public class BinBusinessLogicTest
     
     
     [TestMethod]
-    public void DeleteAllTasks_ValidUser_DeletesAllTasks()
+    public void DeleteAllTasksValidUserDeletesAllTasks()
     {
         User user = new User
         {
@@ -222,14 +222,14 @@ public class BinBusinessLogicTest
     
     [TestMethod]
     [ExpectedException(typeof(BinLogicException))]
-    public void DeleteAllTasks_NullUser_ThrowsException()
+    public void DeleteAllTasksNullUserThrowsException()
     {
         _binLogic.DeleteAllTasks(null);
     }
     
     
     [TestMethod]
-    public void ConvertListToDto_ValidList_ReturnsDtoList()
+    public void ConvertListToDtoValidListReturnsDtoList()
     {
         List<PanelTask> tasks = new List<PanelTask>
         {
@@ -250,7 +250,7 @@ public class BinBusinessLogicTest
     
     [TestMethod]
     [ExpectedException(typeof(BinLogicException))]
-    public void ConvertListToDto_NullList_ThrowsException()
+    public void ConvertListToDtoNullListThrowsException()
     {
         _binLogic.ConvertListToDto(null);
     }
@@ -258,7 +258,7 @@ public class BinBusinessLogicTest
     
     
     [TestMethod]
-    public void ConvertToDto_ValidTask_ReturnsDto()
+    public void ConvertToDtoValidTaskReturnsDto()
     {
         PanelTask task = new PanelTask
         {
@@ -284,7 +284,7 @@ public class BinBusinessLogicTest
     
     [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
-    public void ConvertToDto_NullTask_ThrowsException()
+    public void ConvertToDtoNullTaskThrowsException()
     {
         _binLogic.ConvertToDto(null);
     }

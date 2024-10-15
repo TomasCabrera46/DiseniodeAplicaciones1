@@ -54,7 +54,7 @@ namespace BusinessLogic.Test
         }
 
         [TestMethod]
-        public void ImportTasks_ShouldImportSuccessfully_WhenDataIsValid()
+        public void ImportTasksImportSuccessfullyWhenDataIsValid()
         {
             string[] lines = new string[]
             {
@@ -72,7 +72,7 @@ namespace BusinessLogic.Test
         
         [TestMethod]
         [ExpectedException(typeof(ImportLogicException), "The CSV file is empty, no tasks were imported.")]
-        public void ImportTasks_ShouldThrowException_WhenFileIsEmpty()
+        public void ImportTasksThrowExceptionWhenFileIsEmpty()
         {
             
             string[] lines = Array.Empty<string>();
@@ -81,7 +81,7 @@ namespace BusinessLogic.Test
         }
 
         [TestMethod]
-        public void ImportTasks_ShouldLogError_WhenLineHasIncorrectNumberOfColumns()
+        public void ImportTasksLogErrorWhenLineHasIncorrectNumberOfColumns()
         {
             string[] lines = new string[]
             {
@@ -117,7 +117,7 @@ namespace BusinessLogic.Test
         }
 
         [TestMethod]
-        public void ImportTasks_ShouldLogError_WhenDateFormatIsInvalid()
+        public void ImportTasksLogErrorWhenDateFormatIsInvalid()
         {
             string[] lines = new string[]
             {
@@ -155,7 +155,7 @@ namespace BusinessLogic.Test
 
 
         [TestMethod]
-        public void ImportTasks_ShouldLogError_WhenPanelNotFound()
+        public void ImportTasksLogErrorWhenPanelNotFound()
         {
             string[] lines = new string[]
             {
@@ -193,7 +193,7 @@ namespace BusinessLogic.Test
         
         
         [TestMethod]
-        public void ImportTasks_ShouldLogError_WhenTaskAlreadyExistsInPanel()
+        public void ImportTasksLogErrorWhenTaskAlreadyExistsInPanel()
         {
             string[] lines = new string[]
             {

@@ -41,7 +41,7 @@ public class CommentBusinessLogicTest
     }
 
     [TestMethod]
-    public void GetCommentsFromTasks_ValidTask_ReturnsComments()
+    public void GetCommentsFromTasksValidTaskReturnsComments()
     {
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
         PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = panel };
@@ -62,7 +62,7 @@ public class CommentBusinessLogicTest
     
     
     [TestMethod]
-    public void GetCommentsFromTasks_TaskNotFound_ReturnsEmptyList()
+    public void GetCommentsFromTasksTaskNotFoundReturnsEmptyList()
     {
         
         List<CommentDto> result = _commentLogic.GetCommentsFromTasks("Nonexistent Panel", "Nonexistent Team", "Nonexistent Task");
@@ -72,7 +72,7 @@ public class CommentBusinessLogicTest
     
     
     [TestMethod]
-    public void GetCommentsFromTasks_TaskWithoutComments_ReturnsEmptyList()
+    public void GetCommentsFromTasksTaskWithoutCommentsReturnsEmptyList()
     {
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
         PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = panel };
@@ -87,7 +87,7 @@ public class CommentBusinessLogicTest
 
     
     [TestMethod]
-    public void CreateCommentToPanelTask_ValidComment_AddsCommentToRepository()
+    public void CreateCommentToPanelTaskValidCommentAddsCommentToRepository()
     {
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
         PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = panel };
@@ -110,7 +110,7 @@ public class CommentBusinessLogicTest
     
     [TestMethod]
     [ExpectedException(typeof(CommentLogicException))]
-    public void CreateCommentToPanelTask_DuplicateCommentTitle_ThrowsException()
+    public void CreateCommentToPanelTaskDuplicateCommentTitleThrowsException()
     {
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
         PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = panel };
@@ -129,7 +129,7 @@ public class CommentBusinessLogicTest
     
     [TestMethod]
     [ExpectedException(typeof(CommentLogicException))]
-    public void CreateCommentToPanelTask_UserNotInTeam_ThrowsException()
+    public void CreateCommentToPanelTaskUserNotInTeamThrowsException()
     {
         
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
@@ -148,7 +148,7 @@ public class CommentBusinessLogicTest
     
     
     [TestMethod]
-    public void CreateCommentToPanelTask_AdminUser_AddsCommentToRepository()
+    public void CreateCommentToPanelTaskAdminUserAddsCommentToRepository()
     {
         User adminUser = new User { Name = "Test", LastName = "test", Password = "aaaaaSSSSS11111----", DateOfBirth = new DateTime(2000,03,03),EmailAddress = "admin@example.com", Rol = "administrator" };
         Team team = new Team{TeamName = "Team A", TeamDescription = "team a", MaxUsers = 10, ListUser = {adminUser} };
@@ -175,7 +175,7 @@ public class CommentBusinessLogicTest
 
     
     [TestMethod]
-    public void DeleteCommentFromPanelTask_ValidComment_DeletesComment()
+    public void DeleteCommentFromPanelTaskValidCommentDeletesComment()
     {
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
         PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = panel };
@@ -197,7 +197,7 @@ public class CommentBusinessLogicTest
     
     [TestMethod]
     [ExpectedException(typeof(CommentLogicException))]
-    public void DeleteCommentFromPanelTask_UserWithoutPermission_ThrowsException()
+    public void DeleteCommentFromPanelTaskUserWithoutPermissionThrowsException()
     {
         
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
@@ -217,7 +217,7 @@ public class CommentBusinessLogicTest
     
     [TestMethod]
     [ExpectedException(typeof(CommentLogicException))]
-    public void DeleteCommentFromPanelTask_CommentNotFound_ThrowsException()
+    public void DeleteCommentFromPanelTaskCommentNotFoundThrowsException()
     {
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
         PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = panel };
@@ -234,7 +234,7 @@ public class CommentBusinessLogicTest
 
     
     [TestMethod]
-    public void ResolvedComment_ValidComment_ResolvesComment()
+    public void ResolvedCommentValidCommentResolvesComment()
     {
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
         PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = panel };
@@ -259,7 +259,7 @@ public class CommentBusinessLogicTest
     
     [TestMethod]
     [ExpectedException(typeof(CommentLogicException))]
-    public void ResolvedComment_UserWithoutPermission_ThrowsException()
+    public void ResolvedCommentUserWithoutPermissionThrowsException()
     {
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
         PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = panel };
@@ -278,7 +278,7 @@ public class CommentBusinessLogicTest
     
     
     [TestMethod]
-    public void ConvertListToDto_ValidComments_ReturnsCorrectDtos()
+    public void ConvertListToDtoValidCommentsReturnsCorrectDtos()
     {
         PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } } };
         Comment comment1 = new Comment("Comment 1", "Body 1", task);
@@ -297,7 +297,7 @@ public class CommentBusinessLogicTest
 
     
     [TestMethod]
-    public void ConvertListToDto_EmptyList_ReturnsEmptyDtoList()
+    public void ConvertListToDtoEmptyListReturnsEmptyDtoList()
     {
         List<Comment> comments = new List<Comment>();
 
@@ -309,7 +309,7 @@ public class CommentBusinessLogicTest
     
     
     [TestMethod]
-    public void ConvertToDto_ValidComment_ReturnsCorrectDto()
+    public void ConvertToDtoValidCommentReturnsCorrectDto()
     {
         PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } } };
         Comment comment = new Comment("Comment 1", "Body 1", task) 
@@ -333,14 +333,14 @@ public class CommentBusinessLogicTest
 
     [TestMethod]
     [ExpectedException(typeof(CommentLogicException))]
-    public void ConvertToDto_NullComment_ThrowsException()
+    public void ConvertToDtoNullCommentThrowsException()
     {
         _commentLogic.ConvertToDto(null);
     }
     
     
     [TestMethod]
-    public void ConvertToDomain_ValidDto_ReturnsCorrectComment()
+    public void ConvertToDomainValidDtoReturnsCorrectComment()
     {
         PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = new Panel { PanelName = "Panel A" } };
         CommentDto commentDto = new CommentDto { Title = "Comment 1", Body = "Body 1" };
@@ -355,7 +355,7 @@ public class CommentBusinessLogicTest
     
     [TestMethod]
     [ExpectedException(typeof(CommentLogicException))]
-    public void ConvertToDomain_NullDto_ThrowsException()
+    public void ConvertToDomainNullDtoThrowsException()
     {
         _commentLogic.ConvertToDomain(null, new PanelTask());
     }
