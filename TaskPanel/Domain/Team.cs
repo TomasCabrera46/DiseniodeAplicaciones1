@@ -79,7 +79,6 @@ public class Team
         } 
     }
 
-    public List<Panel> ListPanel { get; set; } = new List<Panel>();
 
     
     public Team()
@@ -87,7 +86,7 @@ public class Team
         
     }
     
-    public Team(string teamName,User creator, DateTime creationDate, string teamDescription, int maxUsers, List<User> users,List<Panel> panels)
+    public Team(string teamName,User creator, DateTime creationDate, string teamDescription, int maxUsers, List<User> users)
     {
         ValidateAdmin(creator);
         TeamName = teamName;
@@ -95,7 +94,6 @@ public class Team
         TeamDescription = teamDescription;
         MaxUsers = maxUsers;
         ListUser = users;
-        ListPanel = panels;
     }
     
     private void ValidateTeamName(String teamName)

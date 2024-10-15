@@ -26,16 +26,16 @@ namespace BusinessLogic.Test
 
             _importLogic = new ImportBusinessLogic(_panelRepository, _panelTaskRepository);
             
-            var initialPanel = new Panel { PanelName = "Panel1", ListPanelTask = new List<PanelTask>() };
+            Panel initialPanel = new Panel { PanelName = "Panel1", ListPanelTask = new List<PanelTask>() };
             _panelRepository.Add(initialPanel);
         }
 
         [TestMethod]
         public void ImportTasks_ValidFile_ShouldImportSuccessfully()
         {
-            var projectDirectory = Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName;
+            string projectDirectory = Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName;
             var csvFilePath = Path.Combine(projectDirectory, "CsvTest", "ValidFile.csv");
-            var initialPanel = new Panel { PanelName = "Panel1", ListPanelTask = new List<PanelTask>() };
+            Panel initialPanel = new Panel { PanelName = "Panel1", ListPanelTask = new List<PanelTask>() };
             _panelRepository.Add(initialPanel);
 
             _importLogic.ImportTasks(csvFilePath, "testUser");
@@ -110,7 +110,7 @@ namespace BusinessLogic.Test
         public void ImportTasks_DuplicateTaskTitle_ShouldThrowException()
         {
             string user = "Nacho";
-            var existingPanel = new Panel { PanelName = "PanelDuplicateTaskTitle", ListPanelTask = new List<PanelTask>() };
+            Panel existingPanel = new Panel { PanelName = "PanelDuplicateTaskTitle", ListPanelTask = new List<PanelTask>() };
             _panelRepository.Add(existingPanel);
 
             var existingTask = new PanelTask

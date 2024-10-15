@@ -19,8 +19,6 @@ public class TeamBusinessLogicTest
     private PanelRepositoryMemory _panelRepository;
     private PanelBusinessLogic _panelBusinessLogic;
     
-    private BinBusinessLogic _binLogic;
-    private BinRepositoryMemory _binRepository;
 
     
     [TestInitialize]
@@ -29,9 +27,7 @@ public class TeamBusinessLogicTest
         _teamRepository = new TeamsRepositoryMemory();
         _userRepository = new UserRepositoryMemory();
         _panelRepository = new PanelRepositoryMemory();
-        _binRepository = new BinRepositoryMemory();
         _usersBusinessLogic = new UsersBusinessLogic(_userRepository);
-        _binLogic = new BinBusinessLogic();
         _teamLogic = new TeamsBusinessLogic(_teamRepository, _usersBusinessLogic,_panelRepository);
         _panelBusinessLogic = new PanelBusinessLogic(_panelRepository,_usersBusinessLogic,_teamRepository,_teamLogic);
     }
@@ -44,13 +40,13 @@ public class TeamBusinessLogicTest
     [TestMethod]
     public void CreateTeamToRepo_AdminUser_CreatesTeam()
     {
-        var admin = new User { Rol = "administrator" };
-        var newTeam = new TeamDto { Name = "Team A", Description = "Description", MaxUsers = 5 };
-        var members = new List<string> { "user1@example.com", "user2@example.com" };
+        User admin = new User { Rol = "administrator" };
+        TeamDto newTeam = new TeamDto { Name = "Team A", Description = "Description", MaxUsers = 5 };
+        List<string> members = new List<string> { "user1@example.com", "user2@example.com" };
 
         _teamLogic.CreateTeamToRepo(admin, newTeam, members);
 
-        var teamCreated = _teamRepository.FindByParameter("Team A");
+        Team teamCreated = _teamRepository.FindByParameter("Team A");
         Assert.IsNotNull(teamCreated); 
         Assert.AreEqual("Team A", teamCreated.TeamName);
     }
@@ -60,9 +56,9 @@ public class TeamBusinessLogicTest
     public void CreateTeamToRepo_TeamNameAlreadyExists_ThrowsException()
     {
 
-        var admin = new User { Rol = "administrator" };
-        var newTeam = new TeamDto { Name = "Team A", Description = "description" , MaxUsers = 10};
-        var members = new List<string> { "user1@example.com" };
+        User admin = new User { Rol = "administrator" };
+        TeamDto newTeam = new TeamDto { Name = "Team A", Description = "description" , MaxUsers = 10};
+        List<string> members = new List<string> { "user1@example.com" };
 
         _teamLogic.CreateTeamToRepo(admin, newTeam, members);
 
@@ -75,17 +71,17 @@ public class TeamBusinessLogicTest
     {
 
     
-        var admin = new User { Rol = "administrator" };
-        var teamDto = new TeamDto { Name = "Team A", Description = "Updated Description", MaxUsers = 10 };
-        var members = new List<string> { "user1@example.com", "user2@example.com" };
+        User admin = new User { Rol = "administrator" };
+        TeamDto teamDto = new TeamDto { Name = "Team A", Description = "Updated Description", MaxUsers = 10 };
+        List<string> members = new List<string> { "user1@example.com", "user2@example.com" };
 
-        var originalTeam = new TeamDto { Name = "Team A", Description = "Old Description", MaxUsers = 5 };
+        TeamDto originalTeam = new TeamDto { Name = "Team A", Description = "Old Description", MaxUsers = 5 };
         
         _teamLogic.CreateTeamToRepo(admin, originalTeam, new List<string> { "user1@example.com" });
 
         _teamLogic.UpdateTeam(admin, teamDto, members, "Team A");
 
-        var updatedTeam = _teamRepository.FindByParameter("Team A");
+        Team updatedTeam = _teamRepository.FindByParameter("Team A");
         Assert.AreEqual("Updated Description", updatedTeam.TeamDescription); 
         Assert.AreEqual(10, updatedTeam.MaxUsers);  
     }
@@ -96,9 +92,9 @@ public class TeamBusinessLogicTest
     {
        
 
-        var nonAdmin = new User { Rol = "user" };
-        var teamDto = new TeamDto { Name = "Team A", Description = "Updated Description" };
-        var members = new List<string> { "user1@example.com" };
+        User nonAdmin = new User { Rol = "user" };
+        TeamDto teamDto = new TeamDto { Name = "Team A", Description = "Updated Description" };
+        List<string> members = new List<string> { "user1@example.com" };
 
         _teamLogic.UpdateTeam(nonAdmin, teamDto, members, "Team A"); 
     }
@@ -135,9 +131,9 @@ public class TeamBusinessLogicTest
             Email = "user1@example.com" 
         };
         TeamDto team = new TeamDto { Name = "Team A" , Description = "description", MaxUsers = 10, Members = new List<UserDto> {userDto} };
-        var members = new List<string> { "user1@example.com" };
+        List<string> members = new List<string> { "user1@example.com" };
         
-        var user = _usersBusinessLogic.ConvertDtoToDomain(userDto);
+        User user = _usersBusinessLogic.ConvertDtoToDomain(userDto);
         _userRepository.Add(user);
         
         _teamLogic.CreateTeamToRepo(new User { Rol = "administrator" }, team, members);
@@ -173,21 +169,21 @@ public class TeamBusinessLogicTest
             Rol = "user", 
             Email = "user1@example.com" 
         };
-        var admin = new User { Rol = "administrator" };
+        User admin = new User { Rol = "administrator" };
         
-        var newUser = new User { EmailAddress = "newuser@example.com" };
+        User newUser = new User { EmailAddress = "newuser@example.com" };
         
         TeamDto team = new TeamDto { Name = "Team A" , Description = "description", MaxUsers = 10, Members = new List<UserDto> {userDto} };
-        var members = new List<string> { "user1@example.com" };
+        List<string> members = new List<string> { "user1@example.com" };
         
-        var user = _usersBusinessLogic.ConvertDtoToDomain(userDto);
+        User user = _usersBusinessLogic.ConvertDtoToDomain(userDto);
         _userRepository.Add(user);
         
         _teamLogic.CreateTeamToRepo(admin, team, members);
 
-        var teamEntity = _teamRepository.FindByParameter("Team A");
+        Team teamEntity = _teamRepository.FindByParameter("Team A");
 
-        var result = _teamLogic.AddUserToTeam(newUser, admin, teamEntity);
+        User result = _teamLogic.AddUserToTeam(newUser, admin, teamEntity);
 
         Assert.IsNotNull(result);  
         Assert.AreEqual(2, teamEntity.ListUser.Count);  
@@ -198,16 +194,16 @@ public class TeamBusinessLogicTest
     public void AddUserToTeam_UserAlreadyInTeam_ThrowsException()
     {
        
-        var admin = new User { Rol = "administrator" };
-        var userExists = new User { EmailAddress = "user1@example.com" };
-        var team = new TeamDto { Name = "Team A",Description = "description", MaxUsers = 5 };
-        var members = new List<string> { "user1@example.com" };
+        User admin = new User { Rol = "administrator" };
+        User userExists = new User { EmailAddress = "user1@example.com" };
+        TeamDto team = new TeamDto { Name = "Team A",Description = "description", MaxUsers = 5 };
+        List<string> members = new List<string> { "user1@example.com" };
 
         _userRepository.Add(userExists);
         
         _teamLogic.CreateTeamToRepo(admin, team, members);
 
-        var teamEntity = _teamRepository.FindByParameter("Team A");
+        Team teamEntity = _teamRepository.FindByParameter("Team A");
 
         _teamLogic.AddUserToTeam(userExists, admin, teamEntity);  
     }
@@ -215,15 +211,15 @@ public class TeamBusinessLogicTest
     [TestMethod]
     public void RemoveTeam_AdminUser_RemovesTeam()
     {
-        var admin = new User { Rol = "administrator" };
-        var team = new TeamDto { Name = "Team A", Description = "description",MaxUsers = 10};
-        var members = new List<string> { "user1@example.com" };
+        User admin = new User { Rol = "administrator" };
+        TeamDto team = new TeamDto { Name = "Team A", Description = "description",MaxUsers = 10};
+        List<string> members = new List<string> { "user1@example.com" };
 
         _teamLogic.CreateTeamToRepo(admin, team, members);
 
         _teamLogic.RemoveTeam(team, admin);
 
-        var removedTeam = _teamRepository.FindByParameter("Team A");
+        Team removedTeam = _teamRepository.FindByParameter("Team A");
         Assert.IsNull(removedTeam);  
     }
 
@@ -232,15 +228,15 @@ public class TeamBusinessLogicTest
     public void RemoveTeam_TeamHasPanels_ThrowsException()
     {
        
-        var admin = new User { Rol = "administrator" };
-        var teamDto = new TeamDto { Name = "Team A", Description = "description",MaxUsers = 10};
-        var members = new List<string> { "user1@example.com" };
-        var teamDom = _teamLogic.ConvertDtoToDomain(teamDto,members);
+        User admin = new User { Rol = "administrator" };
+        TeamDto teamDto = new TeamDto { Name = "Team A", Description = "description",MaxUsers = 10};
+        List<string> members = new List<string> { "user1@example.com" };
+        Team teamDom = _teamLogic.ConvertDtoToDomain(teamDto,members);
 
-        var panel = new PanelDto{Name = "panel", Team = teamDto,Creator = admin, Description = "description", TeamName = "Team A"};
+        PanelDto panel = new PanelDto{Name = "panel", Team = teamDto,Creator = admin, Description = "description", TeamName = "Team A"};
         _teamLogic.CreateTeamToRepo(admin, teamDto, members);
         
-        var teamEntity = _teamRepository.FindByParameter("Team A");
+        Team teamEntity = _teamRepository.FindByParameter("Team A");
 
         _panelBusinessLogic.CreatePanelToTeam(panel,admin);
 
@@ -251,7 +247,7 @@ public class TeamBusinessLogicTest
     public void RemoveUserFromTeam_AdminUser_RemovesUser()
     {
 
-        var admin = new User { Rol = "administrator" };
+        User admin = new User { Rol = "administrator" };
         User userToRemove = new User { 
             Name = "test", LastName = "testtest",
             DateOfBirth = new DateTime(1900,01,01), 
@@ -273,7 +269,7 @@ public class TeamBusinessLogicTest
         _userRepository.Add(member);
         
         _teamLogic.CreateTeamToRepo(admin, team, new List<string> { "user1@example.com" });
-        var teamEntity = _teamRepository.FindByParameter("Team A");
+        Team teamEntity = _teamRepository.FindByParameter("Team A");
 
         _teamLogic.RemoveUserFromTeam(userToRemove, admin, teamEntity);
 
@@ -287,7 +283,7 @@ public class TeamBusinessLogicTest
     {
         
 
-        var admin = new User { Rol = "administrator" };
+        User admin = new User { Rol = "administrator" };
         User userToRemove = new User { 
             Name = "test", LastName = "testtest",
             DateOfBirth = new DateTime(1900,01,01), 
@@ -302,7 +298,7 @@ public class TeamBusinessLogicTest
         TeamDto team = new TeamDto { Name = "Team A" , Description = "description", MaxUsers = 10, Members = new List<UserDto> {} };
 
         _teamLogic.CreateTeamToRepo(admin, team, new List<string> { "user1@example.com" });
-        var teamEntity = _teamRepository.FindByParameter("Team A");
+        Team teamEntity = _teamRepository.FindByParameter("Team A");
 
         _teamLogic.RemoveUserFromTeam(userToRemove, admin, teamEntity);  
     }

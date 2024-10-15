@@ -15,17 +15,15 @@
       <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/BinBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/BinBusinessLogicTest.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/CommentBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/CommentBusinessLogicTest.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/ErrorsImport-Nacho.txt" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/ErrorsImport-Nacho.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/ImportBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/ImportBusinessLogicTest.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/PanelBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/PanelBusinessLogicTest.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/PanelTaskBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/PanelTaskBusinessLogicTest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/SessionBussinesLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/SessionBussinesLogicTest.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/TeamBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/TeamBusinessLogicTest.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/BinBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/BinBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/CommentBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/CommentBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/PanelTasksBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/PanelTasksBusinessLogic.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic/TeamsBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/TeamsBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel/TaskPanel.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/TaskPanel.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain.Test/CommentTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/CommentTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain.Test/TeamTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/TeamTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Team.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Team.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -228,25 +226,25 @@
       <expand>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 91% 114/1266" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 87% 191/1467" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 91% 114/1266" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 92% 59/724" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 87% 191/1467" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository 59% 85/206" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 91% 114/1266" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 92% 59/724" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 92% 59/724" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 87% 191/1467" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository 59% 85/206" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository 59% 85/206" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 91% 114/1266" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 92% 59/724" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 92% 59/724" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="UsersBusinessLogic 86% 11/81" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 87% 191/1467" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository 59% 85/206" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository 59% 85/206" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="UserRepositoryMemory 60% 17/42" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
       </expand>
       <select />

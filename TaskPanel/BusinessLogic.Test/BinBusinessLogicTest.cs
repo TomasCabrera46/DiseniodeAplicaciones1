@@ -22,7 +22,7 @@ public class BinBusinessLogicTest
     [TestMethod]
     public void IsBinFull_BinNotFull_ReturnsFalse()
     {
-        var user = new User
+        User user = new User
         {
             BinUser = new Bin
             {
@@ -32,7 +32,7 @@ public class BinBusinessLogicTest
             }
         };
 
-        var result = _binLogic.IsBinFull(user);
+        bool result = _binLogic.IsBinFull(user);
 
         Assert.IsFalse(result);
     }
@@ -40,7 +40,7 @@ public class BinBusinessLogicTest
     [TestMethod]
     public void IsBinFull_BinFull_ReturnsTrue()
     {
-        var user = new User
+        User user = new User
         {
             BinUser = new Bin
             {
@@ -50,7 +50,7 @@ public class BinBusinessLogicTest
             }
         };
 
-        var result = _binLogic.IsBinFull(user);
+        bool result = _binLogic.IsBinFull(user);
 
         Assert.IsTrue(result);
     }
@@ -58,7 +58,7 @@ public class BinBusinessLogicTest
     [TestMethod]
     public void AddTaskToBin_ValidTask_AddsTaskToBin()
     {
-        var user = new User
+        User user = new User
         {
             BinUser = new Bin
             {
@@ -67,7 +67,7 @@ public class BinBusinessLogicTest
                 Tasks = new List<PanelTask>()
             }
         };
-        var task = new PanelTask { TaskTitle = "Task 1", IsInBin = false };
+        PanelTask task = new PanelTask { TaskTitle = "Task 1", IsInBin = false };
 
         _binLogic.AddTaskToBin(task, user);
 
@@ -82,7 +82,7 @@ public class BinBusinessLogicTest
     public void AddTaskToBin_BinFull_ThrowsException()
     {
         
-        var user = new User
+        User user = new User
         {
             BinUser = new Bin
             {
@@ -91,7 +91,7 @@ public class BinBusinessLogicTest
                 Tasks = new List<PanelTask>()
             }
         };
-        var task = new PanelTask { TaskTitle = "Task 1" };
+        PanelTask task = new PanelTask { TaskTitle = "Task 1" };
 
         _binLogic.AddTaskToBin(task, user);
     }
@@ -100,7 +100,7 @@ public class BinBusinessLogicTest
     [TestMethod]
     public void DeleteTask_ValidTask_RemovesTaskFromBin()
     {
-        var user = new User
+        User user = new User
         {
             BinUser = new Bin
             {
@@ -112,7 +112,8 @@ public class BinBusinessLogicTest
                 }
             }
         };
-        var taskDto = new PanelTaskDto { Title = "Task 1", PanelName = "Panel A" };
+        
+        PanelTaskDto taskDto = new PanelTaskDto { Title = "Task 1", PanelName = "Panel A" };
 
         _binLogic.DeleteTask(taskDto, user);
 
@@ -125,7 +126,7 @@ public class BinBusinessLogicTest
     [ExpectedException(typeof(BinLogicException))]
     public void DeleteTask_TaskNotFound_ThrowsException()
     {
-        var user = new User
+        User user = new User
         {
             BinUser = new Bin
             {
@@ -137,7 +138,7 @@ public class BinBusinessLogicTest
                 }
             }
         };
-        var taskDto = new PanelTaskDto { Title = "Nonexistent Task", PanelName = "Panel A" };
+        PanelTaskDto taskDto = new PanelTaskDto { Title = "Nonexistent Task", PanelName = "Panel A" };
 
         _binLogic.DeleteTask(taskDto, user);
     }
@@ -146,7 +147,7 @@ public class BinBusinessLogicTest
     [TestMethod]
     public void GetUserBinTasks_ValidUser_ReturnsTasks()
     {
-        var user = new User
+        User user = new User
         {
             BinUser = new Bin
             {
@@ -160,7 +161,7 @@ public class BinBusinessLogicTest
             }
         };
 
-        var result = _binLogic.GetUserBinTasks(user);
+        List<PanelTaskDto> result = _binLogic.GetUserBinTasks(user);
 
         Assert.AreEqual(2, result.Count);
         Assert.AreEqual("Task 1", result[0].Title);
@@ -181,7 +182,7 @@ public class BinBusinessLogicTest
     [ExpectedException(typeof(BinLogicException))]
     public void GetUserBinTasks_EmptyBin_ThrowsException()
     {
-        var user = new User
+        User user = new User
         {
             BinUser = new Bin
             {
@@ -198,7 +199,7 @@ public class BinBusinessLogicTest
     [TestMethod]
     public void DeleteAllTasks_ValidUser_DeletesAllTasks()
     {
-        var user = new User
+        User user = new User
         {
             BinUser = new Bin
             {
@@ -211,7 +212,6 @@ public class BinBusinessLogicTest
                 }
             }
         };
-
         
         _binLogic.DeleteAllTasks(user);
 
@@ -231,13 +231,13 @@ public class BinBusinessLogicTest
     [TestMethod]
     public void ConvertListToDto_ValidList_ReturnsDtoList()
     {
-        var tasks = new List<PanelTask>
+        List<PanelTask> tasks = new List<PanelTask>
         {
             new PanelTask { TaskTitle = "Task 1", Panel = new Panel { PanelName = "Panel A" } },
             new PanelTask { TaskTitle = "Task 2", Panel = new Panel { PanelName = "Panel B" } }
         };
 
-        var dtos = _binLogic.ConvertListToDto(tasks);
+        List<PanelTaskDto> dtos = _binLogic.ConvertListToDto(tasks);
 
         Assert.AreEqual(2, dtos.Count);
         Assert.AreEqual("Task 1", dtos[0].Title);
@@ -260,7 +260,7 @@ public class BinBusinessLogicTest
     [TestMethod]
     public void ConvertToDto_ValidTask_ReturnsDto()
     {
-        var task = new PanelTask
+        PanelTask task = new PanelTask
         {
             TaskTitle = "Task 1",
             TaskDescription = "Task description",
@@ -270,7 +270,7 @@ public class BinBusinessLogicTest
             Panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } }
         };
 
-        var dto = _binLogic.ConvertToDto(task);
+        PanelTaskDto dto = _binLogic.ConvertToDto(task);
 
         Assert.IsNotNull(dto);
         Assert.AreEqual("Task 1", dto.Title);

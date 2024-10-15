@@ -43,17 +43,17 @@ public class CommentBusinessLogicTest
     [TestMethod]
     public void GetCommentsFromTasks_ValidTask_ReturnsComments()
     {
-        var panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
-        var task = new PanelTask { TaskTitle = "Task 1", Panel = panel };
-        var comment1 = new Comment("Comment 1", "Body 1", task);
-        var comment2 = new Comment("Comment 2", "Body 2", task);
+        Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
+        PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = panel };
+        Comment comment1 = new Comment("Comment 1", "Body 1", task);
+        Comment comment2 = new Comment("Comment 2", "Body 2", task);
 
         _panelRepository.Add(panel);
         _tasksRepository.Add(task);
         _commentRepository.Add(comment1);
         _commentRepository.Add(comment2);
 
-        var result = _commentLogic.GetCommentsFromTasks("Panel A", "Team A", "Task 1");
+        List<CommentDto> result = _commentLogic.GetCommentsFromTasks("Panel A", "Team A", "Task 1");
 
         Assert.AreEqual(2, result.Count);
         Assert.AreEqual("Comment 1", result[0].Title);
@@ -65,7 +65,7 @@ public class CommentBusinessLogicTest
     public void GetCommentsFromTasks_TaskNotFound_ReturnsEmptyList()
     {
         
-        var result = _commentLogic.GetCommentsFromTasks("Nonexistent Panel", "Nonexistent Team", "Nonexistent Task");
+        List<CommentDto> result = _commentLogic.GetCommentsFromTasks("Nonexistent Panel", "Nonexistent Team", "Nonexistent Task");
 
         Assert.AreEqual(0, result.Count);
     }
@@ -74,13 +74,13 @@ public class CommentBusinessLogicTest
     [TestMethod]
     public void GetCommentsFromTasks_TaskWithoutComments_ReturnsEmptyList()
     {
-        var panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
-        var task = new PanelTask { TaskTitle = "Task 1", Panel = panel };
+        Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
+        PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = panel };
 
         _panelRepository.Add(panel);
         _tasksRepository.Add(task);
 
-        var result = _commentLogic.GetCommentsFromTasks("Panel A", "Team A", "Task 1");
+        List<CommentDto> result = _commentLogic.GetCommentsFromTasks("Panel A", "Team A", "Task 1");
 
         Assert.AreEqual(0, result.Count);
     }
@@ -89,11 +89,11 @@ public class CommentBusinessLogicTest
     [TestMethod]
     public void CreateCommentToPanelTask_ValidComment_AddsCommentToRepository()
     {
-        var panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
-        var task = new PanelTask { TaskTitle = "Task 1", Panel = panel };
-        var user = new User { EmailAddress = "user@example.com" };
-        var team = new Team { TeamName = "Team A", MaxUsers = 10, ListUser = new List<User> { user } };
-        var commentDto = new CommentDto { Title = "Comment 1", Body = "This is a comment" };
+        Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
+        PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = panel };
+        User user = new User { EmailAddress = "user@example.com" };
+        Team team = new Team { TeamName = "Team A", MaxUsers = 10, ListUser = new List<User> { user } };
+        CommentDto commentDto = new CommentDto { Title = "Comment 1", Body = "This is a comment" };
 
         _teamRepository.Add(team);
         _panelRepository.Add(panel);
@@ -101,7 +101,7 @@ public class CommentBusinessLogicTest
 
         _commentLogic.CreateCommentToPanelTask(commentDto, user, "Panel A", "Team A", "Task 1");
 
-        var comment = _commentRepository.GetList().FirstOrDefault();
+        Comment comment = _commentRepository.GetList().FirstOrDefault();
         Assert.IsNotNull(comment);
         Assert.AreEqual("Comment 1", comment.CommentTitle);
         Assert.AreEqual("This is a comment", comment.CommentBody);
@@ -112,11 +112,11 @@ public class CommentBusinessLogicTest
     [ExpectedException(typeof(CommentLogicException))]
     public void CreateCommentToPanelTask_DuplicateCommentTitle_ThrowsException()
     {
-        var panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
-        var task = new PanelTask { TaskTitle = "Task 1", Panel = panel };
-        var user = new User { EmailAddress = "user@example.com" };
-        var team = new Team { TeamName = "Team A", MaxUsers = 10, ListUser = new List<User> { user } };
-        var commentDto = new CommentDto { Title = "Comment 1", Body = "This is a comment" };
+        Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
+        PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = panel };
+        User user = new User { EmailAddress = "user@example.com" };
+        Team team = new Team { TeamName = "Team A", MaxUsers = 10, ListUser = new List<User> { user } };
+        CommentDto commentDto = new CommentDto { Title = "Comment 1", Body = "This is a comment" };
 
         _teamRepository.Add(team);
         _panelRepository.Add(panel);
@@ -132,12 +132,12 @@ public class CommentBusinessLogicTest
     public void CreateCommentToPanelTask_UserNotInTeam_ThrowsException()
     {
         
-        var panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
-        var task = new PanelTask { TaskTitle = "Task 1", Panel = panel };
-        var user = new User { EmailAddress = "user@example.com", Rol = "user" };
-        var userNotInTeam = new User { EmailAddress = "userNotInTeam@example.com", Rol = "user" };
-        var team = new Team { TeamName = "Team A", MaxUsers = 10, ListUser = new List<User> { user } };
-        var commentDto = new CommentDto { Title = "Comment 1", Body = "This is a comment" };
+        Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
+        PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = panel };
+        User user = new User { EmailAddress = "user@example.com", Rol = "user" };
+        User userNotInTeam = new User { EmailAddress = "userNotInTeam@example.com", Rol = "user" };
+        Team team = new Team { TeamName = "Team A", MaxUsers = 10, ListUser = new List<User> { user } };
+        CommentDto commentDto = new CommentDto { Title = "Comment 1", Body = "This is a comment" };
 
         _teamRepository.Add(team);
         _panelRepository.Add(panel);
@@ -150,11 +150,11 @@ public class CommentBusinessLogicTest
     [TestMethod]
     public void CreateCommentToPanelTask_AdminUser_AddsCommentToRepository()
     {
-        var adminUser = new User { Name = "Test", LastName = "test", Password = "aaaaaSSSSS11111----", DateOfBirth = new DateTime(2000,03,03),EmailAddress = "admin@example.com", Rol = "administrator" };
+        User adminUser = new User { Name = "Test", LastName = "test", Password = "aaaaaSSSSS11111----", DateOfBirth = new DateTime(2000,03,03),EmailAddress = "admin@example.com", Rol = "administrator" };
         Team team = new Team{TeamName = "Team A", TeamDescription = "team a", MaxUsers = 10, ListUser = {adminUser} };
-        var panel = new Panel { PanelName = "Panel A", PanelTeam = team, PanelDescription = "panel a" , CreatorUser = adminUser, ListPanelTask = new List<PanelTask>()};
-        var task = new PanelTask { TaskTitle = "Task 1", Panel = panel };
-        var commentDto = new CommentDto { Title = "Admin Comment", Body = "This is an admin comment" };
+        Panel panel = new Panel { PanelName = "Panel A", PanelTeam = team, PanelDescription = "panel a" , CreatorUser = adminUser, ListPanelTask = new List<PanelTask>()};
+        PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = panel };
+        CommentDto commentDto = new CommentDto { Title = "Admin Comment", Body = "This is an admin comment" };
        
         _teamRepository.Add(team);
             
@@ -167,7 +167,7 @@ public class CommentBusinessLogicTest
         
         _commentLogic.CreateCommentToPanelTask(commentDto, adminUser, "Panel A", "Team A", "Task 1");
 
-        var comment = _commentRepository.GetList().FirstOrDefault();
+        Comment comment = _commentRepository.GetList().FirstOrDefault();
         Assert.IsNotNull(comment);
         Assert.AreEqual("Admin Comment", comment.CommentTitle);
         Assert.AreEqual("This is an admin comment", comment.CommentBody);
@@ -177,11 +177,11 @@ public class CommentBusinessLogicTest
     [TestMethod]
     public void DeleteCommentFromPanelTask_ValidComment_DeletesComment()
     {
-        var panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
-        var task = new PanelTask { TaskTitle = "Task 1", Panel = panel };
-        var user = new User { EmailAddress = "user@example.com", Rol = "administrator" };
-        var team = new Team { TeamName = "Team A", MaxUsers = 10, ListUser = new List<User> { user } };
-        var comment = new Comment("Comment 1", "Body", task);
+        Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
+        PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = panel };
+        User user = new User { EmailAddress = "user@example.com", Rol = "administrator" };
+        Team team = new Team { TeamName = "Team A", MaxUsers = 10, ListUser = new List<User> { user } };
+        Comment comment = new Comment("Comment 1", "Body", task);
 
         _teamRepository.Add(team);
         _panelRepository.Add(panel);
@@ -190,7 +190,7 @@ public class CommentBusinessLogicTest
 
         _commentLogic.DeleteCommentFromPanelTask(user, "Panel A", "Team A", "Task 1", "Comment 1");
 
-        var deletedComment = _commentRepository.GetList().FirstOrDefault();
+        Comment deletedComment = _commentRepository.GetList().FirstOrDefault();
         Assert.IsNull(deletedComment);
     }
     
@@ -200,12 +200,12 @@ public class CommentBusinessLogicTest
     public void DeleteCommentFromPanelTask_UserWithoutPermission_ThrowsException()
     {
         
-        var panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
-        var task = new PanelTask { TaskTitle = "Task 1", Panel = panel };
-        var user = new User { EmailAddress = "user@example.com", Rol = "user" };
-        var userNotInTeam = new User { EmailAddress = "userNotInTeam@example.com", Rol = "user" };
-        var team = new Team { TeamName = "Team A", MaxUsers = 10, ListUser = new List<User> { user } }; 
-        var comment = new Comment("Comment 1", "Body", task);
+        Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
+        PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = panel };
+        User user = new User { EmailAddress = "user@example.com", Rol = "user" };
+        User userNotInTeam = new User { EmailAddress = "userNotInTeam@example.com", Rol = "user" };
+        Team team = new Team { TeamName = "Team A", MaxUsers = 10, ListUser = new List<User> { user } }; 
+        Comment comment = new Comment("Comment 1", "Body", task);
 
         _teamRepository.Add(team);
         _panelRepository.Add(panel);
@@ -219,10 +219,10 @@ public class CommentBusinessLogicTest
     [ExpectedException(typeof(ArgumentNullException))]
     public void DeleteCommentFromPanelTask_CommentNotFound_ThrowsException()
     {
-        var panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
-        var task = new PanelTask { TaskTitle = "Task 1", Panel = panel };
-        var user = new User { EmailAddress = "user@example.com", Rol = "administrator" };
-        var team = new Team { TeamName = "Team A", MaxUsers = 10, ListUser = new List<User> { user } };
+        Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
+        PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = panel };
+        User user = new User { EmailAddress = "user@example.com", Rol = "administrator" };
+        Team team = new Team { TeamName = "Team A", MaxUsers = 10, ListUser = new List<User> { user } };
 
         _teamRepository.Add(team);
         _panelRepository.Add(panel);
@@ -236,11 +236,11 @@ public class CommentBusinessLogicTest
     [TestMethod]
     public void ResolvedComment_ValidComment_ResolvesComment()
     {
-        var panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
-        var task = new PanelTask { TaskTitle = "Task 1", Panel = panel };
-        var user = new User { EmailAddress = "user@example.com", Rol = "administrator" };
-        var team = new Team { TeamName = "Team A", MaxUsers = 10, ListUser = new List<User> { user } };
-        var comment = new Comment("Comment 1", "Body", task) { CommentResolved = false };
+        Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
+        PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = panel };
+        User user = new User { EmailAddress = "user@example.com", Rol = "administrator" };
+        Team team = new Team { TeamName = "Team A", MaxUsers = 10, ListUser = new List<User> { user } };
+        Comment comment = new Comment("Comment 1", "Body", task) { CommentResolved = false };
 
         _teamRepository.Add(team);
         _panelRepository.Add(panel);
@@ -261,12 +261,12 @@ public class CommentBusinessLogicTest
     [ExpectedException(typeof(CommentLogicException))]
     public void ResolvedComment_UserWithoutPermission_ThrowsException()
     {
-        var panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
-        var task = new PanelTask { TaskTitle = "Task 1", Panel = panel };
-        var user = new User { EmailAddress = "user@example.com", Rol = "user"};
-        var userNotInTeam = new User { EmailAddress = "userNotInTeam@example.com", Rol = "user" };
-        var team = new Team { TeamName = "Team A", MaxUsers = 10, ListUser = new List<User> { user } }; 
-        var comment = new Comment("Comment 1", "Body", task) { CommentResolved = false };
+        Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
+        PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = panel };
+        User user = new User { EmailAddress = "user@example.com", Rol = "user"};
+        User userNotInTeam = new User { EmailAddress = "userNotInTeam@example.com", Rol = "user" };
+        Team team = new Team { TeamName = "Team A", MaxUsers = 10, ListUser = new List<User> { user } }; 
+        Comment comment = new Comment("Comment 1", "Body", task) { CommentResolved = false };
 
         _teamRepository.Add(team);
         _panelRepository.Add(panel);
@@ -280,13 +280,13 @@ public class CommentBusinessLogicTest
     [TestMethod]
     public void ConvertListToDto_ValidComments_ReturnsCorrectDtos()
     {
-        var task = new PanelTask { TaskTitle = "Task 1", Panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } } };
-        var comment1 = new Comment("Comment 1", "Body 1", task);
-        var comment2 = new Comment("Comment 2", "Body 2", task);
+        PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } } };
+        Comment comment1 = new Comment("Comment 1", "Body 1", task);
+        Comment comment2 = new Comment("Comment 2", "Body 2", task);
 
-        var comments = new List<Comment> { comment1, comment2 };
+        List<Comment> comments = new List<Comment> { comment1, comment2 };
 
-        var result = _commentLogic.ConvertListToDto(comments);
+        List<CommentDto> result = _commentLogic.ConvertListToDto(comments);
 
         Assert.AreEqual(2, result.Count);
         Assert.AreEqual("Comment 1", result[0].Title);
@@ -299,9 +299,9 @@ public class CommentBusinessLogicTest
     [TestMethod]
     public void ConvertListToDto_EmptyList_ReturnsEmptyDtoList()
     {
-        var comments = new List<Comment>();
+        List<Comment> comments = new List<Comment>();
 
-        var result = _commentLogic.ConvertListToDto(comments);
+        List<CommentDto> result = _commentLogic.ConvertListToDto(comments);
 
         
         Assert.AreEqual(0, result.Count); 
@@ -311,15 +311,15 @@ public class CommentBusinessLogicTest
     [TestMethod]
     public void ConvertToDto_ValidComment_ReturnsCorrectDto()
     {
-        var task = new PanelTask { TaskTitle = "Task 1", Panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } } };
-        var comment = new Comment("Comment 1", "Body 1", task) 
+        PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } } };
+        Comment comment = new Comment("Comment 1", "Body 1", task) 
         {
             CommentResolved = true,
             CommentResolvedBy = new User { EmailAddress = "resolver@example.com" },
             CommentResolvedDate = DateTime.Now
         };
 
-        var result = _commentLogic.ConvertToDto(comment);
+        CommentDto result = _commentLogic.ConvertToDto(comment);
 
         Assert.AreEqual("Comment 1", result.Title);
         Assert.AreEqual("Body 1", result.Body);
@@ -342,10 +342,10 @@ public class CommentBusinessLogicTest
     [TestMethod]
     public void ConvertToDomain_ValidDto_ReturnsCorrectComment()
     {
-        var task = new PanelTask { TaskTitle = "Task 1", Panel = new Panel { PanelName = "Panel A" } };
-        var commentDto = new CommentDto { Title = "Comment 1", Body = "Body 1" };
+        PanelTask task= new PanelTask { TaskTitle = "Task 1", Panel = new Panel { PanelName = "Panel A" } };
+        CommentDto commentDto = new CommentDto { Title = "Comment 1", Body = "Body 1" };
 
-        var result = _commentLogic.ConvertToDomain(commentDto, task);
+        Comment result = _commentLogic.ConvertToDomain(commentDto, task);
 
         Assert.AreEqual("Comment 1", result.CommentTitle);
         Assert.AreEqual("Body 1", result.CommentBody);
