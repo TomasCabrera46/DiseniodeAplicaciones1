@@ -48,7 +48,7 @@ else
                     <button class="btn btn-primary" @onclick="() => NavigateTo(task.Title, _comments)">Comments</button>
                 </td>
                 <td>
-                    <button class="btn btn-primary mx-1" @onclick="() => NavigateTo(task.Title, _edit)">Edit</button><button class="btn btn-danger" @onclick="() => DeleteTask(task)">Delete</button>
+                    <button class="btn btn-primary mx-1" @onclpick="() => NavigateTo(task.Title, _edit)">Edit</button><button class="btn btn-danger" @onclick="() => DeleteTask(task)">Delete</button>
                 </td>
             </tr>
         }
@@ -84,16 +84,13 @@ else
                 <td>@task.Title</td>
                 <td>@task.Description</td>
                 <td>@task.Priority</td>
-                <td>@task.Status</td>
+                <td  class="text-danger" >Expired</td>
                 <td>
                     <button class="btn btn-primary" @onclick="() => NavigateTo(task.Title, _comments)">Comments</button>
                 </td>
                 <td>
-                    <button class="btn btn-primary mx-1" @onclick="() => NavigateTo(task.Title, _edit)">Edit</button> 
-                </td>
-                <td>
+                    <button class="btn btn-primary mx-1" @onclick="() => NavigateTo(task.Title, _edit)">Reactivate</button> 
                     <button class="btn btn-danger" @onclick="() => DeleteTask(task)">Delete</button>
-
                 </td>
             </tr>
         }
@@ -152,7 +149,7 @@ else
                     confirmed = await JS.InvokeAsync<bool>("confirm", "The bin is full. Do you want to permanently delete this task?");
                     if (confirmed)
                     {
-                        PanelTasksBusinessLogic.DeletePanelTask(loggedUser, "panelName", "panelTeamName", "taskTitle", confirmed);
+                        PanelTasksBusinessLogic.DeletePanelTask(loggedUser, PanelName, TeamName, dto.Title, confirmed);
                         LoadTasks();
                     }
                 }

@@ -13,3 +13,7 @@
 2024-10-14T20:52:30.1442530Z | Error: Unexpected error: 2 errors were logged in log file: ErrorsImport-Name.txt | Línea: 
 2024-10-15T18:56:52.4258581Z | Error: A task with title 'Task 1' already exists in panel 'Panel1' | Línea: Task 1,Description 1,2024-12-31,Panel1,Team1
 2024-10-15T18:56:52.4304680Z | Error: Unexpected error: A task with title 'Task 1' already exists in panel 'Panel1' | Línea: 
+2024-10-15T19:35:03.8517963Z | Error: A task with title 'Task 1' already exists in panel 'Panel1' | Línea: Task 1,Description 2,2024-12-31,Panel1,Team1
+2024-10-15T19:35:03.8801375Z | Error: Unexpected error: A task with title 'Task 1' already exists in panel 'Panel1' | Línea: 
+2024-10-15T19:35:45.1008583Z | Error: A task with title 'Task 10' already exists in panel 'Panel1' | Línea: Task 10,Description 1,2024-12-31,Panel1,Team1
+2024-10-15T19:35:45.1014427Z | Error: Unexpected error: A task with title 'Task 10' already exists in panel 'Panel1' | Línea: 
