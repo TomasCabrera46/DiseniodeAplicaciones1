@@ -55,12 +55,13 @@ namespace BusinessLogic
                     string panelName = columns[3].Trim();
                     string panelTeamName = columns[4].Trim();
 
+                    // Validar la fecha antes de cualquier otra operación
                     if (!DateTime.TryParseExact(columns[2], new[] { "yyyy-MM-dd" }, CultureInfo.InvariantCulture,
                             DateTimeStyles.None, out var expirationDate))
                     {
                         LogError(line, "Invalid date format", logFilePath);
                         errorCount++;
-                        continue;
+                        continue;  // Salimos de este ciclo para evitar agregar la tarea
                     }
 
                     var panel = _panelBusinessLogic.FindByTwoParameters(panelTeamName, panelName);
@@ -94,7 +95,7 @@ namespace BusinessLogic
                         TaskStatus = "active"
                     };
 
-                    panel.ListPanelTask.Add(task);
+                    panel.ListPanelTask.Add(task);  
 
                     _panelTaskRepository.Add(task);
                 }

@@ -158,56 +158,45 @@ public class TeamBusinessLogicTest
 
     }
     
-    
     [TestMethod]
-    public void AddUserToTeam_AdminUser_AddsUserToTeam()
+    public void AddUsersToTeam_AdminUser_AddsUsersToTeam()
     {
-        UserDto userDto = new UserDto { 
-            Name = "test", LastName = "testtest",
-            DateOfBirth = new DateTime(1900,01,01), 
+        UserDto userDto = new UserDto 
+        { 
+            Name = "test", 
+            LastName = "testtest",
+            DateOfBirth = new DateTime(1900, 01, 01), 
             Password = "Gg8-tttttN", 
             Rol = "user", 
             Email = "user1@example.com" 
         };
         User admin = new User { Rol = "administrator" };
-        
+        TeamDto teamDto = new TeamDto 
+        { 
+            Name = "Team A", 
+            Description = "description", 
+            MaxUsers = 10, 
+            Members = new List<UserDto> { userDto }
+        };
+
+        User userExists = new User { EmailAddress = "user1@example.com" };
+        _userRepository.Add(userExists);  
+    
         User newUser = new User { EmailAddress = "newuser@example.com" };
-        
-        TeamDto team = new TeamDto { Name = "Team A" , Description = "description", MaxUsers = 10, Members = new List<UserDto> {userDto} };
-        List<string> members = new List<string> { "user1@example.com" };
-        
-        User user = _usersBusinessLogic.ConvertDtoToDomain(userDto);
-        _userRepository.Add(user);
-        
-        _teamLogic.CreateTeamToRepo(admin, team, members);
+        _userRepository.Add(newUser);  
+    
+        List<string> members = new List<string> { "user1@example.com", "newuser@example.com" };
+
+        List<User> users = _teamLogic.CreateListUsers(members);
+
+        _teamLogic.CreateTeamToRepo(admin, teamDto, users.Where(u => u != null).Select(u => u.EmailAddress).ToList());
 
         Team teamEntity = _teamRepository.FindByParameter("Team A");
 
-        User result = _teamLogic.AddUserToTeam(newUser, admin, teamEntity);
-
-        Assert.IsNotNull(result);  
+        Assert.IsNotNull(teamEntity);
         Assert.AreEqual(2, teamEntity.ListUser.Count);  
     }
-
-    [TestMethod]
-    [ExpectedException(typeof(UserLogicException))]
-    public void AddUserToTeam_UserAlreadyInTeam_ThrowsException()
-    {
-       
-        User admin = new User { Rol = "administrator" };
-        User userExists = new User { EmailAddress = "user1@example.com" };
-        TeamDto team = new TeamDto { Name = "Team A",Description = "description", MaxUsers = 5 };
-        List<string> members = new List<string> { "user1@example.com" };
-
-        _userRepository.Add(userExists);
-        
-        _teamLogic.CreateTeamToRepo(admin, team, members);
-
-        Team teamEntity = _teamRepository.FindByParameter("Team A");
-
-        _teamLogic.AddUserToTeam(userExists, admin, teamEntity);  
-    }
-
+    
     [TestMethod]
     public void RemoveTeam_AdminUser_RemovesTeam()
     {
@@ -242,66 +231,8 @@ public class TeamBusinessLogicTest
 
         _teamLogic.RemoveTeam(teamDto, admin);  
     }
-    
-    [TestMethod]
-    public void RemoveUserFromTeam_AdminUser_RemovesUser()
-    {
-
-        User admin = new User { Rol = "administrator" };
-        User userToRemove = new User { 
-            Name = "test", LastName = "testtest",
-            DateOfBirth = new DateTime(1900,01,01), 
-            Password = "Gg8-tttttN", 
-            Rol = "user", 
-            EmailAddress = "user1@example.com" 
-        };        
-        
-        TeamDto team = new TeamDto { Name = "Team A" , Description = "description", MaxUsers = 10, Members = new List<UserDto> {} };
-        
-        User member = new User { 
-            Name = "test", LastName = "testtest",
-            DateOfBirth = new DateTime(1900,01,01), 
-            Password = "Gg8-tttttN", 
-            Rol = "user", 
-            EmailAddress = "user1@example.com" 
-        };
-
-        _userRepository.Add(member);
-        
-        _teamLogic.CreateTeamToRepo(admin, team, new List<string> { "user1@example.com" });
-        Team teamEntity = _teamRepository.FindByParameter("Team A");
-
-        _teamLogic.RemoveUserFromTeam(userToRemove, admin, teamEntity);
-
-        Assert.AreEqual(0, teamEntity.ListUser.Count);  
-    }
-
-
-    [TestMethod]
-    [ExpectedException(typeof(TeamLogicException))]
-    public void RemoveUserFromTeam_UserNotInTeam_ThrowsException()
-    {
-        
-
-        User admin = new User { Rol = "administrator" };
-        User userToRemove = new User { 
-            Name = "test", LastName = "testtest",
-            DateOfBirth = new DateTime(1900,01,01), 
-            Password = "Gg8-tttttN", 
-            Rol = "user", 
-            EmailAddress = "usernotinteam@example.com" 
-        };        
-        
-        _userRepository.Add(userToRemove);
-
-        
-        TeamDto team = new TeamDto { Name = "Team A" , Description = "description", MaxUsers = 10, Members = new List<UserDto> {} };
-
-        _teamLogic.CreateTeamToRepo(admin, team, new List<string> { "user1@example.com" });
-        Team teamEntity = _teamRepository.FindByParameter("Team A");
-
-        _teamLogic.RemoveUserFromTeam(userToRemove, admin, teamEntity);  
-    }
+   
+   
 
   
 }

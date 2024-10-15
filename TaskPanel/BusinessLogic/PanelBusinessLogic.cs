@@ -107,6 +107,9 @@ public class PanelBusinessLogic
         var panels = _panelrepository.GetList();
 
         return panels.FirstOrDefault(p =>
+            p.PanelTeam != null && 
+            !string.IsNullOrEmpty(p.PanelTeam.TeamName) && 
+            p.PanelName != null && 
             p.PanelTeam.TeamName.ToLower() == teamOriginal.ToLower() &&
             p.PanelName.ToLower() == nameOriginal.ToLower());
     }

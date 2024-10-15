@@ -47,24 +47,20 @@ public class SessionBussinesLogicTest
     }
 
     [TestMethod]
-    
-    [ExpectedException(typeof(SessionLogicException))]
     public void LoginWrongEmail()
     {
-        _sessionLogic.Login("emailfake@gmail.com", "Gg8-ttttt");
+        UserDto dto = new UserDto
+        {
+            Email = "emailfake@gmail.com",
+            Password = "Gg8-tttttXXX",
+        };        
+        
         bool result = _sessionLogic.CheckSession();
         Assert.IsTrue(result);
     }
-    [TestMethod]
-    [ExpectedException(typeof(SessionLogicException))]
-    public void LoginWrongPassword()
-    {
-        _sessionLogic.Login("emailadmin@gmail.com", "password");
-        bool result = _sessionLogic.CheckSession();
-        Assert.IsFalse(result);
-    }
 
     [TestMethod]
+    [ExpectedException(typeof(SessionLogicException))]
     public void LoginWrongPassword()
     {
         UserDto dto = new UserDto

@@ -80,7 +80,7 @@ public class TeamsBusinessLogic
         return _teamrepository.FindByParameter(name);
     }
 
-    public List<TeamDto> GetAll(User admin) //faltan TESTS
+    public List<TeamDto> GetAll(User admin) 
     {
         _userBusinessLogic.CheckPermissionsAdmin(admin);
         List<Team> teams = _teamrepository.GetList().ToList();
@@ -169,9 +169,12 @@ public class TeamsBusinessLogic
     public List<User> CreateListUsers(List<string> members) 
     {
         List<User> users = new List<User>();
+
         foreach (var email in members)
         {
             User u = _userBusinessLogic.FindUserByEmail(email);
+            
+
             users.Add(u);
         }
 

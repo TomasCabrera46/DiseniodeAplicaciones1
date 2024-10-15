@@ -216,7 +216,7 @@ public class CommentBusinessLogicTest
     }
     
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
+    [ExpectedException(typeof(CommentLogicException))]
     public void DeleteCommentFromPanelTask_CommentNotFound_ThrowsException()
     {
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };

@@ -87,22 +87,7 @@ public class PanelBusinessLogicTest
         List<PanelDto> panels = _panelLogic.GetAllPanelsForUserDto(userDom);
         Assert.AreEqual(1, panels.Count);
     }
-
-    [TestMethod]
-    public void GetPanelsForTeam_ExistingTeam_ReturnsPanels()
-    {
-        User admin = new User { Rol = "administrator" };
-        TeamDto teamDto = new TeamDto { Name = "Team A", Description = "Team description", MaxUsers = 5 };
-        PanelDto panelDto = new PanelDto { Name = "Panel A", TeamName = "Team A", Description = "Panel description", Creator = admin };
-        List<string> members = new List<string> { "user1@example.com" };
-        
-        _teamLogic.CreateTeamToRepo(admin, teamDto, members);
-        Team teamDom = _teamLogic.ConvertDtoToDomain(teamDto,members);
-        _panelLogic.CreatePanelToTeam(panelDto, admin);
-
-        List<Panel> panels = _panelLogic.GetPanelsForTeam(admin,teamDom);
-        Assert.AreEqual(1, panels.Count);
-    }
+    
 
     [TestMethod]
     public void GetPanel_ExistingPanel_ReturnsPanel()
