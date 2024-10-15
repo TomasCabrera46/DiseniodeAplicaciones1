@@ -110,7 +110,7 @@ public class PanelTasksBusinessLogic
         PanelTask panelTask = GetTask(panelName, panelTeamName, taskTitle);
         if (panelTask == null)
         {
-            throw new PanelTaskLogicException("Task to delete was not found");
+            throw new PanelTaskLogicException("Task to delete was not found.");
         }
 
         if (_binBusinessLogic.IsBinFull(loggedUser))
@@ -133,7 +133,7 @@ public class PanelTasksBusinessLogic
 
     public PanelTask GetTask(string panelName, string teamName, string title)
     {
-        var tasks = _taskrepository.GetList();
+        var tasks = _taskrepository.GetList().ToList();
         var task = tasks
             .Where(t => t.TaskTitle.Equals(title, StringComparison.OrdinalIgnoreCase) &&
                         t.Panel.PanelName.Equals(panelName, StringComparison.OrdinalIgnoreCase) &&

@@ -11,7 +11,10 @@
 
 <h1>List Users</h1>
 
-<a href="users/add" class="btn btn-success btn-sm" style="float: right;margin-right: 40px;">Add +</a>
+@if (IsAdmin())
+{
+    <a href="users/add" class="btn btn-success btn-sm" style="float: right;margin-right: 40px;">Add +</a>
+}
 
 @if (_users == null)
 {
@@ -40,7 +43,11 @@ else
                 <td>@user.Email</td>
                 <td>@user.DateOfBirth.ToShortDateString()</td>
                 <td>
-                    <button class="btn btn-primary mx-1" @onclick="() => NavigateToUser(user.Email)">Edit</button><button class="btn btn-danger" @onclick="() => DeleteUser(user.Email)">Delete</button>
+                    <button class="btn btn-primary mx-1" @onclick="() => NavigateToUser(user.Email)">Edit</button>
+                    @if (IsAdmin())
+                    {
+                        <button class="btn btn-danger" @onclick="() => DeleteUser(user.Email)">Delete</button>
+                    }
                 </td>
             </tr>
         }
@@ -79,8 +86,21 @@ else
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Error deleting user {email}: {ex.Message}";;
+            _errorMessage = $"Error deleting user {email}: {ex.Message}";
+            ;
         }
+    }
+
+    private bool IsAdmin()
+    {
+        var loggedUser = SessionBusinessLogic.GetSessionUser();
+        if (loggedUser == null)
+        {
+            _errorMessage = "Please sign in.";
+            return false;
+        }
+
+        return loggedUser.IsAdmin;
     }
 
 }
