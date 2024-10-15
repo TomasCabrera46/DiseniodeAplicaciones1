@@ -72,13 +72,13 @@ namespace Repository.Test
         [TestMethod]
         public void GetList_Should_Return_All_Tasks()
         {
-            var task1 = new PanelTask { TaskTitle = "Task A" };
-            var task2 = new PanelTask { TaskTitle = "Task B" };
-            _tasksRepository.Add(task1);
-            _tasksRepository.Add(task2);
+            var task3 = new PanelTask { TaskTitle = "Task A" };
+            var task4 = new PanelTask { TaskTitle = "Task B" };
+            _tasksRepository.Add(task3);
+            _tasksRepository.Add(task4);
             var result = _tasksRepository.GetList();
-            Assert.IsTrue(result.Contains(task1));
-            Assert.IsTrue(result.Contains(task2));
+            Assert.IsTrue(result.Contains(task3));
+            Assert.IsTrue(result.Contains(task4));
         }
 
         [TestMethod]

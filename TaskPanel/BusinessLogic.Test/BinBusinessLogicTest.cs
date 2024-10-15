@@ -67,14 +67,14 @@ public class BinBusinessLogicTest
                 Tasks = new List<PanelTask>()
             }
         };
-        PanelTask task = new PanelTask { TaskTitle = "Task 1", IsInBin = false };
+        PanelTask task = new PanelTask { TaskTitle = "Task 4", IsInBin = false };
 
         _binLogic.AddTaskToBin(task, user);
 
         Assert.IsTrue(task.IsInBin);
         Assert.AreEqual(1, user.BinUser.CantAct);
         Assert.AreEqual(1, user.BinUser.Tasks.Count);
-        Assert.AreEqual("Task 1", user.BinUser.Tasks[0].TaskTitle);
+        Assert.AreEqual("Task 4", user.BinUser.Tasks[0].TaskTitle);
     }
     
     [TestMethod]
@@ -91,7 +91,7 @@ public class BinBusinessLogicTest
                 Tasks = new List<PanelTask>()
             }
         };
-        PanelTask task = new PanelTask { TaskTitle = "Task 1" };
+        PanelTask task = new PanelTask { TaskTitle = "Task 4" };
 
         _binLogic.AddTaskToBin(task, user);
     }
@@ -108,12 +108,12 @@ public class BinBusinessLogicTest
                 CantAct = 1,
                 Tasks = new List<PanelTask>
                 {
-                    new PanelTask { TaskTitle = "Task 1", Panel = new Panel { PanelName = "Panel A" } }
+                    new PanelTask { TaskTitle = "Task 4", Panel = new Panel { PanelName = "Panel A" } }
                 }
             }
         };
         
-        PanelTaskDto taskDto = new PanelTaskDto { Title = "Task 1", PanelName = "Panel A" };
+        PanelTaskDto taskDto = new PanelTaskDto { Title = "Task 4", PanelName = "Panel A" };
 
         _binLogic.DeleteTask(taskDto, user);
 
@@ -134,7 +134,7 @@ public class BinBusinessLogicTest
                 CantAct = 1,
                 Tasks = new List<PanelTask>
                 {
-                    new PanelTask { TaskTitle = "Task 1", Panel = new Panel { PanelName = "Panel A" } }
+                    new PanelTask { TaskTitle = "Task 4", Panel = new Panel { PanelName = "Panel A" } }
                 }
             }
         };
@@ -155,7 +155,7 @@ public class BinBusinessLogicTest
                 CantAct = 2,
                 Tasks = new List<PanelTask>
                 {
-                    new PanelTask { TaskTitle = "Task 1", Panel = new Panel { PanelName = "Panel A" } },
+                    new PanelTask { TaskTitle = "Task 4", Panel = new Panel { PanelName = "Panel A" } },
                     new PanelTask { TaskTitle = "Task 2", Panel = new Panel { PanelName = "Panel B" } }
                 }
             }
@@ -164,7 +164,7 @@ public class BinBusinessLogicTest
         List<PanelTaskDto> result = _binLogic.GetUserBinTasks(user);
 
         Assert.AreEqual(2, result.Count);
-        Assert.AreEqual("Task 1", result[0].Title);
+        Assert.AreEqual("Task 4", result[0].Title);
         Assert.AreEqual("Task 2", result[1].Title);
     }
     
@@ -207,7 +207,7 @@ public class BinBusinessLogicTest
                 CantAct = 2,
                 Tasks = new List<PanelTask>
                 {
-                    new PanelTask { TaskTitle = "Task 1" },
+                    new PanelTask { TaskTitle = "Task 4" },
                     new PanelTask { TaskTitle = "Task 2" }
                 }
             }
@@ -233,14 +233,14 @@ public class BinBusinessLogicTest
     {
         List<PanelTask> tasks = new List<PanelTask>
         {
-            new PanelTask { TaskTitle = "Task 1", Panel = new Panel { PanelName = "Panel A" } },
+            new PanelTask { TaskTitle = "Task 4", Panel = new Panel { PanelName = "Panel A" } },
             new PanelTask { TaskTitle = "Task 2", Panel = new Panel { PanelName = "Panel B" } }
         };
 
         List<PanelTaskDto> dtos = _binLogic.ConvertListToDto(tasks);
 
         Assert.AreEqual(2, dtos.Count);
-        Assert.AreEqual("Task 1", dtos[0].Title);
+        Assert.AreEqual("Task 4", dtos[0].Title);
         Assert.AreEqual("Panel A", dtos[0].PanelName);
         Assert.AreEqual("Task 2", dtos[1].Title);
         Assert.AreEqual("Panel B", dtos[1].PanelName);
@@ -262,7 +262,7 @@ public class BinBusinessLogicTest
     {
         PanelTask task = new PanelTask
         {
-            TaskTitle = "Task 1",
+            TaskTitle = "Task 4",
             TaskDescription = "Task description",
             TaskStatus = "active",
             TaskPriority = "high",
@@ -273,7 +273,7 @@ public class BinBusinessLogicTest
         PanelTaskDto dto = _binLogic.ConvertToDto(task);
 
         Assert.IsNotNull(dto);
-        Assert.AreEqual("Task 1", dto.Title);
+        Assert.AreEqual("Task 4", dto.Title);
         Assert.AreEqual("Task description", dto.Description);
         Assert.AreEqual("active", dto.Status);
         Assert.AreEqual("high", dto.Priority);

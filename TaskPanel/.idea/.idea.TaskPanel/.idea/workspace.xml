@@ -12,9 +12,7 @@
   <component name="ChangeListManager">
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/ErrorsImport-TestUser.txt" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/ErrorsImport-TestUser.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain.Test/PanelTaskTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/PanelTaskTests.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/PanelTask.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/PanelTask.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/List.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/List.razor" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,17 +36,13 @@
     &quot;assignee&quot;: &quot;TomasCabrera46&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/IngSoft-DA1/272016_287003_255957.git",
-    "accountId": "cc93c0cd-b9b8-4f6a-9d35-5cef90d890bc"
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/IngSoft-DA1/272016_287003_255957.git&quot;,
+    &quot;accountId&quot;: &quot;1df8937d-b7dd-4ee8-953c-5724c10d8338&quot;
   }
-}]]></component>
+}</component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/3642e8b3dbe34d10a587823d6f7323ceeb88/e0/9e34156c/ThreadOperations.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/60e77dfc476b4b69937fe6b73366af4726bb0/12/9576f13c/MSTestExecutor.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/60e77dfc476b4b69937fe6b73366af4726bb0/3f/0611e812/TestMethodRunner.cs" root0="FORCE_HIGHLIGHTING" />
@@ -73,17 +67,8 @@
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/c6ad457575d35dcbff26c9a5e3fb1d92f1d3c55f25ef6ebf475367b5d8/List.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/d9d9faea5e6ed6438a777ef8c6eed41261f81d8e86488ed923ad92564f54e/ThrowHelper.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/df71358f7b7337a1eee3a65abe6d678dd9a065e256b8cc3fd44a2949754/Object.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/59892/RiderProjects/272016_287003_255957/TaskPanel/BusinessLogic.Test/CommentBusinessLogicTest.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/59892/RiderProjects/272016_287003_255957/TaskPanel/BusinessLogic.Test/CommentBusinessLogicTest.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/59892/RiderProjects/272016_287003_255957/TaskPanel/BusinessLogic.Test/PanelBusinessLogicTest.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/59892/RiderProjects/272016_287003_255957/TaskPanel/BusinessLogic.Test/PanelBusinessLogicTest.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/59892/RiderProjects/272016_287003_255957/TaskPanel/BusinessLogic/PanelBusinessLogic.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/59892/RiderProjects/272016_287003_255957/TaskPanel/BusinessLogic/PanelBusinessLogic.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/59892/RiderProjects/272016_287003_255957/TaskPanel/BusinessLogic/PanelBusinessLogic.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/59892/RiderProjects/272016_287003_255957/TaskPanel/BusinessLogic/PanelBusinessLogic.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Dtos/bin/Debug/net6.0/Dtos.deps.json" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/IRepository.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/59892/RiderProjects/272016_287003_255957/TaskPanel/TaskPanel/Program.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/59892/RiderProjects/272016_287003_255957/TaskPanel/TaskPanel/Program.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/TaskPanel/bin/Debug/net6.0/TaskPanel.runtimeconfig.json" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/TaskPanel/wwwroot/css/bootstrap/bootstrap.min.css.map" root0="FORCE_HIGHLIGHTING" />
   </component>
@@ -117,17 +102,15 @@
     &quot;3380cad8-d5dc-45cb-a512-7c5aa163b748.executor&quot;: &quot;Debug&quot;,
     &quot;46b8bcd1-836a-4c4b-8521-d21bd41a6101.executor&quot;: &quot;Debug&quot;,
     &quot;4727c3dc-f3b4-4733-ab33-2e75b05e36d1.executor&quot;: &quot;Debug&quot;,
+    &quot;47baacaf-c1ad-4716-a82a-0e3445926d1c.executor&quot;: &quot;Debug&quot;,
     &quot;5165a92e-5bbe-4865-9f72-cc8ef9540a9b.executor&quot;: &quot;Debug&quot;,
-    &quot;540d6ba4-60ac-480b-b81e-2ffe300d782b.executor&quot;: &quot;Debug&quot;,
     &quot;5c230e4e-07ba-4c3f-81d9-287197dfdc46.executor&quot;: &quot;Debug&quot;,
-    &quot;6205ef77-9f46-4641-ae71-2bc8c6a0ab27.executor&quot;: &quot;Debug&quot;,
     &quot;6605d8cc-6cc6-458c-bdca-f2e8911debbf.executor&quot;: &quot;Debug&quot;,
     &quot;661d7479-d85c-4587-b461-a384240e9200.executor&quot;: &quot;Debug&quot;,
     &quot;66be7fed-d8cc-4c3b-9944-8d656ce2d047.executor&quot;: &quot;Debug&quot;,
     &quot;69786949-bf3a-499c-a530-3d77510ce074.executor&quot;: &quot;Debug&quot;,
     &quot;7febb501-e3e4-4a03-b6ae-c97611393581.executor&quot;: &quot;Debug&quot;,
     &quot;82bbae4a-ec91-46d2-90ff-7b2ee6f24124.executor&quot;: &quot;Debug&quot;,
-    &quot;8811588f-de4e-420a-b82d-99ad9edc9ef9.executor&quot;: &quot;Debug&quot;,
     &quot;88234d37-ad79-4337-a61b-420a44ef8982.executor&quot;: &quot;Debug&quot;,
     &quot;8d129776-5568-4f63-b4ba-cbb73e6d2c62.executor&quot;: &quot;Debug&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
@@ -151,7 +134,7 @@
     &quot;f51463e6-b439-4aa2-a38e-ad52c1502657.executor&quot;: &quot;Debug&quot;,
     &quot;fe277c81-de62-4d75-9e1a-944ac6ea80cc.executor&quot;: &quot;Debug&quot;,
     &quot;ff94dda4-2536-4792-947b-ebddb193e261.executor&quot;: &quot;Debug&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;feature/refactor-tests&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;feature/addRepositoryMemory&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
@@ -160,7 +143,7 @@
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
-  <component name="RunManager" selected=".NET Launch Settings Profile.TaskPanel: BlazorApp1">
+  <component name="RunManager">
     <configuration name="TaskPanel: BlazorApp1" type="LaunchSettings" factoryName=".NET Launch Settings Profile" temporary="true">
       <option name="LAUNCH_PROFILE_PROJECT_FILE_PATH" value="$PROJECT_DIR$/TaskPanel/TaskPanel.csproj" />
       <option name="LAUNCH_PROFILE_TFM" value="net6.0" />
@@ -200,7 +183,7 @@
       <workItem from="1728776775280" duration="105000" />
       <workItem from="1728834034627" duration="25607000" />
       <workItem from="1728878357018" duration="5142000" />
-      <workItem from="1728991333686" duration="3089000" />
+      <workItem from="1729019861285" duration="302000" />
     </task>
     <servers />
   </component>
@@ -208,33 +191,14 @@
     <option name="version" value="3" />
   </component>
   <component name="UnitTestsCoverage.Settings">
-    <option name="coveragePercentColumnWidth" value="81" />
-    <option name="sortOrder" value="DESCENDING" />
-    <option name="sortedColumn" value="1" />
-    <option name="symbolColumnWidth" value="276" />
+    <option name="coveragePercentColumnWidth" value="55" />
+    <option name="sortOrder" value="ASCENDING" />
+    <option name="symbolColumnWidth" value="212" />
     <coverage-tree-state>
       <expand>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 94% 79/1422" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-        </path>
-        <path>
-          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 94% 79/1422" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="Domain 94% 31/531" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-        </path>
-        <path>
-          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 94% 79/1422" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="Domain 94% 31/531" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="Domain 94% 31/497" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-        </path>
-        <path>
-          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 94% 79/1422" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="Domain 94% 31/531" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="Domain 94% 31/497" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="PanelTask 95% 5/99" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 95% 69/1423" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
       </expand>
       <select />
@@ -258,6 +222,16 @@
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
   </component>
   <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/BusinessLogic/ImportBusinessLogic.cs</url>
+          <line>79</line>
+          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\BusinessLogic\ImportBusinessLogic.cs" containingFunctionPresentation="Method 'ImportTasks'" />
+          <option name="timeStamp" value="4" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
     <pin-to-top-manager>
       <pinned-members>
         <PinnedItemInfo parentTag="Type#Domain.Team" memberName="ListUser" />
