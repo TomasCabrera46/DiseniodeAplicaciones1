@@ -8,8 +8,25 @@ using Domain.ExceptionsDomain;
 
 public class PanelTaskTests
 {
+    
     [TestMethod]
+    public void ConstructorWithValidData()
+    {
+        DateTime validExpirationDate = DateTime.Now.AddDays(5);
+        Panel panel = new Panel();
+        string taskStatus = "active";
 
+        PanelTask panelTask = new PanelTask("Valid Task", "high", "Valid description", validExpirationDate, panel, taskStatus);
+
+        Assert.AreEqual("Valid Task", panelTask.TaskTitle);
+        Assert.AreEqual("high", panelTask.TaskPriority);
+        Assert.AreEqual("Valid description", panelTask.TaskDescription);
+        Assert.AreEqual(validExpirationDate, panelTask.TaskExpirationDate);
+        Assert.AreEqual(panel, panelTask.Panel);
+        Assert.AreEqual("active", panelTask.TaskStatus);
+    }
+    
+    [TestMethod]
     public void CreateTask()
     {
         PanelTask panelTask = new PanelTask();
@@ -166,16 +183,7 @@ public class PanelTaskTests
         Assert.AreEqual(expirationDate, panelTask.TaskExpirationDate);
     }
     
-    /*[TestMethod]
-    [ExpectedException(typeof(TaskException))]
-    public void TaskPanelNullException()
-    {
-        Task task = new Task ();
-        Panel taskPanelNull = null;
-        task.TaskPanel = taskPanelNull;
-        Assert.ThrowsException<TaskException>(() => task.TaskPanel = null);
-    }*/
-    
+   
     [TestMethod]
     
     public void CreateTaskWithStatusActive()
@@ -222,13 +230,56 @@ public class PanelTaskTests
         panelTask.TaskStatus = taskStatusExpected;
         Assert.ThrowsException<TaskException>((() => panelTask.TaskStatus = taskStatusExpected));
     }
-    /*[TestMethod]
+    [TestMethod]
     [ExpectedException(typeof(TaskException))]
-    public void TaskCommentNullException()
+    public void ConstructorWithInvalidTitleThrowsException()
     {
-        Task task = new Task ();
-        Comment taskCommentNull = null;
-        task.TaskComment = taskCommentNull;
-        Assert.ThrowsException<TaskException>(() => task.TaskComment = null);
-    }*/
+        DateTime validExpirationDate = DateTime.Now.AddDays(5);
+        Panel panel = new Panel();
+        string taskStatus = "active";
+
+        PanelTask panelTask = new PanelTask("", "high", "Valid description", validExpirationDate, panel, taskStatus);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(TaskException))]
+    public void ConstructorExpiredDateThrowsException()
+    {
+        DateTime expiredDate = DateTime.Now.AddDays(-1);
+        Panel panel = new Panel();
+        string taskStatus = "active";
+
+        PanelTask panelTask = new PanelTask("Valid Task", "high", "Valid description", expiredDate, panel, taskStatus);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(TaskException))]
+    public void ConstructorInvalidStatusThrowsException()
+    {
+        DateTime validExpirationDate = DateTime.Now.AddDays(5);
+        Panel panel = new Panel();
+        string taskStatus = "invalidStatus";
+
+        PanelTask panelTask = new PanelTask("Valid Task", "high", "Valid description", validExpirationDate, panel, taskStatus);
+    }
+    
+    [TestMethod]
+    public void IsExpiredWhenTaskExpirationIsInTheFuture()
+    {
+        PanelTask panelTask = new PanelTask();
+        panelTask.TaskExpirationDate = DateTime.Now.AddDays(1); 
+        Assert.IsFalse(panelTask.IsExpired());
+    }
+    
+
+    [TestMethod]
+    public void UpdateStatusPanelTaskWhenTaskIsNotExpiredStatusRemainsActive()
+    {
+        PanelTask panelTask = new PanelTask();
+        panelTask.TaskExpirationDate = DateTime.Now.AddDays(1); 
+        panelTask.TaskStatus = "active"; 
+        panelTask.UpdateStatusPanelTask();
+
+        Assert.AreEqual("active", panelTask.TaskStatus); 
+    }
 }

@@ -82,11 +82,7 @@ public class PanelTask
         }
     }
 
-    public List<Comment> ListComments
-    {
-        get { return _listComents; }
-        set { _listComents = value; }
-    }
+
 
     public Panel Panel
         {
@@ -104,14 +100,13 @@ public class PanelTask
     }
 
         public PanelTask(string taskTitle, string taskPriority, string taskDescription, DateTime taskExpirationDate,
-            Panel panel, List<Comment> listComments, string taskStatus)
+            Panel panel, string taskStatus)
         {
             TaskTitle = taskTitle;
             TaskPriority = taskPriority;
             TaskDescription = taskDescription;
             Panel = panel;
             TaskExpirationDate = taskExpirationDate;
-            //ListComments = listComments;
             TaskStatus = taskStatus;
         }
 

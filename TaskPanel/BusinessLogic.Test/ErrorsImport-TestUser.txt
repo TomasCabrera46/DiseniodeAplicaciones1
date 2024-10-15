@@ -1,4 +1,4 @@
-2024-10-15T03:28:14.5754476Z | Error: Panel 'NonExistentPanel' not found | Línea: Task 1,Description 1,2024-12-31,NonExistentPanel,Team1
-2024-10-15T03:28:14.5759318Z | Error: Unexpected error: 1 errors were logged in log file: ErrorsImport-TestUser.txt | Línea: 
-2024-10-15T03:28:14.5783863Z | Error: A task with title 'Task 1' already exists in panel 'Panel1' | Línea: Task 1,Description 1,2024-12-31,Panel1,Team1
-2024-10-15T03:28:14.5789767Z | Error: Unexpected error: A task with title 'Task 1' already exists in panel 'Panel1' | Línea: 
+2024-10-15T17:03:28.6222492Z | Error: Panel 'NonExistentPanel' not found | Línea: Task 1,Description 1,2024-12-31,NonExistentPanel,Team1
+2024-10-15T17:03:28.6226175Z | Error: Unexpected error: 1 errors were logged in log file: ErrorsImport-TestUser.txt | Línea: 
+2024-10-15T17:03:28.6240128Z | Error: A task with title 'Task 1' already exists in panel 'Panel1' | Línea: Task 1,Description 1,2024-12-31,Panel1,Team1
+2024-10-15T17:03:28.6242543Z | Error: Unexpected error: A task with title 'Task 1' already exists in panel 'Panel1' | Línea: 
