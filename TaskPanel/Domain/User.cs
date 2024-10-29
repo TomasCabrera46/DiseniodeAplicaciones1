@@ -5,6 +5,7 @@ namespace Domain;
  
  public class User
  {
+     private int _idUser;
      private String? _name;
      private String? _lastName;
      private String? _email;
@@ -27,6 +28,7 @@ namespace Domain;
 
      
 
+     public int Id { get; set; }
      public string? Name
      {
          get { return _name; }

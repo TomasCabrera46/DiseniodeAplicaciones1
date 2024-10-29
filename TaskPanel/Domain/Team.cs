@@ -16,6 +16,8 @@ public class Team
     private Match? _matchTeamDescription;
     private static readonly Regex RegexTeamName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
 
+    public int Id { get; set; }
+    
     public string? TeamName
     {
         get { return _teamName; }

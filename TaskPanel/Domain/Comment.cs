@@ -12,7 +12,8 @@ public class Comment
     private DateTime? _commentResolvedDate; 
     private PanelTask? _panelTask;
 
-    
+    public int Id { get; set; }
+
     
     public string? CommentTitle
     {

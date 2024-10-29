@@ -17,6 +17,8 @@ public class PanelTask
     private static readonly Regex RegexTaskTitle = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
 
 
+    public int Id { get; set; }    
+    
     public string? TaskTitle
     {
         get { return _taskTitle; }
