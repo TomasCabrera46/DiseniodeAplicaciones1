@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using TaskPanel.Data;
 using Domain;
+using Microsoft.EntityFrameworkCore;
 using Repository;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,6 +11,11 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorPages();
 builder.Services.AddServerSideBlazor();
+builder.Services.AddDbContextFactory<SqlContext>(
+    options => options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection"),
+        providerOptions => providerOptions.EnableRetryOnFailure())
+    );
 
 builder.Services.AddSingleton<IRepository<User, string>, UserRepositoryMemory>();
 builder.Services.AddSingleton<IRepository<Bin, string>, BinRepositoryMemory>();
