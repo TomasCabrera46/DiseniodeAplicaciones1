@@ -105,7 +105,7 @@ namespace Repository.Migrations
 
                     b.HasIndex("PanelTeamId");
 
-                    b.ToTable("Panel");
+                    b.ToTable("Panels");
                 });
 
             modelBuilder.Entity("Domain.PanelTask", b =>
@@ -146,7 +146,7 @@ namespace Repository.Migrations
 
                     b.HasIndex("PanelId");
 
-                    b.ToTable("PanelTask");
+                    b.ToTable("PanelTasks");
                 });
 
             modelBuilder.Entity("Domain.Team", b =>
