@@ -12,9 +12,6 @@
   <component name="ChangeListManager">
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/Migrations/SqlContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/Migrations/SqlContextModelSnapshot.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/SqlContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/SqlContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel/appsettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/appsettings.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -160,7 +157,7 @@
       <workItem from="1728878357018" duration="5142000" />
       <workItem from="1730203642055" duration="1422000" />
       <workItem from="1730205096472" duration="2996000" />
-      <workItem from="1730375372688" duration="4124000" />
+      <workItem from="1730375372688" duration="6949000" />
     </task>
     <servers />
   </component>
