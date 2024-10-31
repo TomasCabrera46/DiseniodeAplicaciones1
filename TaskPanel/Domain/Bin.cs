@@ -6,6 +6,8 @@ public class Bin
     private int _cantMax;
     private int _cantAct;
 
+    public int Id { get; set; }
+    
     public List<PanelTask> Tasks
     {
         get { return _tasks; }
