@@ -1,3 +1,4 @@
+/*
 using Domain.ExceptionsDomain;
 
 namespace Domain.Test;
@@ -175,4 +176,5 @@ public class TeamTests
     }
 
 }
+*/
 

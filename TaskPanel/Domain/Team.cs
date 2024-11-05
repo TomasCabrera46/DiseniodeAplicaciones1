@@ -10,7 +10,7 @@ public class Team
     private DateTime _creationDate;
     private string? _teamDescription;
     private int _maxUsers;
-    private List<User> _ListUsers = new List<User>();
+   // private List<User> _ListUsers = new List<User>();
     private List<Panel> _ListPanels;
     private Match? _matchTeamName;
     private Match? _matchTeamDescription;
@@ -18,6 +18,8 @@ public class Team
 
     public int Id { get; set; }
     
+    public virtual ICollection<User> Users { get; set; } = new List<User>();
+
     public string? TeamName
     {
         get { return _teamName; }
@@ -69,7 +71,7 @@ public class Team
         
     }
 
-    public List<User> ListUser
+    /*public List<User> ListUser
     {
         get { return _ListUsers; } 
         set
@@ -79,7 +81,7 @@ public class Team
             ValidateListUser(value);
             _ListUsers = value;
         } 
-    }
+    }*/
 
 
     
@@ -95,7 +97,7 @@ public class Team
         CreationDate = DateTime.Today;
         TeamDescription = teamDescription;
         MaxUsers = maxUsers;
-        ListUser = users;
+        //ListUser = users;
     }
     
     private void ValidateTeamName(String teamName)

@@ -46,7 +46,7 @@ public class Panel
         {
             if (value == null)
                 throw new PanelException("The panel must have a creator user");
-            ValidatePanelCreator(value);
+            //ValidatePanelCreator(value);
             _creatorUser = value;
         }
     }
@@ -69,7 +69,7 @@ public class Panel
         PanelName = panelName;
         PanelDescription = panelDescription;
         PanelTeam = panelTeam;
-        ValidatePanelCreator(creatorPanelUser);
+        //ValidatePanelCreator(creatorPanelUser);
         CreatorUser = creatorPanelUser;
         ListPanelTask = panelTasks;
     }
@@ -88,14 +88,14 @@ public class Panel
             throw new PanelException("The panel description can not be empty");
     }
 
-    private void ValidatePanelCreator(User creatorUser)
+   /* private void ValidatePanelCreator(User creatorUser)
     {
 
         if (_panelTeam != null && (!_panelTeam.ListUser.Contains(creatorUser) && creatorUser.Rol != "administrator"))
         {
            throw new PanelException("The creator user does not belong to the assigned team.");
         }
-    }
+    }*/
 
    
 }

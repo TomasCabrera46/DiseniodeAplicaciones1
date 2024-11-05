@@ -12,7 +12,7 @@ using Repository;
 namespace Repository.Migrations
 {
     [DbContext(typeof(SqlContext))]
-    [Migration("20241029131337_Initial")]
+    [Migration("20241105231923_Initial")]
     partial class Initial
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -38,9 +38,76 @@ namespace Repository.Migrations
                     b.Property<int>("CantMax")
                         .HasColumnType("int");
 
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
                     b.ToTable("Bin");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CantAct = 0,
+                            CantMax = 10,
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CantAct = 0,
+                            CantMax = 20,
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CantAct = 0,
+                            CantMax = 20,
+                            UserId = 3
+                        });
+                });
+
+            modelBuilder.Entity("Domain.Comment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+
+                    b.Property<string>("CommentBody")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CommentDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("CommentResolved")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("CommentResolvedById")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("CommentResolvedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CommentTitle")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("PanelTaskId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CommentResolvedById");
+
+                    b.HasIndex("PanelTaskId");
+
+                    b.ToTable("Comments");
                 });
 
             modelBuilder.Entity("Domain.Panel", b =>
@@ -69,7 +136,7 @@ namespace Repository.Migrations
 
                     b.HasIndex("PanelTeamId");
 
-                    b.ToTable("Panel");
+                    b.ToTable("Panels");
                 });
 
             modelBuilder.Entity("Domain.PanelTask", b =>
@@ -110,7 +177,7 @@ namespace Repository.Migrations
 
                     b.HasIndex("PanelId");
 
-                    b.ToTable("PanelTask");
+                    b.ToTable("PanelTasks");
                 });
 
             modelBuilder.Entity("Domain.Team", b =>
@@ -135,7 +202,17 @@ namespace Repository.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Team");
+                    b.ToTable("Teams");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreationDate = new DateTime(2024, 5, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MaxUsers = 10,
+                            TeamDescription = "This is a default team for initial users.",
+                            TeamName = "Default Team"
+                        });
                 });
 
             modelBuilder.Entity("Domain.User", b =>
@@ -145,9 +222,6 @@ namespace Repository.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
-
-                    b.Property<int>("BinUserId")
-                        .HasColumnType("int");
 
                     b.Property<DateTime>("DateOfBirth")
                         .HasColumnType("datetime2");
@@ -171,16 +245,96 @@ namespace Repository.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("TeamId")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
-                    b.HasIndex("BinUserId");
+                    b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            DateOfBirth = new DateTime(1990, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EmailAddress = "admin1@example.com",
+                            LastName = "AdminLastName",
+                            Name = "AdminOne",
+                            Password = "aaaSSS---1",
+                            Rol = "administrator"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            DateOfBirth = new DateTime(1990, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EmailAddress = "admin2@example.com",
+                            LastName = "AdminLastName",
+                            Name = "AdminTwo",
+                            Password = "aaaSSS---2",
+                            Rol = "administrator"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            DateOfBirth = new DateTime(1990, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EmailAddress = "admin3@example.com",
+                            LastName = "AdminLastName",
+                            Name = "AdminThree",
+                            Password = "aaaSSS---2",
+                            Rol = "administrator"
+                        });
+                });
+
+            modelBuilder.Entity("UserTeam", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TeamId")
+                        .HasColumnType("int");
+
+                    b.HasKey("UserId", "TeamId");
 
                     b.HasIndex("TeamId");
 
-                    b.ToTable("Users");
+                    b.ToTable("UserTeam", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = 1,
+                            TeamId = 1
+                        },
+                        new
+                        {
+                            UserId = 2,
+                            TeamId = 1
+                        });
+                });
+
+            modelBuilder.Entity("Bin", b =>
+                {
+                    b.HasOne("Domain.User", "userBin")
+                        .WithOne("binUser")
+                        .HasForeignKey("Bin", "UserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("userBin");
+                });
+
+            modelBuilder.Entity("Domain.Comment", b =>
+                {
+                    b.HasOne("Domain.User", "CommentResolvedBy")
+                        .WithMany()
+                        .HasForeignKey("CommentResolvedById");
+
+                    b.HasOne("Domain.PanelTask", "PanelTask")
+                        .WithMany()
+                        .HasForeignKey("PanelTaskId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CommentResolvedBy");
+
+                    b.Navigation("PanelTask");
                 });
 
             modelBuilder.Entity("Domain.Panel", b =>
@@ -217,19 +371,21 @@ namespace Repository.Migrations
                     b.Navigation("Panel");
                 });
 
-            modelBuilder.Entity("Domain.User", b =>
+            modelBuilder.Entity("UserTeam", b =>
                 {
-                    b.HasOne("Bin", "BinUser")
-                        .WithMany()
-                        .HasForeignKey("BinUserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("Domain.Team", null)
-                        .WithMany("ListUser")
-                        .HasForeignKey("TeamId");
+                        .WithMany()
+                        .HasForeignKey("TeamId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_UserTeam_Teams_TeamId");
 
-                    b.Navigation("BinUser");
+                    b.HasOne("Domain.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_UserTeam_Users_UserId");
                 });
 
             modelBuilder.Entity("Bin", b =>
@@ -242,9 +398,10 @@ namespace Repository.Migrations
                     b.Navigation("ListPanelTask");
                 });
 
-            modelBuilder.Entity("Domain.Team", b =>
+            modelBuilder.Entity("Domain.User", b =>
                 {
-                    b.Navigation("ListUser");
+                    b.Navigation("binUser")
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

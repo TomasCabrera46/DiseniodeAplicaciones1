@@ -43,11 +43,13 @@ public class PanelBusinessLogic
 
         newPanel.Creator = user;
         Panel panelNew = ConvertToDomain(newPanel);
-        if (team.ListUser.Contains(user))
+        /*if (team.ListUser.Contains(user))
         {
             _panelrepository.Add(panelNew);
-        }
-        else
+        }*/
+        _panelrepository.Add(panelNew);
+
+        //else
         {
             try
             {
@@ -71,10 +73,10 @@ public class PanelBusinessLogic
         }
         catch (Exception e)
         {
-            List<TeamDto> teams = _teamBusinessLogic.GetTeamsForUser(loggedUser);
+            /*List<TeamDto> teams = _teamBusinessLogic.GetTeamsForUser(loggedUser);
             panels = panels
                 .Where(p => teams.Any(t => t.Name.Equals(p.PanelTeam.TeamName, StringComparison.OrdinalIgnoreCase)))
-                .ToList();
+                .ToList();*/
         }
 
         return ConvertListToDto(panels);
@@ -119,8 +121,8 @@ public class PanelBusinessLogic
         Panel panelToModify = FindByTwoParameters(teamOriginal, nameOriginal);
         Team teamToModify = _teamrepository.FindByParameter(teamOriginal);
         bool isAdmin = userRequestingChange.IsAdmin;
-        bool isMember = teamToModify.ListUser.Contains(userRequestingChange);
-        if (!isAdmin && !isMember)
+        //bool isMember = teamToModify.ListUser.Contains(userRequestingChange);
+        if (!isAdmin /*&& !isMember*/)
         {
             throw new UnauthorizedAccessException("Only administrators or group members can update a Panel.");
         }

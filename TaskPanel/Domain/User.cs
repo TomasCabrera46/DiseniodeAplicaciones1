@@ -12,7 +12,7 @@ namespace Domain;
      private DateTime _dateOfBirth;
      private String? _password;
      private String? _rol;
-     private List<Bin> _binUser = new List<Bin>(10);
+     //private List<Bin> _binUser = new List<Bin>(10);
      private static readonly Regex RegexName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
      private static readonly Regex RegexLastName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
      private static readonly Regex RegexEmail = new Regex(@"^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$");
@@ -28,8 +28,9 @@ namespace Domain;
      
      public int Id { get; set; }
      
+     public virtual ICollection<Team> Teams { get; set; } = new List<Team>();
      public virtual Bin binUser { get; set; }
-     
+
      
      public string? Name
      {

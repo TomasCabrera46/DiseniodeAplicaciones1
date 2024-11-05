@@ -37,7 +37,7 @@ public class TeamsBusinessLogic
         teamToModify.TeamName = teamDto.Name;
         teamToModify.TeamDescription = teamDto.Description;
         teamToModify.MaxUsers = teamDto.MaxUsers;
-        teamToModify.ListUser = CreateListUsers(members);
+        //teamToModify.ListUser = CreateListUsers(members);
     }
 
     public void checkUniqueName(string name)
@@ -106,16 +106,16 @@ public class TeamsBusinessLogic
         return teamPanels;
     }
 
-    public List<TeamDto> GetTeamsForUser(User user)
+   public List<TeamDto> GetTeamsForUser(User user)
     {
         List<Team> _teams = _teamrepository.GetList().ToList();
-        if (!user.IsAdmin)
+        /*if (!user.IsAdmin)
         {
             var teams = _teamrepository.GetList().ToList();
             _teams = teams.Where(t =>
                     t.ListUser.Any(u => u.EmailAddress.Equals(user.EmailAddress, StringComparison.OrdinalIgnoreCase)))
                 .ToList();
-        }
+        }*/
 
         return ConvertListToDto(_teams);
     }
@@ -145,7 +145,7 @@ public class TeamsBusinessLogic
             Description = team.TeamDescription,
             CreationDate = team.CreationDate,
             MaxUsers = team.MaxUsers,
-            Members = _userBusinessLogic.ConvertListToDto(team.ListUser)
+            //Members = _userBusinessLogic.ConvertListToDto(team.ListUser)
         };
     }
 
@@ -162,7 +162,7 @@ public class TeamsBusinessLogic
             TeamDescription = teamDto.Description,
             CreationDate = DateTime.Today,
             MaxUsers = teamDto.MaxUsers,
-            ListUser = CreateListUsers(members)
+            //ListUser = CreateListUsers(members)
         };
     }
 

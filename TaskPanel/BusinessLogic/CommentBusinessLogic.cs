@@ -43,11 +43,11 @@ public class CommentBusinessLogic
         string taskTitle)
     {
         Team team = _teamRepository.FindByParameter(panelTeamName);
-        if (!team.ListUser.Contains(user) && !user.IsAdmin)
+        /*if (!team.ListUser.Contains(user) && !user.IsAdmin)
         {
             throw new CommentLogicException(
                 "Only administrators or team members can make comments on tasks.");
-        }
+        }*/
 
         PanelTask taskPanel = _panelTasksBusinessLogic.GetTask(panelName, panelTeamName, taskTitle);
         List<CommentDto> comments = GetCommentsFromTasks(panelName, panelTeamName, taskTitle);
@@ -66,11 +66,11 @@ public class CommentBusinessLogic
         string commentTitle)
     {
         Team team = _teamRepository.FindByParameter(panelTeamName);
-        if (!team.ListUser.Contains(user) && !user.IsAdmin)
+        /*if (!team.ListUser.Contains(user) && !user.IsAdmin)
         {
             throw new CommentLogicException(
                 "Only administrators or team members can delete comments on tasks.");
-        }
+        }*/
 
         Comment comment = GetComment(panelName, panelTeamName, taskTitle, commentTitle);
         _commentRepository.Remove(comment);
@@ -81,11 +81,11 @@ public class CommentBusinessLogic
         string commentTitle)
     {
         Team team = _teamRepository.FindByParameter(panelTeamName);
-        if (!team.ListUser.Contains(user) && !user.IsAdmin)
+        /*if (!team.ListUser.Contains(user) && !user.IsAdmin)
         {
             throw new CommentLogicException(
                 "Only administrators or team members can edit comments on tasks.");
-        }
+        }*/
 
         Comment comment = GetComment(panelName, panelTeamName, taskTitle, commentTitle);
         if (comment.CommentResolved)

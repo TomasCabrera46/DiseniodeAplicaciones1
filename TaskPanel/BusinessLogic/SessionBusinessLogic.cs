@@ -18,6 +18,39 @@ public class SessionBusinessLogic
 
     }
 
+    public void AddUser()
+    {
+        var users = new List<User>
+        {
+            new User
+            {
+                Id = 3,
+                Name = "UserOne",
+                LastName = "LastNameOne",
+                EmailAddress = "user1@example.com",
+                DateOfBirth = new DateTime(1995, 5, 5),
+                Password = "password1",
+                Rol = "user"
+            },
+            new User
+            {
+                Id = 4,
+                Name = "UserTwo",
+                LastName = "LastNameTwo",
+                EmailAddress = "user2@example.com",
+                DateOfBirth = new DateTime(1996, 6, 6),
+                Password = "password2",
+                Rol = "user"
+            }
+        };
+
+        foreach (var user in users)
+        {
+            _usersRepository.Add(user);
+        }
+    }
+    
+    
     public void Login(UserDto userDto)
     {
         User user = _usersRepository.FindByParameter(userDto.Email);
