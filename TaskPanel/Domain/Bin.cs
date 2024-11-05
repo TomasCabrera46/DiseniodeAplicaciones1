@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations.Schema;
 using Domain;
 
 public class Bin
@@ -8,6 +9,11 @@ public class Bin
 
     public int Id { get; set; }
     
+    public virtual User userBin { get; set; }
+    
+    [ForeignKey("User")]
+    public int UserId { get; set; }
+
     public List<PanelTask> Tasks
     {
         get { return _tasks; }

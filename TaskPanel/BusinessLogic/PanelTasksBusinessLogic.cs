@@ -50,7 +50,9 @@ public class PanelTasksBusinessLogic
             throw new PanelTaskLogicException("Task not found.");
         }
 
+        /*
         _binBusinessLogic.AddTaskToBin(task, loggedUser);
+        */
         _taskrepository.Remove(task);
     }
 
@@ -113,7 +115,7 @@ public class PanelTasksBusinessLogic
             throw new PanelTaskLogicException("Task to delete was not found.");
         }
 
-        if (_binBusinessLogic.IsBinFull(loggedUser))
+        /*if (_binBusinessLogic.IsBinFull(loggedUser))
         {
             if (confirmed)
             {
@@ -128,7 +130,7 @@ public class PanelTasksBusinessLogic
         {
             MoveTaskToBin(taskTitle, loggedUser);
             _taskrepository.Remove(panelTask);
-        }
+        }*/
     }
 
     public PanelTask GetTask(string panelName, string teamName, string title)

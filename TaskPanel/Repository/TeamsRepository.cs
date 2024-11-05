@@ -1,29 +1,31 @@
 using Repository;
 using Domain;
+using Microsoft.EntityFrameworkCore;
+
 
 namespace Repository;
 
 public class TeamsRepositoryMemory : IRepository<Team, string>
 {
-    private readonly List<Team> _teams;
+    private readonly SqlContext _context;
 
-    public static List<Team> teamsPreLoad = new List<Team>()
+    /*public static List<Team> teamsPreLoad = new List<Team>()
     {
         new Team("Team1", UserRepositoryMemory.userPreLoad[0], DateTime.Today, "Team loaded in preload.", 10, UserRepositoryMemory.userPreLoad)
-    };
+    };*/
     
-    public TeamsRepositoryMemory()
+    public TeamsRepositoryMemory(SqlContext context)
     {
-        _teams = new List<Team>(teamsPreLoad);
+        _context = context;
     }
 
     public Team Add(Team team)
     {
-        var x = UserRepositoryMemory.userPreLoad.FirstOrDefault();
         if (team == null)
             throw new ArgumentNullException(nameof(team));
 
-        _teams.Add(team);
+        _context.Teams.Add(team);
+        _context.SaveChanges();
         return team;
     }
 
@@ -32,7 +34,8 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
         if (team == null)
             throw new ArgumentNullException(nameof(team));
 
-        _teams.Remove(team);
+        _context.Teams.Remove(team);
+        _context.SaveChanges();
     }
 
     public Team FindByParameter(string teamName)
@@ -42,18 +45,22 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
             throw new ArgumentException("El nombre del equipo no puede estar vacío o nulo.", nameof(teamName));
         }
 
-        return _teams.FirstOrDefault(u =>
-            u.TeamName.ToLower().Equals(teamName.ToLower(), StringComparison.OrdinalIgnoreCase));
+        return _context.Teams.FirstOrDefault(t => t.TeamName.ToLower() == teamName.ToLower());
+
     }
 
     public bool Exists(string teamName)
     {
-        return _teams.Any(t => t.TeamName.ToLower().Equals(teamName.ToLower(), StringComparison.OrdinalIgnoreCase));
-    }
+        if (string.IsNullOrWhiteSpace(teamName))
+        {
+            throw new ArgumentException("The team name cannot be empty or null.", nameof(teamName));
+        }
+
+        return _context.Teams.Any(t => t.TeamName.ToLower() == teamName.ToLower());    }
 
     public IList<Team> GetList()
     {
-        return _teams;
+        return _context.Teams.ToList();
     }
 
     public void Update(Team team)
@@ -61,8 +68,8 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
         var existingItem = FindByParameter(team.TeamName);
         if (existingItem != null)
         {
-            _teams.Remove(existingItem);
-            _teams.Add(team);
+            _context.Teams.Update(team);
+            _context.SaveChanges();
         }
     }
 }

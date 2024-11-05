@@ -1,16 +1,18 @@
 using Domain;
 using Dtos;
+using Microsoft.EntityFrameworkCore;
+
 
 namespace Repository;
 
 public class PanelTasksRepositoryMemory : IRepository<PanelTask,string>
 {
-    private readonly List<PanelTask> _tasks;
+    private readonly SqlContext _context;
 
     
-    public PanelTasksRepositoryMemory()
+    public PanelTasksRepositoryMemory(SqlContext context)
     {
-        _tasks = new List<PanelTask>();
+        _context = context;
     }
 
 
@@ -19,7 +21,8 @@ public class PanelTasksRepositoryMemory : IRepository<PanelTask,string>
         if (item == null)
             throw new ArgumentNullException(nameof(item));
 
-        _tasks.Add(item);
+        _context.PanelTasks.Add(item);
+        _context.SaveChanges();
         return item;
     }
 
@@ -28,7 +31,11 @@ public class PanelTasksRepositoryMemory : IRepository<PanelTask,string>
         if (item == null)
             throw new ArgumentNullException(nameof(item));
 
-        _tasks.Remove(item);     }
+       
+        _context.PanelTasks.Remove(item);
+        _context.SaveChanges();
+        
+    }
 
     public PanelTask FindByParameter(string t)
     {
@@ -37,16 +44,17 @@ public class PanelTasksRepositoryMemory : IRepository<PanelTask,string>
             throw new ArgumentException("The panel name cannot be empty or null.", nameof(t));
         }
 
-        return _tasks.FirstOrDefault(u => u.TaskTitle.ToLower().Equals(t.ToLower(), StringComparison.OrdinalIgnoreCase));    }
-
+        return _context.PanelTasks
+            .FirstOrDefault(u => u.TaskTitle.ToLower() == t.ToLower());
+    }
     public IList<PanelTask> GetList()
     {
-        return _tasks;
+        return _context.PanelTasks.ToList();
     }
 
     public bool Exists(string key)
     {
-        throw new NotImplementedException();
+        return _context.PanelTasks.Any(t => t.TaskTitle.Equals(key, StringComparison.OrdinalIgnoreCase));
     }
 
     public void Update(PanelTask item)
@@ -54,10 +62,9 @@ public class PanelTasksRepositoryMemory : IRepository<PanelTask,string>
         var existingItem = FindByParameter(item.TaskTitle);
         if (existingItem != null)
         {
-            _tasks.Remove(existingItem);
-            _tasks.Add(item);
+            _context.PanelTasks.Update(item);
+            _context.SaveChanges();
         }    
     }
-    
-    
+
 }

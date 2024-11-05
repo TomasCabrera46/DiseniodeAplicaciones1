@@ -17,21 +17,21 @@ builder.Services.AddDbContextFactory<SqlContext>(
         providerOptions => providerOptions.EnableRetryOnFailure())
     );
 
-builder.Services.AddSingleton<IRepository<User, string>, UserRepositoryMemory>();
-builder.Services.AddSingleton<IRepository<Bin, string>, BinRepositoryMemory>();
-builder.Services.AddSingleton<IRepository<Team, string>, TeamsRepositoryMemory>();
-builder.Services.AddSingleton<IRepository<Panel, string>, PanelRepositoryMemory>();
-builder.Services.AddSingleton<IRepository<PanelTask, string>, PanelTasksRepositoryMemory>();
-builder.Services.AddSingleton<IRepository<Comment, string>, CommentRepositoryMemory>();
+builder.Services.AddScoped<IRepository<User, string>, UserRepositoryMemory>();
+builder.Services.AddScoped<IRepository<Bin, string>, BinRepositoryMemory>();
+builder.Services.AddScoped<IRepository<Team, string>, TeamsRepositoryMemory>();
+builder.Services.AddScoped<IRepository<Panel, string>, PanelRepositoryMemory>();
+builder.Services.AddScoped<IRepository<PanelTask, string>, PanelTasksRepositoryMemory>();
+builder.Services.AddScoped<IRepository<Comment, string>, CommentRepositoryMemory>();
     
-builder.Services.AddSingleton<SessionBusinessLogic>();
-builder.Services.AddSingleton<BinBusinessLogic>();
-builder.Services.AddSingleton<UsersBusinessLogic>();
-builder.Services.AddSingleton<TeamsBusinessLogic>();
-builder.Services.AddSingleton<PanelBusinessLogic>();
-builder.Services.AddSingleton<PanelTasksBusinessLogic>();
-builder.Services.AddSingleton<CommentBusinessLogic>();
-builder.Services.AddSingleton<ImportBusinessLogic>();
+builder.Services.AddScoped<SessionBusinessLogic>();
+builder.Services.AddScoped<BinBusinessLogic>();
+builder.Services.AddScoped<UsersBusinessLogic>();
+builder.Services.AddScoped<TeamsBusinessLogic>();
+builder.Services.AddScoped<PanelBusinessLogic>();
+builder.Services.AddScoped<PanelTasksBusinessLogic>();
+builder.Services.AddScoped<CommentBusinessLogic>();
+builder.Services.AddScoped<ImportBusinessLogic>();
 
 builder.Logging.ClearProviders();
 builder.Logging.AddConsole();

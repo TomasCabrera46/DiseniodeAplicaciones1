@@ -70,7 +70,7 @@
         {
             var loggedUser = ChechSession();
             _panelTasks = new List<PanelTaskDto>();
-            _panelTasks = BinBusinessLogic.GetUserBinTasks(loggedUser);
+           // _panelTasks = BinBusinessLogic.GetUserBinTasks(loggedUser);
         }
         catch (Exception ex)
         {
@@ -101,7 +101,7 @@
         try
         {
             var loggedUser = ChechSession();
-            BinBusinessLogic.DeleteTask(taskDto, loggedUser);
+            //BinBusinessLogic.DeleteTask(taskDto, loggedUser);
             LoadDeletedTasks();
         }
         catch (Exception ex)
@@ -126,7 +126,7 @@
         try
         {
             var loggedUser = ChechSession();
-            BinBusinessLogic.DeleteAllTasks(loggedUser);
+           // BinBusinessLogic.DeleteAllTasks(loggedUser);
             LoadDeletedTasks();
         }
         catch (Exception ex)

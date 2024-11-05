@@ -11,7 +11,7 @@ public class BinBusinessLogic
     {
     }
 
-    public bool IsBinFull(User user)
+    /*public bool IsBinFull(User user)
     {
         return user.BinUser.CantAct >= user.BinUser.CantMax;
     }
@@ -78,7 +78,7 @@ public class BinBusinessLogic
 
         loogedUser.BinUser.Tasks = new List<PanelTask>();
         loogedUser.BinUser.CantAct = 0;
-    }
+    }*/
 
     public List<PanelTaskDto> ConvertListToDto(List<PanelTask> list)
     {

@@ -25,10 +25,12 @@ namespace Domain;
      private Match? _matchRole;
      private const int maxCaractersOfEmail = 80;
      private const int minCaractersOfPassword = 8;
-
      
-
      public int Id { get; set; }
+     
+     public virtual Bin binUser { get; set; }
+     
+     
      public string? Name
      {
          get { return _name; }
@@ -119,12 +121,11 @@ namespace Domain;
      
      public bool IsAdmin => Rol.ToLower() == "administrator";
      
-     public Bin BinUser { get; set; }
 
 
      public User()
      {
-         BinUser = new Bin(10); 
+         //BinUser = new Bin(10); 
 
      }
    
@@ -136,7 +137,7 @@ namespace Domain;
          DateOfBirth = dateOfBirth;
          Password = password;
          Rol = rol;
-         BinUser = new Bin(10);
+        // BinUser = new Bin(10);
      }
      
      

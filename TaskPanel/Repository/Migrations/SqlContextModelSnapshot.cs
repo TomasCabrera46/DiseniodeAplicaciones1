@@ -36,7 +36,13 @@ namespace Repository.Migrations
                     b.Property<int>("CantMax")
                         .HasColumnType("int");
 
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
 
                     b.ToTable("Bin");
                 });
@@ -182,9 +188,6 @@ namespace Repository.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
 
-                    b.Property<int>("BinUserId")
-                        .HasColumnType("int");
-
                     b.Property<DateTime>("DateOfBirth")
                         .HasColumnType("datetime2");
 
@@ -212,11 +215,42 @@ namespace Repository.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("BinUserId");
-
                     b.HasIndex("TeamId");
 
                     b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            DateOfBirth = new DateTime(1990, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EmailAddress = "admin1@example.com",
+                            LastName = "AdminLastName",
+                            Name = "AdminOne",
+                            Password = "aaaSSS---1",
+                            Rol = "administrator"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            DateOfBirth = new DateTime(1990, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EmailAddress = "admin2@example.com",
+                            LastName = "AdminLastName",
+                            Name = "AdminTwo",
+                            Password = "aaaSSS---2",
+                            Rol = "administrator"
+                        });
+                });
+
+            modelBuilder.Entity("Bin", b =>
+                {
+                    b.HasOne("Domain.User", "userBin")
+                        .WithOne("binUser")
+                        .HasForeignKey("Bin", "UserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("userBin");
                 });
 
             modelBuilder.Entity("Domain.Comment", b =>
@@ -272,17 +306,9 @@ namespace Repository.Migrations
 
             modelBuilder.Entity("Domain.User", b =>
                 {
-                    b.HasOne("Bin", "BinUser")
-                        .WithMany()
-                        .HasForeignKey("BinUserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("Domain.Team", null)
                         .WithMany("ListUser")
                         .HasForeignKey("TeamId");
-
-                    b.Navigation("BinUser");
                 });
 
             modelBuilder.Entity("Bin", b =>
@@ -298,6 +324,12 @@ namespace Repository.Migrations
             modelBuilder.Entity("Domain.Team", b =>
                 {
                     b.Navigation("ListUser");
+                });
+
+            modelBuilder.Entity("Domain.User", b =>
+                {
+                    b.Navigation("binUser")
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

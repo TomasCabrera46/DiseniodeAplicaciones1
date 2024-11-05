@@ -1,15 +1,15 @@
 using Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace Repository;
 
-public class CommentRepositoryMemory : IRepository<Comment,string>
+public class CommentRepositoryMemory : IRepository<Comment, string>
 {
-    private readonly List<Comment> _comments;
-    
-    
-    public CommentRepositoryMemory()
+    private readonly SqlContext _context;
+
+    public CommentRepositoryMemory(SqlContext context)
     {
-        _comments = new List<Comment>();
+        _context = context;
     }
 
     public Comment Add(Comment item)
@@ -17,15 +17,19 @@ public class CommentRepositoryMemory : IRepository<Comment,string>
         if (item == null)
             throw new ArgumentNullException(nameof(item));
 
-        _comments.Add(item);
-        return item;    }
+        _context.Comments.Add(item);
+        _context.SaveChanges();
+        return item;
+    }
 
     public void Remove(Comment item)
     {
         if (item == null)
             throw new ArgumentNullException(nameof(item));
 
-        _comments.Remove(item);      }
+        _context.Comments.Remove(item);
+        _context.SaveChanges();
+    }
 
     public Comment FindByParameter(string t)
     {
@@ -34,18 +38,18 @@ public class CommentRepositoryMemory : IRepository<Comment,string>
             throw new ArgumentException("El titulo del comentario no puede estar vacío o nulo.", nameof(t));
         }
 
-        return _comments.FirstOrDefault(u =>
-            u.CommentTitle.ToLower().Equals(t.ToLower(), StringComparison.OrdinalIgnoreCase));
+        return _context.Comments
+            .FirstOrDefault(u => u.CommentTitle.ToLower().Equals(t.ToLower(), StringComparison.OrdinalIgnoreCase));
     }
 
     public IList<Comment> GetList()
     {
-        return _comments;
+        return _context.Comments.ToList();
     }
 
     public bool Exists(string key)
     {
-        throw new NotImplementedException();
+        return _context.Comments.Any(c => c.CommentTitle.Equals(key, StringComparison.OrdinalIgnoreCase));
     }
 
     public void Update(Comment item)
@@ -53,8 +57,8 @@ public class CommentRepositoryMemory : IRepository<Comment,string>
         var existingItem = FindByParameter(item.CommentTitle);
         if (existingItem != null)
         {
-            _comments.Remove(existingItem);
-            _comments.Add(item);
-        }    
-    }    
+            _context.Comments.Update(item);
+            _context.SaveChanges();
+        }
+    }
 }

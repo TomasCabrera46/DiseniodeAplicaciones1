@@ -1,33 +1,38 @@
 using Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace Repository;
 
 public class UserRepositoryMemory : IRepository<User,string>
 {
-    private readonly List<User> _users;
+    private readonly SqlContext _context;
     
-    public static List<User> userPreLoad = new List<User>()
+    /*public static List<User> userPreLoad = new List<User>()
     {
         new User("Name", "Lastname", "emailadmin@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
             "administrator"),
         new User("User", "Lastname", "emailuser@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
         "user")
-    };
+    };*/
         
-    public UserRepositoryMemory()
+    public UserRepositoryMemory(SqlContext context)
     {
-        _users = new List<User>(userPreLoad);
+        _context = context;
     }
-    
+
+   
+
     public User Add(User u)
     {
-        _users.Add(u);
+        _context.Users.Add(u);
+        _context.SaveChanges();
         return u;
     }
 
     public void Remove(User user)
     {
-        _users.Remove(user);
+        _context.Users.Remove(user);
+        _context.SaveChanges();
     }
 
     public User FindByName(string id)
@@ -37,7 +42,7 @@ public class UserRepositoryMemory : IRepository<User,string>
 
     public IList<User> GetList()
     {
-        return _users;
+        return _context.Users.ToList();
     }
 
     public bool Exists(string key)
@@ -52,27 +57,27 @@ public class UserRepositoryMemory : IRepository<User,string>
         {
             throw new ArgumentException("Email cannot be null or empty", nameof(email));
         }
-        return _users.FirstOrDefault(u => u.EmailAddress.ToLower().Equals(email.ToLower(), StringComparison.OrdinalIgnoreCase));
+        return _context.Users.FirstOrDefault(u => u.EmailAddress.ToLower() == email.ToLower());
     }
 
     public IEnumerable<User> GetAll()
     {
-        return _users;
+        return _context.Users.ToList();
     }
 
     public void Update(User user)
     {
-        var existingItem = FindByParameter(user.EmailAddress);
-        if (existingItem != null)
-        {
-            _users.Remove(existingItem);
-            _users.Add(user);
-        }
+        //var existingItem = FindByParameter(user.EmailAddress);
+        //if (existingItem != null)
+        //{
+        //_context.Remove(existingItem);
+        //_context.Add(user);
+        _context.Users.Update(user);
+        _context.SaveChanges();
+        //}
     }
     
     public void Clear()
     {
-        _users.Clear();  // Limpia la lista de usuarios
     }
-    
 }

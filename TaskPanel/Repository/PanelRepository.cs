@@ -1,30 +1,26 @@
 using Domain;
+using Microsoft.EntityFrameworkCore;
+
 
 namespace Repository;
 
 public class PanelRepositoryMemory : IRepository<Panel,string>
 
 {
-    private readonly List<Panel> _panels;
+    private readonly SqlContext _context;
 
-    public static List<Panel> panelPreLoad = new List<Panel>()
+    public PanelRepositoryMemory(SqlContext context)
     {
-        new Panel("Panel1", "PanelPreload", UserRepositoryMemory.userPreLoad[0], TeamsRepositoryMemory.teamsPreLoad[0],new List<PanelTask>())
-    }; 
-    
-    public PanelRepositoryMemory()
-    {
-        _panels = new List<Panel>(panelPreLoad);
+        _context = context;
     }
-    
-  
     
     public Panel Add(Panel item)
     {
         if (item == null)
             throw new ArgumentNullException(nameof(item));
-
-        _panels.Add(item);
+        
+        _context.Panels.Add(item);
+        _context.SaveChanges();
         return item;
     }
 
@@ -33,7 +29,8 @@ public class PanelRepositoryMemory : IRepository<Panel,string>
         if (item == null)
             throw new ArgumentNullException(nameof(item));
 
-        _panels.Remove(item);    
+        _context.Panels.Remove(item);
+        _context.SaveChanges();    
     }
 
    
@@ -44,36 +41,39 @@ public class PanelRepositoryMemory : IRepository<Panel,string>
         {
             throw new ArgumentException("The panel name cannot be empty or null.", nameof(t));
         }
-
-        return _panels.FirstOrDefault(u => u.PanelName.ToLower().Equals(t.ToLower(), StringComparison.OrdinalIgnoreCase));
+        return _context.Panels
+            .Include(p => p.PanelTeam)
+            .FirstOrDefault(u => u.PanelName.ToLower().Equals(t.ToLower(), StringComparison.OrdinalIgnoreCase));
     }
-    
+
     public Panel FindByTwoParameters(string teamOriginal, string nameOriginal)
     {
-        return _panels.FirstOrDefault(p => 
-            p.PanelTeam.TeamName.ToLower() == teamOriginal.ToLower() && 
-            p.PanelName.ToLower() == nameOriginal.ToLower());
+        return _context.Panels
+            .Include(p => p.PanelTeam)
+            .FirstOrDefault(p =>
+                p.PanelTeam.TeamName.ToLower() == teamOriginal.ToLower() &&
+                p.PanelName.ToLower() == nameOriginal.ToLower());
     }
 
     public IList<Panel> GetList()
     {
-        return _panels;
+        return _context.Panels.Include(p => p.PanelTeam).ToList();
     }
 
     public bool Exists(string key)
     {
-        return _panels.Any(t => t.PanelName.Equals(key, StringComparison.OrdinalIgnoreCase));
+        return _context.Panels.Any(t => t.PanelName.Equals(key, StringComparison.OrdinalIgnoreCase));
     }
 
     public void Update(Panel item)
     {
+        
         var existingItem = FindByParameter(item.PanelName);
         if (existingItem != null)
         {
-            _panels.Remove(existingItem);
-            _panels.Add(item);
+            _context.Panels.Update(item);
+            _context.SaveChanges();
         }
-    } 
-    
-   
+    }
+
 }
