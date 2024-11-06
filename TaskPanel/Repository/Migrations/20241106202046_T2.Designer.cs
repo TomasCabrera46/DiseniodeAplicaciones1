@@ -12,8 +12,8 @@ using Repository;
 namespace Repository.Migrations
 {
     [DbContext(typeof(SqlContext))]
-    [Migration("20241105231923_Initial")]
-    partial class Initial
+    [Migration("20241106202046_T2")]
+    partial class T2
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -47,29 +47,6 @@ namespace Repository.Migrations
                         .IsUnique();
 
                     b.ToTable("Bin");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            CantAct = 0,
-                            CantMax = 10,
-                            UserId = 1
-                        },
-                        new
-                        {
-                            Id = 2,
-                            CantAct = 0,
-                            CantMax = 20,
-                            UserId = 2
-                        },
-                        new
-                        {
-                            Id = 3,
-                            CantAct = 0,
-                            CantMax = 20,
-                            UserId = 3
-                        });
                 });
 
             modelBuilder.Entity("Domain.Comment", b =>
@@ -203,16 +180,6 @@ namespace Repository.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Teams");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            CreationDate = new DateTime(2024, 5, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            MaxUsers = 10,
-                            TeamDescription = "This is a default team for initial users.",
-                            TeamName = "Default Team"
-                        });
                 });
 
             modelBuilder.Entity("Domain.User", b =>
@@ -269,43 +236,6 @@ namespace Repository.Migrations
                             Name = "AdminTwo",
                             Password = "aaaSSS---2",
                             Rol = "administrator"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            DateOfBirth = new DateTime(1990, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            EmailAddress = "admin3@example.com",
-                            LastName = "AdminLastName",
-                            Name = "AdminThree",
-                            Password = "aaaSSS---2",
-                            Rol = "administrator"
-                        });
-                });
-
-            modelBuilder.Entity("UserTeam", b =>
-                {
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("TeamId")
-                        .HasColumnType("int");
-
-                    b.HasKey("UserId", "TeamId");
-
-                    b.HasIndex("TeamId");
-
-                    b.ToTable("UserTeam", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            UserId = 1,
-                            TeamId = 1
-                        },
-                        new
-                        {
-                            UserId = 2,
-                            TeamId = 1
                         });
                 });
 
@@ -371,23 +301,6 @@ namespace Repository.Migrations
                     b.Navigation("Panel");
                 });
 
-            modelBuilder.Entity("UserTeam", b =>
-                {
-                    b.HasOne("Domain.Team", null)
-                        .WithMany()
-                        .HasForeignKey("TeamId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_UserTeam_Teams_TeamId");
-
-                    b.HasOne("Domain.User", null)
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_UserTeam_Users_UserId");
-                });
-
             modelBuilder.Entity("Bin", b =>
                 {
                     b.Navigation("Tasks");
@@ -400,8 +313,7 @@ namespace Repository.Migrations
 
             modelBuilder.Entity("Domain.User", b =>
                 {
-                    b.Navigation("binUser")
-                        .IsRequired();
+                    b.Navigation("binUser");
                 });
 #pragma warning restore 612, 618
         }

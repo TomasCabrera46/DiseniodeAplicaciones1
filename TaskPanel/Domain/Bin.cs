@@ -9,7 +9,7 @@ public class Bin
 
     public int Id { get; set; }
     
-    public virtual User userBin { get; set; }
+    public virtual User? userBin { get; set; }
     
     [ForeignKey("User")]
     public int UserId { get; set; }

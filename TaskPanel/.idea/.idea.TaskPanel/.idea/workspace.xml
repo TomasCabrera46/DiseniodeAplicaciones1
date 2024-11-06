@@ -11,16 +11,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/BusinessLogic.Test.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/BusinessLogic.Test.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/BinBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/BinBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/BusinessLogic.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/BusinessLogic.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/SessionBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/SessionBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain.Test/Domain.Test.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/Domain.Test.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain.Test/PanelTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/PanelTests.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository.Test/Repository.Test.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Repository.Test/Repository.Test.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Bin.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Bin.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Team.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Team.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/User.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/User.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241105231923_Initial.Designer.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241105231923_Initial.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/SqlContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/Migrations/SqlContextModelSnapshot.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Repository/SqlContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/SqlContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel.sln" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel.sln" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/trash/List.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/trash/List.razor" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/appsettings.Development.json" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/appsettings.Development.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/appsettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/appsettings.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -44,21 +44,18 @@
     &quot;assignee&quot;: &quot;TomasCabrera46&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/IngSoft-DA1/272016_287003_255957.git",
-    "accountId": "cc93c0cd-b9b8-4f6a-9d35-5cef90d890bc"
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/IngSoft-DA1/272016_287003_255957.git&quot;,
+    &quot;accountId&quot;: &quot;cc93c0cd-b9b8-4f6a-9d35-5cef90d890bc&quot;
   }
-}]]></component>
+}</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/63ee384769844530bc73c5391d8c6ee014710/9f/2b8b15cd/ServiceCollectionServiceExtensions.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Domain.Test/bin/Debug/net6.0/Domain.Test.deps.json" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Repository/BinRepository.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Repository/BinRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/IRepository.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Repository/PanelTasksRepository.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Repository/SqlContext.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/TaskPanel/bin/Debug/net6.0/TaskPanel.deps.json" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/TaskPanel/bin/Debug/net6.0/TaskPanel.runtimeconfig.json" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Repository/PanelTasksRepository.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Repository/SqlContext.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="KubernetesApiPersistence">{}</component>
   <component name="KubernetesApiProvider">{
@@ -173,7 +170,8 @@
       <workItem from="1730203642055" duration="1422000" />
       <workItem from="1730205096472" duration="2996000" />
       <workItem from="1730375372688" duration="6949000" />
-      <workItem from="1730835907429" duration="3366000" />
+      <workItem from="1730835907429" duration="23666000" />
+      <workItem from="1730923464381" duration="1000000" />
     </task>
     <servers />
   </component>

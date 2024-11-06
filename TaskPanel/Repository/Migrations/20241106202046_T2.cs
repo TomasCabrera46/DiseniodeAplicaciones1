@@ -5,32 +5,32 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace Repository.Migrations
 {
-    public partial class Initial : Migration
+    public partial class T2 : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.InsertData(
                 table: "Users",
                 columns: new[] { "Id", "DateOfBirth", "EmailAddress", "LastName", "Name", "Password", "Rol" },
-                values: new object[] { 3, new DateTime(1990, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "admin3@example.com", "AdminLastName", "AdminThree", "aaaSSS---2", "administrator" });
+                values: new object[] { 1, new DateTime(1990, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "admin1@example.com", "AdminLastName", "AdminOne", "aaaSSS---1", "administrator" });
 
             migrationBuilder.InsertData(
-                table: "Bin",
-                columns: new[] { "Id", "CantAct", "CantMax", "UserId" },
-                values: new object[] { 3, 0, 20, 3 });
+                table: "Users",
+                columns: new[] { "Id", "DateOfBirth", "EmailAddress", "LastName", "Name", "Password", "Rol" },
+                values: new object[] { 2, new DateTime(1990, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "admin2@example.com", "AdminLastName", "AdminTwo", "aaaSSS---2", "administrator" });
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DeleteData(
-                table: "Bin",
+                table: "Users",
                 keyColumn: "Id",
-                keyValue: 3);
+                keyValue: 1);
 
             migrationBuilder.DeleteData(
                 table: "Users",
                 keyColumn: "Id",
-                keyValue: 3);
+                keyValue: 2);
         }
     }
 }

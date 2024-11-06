@@ -28,8 +28,9 @@ namespace Domain;
      
      public int Id { get; set; }
      
-     public virtual ICollection<Team> Teams { get; set; } = new List<Team>();
-     public virtual Bin binUser { get; set; }
+     //public virtual ICollection<Team> Teams { get; set; } = new List<Team>();
+    
+    public virtual Bin? binUser { get; set; }
 
      
      public string? Name
@@ -138,7 +139,6 @@ namespace Domain;
          DateOfBirth = dateOfBirth;
          Password = password;
          Rol = rol;
-        // BinUser = new Bin(10);
      }
      
      
