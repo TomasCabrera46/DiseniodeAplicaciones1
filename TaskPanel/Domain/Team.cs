@@ -18,7 +18,7 @@ public class Team
 
     public int Id { get; set; }
     
-   // public virtual ICollection<User> Users { get; set; } 
+   public virtual List<User> Users { get; set; }
 
     public string? TeamName
     {

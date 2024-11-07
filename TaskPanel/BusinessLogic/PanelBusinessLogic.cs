@@ -43,13 +43,12 @@ public class PanelBusinessLogic
 
         newPanel.Creator = user;
         Panel panelNew = ConvertToDomain(newPanel);
-        /*if (team.ListUser.Contains(user))
+        /*if (team.Users.Contains(user))
         {
             _panelrepository.Add(panelNew);
-        }*/
+        }
+        else*/
         _panelrepository.Add(panelNew);
-
-        //else
         {
             try
             {

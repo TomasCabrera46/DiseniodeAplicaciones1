@@ -12,15 +12,16 @@
   <component name="ChangeListManager">
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Bin.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Bin.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic/BinBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/BinBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Domain/Team.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Team.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Domain/User.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/User.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241105231923_Initial.Designer.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241105231923_Initial.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241106201551_Initial.Designer.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241106201551_Initial.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241106202046_T2.Designer.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241106202046_T2.cs" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Repository/Migrations/SqlContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/Migrations/SqlContextModelSnapshot.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Repository/SqlContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/SqlContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel/appsettings.Development.json" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/appsettings.Development.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel/appsettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/appsettings.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -52,10 +53,12 @@
 }</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/63ee384769844530bc73c5391d8c6ee014710/9f/2b8b15cd/ServiceCollectionServiceExtensions.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/c6ad457575d35dcbff26c9a5e3fb1d92f1d3c55f25ef6ebf475367b5d8/List.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/BinRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/IRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/PanelTasksRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/SqlContext.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/TaskPanel/wwwroot/css/bootstrap/bootstrap.min.css.map" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="KubernetesApiPersistence">{}</component>
   <component name="KubernetesApiProvider">{
@@ -171,7 +174,7 @@
       <workItem from="1730205096472" duration="2996000" />
       <workItem from="1730375372688" duration="6949000" />
       <workItem from="1730835907429" duration="23666000" />
-      <workItem from="1730923464381" duration="1000000" />
+      <workItem from="1730923464381" duration="15692000" />
     </task>
     <servers />
   </component>

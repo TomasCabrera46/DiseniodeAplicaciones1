@@ -11,32 +11,33 @@ public class BinBusinessLogic
     {
     }
 
-    /*public bool IsBinFull(User user)
+    public bool IsBinFull(User user)
     {
-        return user.BinUser.CantAct >= user.BinUser.CantMax;
+        return user.binUser.CantAct >= user.binUser.CantMax;
     }
 
     public void AddTaskToBin(PanelTask task, User user)
     {
         task.IsInBin = true;
-        if (user.BinUser.CantAct >= 10)
+        if (user.binUser.CantAct >= 10)
         {
             throw new BinLogicException("Papelera llena");
         }
-
-        user.BinUser.AddTask(task);
-        user.BinUser.CantAct++;
+        
+        int binIdUser = user.binUser.Id;
+        user.binUser.AddTask(task);
+        user.binUser.CantAct++;
     }
 
     public void DeleteTask(PanelTaskDto task, User loggedUser)
     {
-        PanelTask taskInBin = loggedUser.BinUser.Tasks.FirstOrDefault(t =>
+        PanelTask taskInBin = loggedUser.binUser.Tasks.FirstOrDefault(t =>
             t.TaskTitle.ToLower().Equals(task.Title.ToLower(), StringComparison.Ordinal) &&
             t.Panel.PanelName.ToLower().Equals(task.PanelName.ToLower(), StringComparison.Ordinal));
         if (taskInBin != null)
         {
-            loggedUser.BinUser.RemoveTask(taskInBin);
-            loggedUser.BinUser.CantAct--;
+            loggedUser.binUser.RemoveTask(taskInBin);
+            loggedUser.binUser.CantAct--;
         }
         else
         {
@@ -51,22 +52,22 @@ public class BinBusinessLogic
             throw new BinLogicException("Please sign in.");
         }
 
-        if (loggedUser.BinUser == null)
+        if (loggedUser.binUser == null)
         {
             throw new BinLogicException("The Bin is null.");
         }
 
-        if (loggedUser.BinUser.Tasks == null)
+        if (loggedUser.binUser.Tasks == null)
         {
             throw new BinLogicException("The Bin tasks is null.");
         }
 
-        if (loggedUser.BinUser.Tasks.Count == 0)
+        if (loggedUser.binUser.Tasks.Count == 0)
         {
             throw new BinLogicException("The Bin is empty.");
         }
 
-        return ConvertListToDto(loggedUser.BinUser.Tasks.ToList());
+        return ConvertListToDto(loggedUser.binUser.Tasks.ToList());
     }
 
     public void DeleteAllTasks(User loogedUser)
@@ -76,9 +77,9 @@ public class BinBusinessLogic
             throw new BinLogicException("Please login to delete bin.");
         }
 
-        loogedUser.BinUser.Tasks = new List<PanelTask>();
-        loogedUser.BinUser.CantAct = 0;
-    }*/
+        loogedUser.binUser.Tasks = new List<PanelTask>();
+        loogedUser.binUser.CantAct = 0;
+    }
 
     public List<PanelTaskDto> ConvertListToDto(List<PanelTask> list)
     {

@@ -28,8 +28,8 @@ namespace Domain;
      
      public int Id { get; set; }
      
-     //public virtual ICollection<Team> Teams { get; set; } = new List<Team>();
-    
+
+     public virtual List<Team> Teams { get; set; } = new List<Team>();
     public virtual Bin? binUser { get; set; }
 
      
