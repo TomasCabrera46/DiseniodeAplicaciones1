@@ -60,7 +60,7 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
 
     public IList<Team> GetList()
     {
-        return _context.Teams.ToList();
+        return _context.Teams.Include(t => t.Users).ToList();
     }
 
     public void Update(Team team)

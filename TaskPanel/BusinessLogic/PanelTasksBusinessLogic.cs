@@ -12,17 +12,20 @@ public class PanelTasksBusinessLogic
     private readonly IRepository<Panel, string> _panelrepository;
     private readonly IRepository<Team, string> _teamrepository;
     private readonly BinBusinessLogic _binBusinessLogic;
+    private readonly IRepository<User, string> _userrepository;
+
 
     public PanelTasksBusinessLogic(IRepository<PanelTask, String> panelTaskRepository,
         PanelBusinessLogic panelBusinessLogic,
         IRepository<Panel, String> panelrepository, IRepository<Team, string> teamrepository,
-        BinBusinessLogic binBusinessLogic)
+        BinBusinessLogic binBusinessLogic, IRepository<User, string> userrepository)
     {
         _taskrepository = panelTaskRepository;
         _panelBusinessLogic = panelBusinessLogic;
         _panelrepository = panelrepository;
         _teamrepository = teamrepository;
         _binBusinessLogic = binBusinessLogic;
+        _userrepository = userrepository;
     }
 
 
@@ -50,20 +53,20 @@ public class PanelTasksBusinessLogic
             throw new PanelTaskLogicException("Task not found.");
         }
 
-        /*
         _binBusinessLogic.AddTaskToBin(task, loggedUser);
-        */
-        _taskrepository.Remove(task);
+        task.IsInBin = true; // Asegúrate de marcar la tarea como en la papelera
+        _taskrepository.Update(task); // Guarda los cambios en la base de datos
     }
-
+    
+   
 
     public List<PanelTask> GetAllTasksFromPanel(string name, string teamName)
     {
         List<PanelTask> x = _taskrepository.GetList().ToList();
         return x.Where(pt => pt.Panel != null
-                             && pt.Panel.PanelTeam != null
+                             && pt.Panel.Team != null
                              && pt.Panel.PanelName.Equals(name, StringComparison.OrdinalIgnoreCase)
-                             && pt.Panel.PanelTeam.TeamName.Equals(teamName, StringComparison.OrdinalIgnoreCase))
+                             && pt.Panel.Team.TeamName.Equals(teamName, StringComparison.OrdinalIgnoreCase))
             .ToList();
     }
 
@@ -115,7 +118,7 @@ public class PanelTasksBusinessLogic
             throw new PanelTaskLogicException("Task to delete was not found.");
         }
 
-        /*if (_binBusinessLogic.IsBinFull(loggedUser))
+        if (_binBusinessLogic.IsBinFull(loggedUser))
         {
             if (confirmed)
             {
@@ -130,7 +133,7 @@ public class PanelTasksBusinessLogic
         {
             MoveTaskToBin(taskTitle, loggedUser);
             _taskrepository.Remove(panelTask);
-        }*/
+        }
     }
 
     public PanelTask GetTask(string panelName, string teamName, string title)
@@ -139,8 +142,14 @@ public class PanelTasksBusinessLogic
         var task = tasks
             .Where(t => t.TaskTitle.Equals(title, StringComparison.OrdinalIgnoreCase) &&
                         t.Panel.PanelName.Equals(panelName, StringComparison.OrdinalIgnoreCase) &&
-                        t.Panel.PanelTeam.TeamName.Equals(teamName, StringComparison.OrdinalIgnoreCase))
+                        t.Panel.Team.TeamName.Equals(teamName, StringComparison.OrdinalIgnoreCase))
             .FirstOrDefault();
+        
+        if (task == null)
+        {
+            throw new PanelTaskLogicException("Task to delete was not found.");
+        }
+
         return task;
     }
 
@@ -176,7 +185,7 @@ public class PanelTasksBusinessLogic
             Priority = task.TaskPriority,
             ExpirationDate = task.TaskExpirationDate,
             PanelName = task.Panel.PanelName,
-            PanelTeam = task.Panel.PanelTeam.TeamName
+            PanelTeam = task.Panel.Team.TeamName
         };
     }
 

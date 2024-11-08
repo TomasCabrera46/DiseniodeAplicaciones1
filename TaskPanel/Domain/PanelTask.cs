@@ -12,12 +12,23 @@ public class PanelTask
     private String? _taskStatus;
     private List<Comment> _listComents;
     private bool _expired;
-    private Panel? _panel;
+    //private Panel? _panel;
     private Match? _matchTaskTitle;
     private static readonly Regex RegexTaskTitle = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
 
 
     public int Id { get; set; }    
+    
+    public int PanelId {get; set;}
+    
+    public virtual Panel Panel { get; set; }
+    
+    
+    public virtual List<Comment> Comments { get; set; }
+
+    public int BinId { get; set; }
+    
+    public virtual Bin bin { get; set; }
     
     public string? TaskTitle
     {
@@ -83,16 +94,14 @@ public class PanelTask
             _taskStatus = value.ToLower();
         }
     }
-
-
-
-    public Panel Panel
+    
+    /*public Panel Panel
         {
             get {
                 return _panel;
             }
             set => _panel = value ?? throw new PanelException("The panelTask must have a panel associated");
-        }
+        }*/
 
     public bool IsInBin { get; set; } = false; 
 

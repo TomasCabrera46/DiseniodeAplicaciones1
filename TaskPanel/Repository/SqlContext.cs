@@ -22,30 +22,51 @@ public class SqlContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-
         
-        // Relación User - Bin
-        /*
-        modelBuilder.Entity<Bin>()
-            .HasOne(b => b.userBin)
-            .WithMany()
-            .HasForeignKey(b => b.UserId)
-            .OnDelete(DeleteBehavior.NoAction);
-            */
-
          
         modelBuilder.Entity<User>()
             .HasOne(u => u.binUser)
             .WithOne(b => b.userBin)
             .HasForeignKey<Bin>(b => b.UserId)        
-            .OnDelete(DeleteBehavior.NoAction); // Especificar NoAction para evitar ciclos o múltiples rutas de cascada
+            .OnDelete(DeleteBehavior.Cascade); 
 
         modelBuilder.Entity<Team>()
             .HasMany<User>(x => x.Users)
             .WithMany(x => x.Teams);
         
+        
+        
+        modelBuilder.Entity<Panel>()
+            .HasMany(t => t.Tasks)
+            .WithOne(p => p.Panel)
+            .HasForeignKey(p => p.PanelId)
+            .OnDelete(DeleteBehavior.NoAction);
+        
+        modelBuilder.Entity<Team>()
+            .HasMany(t => t.Panels)
+            .WithOne(p => p.Team)
+            .HasForeignKey(p => p.TeamId)
+            .OnDelete(DeleteBehavior.NoAction);
+        
+        modelBuilder.Entity<PanelTask>()
+            .HasMany(t => t.Comments)
+            .WithOne(p => p.PanelTask)
+            .HasForeignKey(p => p.PanelTaskId)
+            .OnDelete(DeleteBehavior.NoAction);
+        
+        modelBuilder.Entity<User>()
+            .HasOne(u => u.binUser)
+            .WithOne(b => b.userBin)
+            .HasForeignKey<Bin>(b => b.UserId)        
+            .OnDelete(DeleteBehavior.Cascade);
 
-     
+        modelBuilder.Entity<Bin>()
+            .HasMany(t => t.Tasks)
+            .WithOne(p => p.bin)
+            .HasForeignKey(p => p.BinId)
+            .OnDelete(DeleteBehavior.NoAction);
 
     }
+    
+    
 }

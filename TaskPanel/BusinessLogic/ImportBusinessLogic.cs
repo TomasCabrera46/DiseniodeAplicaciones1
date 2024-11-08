@@ -71,12 +71,12 @@ namespace BusinessLogic
                         continue;
                     }
 
-                    if (panel.ListPanelTask == null)
+                    if (panel.Tasks == null)
                     {
-                        panel.ListPanelTask = new List<PanelTask>();
+                        panel.Tasks = new List<PanelTask>();
                     }
 
-                    var existingTaskInPanel = panel.ListPanelTask.FirstOrDefault(t => t.TaskTitle == title);
+                    var existingTaskInPanel = panel.Tasks.FirstOrDefault(t => t.TaskTitle == title);
                     if (existingTaskInPanel != null)
                     {
                         var errorMsg = $"A task with title '{title}' already exists in panel '{panelName}'";
@@ -94,7 +94,7 @@ namespace BusinessLogic
                         TaskStatus = "active"
                     };
 
-                    panel.ListPanelTask.Add(task);  
+                    panel.Tasks.Add(task);  
 
                     _panelTaskRepository.Add(task);
                 }

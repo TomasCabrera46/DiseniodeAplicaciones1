@@ -42,22 +42,23 @@ public class PanelRepositoryMemory : IRepository<Panel,string>
             throw new ArgumentException("The panel name cannot be empty or null.", nameof(t));
         }
         return _context.Panels
-            .Include(p => p.PanelTeam)
+            .Include(p => p.Team)
             .FirstOrDefault(u => u.PanelName.ToLower().Equals(t.ToLower(), StringComparison.OrdinalIgnoreCase));
     }
 
     public Panel FindByTwoParameters(string teamOriginal, string nameOriginal)
     {
         return _context.Panels
-            .Include(p => p.PanelTeam)
+            .Include(p => p.Team)
+            .Include(p => p.Tasks) 
             .FirstOrDefault(p =>
-                p.PanelTeam.TeamName.ToLower() == teamOriginal.ToLower() &&
+                p.Team.TeamName.ToLower() == teamOriginal.ToLower() &&
                 p.PanelName.ToLower() == nameOriginal.ToLower());
     }
 
     public IList<Panel> GetList()
     {
-        return _context.Panels.Include(p => p.PanelTeam).ToList();
+        return _context.Panels.Include(p => p.Team).ToList();
     }
 
     public bool Exists(string key)

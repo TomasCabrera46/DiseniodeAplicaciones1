@@ -31,8 +31,14 @@ public class PanelTasksRepositoryMemory : IRepository<PanelTask,string>
         if (item == null)
             throw new ArgumentNullException(nameof(item));
 
-       
-        _context.PanelTasks.Remove(item);
+        var taskToRemove = _context.PanelTasks
+            .Include(t => t.bin) // Asegura que carga el Bin si lo necesita
+            .FirstOrDefault(t => t.Id == item.Id);
+
+        if (taskToRemove == null)
+            throw new InvalidOperationException("La tarea no existe en la base de datos.");
+
+        _context.PanelTasks.Remove(taskToRemove);
         _context.SaveChanges();
         
     }

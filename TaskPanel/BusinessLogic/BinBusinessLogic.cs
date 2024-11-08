@@ -7,8 +7,11 @@ namespace BusinessLogic;
 
 public class BinBusinessLogic
 {
-    public BinBusinessLogic()
+    private readonly IRepository<PanelTask, string> _taskrepository;
+
+    public BinBusinessLogic(IRepository<PanelTask,string> taskrepository)
     {
+        _taskrepository = taskrepository;
     }
 
     public bool IsBinFull(User user)
@@ -23,9 +26,8 @@ public class BinBusinessLogic
         {
             throw new BinLogicException("Papelera llena");
         }
-        
-        int binIdUser = user.binUser.Id;
         user.binUser.AddTask(task);
+        _taskrepository.Update(task); 
         user.binUser.CantAct++;
     }
 
@@ -113,7 +115,7 @@ public class BinBusinessLogic
             Priority = task?.TaskPriority ?? "low",
             ExpirationDate = task?.TaskExpirationDate ?? DateTime.MinValue,
             PanelName = task?.Panel?.PanelName ?? "Panel Name",
-            PanelTeam = task?.Panel?.PanelTeam?.TeamName ?? "Team Name"
+            PanelTeam = task?.Panel?.Team?.TeamName ?? "Team Name"
         };
     }
 }

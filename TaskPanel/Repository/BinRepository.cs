@@ -33,15 +33,14 @@ public class BinRepositoryMemory : IRepository<Bin, string>
 
     public Bin FindByParameter(string t)
     {
-        /*if (string.IsNullOrWhiteSpace(t))
+        if (string.IsNullOrWhiteSpace(t))
         {
             throw new ArgumentException("The parameter cannot be empty or null.", nameof(t));
         }
 
         return _context.Bin
             .Include(b => b.Tasks)
-            .FirstOrDefault(b => b.User.EmailAddress.ToLower().Equals(t.ToLower(), StringComparison.OrdinalIgnoreCase));*/
-        throw new NotImplementedException();
+            .FirstOrDefault(b => b.userBin.EmailAddress.ToLower().Equals(t.ToLower(), StringComparison.OrdinalIgnoreCase));
     }
 
     public IList<Bin> GetList()
@@ -51,18 +50,17 @@ public class BinRepositoryMemory : IRepository<Bin, string>
 
     public bool Exists(string key)
     {
-        //return _context.Bin.Any(b => b.User.EmailAddress.Equals(key, StringComparison.OrdinalIgnoreCase));
-        throw new NotImplementedException();
+        return _context.Bin.Any(b => b.userBin.EmailAddress.Equals(key, StringComparison.OrdinalIgnoreCase));
     }
 
     public void Update(Bin item)
     {
-        /*var existingItem = FindByParameter(item.User.EmailAddress);
+        var existingItem = FindByParameter(item.userBin.EmailAddress);
         if (existingItem != null)
         {
             _context.Bin.Update(item);
             _context.SaveChanges();
-        }*/
+        }
     }
 }
 

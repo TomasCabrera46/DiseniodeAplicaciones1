@@ -26,6 +26,7 @@ namespace Domain;
      private const int maxCaractersOfEmail = 80;
      private const int minCaractersOfPassword = 8;
      
+     
      public int Id { get; set; }
      
 

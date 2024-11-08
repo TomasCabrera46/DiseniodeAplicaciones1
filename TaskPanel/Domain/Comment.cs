@@ -14,7 +14,9 @@ public class Comment
 
     public int Id { get; set; }
 
+    public int PanelTaskId { get; set; }
     
+    public virtual PanelTask Task { get; set; }
     public string? CommentTitle
     {
         get { return _commentTitle; }

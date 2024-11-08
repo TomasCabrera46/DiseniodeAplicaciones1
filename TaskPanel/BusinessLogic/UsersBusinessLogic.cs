@@ -8,11 +8,15 @@ namespace BusinessLogic;
 public class UsersBusinessLogic
 {
     private readonly IRepository<User, String> _userRepository;
+    private readonly IRepository<Bin, String> _binRepository;
 
-    public UsersBusinessLogic(IRepository<User, String> userRepository)
+
+    public UsersBusinessLogic(IRepository<User, String> userRepository, IRepository<Bin, String> binRepository)
     {
         _userRepository = userRepository;
+        _binRepository = binRepository;
     }
+  
 
     public List<User> GetListUsers(User user)
     {
@@ -47,6 +51,8 @@ public class UsersBusinessLogic
         User user = ConvertDtoToDomain(newUser);
         if (user == null)
             throw new UserLogicException("Could not create new user.");
+        var userBin = new Bin { UserId = user.Id };
+        user.binUser = userBin;
         _userRepository.Add(user);
     }
 
@@ -57,6 +63,7 @@ public class UsersBusinessLogic
         if (userToDelete == null)
             throw new UserLogicException("User not found.");
         _userRepository.Remove(userToDelete);
+        
     }
 
 

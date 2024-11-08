@@ -3,22 +3,25 @@ using Domain;
 
 public class Bin
 {
-    private List<PanelTask> _tasks = new List<PanelTask>();
     private int _cantMax;
     private int _cantAct;
+
+    public virtual List<PanelTask> Tasks { get; set; }
 
     public int Id { get; set; }
     
     public virtual User? userBin { get; set; }
     
     [ForeignKey("User")]
-    public int UserId { get; set; }
+    public int? UserId { get; set; }
 
+    /*
     public List<PanelTask> Tasks
     {
         get { return _tasks; }
         set { _tasks = value;}
     }
+    */
 
     public int CantMax
     {
@@ -41,7 +44,7 @@ public class Bin
 
     public Bin(int cantMax)
     {
-        _tasks = new List<PanelTask>();
+        //_tasks = new List<PanelTask>();
         _cantMax = 10;
         _cantAct = 0;
     }
@@ -54,6 +57,7 @@ public class Bin
 
     public void AddTask(PanelTask task)
     {
+        task.BinId = this.Id; // Asigna el BinId a la tarea
         Tasks.Add(task);
     }
 }

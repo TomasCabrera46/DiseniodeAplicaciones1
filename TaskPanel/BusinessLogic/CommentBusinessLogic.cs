@@ -33,7 +33,7 @@ public class CommentBusinessLogic
         List<Comment> taskComments = allComments.FindAll(c =>
             c.PanelTask.TaskTitle.Trim().Equals(taskTitle.Trim(), StringComparison.OrdinalIgnoreCase) &&
             c.PanelTask.Panel.PanelName.Trim().Equals(panelName.Trim(), StringComparison.OrdinalIgnoreCase) &&
-            c.PanelTask.Panel.PanelTeam.TeamName.Trim()
+            c.PanelTask.Panel.Team.TeamName.Trim()
                 .Equals(teamName.Trim(), StringComparison.OrdinalIgnoreCase)
         ).ToList();
         return ConvertListToDto(taskComments);
@@ -105,7 +105,7 @@ public class CommentBusinessLogic
             comment.PanelTask != null &&
             comment.PanelTask.Panel != null &&
             comment.PanelTask?.Panel?.PanelName == panelName &&
-            comment.PanelTask?.Panel?.PanelTeam?.TeamName == panelTeamName &&
+            comment.PanelTask?.Panel?.Team?.TeamName == panelTeamName &&
             comment.PanelTask?.TaskTitle == taskTitle &&
             comment.CommentTitle == commentTitle);
         if (comment == null)
@@ -141,7 +141,7 @@ public class CommentBusinessLogic
             Resolved = comment.CommentResolved, 
             TaskTitle = comment.PanelTask?.TaskTitle ?? "Unknown Task", 
             PanelName = comment.PanelTask?.Panel?.PanelName ?? "Unknown Panel", 
-            PanelTeam = comment.PanelTask?.Panel?.PanelTeam?.TeamName ?? "Unknown Team", 
+            PanelTeam = comment.PanelTask?.Panel?.Team?.TeamName ?? "Unknown Team", 
             UserResolvedEmail =
                 comment.CommentResolvedBy?.EmailAddress ?? "Unresolved" 
         };

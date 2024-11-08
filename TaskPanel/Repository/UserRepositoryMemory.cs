@@ -75,6 +75,8 @@ public class UserRepositoryMemory : IRepository<User,string>
         _context.Users.Update(user);
         _context.SaveChanges();
         //}
+        
+        
     }
     
     public void Clear()

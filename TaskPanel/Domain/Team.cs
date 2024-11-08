@@ -19,6 +19,8 @@ public class Team
     public int Id { get; set; }
     
    public virtual List<User> Users { get; set; }
+   
+   public virtual List<Panel> Panels { get; set; }
 
     public string? TeamName
     {
@@ -87,7 +89,7 @@ public class Team
     
     public Team()
     {
-        
+        Users = new List<User>();
     }
     
     public Team(string teamName,User creator, DateTime creationDate, string teamDescription, int maxUsers, List<User> users)
@@ -97,7 +99,7 @@ public class Team
         CreationDate = DateTime.Today;
         TeamDescription = teamDescription;
         MaxUsers = maxUsers;
-        //ListUser = users;
+        Users = new List<User>();
     }
     
     private void ValidateTeamName(String teamName)

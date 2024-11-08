@@ -37,7 +37,7 @@ public class TeamsBusinessLogic
         teamToModify.TeamName = teamDto.Name;
         teamToModify.TeamDescription = teamDto.Description;
         teamToModify.MaxUsers = teamDto.MaxUsers;
-        //teamToModify.ListUser = CreateListUsers(members);
+        teamToModify.Users = CreateListUsers(members);
     }
 
     public void checkUniqueName(string name)
@@ -102,25 +102,28 @@ public class TeamsBusinessLogic
     {
         List<Panel> panels = _panelRepository.GetList().ToList();
         List<Panel> teamPanels = panels.FindAll(p =>
-            p.PanelTeam.TeamName.ToLower().Equals(team.TeamName.ToLower(), StringComparison.Ordinal));
+            p.Team.TeamName.ToLower().Equals(team.TeamName.ToLower(), StringComparison.Ordinal));
         return teamPanels;
     }
 
    public List<TeamDto> GetTeamsForUser(User user)
     {
-        List<Team> _teams = _teamrepository.GetList().ToList();
-        /*if (!user.IsAdmin)
+        List<Team> teams;
+        if (user.IsAdmin)
         {
-            var teams = _teamrepository.GetList().ToList();
-            _teams = teams.Where(t =>
-                    t.ListUser.Any(u => u.EmailAddress.Equals(user.EmailAddress, StringComparison.OrdinalIgnoreCase)))
+            teams = _teamrepository.GetList().ToList(); // Devuelve todos los equipos
+        }
+        else
+        {
+            teams = _teamrepository.GetList()
+                .Where(t => t.Users.Any(u => u.Id == user.Id)) // Solo los equipos a los que pertenece el usuario
                 .ToList();
-        }*/
+        }
 
-        return ConvertListToDto(_teams);
+        return ConvertListToDto(teams);
     }
 
-    public List<TeamDto> ConvertListToDto(List<Team> teams) //faltan TESTS
+    public List<TeamDto> ConvertListToDto(List<Team> teams) 
     {
         List<TeamDto> teamDtos = new List<TeamDto>();
         foreach (var team in teams)
@@ -145,7 +148,7 @@ public class TeamsBusinessLogic
             Description = team.TeamDescription,
             CreationDate = team.CreationDate,
             MaxUsers = team.MaxUsers,
-            //Members = _userBusinessLogic.ConvertListToDto(team.ListUser)
+            Members = _userBusinessLogic.ConvertListToDto(team.Users)
         };
     }
 
@@ -162,7 +165,7 @@ public class TeamsBusinessLogic
             TeamDescription = teamDto.Description,
             CreationDate = DateTime.Today,
             MaxUsers = teamDto.MaxUsers,
-            //ListUser = CreateListUsers(members)
+            Users = CreateListUsers(members)
         };
     }
 
