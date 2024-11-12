@@ -75,10 +75,8 @@ public class Panel
     {
         PanelName = panelName;
         PanelDescription = panelDescription;
-        //Team = panelTeam;
         ValidatePanelCreator(creatorPanelUser);
         CreatorUser = creatorPanelUser;
-        //ListPanelTask = panelTasks;
         Tasks = new List<PanelTask>();
 
         

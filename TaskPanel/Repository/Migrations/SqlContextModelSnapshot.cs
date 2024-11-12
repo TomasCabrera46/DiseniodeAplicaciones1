@@ -128,7 +128,7 @@ namespace Repository.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
 
-                    b.Property<int>("BinId")
+                    b.Property<int?>("BinId")
                         .HasColumnType("int");
 
                     b.Property<bool>("IsInBin")
@@ -295,8 +295,7 @@ namespace Repository.Migrations
                     b.HasOne("Bin", "bin")
                         .WithMany("Tasks")
                         .HasForeignKey("BinId")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.HasOne("Domain.Panel", "Panel")
                         .WithMany("Tasks")

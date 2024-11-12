@@ -91,7 +91,8 @@ public class PanelTasksRepositoryMemory : IRepository<PanelTask,string>
     {
         return _context.PanelTasks
             .Include(pt => pt.Panel)          
-            .ThenInclude(p => p.Team)         
+            .ThenInclude(p => p.Team)
+            .Include(pt => pt.bin)
             .ToList();
     }
 

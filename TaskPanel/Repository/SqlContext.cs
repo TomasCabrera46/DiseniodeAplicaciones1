@@ -66,17 +66,7 @@ public class SqlContext : DbContext
             .HasForeignKey(p => p.BinId)
             .OnDelete(DeleteBehavior.NoAction);
 
-        var adminUser = new User
-        {
-            Id = 1,
-            Name = "Admin",
-            LastName = "User",
-            EmailAddress = "admin@example.com",
-            DateOfBirth = new DateTime(1990, 1, 1),
-            Password = "Admin@123",
-            Rol = "administrator"
-        };
-        modelBuilder.Entity<User>().HasData(adminUser);
+        
     }
     
 }

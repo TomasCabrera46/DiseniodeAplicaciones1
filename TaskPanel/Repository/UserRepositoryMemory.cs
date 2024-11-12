@@ -61,6 +61,7 @@ public class UserRepositoryMemory : IRepository<User,string>
         // Incluye la carga de `binUser`
             var user = _context.Users
             .Include(u => u.binUser)
+            .ThenInclude(b=>b.Tasks)
             .FirstOrDefault(u => u.EmailAddress.ToLower() == email.ToLower());
         return user;
     }

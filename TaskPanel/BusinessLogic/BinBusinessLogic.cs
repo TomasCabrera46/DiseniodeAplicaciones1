@@ -9,11 +9,13 @@ public class BinBusinessLogic
 {
     private readonly IRepository<PanelTask, string> _taskrepository;
     private readonly IRepository<Bin, string> _binrepository;
+    private readonly SessionBusinessLogic _sessionBusinessLogic;
 
-    public BinBusinessLogic(IRepository<PanelTask,string> taskrepository, IRepository<Bin,string> binrepository)
+    public BinBusinessLogic(IRepository<PanelTask,string> taskrepository, IRepository<Bin,string> binrepository, SessionBusinessLogic sessionBusinessLogic)
     {
         _taskrepository = taskrepository;
         _binrepository = binrepository;
+        _sessionBusinessLogic = sessionBusinessLogic;
     }
     
     public bool IsBinFull(User user)
@@ -40,19 +42,11 @@ public class BinBusinessLogic
             throw new ArgumentNullException(nameof(user), "User cannot be null.");
         }
 
-        var userBin = user.binUser;
+        // Obtener la papelera del usuario directamente desde el repositorio
+        var userBin = _binrepository.FindByParameter(user.EmailAddress);
+
         if (userBin == null)
         {
-            Console.WriteLine($"Error: El Bin {user.binUser.Id} del usuario {user.Name} no está asignado.");
-            throw new InvalidOperationException("El Bin del usuario no está asignado.");
-
-        }
-
-        // Verifica si el Bin realmente existe en el repositorio
-        Console.WriteLine($"Verificando existencia del Bin con ID: {userBin.Id}");
-        if (!_binrepository.Exists(userBin.Id.ToString()))
-        {
-            Console.WriteLine("Error: El Bin del usuario no existe en el repositorio.");
             throw new InvalidOperationException("El Bin del usuario no existe en el repositorio.");
         }
 
@@ -60,7 +54,7 @@ public class BinBusinessLogic
         if (userBin.CantAct >= userBin.CantMax)
             throw new BinLogicException("La papelera está llena.");
 
-        Console.WriteLine("Asignando tarea al Bin...");
+        // Asignar la tarea al Bin
         task.BinId = userBin.Id;
         task.IsInBin = true;
         _taskrepository.Update(task);
@@ -68,9 +62,10 @@ public class BinBusinessLogic
         // Incrementar el contador y actualizar el Bin en el repositorio
         userBin.CantAct++;
         _binrepository.Update(userBin);
+        _sessionBusinessLogic.RefreshSessionUser();
 
-        Console.WriteLine("Tarea asignada al Bin exitosamente.");
     }
+
 
 
 
@@ -79,11 +74,12 @@ public class BinBusinessLogic
     {
         if (loggedUser == null) throw new BinLogicException("Usuario no válido.");
 
-        var userBin = loggedUser.binUser;
-        if (userBin.Tasks == null)
+        // Cargar el `Bin` del usuario desde el repositorio
+        var userBin = _binrepository.FindByParameter(loggedUser.EmailAddress);
+        if (userBin == null || userBin.Tasks == null)
             throw new BinLogicException("La papelera del usuario no contiene tareas.");
 
-        // Buscar la tarea en el bin
+        // Buscar la tarea en el bin actualizado
         var taskInBin = userBin.Tasks.FirstOrDefault(t =>
             t.TaskTitle != null &&
             string.Equals(t.TaskTitle, taskDto.Title, StringComparison.OrdinalIgnoreCase) &&
@@ -91,18 +87,24 @@ public class BinBusinessLogic
 
         if (taskInBin != null)
         {
-            // Eliminar la tarea del bin y actualizar el contador
+            // Eliminar la tarea y actualizar el contador en el `Bin`
             userBin.RemoveTask(taskInBin);
             userBin.CantAct--;
 
-            // Reflejar el cambio en el repositorio
+            // Actualizar `Bin` y eliminar la tarea en el repositorio
+            _binrepository.Update(userBin);
             _taskrepository.Remove(taskInBin);
+
+            // Refrescar la sesión para actualizar el usuario y el bin en memoria
+            _sessionBusinessLogic.RefreshSessionUser();
         }
         else
         {
             throw new BinLogicException("Tarea no encontrada en la papelera.");
         }
     }
+
+
 
 
 
@@ -114,7 +116,7 @@ public class BinBusinessLogic
         }
 
         // Asegura la carga de `Panel` al obtener las tareas
-        var taskss = _taskrepository.GetList();
+        List<PanelTask> taskss = _taskrepository.GetList().ToList();
             var tasks = taskss
             .Where(t => t.IsInBin && t.BinId == loggedUser.binUser.Id)
             .ToList();

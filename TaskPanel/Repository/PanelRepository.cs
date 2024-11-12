@@ -58,8 +58,10 @@ public class PanelRepositoryMemory : IRepository<Panel,string>
 
     public IList<Panel> GetList()
     {
-        return _context.Panels.Include(p => p.Team).ToList();
-    }
+        return _context.Panels
+        .Include(p => p.Team)
+        .Include(p => p.CreatorUser) 
+        .ToList();    }
 
     public bool Exists(string key)
     {

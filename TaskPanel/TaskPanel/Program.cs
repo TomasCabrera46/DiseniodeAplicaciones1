@@ -58,13 +58,29 @@ app.UseRouting();
 app.MapBlazorHub();
 app.MapFallbackToPage("/_Host");
 
+/*using (var scope = app.Services.CreateScope())
+{
+    /*var sessionlogic = scope.ServiceProvider.GetRequiredService<SessionBusinessLogic>();
+    UserDto dto = new UserDto();
+    dto.Email = "prueba@gmail.com";
+    dto.Password = "aaaaSSSS2222----";
+    sessionlogic.Login(dto);#1#
+    var sessionlogic = scope.ServiceProvider.GetRequiredService<SessionRepository>();
+    //_sessionRepository.LoggedUser = _usersRepository.GetList().FirstOrDefault();
+    var user = scope.ServiceProvider.GetRequiredService<IRepository<User, string>>().GetList().FirstOrDefault();
+    sessionlogic.LoggedUser = user;
+
+    
+    
+}*/
+
 using (var scope = app.Services.CreateScope())
 {
-    var sessionlogic = scope.ServiceProvider.GetRequiredService<SessionBusinessLogic>();
-    UserDto dto = new UserDto();
-    dto.Email = "admin@example.com";
-    dto.Password = "Admin@123";
-    sessionlogic.Login(dto);
+    var sessionlogic = scope.ServiceProvider.GetRequiredService<SessionRepository>();
+    var user = scope.ServiceProvider.GetRequiredService<IRepository<User, string>>()
+                                      .GetList()
+                                      .FirstOrDefault();
+    sessionlogic.LoggedUser = user; // Solo asigna el usuario existente sin modificar `Id`
 }
 
 app.Run();

@@ -64,12 +64,14 @@
         LoadDeletedTasks();
     }
 
-    private void  LoadDeletedTasks()
+    private void LoadDeletedTasks()
     {
         try
         {
+            // Recargar el usuario desde la sesión para asegurarse de que su papelera esté actualizada
             var loggedUser = SessionBusinessLogic.GetSessionUser();
-            //_panelTasks = new List<PanelTaskDto>();
+
+            // Volver a cargar las tareas de la papelera desde el repositorio
             _panelTasks = BinBusinessLogic.GetUserBinTasks(loggedUser);
         }
         catch (Exception ex)
@@ -103,6 +105,7 @@
             var loggedUser = ChechSession();
             BinBusinessLogic.DeleteTask(taskDto, loggedUser);
             LoadDeletedTasks();
+            StateHasChanged();
         }
         catch (Exception ex)
         {

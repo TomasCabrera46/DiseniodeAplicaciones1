@@ -13,17 +13,20 @@ public class PanelBusinessLogic
     private readonly UsersBusinessLogic _userBusinessLogic;
     private readonly IRepository<Team, string> _teamrepository;
     private readonly TeamsBusinessLogic _teamBusinessLogic;
+    private readonly IRepository<User, string> _userrepository;
+
 
     
 
     public PanelBusinessLogic(IRepository<Panel, String> panelRepository, UsersBusinessLogic userBusinessLogic,
         IRepository<Team, String> teamRepository,
-        TeamsBusinessLogic teamBusinessLogic)
+        TeamsBusinessLogic teamBusinessLogic, IRepository<User, string> usersRepository)
     {
         _panelrepository = panelRepository;
         _userBusinessLogic = userBusinessLogic;
         _teamBusinessLogic = teamBusinessLogic;
         _teamrepository = teamRepository;
+        _userrepository = usersRepository;
     }
 
 
@@ -43,7 +46,14 @@ public class PanelBusinessLogic
                 $"A panel with the name '{newPanel.Name}' already exists in the team '{newPanel.TeamName}'.");
         }
 
-        newPanel.Creator = user;
+        var creatorUser = _userrepository.FindByParameter(user.EmailAddress); // Asegúrate de que `FindByParameter` obtenga el usuario desde la DB
+
+        if (creatorUser == null)
+        {
+            throw new PanelLogicException("Creator user not found in the database.");
+        }
+        
+        newPanel.Creator = creatorUser;
         Panel panelNew = ConvertToDomain(newPanel);
         if (team.Users.Contains(user))
         {
@@ -78,7 +88,7 @@ public class PanelBusinessLogic
                 .Where(p => teams.Any(t => t.Name.Equals(p.Team.TeamName, StringComparison.OrdinalIgnoreCase)))
                 .ToList();
         }
-
+        
         return ConvertListToDto(panels);
     }
 
