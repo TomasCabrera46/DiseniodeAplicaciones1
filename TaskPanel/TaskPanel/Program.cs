@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using TaskPanel.Data;
 using Domain;
+using Dtos;
 using Microsoft.EntityFrameworkCore;
 using Repository;
 
@@ -23,6 +24,7 @@ builder.Services.AddScoped<IRepository<Team, string>, TeamsRepositoryMemory>();
 builder.Services.AddScoped<IRepository<Panel, string>, PanelRepositoryMemory>();
 builder.Services.AddScoped<IRepository<PanelTask, string>, PanelTasksRepositoryMemory>();
 builder.Services.AddScoped<IRepository<Comment, string>, CommentRepositoryMemory>();
+builder.Services.AddSingleton<SessionRepository>();
     
 builder.Services.AddScoped<SessionBusinessLogic>();
 builder.Services.AddScoped<BinBusinessLogic>();
@@ -55,5 +57,14 @@ app.UseRouting();
 
 app.MapBlazorHub();
 app.MapFallbackToPage("/_Host");
+
+using (var scope = app.Services.CreateScope())
+{
+    var sessionlogic = scope.ServiceProvider.GetRequiredService<SessionBusinessLogic>();
+    UserDto dto = new UserDto();
+    dto.Email = "admin@example.com";
+    dto.Password = "Admin@123";
+    sessionlogic.Login(dto);
+}
 
 app.Run();

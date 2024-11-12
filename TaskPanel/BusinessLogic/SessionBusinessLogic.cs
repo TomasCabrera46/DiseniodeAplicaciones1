@@ -7,50 +7,17 @@ namespace BusinessLogic;
 public class SessionBusinessLogic
 {
     private readonly IRepository<User, string> _usersRepository;
-    private readonly UsersBusinessLogic UsersBusinessLogic;
+    private SessionRepository _sessionRepository;
     
-    private User? _loggedUser;
+    //private User? _loggedUser;
 
-    public SessionBusinessLogic(IRepository<User, string> usersRepository)
+    public SessionBusinessLogic(IRepository<User, string> usersRepository, SessionRepository sessionRepository)
     {
         _usersRepository = usersRepository;
-        _loggedUser = _usersRepository.GetList().FirstOrDefault();
-
+        _sessionRepository = sessionRepository;
+        //_sessionRepository.LoggedUser = _usersRepository.GetList().FirstOrDefault();
     }
 
-    public void AddUser()
-    {
-        var users = new List<User>
-        {
-            new User
-            {
-                Id = 3,
-                Name = "UserOne",
-                LastName = "LastNameOne",
-                EmailAddress = "user1@example.com",
-                DateOfBirth = new DateTime(1995, 5, 5),
-                Password = "password1",
-                Rol = "user"
-            },
-            new User
-            {
-                Id = 4,
-                Name = "UserTwo",
-                LastName = "LastNameTwo",
-                EmailAddress = "user2@example.com",
-                DateOfBirth = new DateTime(1996, 6, 6),
-                Password = "password2",
-                Rol = "user"
-            }
-        };
-
-        foreach (var user in users)
-        {
-            _usersRepository.Add(user);
-        }
-    }
-    
-    
     public void Login(UserDto userDto)
     {
         User user = _usersRepository.FindByParameter(userDto.Email);
@@ -65,7 +32,7 @@ public class SessionBusinessLogic
 
         if (userPasswordBytes.SequenceEqual(inputPasswordBytes))
         {
-            _loggedUser = user;
+            _sessionRepository.LoggedUser = user;
         }
         else
         {
@@ -75,16 +42,16 @@ public class SessionBusinessLogic
 
     public void Logout()
     {
-        _loggedUser = null;
+        _sessionRepository.LoggedUser = null;
     }
 
     public bool CheckSession()
     {
-        return _loggedUser != null;
+        return _sessionRepository.LoggedUser != null;
     }
 
     public User GetSessionUser()
     {
-        return _loggedUser;
+        return _sessionRepository.LoggedUser;
     }    
 }
