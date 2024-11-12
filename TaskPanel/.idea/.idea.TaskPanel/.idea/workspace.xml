@@ -13,26 +13,17 @@
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic/BinBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/BinBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/CommentBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/CommentBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/ImportBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/ImportBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic/PanelTasksBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/PanelTasksBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/TeamsBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/TeamsBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic/SessionBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/SessionBusinessLogic.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Domain/Bin.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Bin.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Comment.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Comment.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Panel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Panel.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Domain/PanelTask.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/PanelTask.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Team.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Team.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Domain/User.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/User.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Repository/BinRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/BinRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241107001710_T1.Designer.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241107001710_T1.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/Migrations/SqlContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/Migrations/SqlContextModelSnapshot.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/PanelRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/PanelRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241108024330_T1.Designer.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241108024330_T1.cs" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Repository/PanelTasksRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/PanelTasksRepository.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Repository/SqlContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/SqlContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/TeamsRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/TeamsRepository.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Repository/UserRepositoryMemory.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/UserRepositoryMemory.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/List.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/List.razor" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/trash/List.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/trash/List.razor" afterDir="false" />
@@ -66,9 +57,13 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/167547fa9ead4f32822edf71173bcc85201418/ee/07f3cb66/DbSet`1.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/63ee384769844530bc73c5391d8c6ee014710/9f/2b8b15cd/ServiceCollectionServiceExtensions.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/c6ad457575d35dcbff26c9a5e3fb1d92f1d3c55f25ef6ebf475367b5d8/List.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/BlazorApp1/obj/Debug/net6.0/BlazorApp1.RazorAssemblyInfo.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/BusinessLogic.Test/bin/Debug/net6.0/BusinessLogic.Test.deps.json" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Dtos/bin/Debug/net6.0/Dtos.deps.json" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Repository.Test/bin/Debug/net6.0/Repository.Test.deps.json" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/BinRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/IRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/PanelTasksRepository.cs" root0="FORCE_HIGHLIGHTING" />
@@ -91,60 +86,60 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;.NET Launch Settings Profile.TaskPanel: BlazorApp1.executor&quot;: &quot;Run&quot;,
-    &quot;0d3e656a-949c-401d-896c-af2361a45917.executor&quot;: &quot;Debug&quot;,
-    &quot;1017c624-340b-4f1c-ae58-9214abd9ad6d.executor&quot;: &quot;Debug&quot;,
-    &quot;12972f54-50ce-45fa-b694-8e643d9a1913.executor&quot;: &quot;Debug&quot;,
-    &quot;18a07fb2-e1d1-470e-8547-6edc79c6badd.executor&quot;: &quot;Debug&quot;,
-    &quot;24767458-84ab-4c8e-9bae-ffd8991edef9.executor&quot;: &quot;Debug&quot;,
-    &quot;2a1f0010-9ab9-4e07-8629-b92f6d4860c5.executor&quot;: &quot;Debug&quot;,
-    &quot;2d8c93f7-21ed-461d-a4cb-8446d2d079c2.executor&quot;: &quot;Debug&quot;,
-    &quot;2ed05d56-c73e-4f3a-a2e9-c02b26f9422e.executor&quot;: &quot;Debug&quot;,
-    &quot;3380cad8-d5dc-45cb-a512-7c5aa163b748.executor&quot;: &quot;Debug&quot;,
-    &quot;46b8bcd1-836a-4c4b-8521-d21bd41a6101.executor&quot;: &quot;Debug&quot;,
-    &quot;4727c3dc-f3b4-4733-ab33-2e75b05e36d1.executor&quot;: &quot;Debug&quot;,
-    &quot;5165a92e-5bbe-4865-9f72-cc8ef9540a9b.executor&quot;: &quot;Debug&quot;,
-    &quot;5c230e4e-07ba-4c3f-81d9-287197dfdc46.executor&quot;: &quot;Debug&quot;,
-    &quot;6605d8cc-6cc6-458c-bdca-f2e8911debbf.executor&quot;: &quot;Debug&quot;,
-    &quot;661d7479-d85c-4587-b461-a384240e9200.executor&quot;: &quot;Debug&quot;,
-    &quot;66be7fed-d8cc-4c3b-9944-8d656ce2d047.executor&quot;: &quot;Debug&quot;,
-    &quot;69786949-bf3a-499c-a530-3d77510ce074.executor&quot;: &quot;Debug&quot;,
-    &quot;7febb501-e3e4-4a03-b6ae-c97611393581.executor&quot;: &quot;Debug&quot;,
-    &quot;82bbae4a-ec91-46d2-90ff-7b2ee6f24124.executor&quot;: &quot;Debug&quot;,
-    &quot;88234d37-ad79-4337-a61b-420a44ef8982.executor&quot;: &quot;Debug&quot;,
-    &quot;8d129776-5568-4f63-b4ba-cbb73e6d2c62.executor&quot;: &quot;Debug&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;a384082b-9f74-4318-a1a1-8593263ed1f6.executor&quot;: &quot;Debug&quot;,
-    &quot;a7329d01-96f5-4273-bb1e-baab75bed843.executor&quot;: &quot;Debug&quot;,
-    &quot;abd3d1f5-ca3b-4e98-96ab-8d21c369a304.executor&quot;: &quot;Debug&quot;,
-    &quot;ac0ae08d-e274-48c2-a655-4056df070d8e.executor&quot;: &quot;Debug&quot;,
-    &quot;addd608b-d435-4a6f-972b-f055879c9f4e.executor&quot;: &quot;Debug&quot;,
-    &quot;af2d78f7-ad7e-4988-ab62-ae7b30d1ac7f.executor&quot;: &quot;Debug&quot;,
-    &quot;af841ff7-b54e-4550-8b0d-6e6c743e6fcc.executor&quot;: &quot;Debug&quot;,
-    &quot;bbdb0b2a-3fc7-4a0c-9f2b-9a48fbb1773f.executor&quot;: &quot;Debug&quot;,
-    &quot;bf210b98-599e-43d0-b3fa-0b9764d2194f.executor&quot;: &quot;Debug&quot;,
-    &quot;c0f98517-a309-43c1-89fc-33bf6060746d.executor&quot;: &quot;Debug&quot;,
-    &quot;c7411562-2a03-4321-8ac0-812cee290c30.executor&quot;: &quot;Debug&quot;,
-    &quot;d3c7d858-ff55-4ecd-aabc-f031a9e63057.executor&quot;: &quot;Run&quot;,
-    &quot;dc89e3ca-79f4-41ca-8095-cfd19b77986d.executor&quot;: &quot;Debug&quot;,
-    &quot;e0f8ace8-5e55-441c-a328-b43b15bcb539.executor&quot;: &quot;Debug&quot;,
-    &quot;e740ab23-5733-4656-b033-a7719da4811a.executor&quot;: &quot;Run&quot;,
-    &quot;efccc9ee-9127-497a-a944-8137a92382fd.executor&quot;: &quot;Debug&quot;,
-    &quot;f2de7770-a7ce-4d42-8c6a-2137ae7918ed.executor&quot;: &quot;Debug&quot;,
-    &quot;f51463e6-b439-4aa2-a38e-ad52c1502657.executor&quot;: &quot;Debug&quot;,
-    &quot;fe277c81-de62-4d75-9e1a-944ac6ea80cc.executor&quot;: &quot;Debug&quot;,
-    &quot;ff94dda4-2536-4792-947b-ebddb193e261.executor&quot;: &quot;Debug&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;feature/database&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    ".NET Launch Settings Profile.TaskPanel: BlazorApp1.executor": "Debug",
+    "0d3e656a-949c-401d-896c-af2361a45917.executor": "Debug",
+    "1017c624-340b-4f1c-ae58-9214abd9ad6d.executor": "Debug",
+    "12972f54-50ce-45fa-b694-8e643d9a1913.executor": "Debug",
+    "18a07fb2-e1d1-470e-8547-6edc79c6badd.executor": "Debug",
+    "24767458-84ab-4c8e-9bae-ffd8991edef9.executor": "Debug",
+    "2a1f0010-9ab9-4e07-8629-b92f6d4860c5.executor": "Debug",
+    "2d8c93f7-21ed-461d-a4cb-8446d2d079c2.executor": "Debug",
+    "2ed05d56-c73e-4f3a-a2e9-c02b26f9422e.executor": "Debug",
+    "3380cad8-d5dc-45cb-a512-7c5aa163b748.executor": "Debug",
+    "46b8bcd1-836a-4c4b-8521-d21bd41a6101.executor": "Debug",
+    "4727c3dc-f3b4-4733-ab33-2e75b05e36d1.executor": "Debug",
+    "5165a92e-5bbe-4865-9f72-cc8ef9540a9b.executor": "Debug",
+    "5c230e4e-07ba-4c3f-81d9-287197dfdc46.executor": "Debug",
+    "6605d8cc-6cc6-458c-bdca-f2e8911debbf.executor": "Debug",
+    "661d7479-d85c-4587-b461-a384240e9200.executor": "Debug",
+    "66be7fed-d8cc-4c3b-9944-8d656ce2d047.executor": "Debug",
+    "69786949-bf3a-499c-a530-3d77510ce074.executor": "Debug",
+    "7febb501-e3e4-4a03-b6ae-c97611393581.executor": "Debug",
+    "82bbae4a-ec91-46d2-90ff-7b2ee6f24124.executor": "Debug",
+    "88234d37-ad79-4337-a61b-420a44ef8982.executor": "Debug",
+    "8d129776-5568-4f63-b4ba-cbb73e6d2c62.executor": "Debug",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "a384082b-9f74-4318-a1a1-8593263ed1f6.executor": "Debug",
+    "a7329d01-96f5-4273-bb1e-baab75bed843.executor": "Debug",
+    "abd3d1f5-ca3b-4e98-96ab-8d21c369a304.executor": "Debug",
+    "ac0ae08d-e274-48c2-a655-4056df070d8e.executor": "Debug",
+    "addd608b-d435-4a6f-972b-f055879c9f4e.executor": "Debug",
+    "af2d78f7-ad7e-4988-ab62-ae7b30d1ac7f.executor": "Debug",
+    "af841ff7-b54e-4550-8b0d-6e6c743e6fcc.executor": "Debug",
+    "bbdb0b2a-3fc7-4a0c-9f2b-9a48fbb1773f.executor": "Debug",
+    "bf210b98-599e-43d0-b3fa-0b9764d2194f.executor": "Debug",
+    "c0f98517-a309-43c1-89fc-33bf6060746d.executor": "Debug",
+    "c7411562-2a03-4321-8ac0-812cee290c30.executor": "Debug",
+    "d3c7d858-ff55-4ecd-aabc-f031a9e63057.executor": "Run",
+    "dc89e3ca-79f4-41ca-8095-cfd19b77986d.executor": "Debug",
+    "e0f8ace8-5e55-441c-a328-b43b15bcb539.executor": "Debug",
+    "e740ab23-5733-4656-b033-a7719da4811a.executor": "Run",
+    "efccc9ee-9127-497a-a944-8137a92382fd.executor": "Debug",
+    "f2de7770-a7ce-4d42-8c6a-2137ae7918ed.executor": "Debug",
+    "f51463e6-b439-4aa2-a38e-ad52c1502657.executor": "Debug",
+    "fe277c81-de62-4d75-9e1a-944ac6ea80cc.executor": "Debug",
+    "ff94dda4-2536-4792-947b-ebddb193e261.executor": "Debug",
+    "git-widget-placeholder": "feature/database",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RunManager">
     <configuration name="TaskPanel: BlazorApp1" type="LaunchSettings" factoryName=".NET Launch Settings Profile" temporary="true">
       <option name="LAUNCH_PROFILE_PROJECT_FILE_PATH" value="$PROJECT_DIR$/TaskPanel/TaskPanel.csproj" />
@@ -190,7 +185,7 @@
       <workItem from="1730375372688" duration="6949000" />
       <workItem from="1730835907429" duration="23666000" />
       <workItem from="1730923464381" duration="21420000" />
-      <workItem from="1730981347657" duration="20480000" />
+      <workItem from="1730981347657" duration="52370000" />
     </task>
     <servers />
   </component>
@@ -241,6 +236,59 @@
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
   </component>
   <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/TaskPanel/Pages/trash/List.razor</url>
+          <line>72</line>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/TaskPanel/Pages/trash/List.razor</url>
+          <line>70</line>
+          <option name="timeStamp" value="3" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/BusinessLogic/BinBusinessLogic.cs</url>
+          <line>121</line>
+          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\BusinessLogic\BinBusinessLogic.cs" containingFunctionPresentation="Method 'GetUserBinTasks'">
+            <startOffsets>
+              <option value="3917" />
+            </startOffsets>
+            <endOffsets>
+              <option value="3934" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="4" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/BusinessLogic/BinBusinessLogic.cs</url>
+          <line>116</line>
+          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\BusinessLogic\BinBusinessLogic.cs" containingFunctionPresentation="Method 'GetUserBinTasks'">
+            <startOffsets>
+              <option value="3743" />
+            </startOffsets>
+            <endOffsets>
+              <option value="3782" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="5" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Repository/UserRepositoryMemory.cs</url>
+          <line>61</line>
+          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\Repository\UserRepositoryMemory.cs" containingFunctionPresentation="Method 'FindByParameter'">
+            <startOffsets>
+              <option value="1380" />
+            </startOffsets>
+            <endOffsets>
+              <option value="1521" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="8" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
     <pin-to-top-manager>
       <pinned-members>
         <PinnedItemInfo parentTag="Type#Domain.Team" memberName="ListUser" />

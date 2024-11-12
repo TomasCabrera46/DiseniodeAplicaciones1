@@ -31,37 +31,58 @@ public class BinRepositoryMemory : IRepository<Bin, string>
         _context.SaveChanges();
     }
 
-    public Bin FindByParameter(string t)
+    public Bin FindByParameter(string email)
     {
-        if (string.IsNullOrWhiteSpace(t))
+        if (string.IsNullOrWhiteSpace(email))
         {
-            throw new ArgumentException("The parameter cannot be empty or null.", nameof(t));
+            throw new ArgumentException("The parameter cannot be empty or null.", nameof(email));
         }
+
+        var loweredEmail = email.ToLower();
 
         return _context.Bin
             .Include(b => b.Tasks)
-            .FirstOrDefault(b => b.userBin.EmailAddress.ToLower().Equals(t.ToLower(), StringComparison.OrdinalIgnoreCase));
+            .Include(b => b.userBin)
+            .FirstOrDefault(b => b.userBin.EmailAddress.ToLower() == loweredEmail);
     }
+
+
+
 
     public IList<Bin> GetList()
     {
         return _context.Bin.Include(b => b.Tasks).ToList();
     }
 
-    public bool Exists(string key)
+    public bool Exists(string binId)
     {
-        return _context.Bin.Any(b => b.userBin.EmailAddress.Equals(key, StringComparison.OrdinalIgnoreCase));
+        if (int.TryParse(binId, out int parsedBinId))
+        {
+            return _context.Bin.Any(b => b.Id == parsedBinId);
+        }
+    
+        throw new ArgumentException("El binId proporcionado no es válido.");
     }
 
     public void Update(Bin item)
     {
-        var existingItem = FindByParameter(item.userBin.EmailAddress);
+        if (item == null)
+            throw new ArgumentNullException(nameof(item));
+
+        var existingItem = _context.Bin.Include(b => b.Tasks).FirstOrDefault(b => b.Id == item.Id);
+
         if (existingItem != null)
         {
-            _context.Bin.Update(item);
+            existingItem.CantAct = item.CantAct;
+            existingItem.CantMax = item.CantMax;
+            existingItem.UserId = item.UserId;
+
             _context.SaveChanges();
         }
     }
+
+    
+    
 }
 
 

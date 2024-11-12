@@ -8,44 +8,103 @@ namespace BusinessLogic;
 public class BinBusinessLogic
 {
     private readonly IRepository<PanelTask, string> _taskrepository;
+    private readonly IRepository<Bin, string> _binrepository;
 
-    public BinBusinessLogic(IRepository<PanelTask,string> taskrepository)
+    public BinBusinessLogic(IRepository<PanelTask,string> taskrepository, IRepository<Bin,string> binrepository)
     {
         _taskrepository = taskrepository;
+        _binrepository = binrepository;
     }
-
+    
     public bool IsBinFull(User user)
     {
+        if (user == null)
+        {
+            throw new ArgumentNullException(nameof(user), "User cannot be null.");
+        }
+
+        // Aquí asumimos que estás accediendo a `user.Bin` u otras propiedades relacionadas.
+        if (user.binUser == null)
+        {
+            throw new InvalidOperationException("User's bin is not initialized.");
+        }
+
+        // Suponiendo que estás verificando si `Bin` tiene capacidad máxima
         return user.binUser.CantAct >= user.binUser.CantMax;
     }
 
     public void AddTaskToBin(PanelTask task, User user)
     {
-        task.IsInBin = true;
-        if (user.binUser.CantAct >= 10)
+        if (user == null)
         {
-            throw new BinLogicException("Papelera llena");
+            throw new ArgumentNullException(nameof(user), "User cannot be null.");
         }
-        user.binUser.AddTask(task);
-        _taskrepository.Update(task); 
-        user.binUser.CantAct++;
+
+        var userBin = user.binUser;
+        if (userBin == null)
+        {
+            Console.WriteLine($"Error: El Bin {user.binUser.Id} del usuario {user.Name} no está asignado.");
+            throw new InvalidOperationException("El Bin del usuario no está asignado.");
+
+        }
+
+        // Verifica si el Bin realmente existe en el repositorio
+        Console.WriteLine($"Verificando existencia del Bin con ID: {userBin.Id}");
+        if (!_binrepository.Exists(userBin.Id.ToString()))
+        {
+            Console.WriteLine("Error: El Bin del usuario no existe en el repositorio.");
+            throw new InvalidOperationException("El Bin del usuario no existe en el repositorio.");
+        }
+
+        // Verifica si el Bin tiene espacio disponible
+        if (userBin.CantAct >= userBin.CantMax)
+            throw new BinLogicException("La papelera está llena.");
+
+        Console.WriteLine("Asignando tarea al Bin...");
+        task.BinId = userBin.Id;
+        task.IsInBin = true;
+        _taskrepository.Update(task);
+
+        // Incrementar el contador y actualizar el Bin en el repositorio
+        userBin.CantAct++;
+        _binrepository.Update(userBin);
+
+        Console.WriteLine("Tarea asignada al Bin exitosamente.");
     }
 
-    public void DeleteTask(PanelTaskDto task, User loggedUser)
+
+
+
+    public void DeleteTask(PanelTaskDto taskDto, User loggedUser)
     {
-        PanelTask taskInBin = loggedUser.binUser.Tasks.FirstOrDefault(t =>
-            t.TaskTitle.ToLower().Equals(task.Title.ToLower(), StringComparison.Ordinal) &&
-            t.Panel.PanelName.ToLower().Equals(task.PanelName.ToLower(), StringComparison.Ordinal));
+        if (loggedUser == null) throw new BinLogicException("Usuario no válido.");
+
+        var userBin = loggedUser.binUser;
+        if (userBin.Tasks == null)
+            throw new BinLogicException("La papelera del usuario no contiene tareas.");
+
+        // Buscar la tarea en el bin
+        var taskInBin = userBin.Tasks.FirstOrDefault(t =>
+            t.TaskTitle != null &&
+            string.Equals(t.TaskTitle, taskDto.Title, StringComparison.OrdinalIgnoreCase) &&
+            t.Panel?.PanelName == taskDto.PanelName);
+
         if (taskInBin != null)
         {
-            loggedUser.binUser.RemoveTask(taskInBin);
-            loggedUser.binUser.CantAct--;
+            // Eliminar la tarea del bin y actualizar el contador
+            userBin.RemoveTask(taskInBin);
+            userBin.CantAct--;
+
+            // Reflejar el cambio en el repositorio
+            _taskrepository.Remove(taskInBin);
         }
         else
         {
-            throw new BinLogicException("Task not found in the recycle bin.");
+            throw new BinLogicException("Tarea no encontrada en la papelera.");
         }
     }
+
+
 
     public List<PanelTaskDto> GetUserBinTasks(User loggedUser)
     {
@@ -54,23 +113,20 @@ public class BinBusinessLogic
             throw new BinLogicException("Please sign in.");
         }
 
-        if (loggedUser.binUser == null)
-        {
-            throw new BinLogicException("The Bin is null.");
-        }
+        // Asegura la carga de `Panel` al obtener las tareas
+        var taskss = _taskrepository.GetList();
+            var tasks = taskss
+            .Where(t => t.IsInBin && t.BinId == loggedUser.binUser.Id)
+            .ToList();
 
-        if (loggedUser.binUser.Tasks == null)
-        {
-            throw new BinLogicException("The Bin tasks is null.");
-        }
-
-        if (loggedUser.binUser.Tasks.Count == 0)
+        if (!tasks.Any())
         {
             throw new BinLogicException("The Bin is empty.");
         }
 
-        return ConvertListToDto(loggedUser.binUser.Tasks.ToList());
+        return ConvertListToDto(tasks);
     }
+
 
     public void DeleteAllTasks(User loogedUser)
     {

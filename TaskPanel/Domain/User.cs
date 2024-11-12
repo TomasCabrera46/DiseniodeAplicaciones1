@@ -128,7 +128,7 @@ namespace Domain;
 
      public User()
      {
-         //BinUser = new Bin(10); 
+         binUser = new Bin(10); 
 
      }
    
@@ -140,6 +140,7 @@ namespace Domain;
          DateOfBirth = dateOfBirth;
          Password = password;
          Rol = rol;
+         binUser = new Bin(10);
      }
      
      

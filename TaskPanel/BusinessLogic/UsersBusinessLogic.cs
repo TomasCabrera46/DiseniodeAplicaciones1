@@ -43,19 +43,22 @@ public class UsersBusinessLogic
         }
     }
     
-    public void AddUser(User administrator, UserDto newUser) // revisar test
+    public void AddUser(User administrator, UserDto newUser)
     {
         CheckPermissionsAdmin(administrator);
+
         if (newUser == null)
             throw new UserLogicException("Please fill in the user inputs.");
+    
         User user = ConvertDtoToDomain(newUser);
-        if (user == null)
-            throw new UserLogicException("Could not create new user.");
-        var userBin = new Bin { UserId = user.Id };
-        user.binUser = userBin;
         _userRepository.Add(user);
-    }
 
+        // Guardar el Bin y asignarlo al usuario
+        var userBin = new Bin { UserId = user.Id };
+        _binRepository.Add(userBin); // Guardamos el Bin primero
+        user.binUser = userBin;
+        _userRepository.Update(user); // Luego actualizamos el usuario con el Bin asignado
+    }
     public void DeleteUser(User administrator, string email)
     {
         CheckPermissionsAdmin(administrator);

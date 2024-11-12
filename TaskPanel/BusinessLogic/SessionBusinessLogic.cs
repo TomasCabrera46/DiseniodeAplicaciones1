@@ -54,6 +54,8 @@ public class SessionBusinessLogic
     public void Login(UserDto userDto)
     {
         User user = _usersRepository.FindByParameter(userDto.Email);
+        
+        
         if (user == null)
         {
             throw new SessionLogicException($"Could not find user.");

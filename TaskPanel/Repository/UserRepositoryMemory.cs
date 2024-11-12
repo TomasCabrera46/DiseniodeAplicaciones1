@@ -57,7 +57,12 @@ public class UserRepositoryMemory : IRepository<User,string>
         {
             throw new ArgumentException("Email cannot be null or empty", nameof(email));
         }
-        return _context.Users.FirstOrDefault(u => u.EmailAddress.ToLower() == email.ToLower());
+
+        // Incluye la carga de `binUser`
+            var user = _context.Users
+            .Include(u => u.binUser)
+            .FirstOrDefault(u => u.EmailAddress.ToLower() == email.ToLower());
+        return user;
     }
 
     public IEnumerable<User> GetAll()
@@ -78,6 +83,9 @@ public class UserRepositoryMemory : IRepository<User,string>
         
         
     }
+    
+
+    
     
     public void Clear()
     {

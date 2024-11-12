@@ -54,11 +54,11 @@ public class SqlContext : DbContext
             .HasForeignKey(p => p.PanelTaskId)
             .OnDelete(DeleteBehavior.NoAction);
         
-        modelBuilder.Entity<User>()
+        /*modelBuilder.Entity<User>()
             .HasOne(u => u.binUser)
             .WithOne(b => b.userBin)
             .HasForeignKey<Bin>(b => b.UserId)        
-            .OnDelete(DeleteBehavior.Cascade);
+            .OnDelete(DeleteBehavior.Cascade);*/
 
         modelBuilder.Entity<Bin>()
             .HasMany(t => t.Tasks)

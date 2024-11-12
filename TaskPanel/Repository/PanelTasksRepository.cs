@@ -20,7 +20,8 @@ public class PanelTasksRepositoryMemory : IRepository<PanelTask,string>
     {
         if (item == null)
             throw new ArgumentNullException(nameof(item));
-
+        
+        item.BinId ??= null; 
         _context.PanelTasks.Add(item);
         _context.SaveChanges();
         return item;
@@ -32,7 +33,8 @@ public class PanelTasksRepositoryMemory : IRepository<PanelTask,string>
             throw new ArgumentNullException(nameof(item));
 
         var taskToRemove = _context.PanelTasks
-            .Include(t => t.bin) // Asegura que carga el Bin si lo necesita
+            .Include(t => t.Panel) 
+            .Include(t => t.bin)   
             .FirstOrDefault(t => t.Id == item.Id);
 
         if (taskToRemove == null)
@@ -43,20 +45,56 @@ public class PanelTasksRepositoryMemory : IRepository<PanelTask,string>
         
     }
 
-    public PanelTask FindByParameter(string t)
+    public PanelTask FindByParameter(string taskTitle)
     {
-        if (string.IsNullOrWhiteSpace(t))
+        if (string.IsNullOrWhiteSpace(taskTitle))
         {
-            throw new ArgumentException("The panel name cannot be empty or null.", nameof(t));
+            throw new ArgumentException("El título de la tarea no puede estar vacío o ser nulo.", nameof(taskTitle));
         }
 
-        return _context.PanelTasks
-            .FirstOrDefault(u => u.TaskTitle.ToLower() == t.ToLower());
+        taskTitle = taskTitle.Trim().ToLower();  
+
+        Console.WriteLine($"Buscando tarea con título: '{taskTitle}'");
+
+        var allTasks = _context.PanelTasks
+            .Include(pt => pt.Panel)
+            .ThenInclude(p => p.Team)
+            .Include(pt => pt.bin) 
+            .Where(pt => pt.Panel != null && pt.Panel.Team != null)  
+            .ToList(); 
+
+        Console.WriteLine("Todas las tareas en el contexto antes de la búsqueda:");
+        foreach (var t in allTasks)
+        {
+            Console.WriteLine($"Tarea: '{t.TaskTitle}', Panel: '{t.Panel?.PanelName}', Equipo: '{t.Panel?.Team?.TeamName}'");
+        }
+
+        var task = allTasks
+            .FirstOrDefault(t => string.Equals(t.TaskTitle.Trim(), taskTitle, StringComparison.OrdinalIgnoreCase));
+
+        if (task == null)
+        {
+            Console.WriteLine($"No se encontró ninguna tarea con el título: '{taskTitle}'");
+        }
+        else
+        {
+            Console.WriteLine($"Tarea encontrada: '{task.TaskTitle}' en el panel: '{task.Panel?.PanelName}' y equipo: '{task.Panel?.Team?.TeamName}'");
+        }
+
+        return task;
     }
+
+
+
+
     public IList<PanelTask> GetList()
     {
-        return _context.PanelTasks.ToList();
+        return _context.PanelTasks
+            .Include(pt => pt.Panel)          
+            .ThenInclude(p => p.Team)         
+            .ToList();
     }
+
 
     public bool Exists(string key)
     {

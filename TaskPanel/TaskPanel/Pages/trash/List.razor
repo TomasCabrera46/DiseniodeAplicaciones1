@@ -59,7 +59,7 @@
     private string? _successMessage = string.Empty;
 
 
-    protected override async Task OnInitializedAsync()
+    protected override async void OnInitialized()
     {
         LoadDeletedTasks();
     }
@@ -68,8 +68,8 @@
     {
         try
         {
-            var loggedUser = ChechSession();
-            _panelTasks = new List<PanelTaskDto>();
+            var loggedUser = SessionBusinessLogic.GetSessionUser();
+            //_panelTasks = new List<PanelTaskDto>();
             _panelTasks = BinBusinessLogic.GetUserBinTasks(loggedUser);
         }
         catch (Exception ex)

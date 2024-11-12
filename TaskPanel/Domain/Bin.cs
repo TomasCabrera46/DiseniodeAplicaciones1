@@ -44,19 +44,33 @@ public class Bin
 
     public Bin(int cantMax)
     {
-        //_tasks = new List<PanelTask>();
+        Tasks = new List<PanelTask>();
         _cantMax = 10;
         _cantAct = 0;
     }
 
     public void RemoveTask(PanelTask task)
     {
+        if (task == null)
+        {
+            throw new ArgumentNullException(nameof(task), "La tarea no puede ser nula.");
+        }
+
+        if (!Tasks.Contains(task))
+        {
+            throw new InvalidOperationException("La tarea no se encuentra en la lista de tareas.");
+        }
+
         Tasks.Remove(task);
     }
 
-
     public void AddTask(PanelTask task)
     {
+        if (task == null)
+        {
+            throw new ArgumentNullException(nameof(task), "La tarea no puede ser nula.");
+        }
+        
         task.BinId = this.Id; // Asigna el BinId a la tarea
         Tasks.Add(task);
     }

@@ -26,9 +26,9 @@ public class PanelTask
     
     public virtual List<Comment> Comments { get; set; }
 
-    public int BinId { get; set; }
+    public int? BinId { get; set; }
     
-    public virtual Bin bin { get; set; }
+    public virtual Bin? bin { get; set; }
     
     public string? TaskTitle
     {
