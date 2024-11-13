@@ -1,7 +1,10 @@
-/*
+
 using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
 using Dtos;
+using Microsoft.EntityFrameworkCore;
+using Repository;
+using BusinessLogic;
 
 namespace BusinessLogic.Test;
 using Repository;
@@ -12,20 +15,31 @@ public class UserBusinessLogicTest
 {
     private UserRepositoryMemory _userRepository;
     private UsersBusinessLogic _userLogic;
+    private BinRepositoryMemory _binRepository;
+    private SqlContext _context;
+
     
     
     [TestInitialize]
     public void Setup()
     {
-        _userRepository = new UserRepositoryMemory();
-        _userLogic = new UsersBusinessLogic(_userRepository);
+        var options = new DbContextOptionsBuilder<SqlContext>()
+            .UseInMemoryDatabase(databaseName: "TestDatabase")
+            .Options;
+        
+        _context = new SqlContext(options);
+        _userRepository = new UserRepositoryMemory(_context);
+        _binRepository = new BinRepositoryMemory(_context);
+        _userLogic = new UsersBusinessLogic(_userRepository, _binRepository);
+
 
     }
     
     [TestCleanup]
     public void Cleanup()
     {
-        _userRepository.Clear(); 
+        _context.Database.EnsureDeleted();
+        _context.Dispose();
     }
     
     
@@ -326,7 +340,7 @@ public class UserBusinessLogicTest
         _userLogic.Update(nonAdminUser, updatedUserDto);
     }
 }
-*/
+
 
 
    

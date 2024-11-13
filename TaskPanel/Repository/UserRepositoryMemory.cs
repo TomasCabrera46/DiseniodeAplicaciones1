@@ -20,7 +20,11 @@ public class UserRepositoryMemory : IRepository<User,string>
         _context = context;
     }
 
-   
+    public UserRepositoryMemory()
+    {
+        throw new NotImplementedException();
+    }
+
 
     public User Add(User u)
     {

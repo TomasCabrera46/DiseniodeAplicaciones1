@@ -16,7 +16,12 @@ public class UsersBusinessLogic
         _userRepository = userRepository;
         _binRepository = binRepository;
     }
-  
+
+    public UsersBusinessLogic(UserRepositoryMemory userRepository)
+    {
+        throw new NotImplementedException();
+    }
+
 
     public List<User> GetListUsers(User user)
     {

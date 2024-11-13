@@ -12,6 +12,11 @@ public class BinRepositoryMemory : IRepository<Bin, string>
         _context = context;
     }
 
+    public BinRepositoryMemory()
+    {
+        throw new NotImplementedException();
+    }
+
     public Bin Add(Bin item)
     {
         if (item == null)
@@ -81,50 +86,10 @@ public class BinRepositoryMemory : IRepository<Bin, string>
         }
     }
 
-    
-    
+
+    public void Clear()
+    {
+        _context.Bin.RemoveRange(_context.Bin);
+        _context.SaveChanges();
+    }
 }
-
-
-
-/*namespace Repository;
-
-public class BinRepositoryMemory : IRepository<Bin, string>
-{
-    private readonly List<Bin> _bins;
-    
-    public BinRepositoryMemory()
-    {
-        _bins = new List<Bin>();
-    }
-
-    public Bin Add(Bin item)
-    {
-        throw new NotImplementedException();
-    }
-
-    public void Remove(Bin item)
-    {
-        throw new NotImplementedException();
-    }
-
-    public Bin FindByParameter(string t)
-    {
-        throw new NotImplementedException();
-    }
-
-    public IList<Bin> GetList()
-    {
-        throw new NotImplementedException();
-    }
-
-    public bool Exists(string key)
-    {
-        throw new NotImplementedException();
-    }
-
-    public void Update(Bin item)
-    {
-        throw new NotImplementedException();
-    }
-}*/
