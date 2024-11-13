@@ -12,11 +12,10 @@
   <component name="ChangeListManager">
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/CsvTest/ValidFile.csv" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/CsvTest/ValidFile.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/BusinessLogic.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/BusinessLogic.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/BusinessLogic.Test.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/BusinessLogic.Test.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/ErrorsImport-Nacho.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/ErrorsImport-TestUser.txt" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic/ImportBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/ImportBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/Import.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/Import.razor" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel/TaskPanel.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/TaskPanel.csproj" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -122,6 +121,8 @@
     "c0f98517-a309-43c1-89fc-33bf6060746d.executor": "Debug",
     "c7411562-2a03-4321-8ac0-812cee290c30.executor": "Debug",
     "d3c7d858-ff55-4ecd-aabc-f031a9e63057.executor": "Run",
+    "database.data.extractors.current.export.id": "CSV-Groovy.csv.groovy",
+    "database.data.extractors.current.id": "CSV-Groovy.csv.groovy",
     "dc89e3ca-79f4-41ca-8095-cfd19b77986d.executor": "Debug",
     "e0f8ace8-5e55-441c-a328-b43b15bcb539.executor": "Debug",
     "e740ab23-5733-4656-b033-a7719da4811a.executor": "Run",

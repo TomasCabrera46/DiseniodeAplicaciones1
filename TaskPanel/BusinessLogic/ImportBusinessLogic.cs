@@ -34,7 +34,11 @@ namespace BusinessLogic
             }
             else if (fileExtension == ".xlsx")
             {
-                errorCount = ImportFromExcel(fileStream, logFilePath);
+                using var memoryStream = new MemoryStream();
+                await fileStream.CopyToAsync(memoryStream);
+                memoryStream.Position = 0;
+
+                errorCount = ImportFromExcel(memoryStream, logFilePath);
             }
             else
             {
