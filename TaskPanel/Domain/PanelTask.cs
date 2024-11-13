@@ -12,7 +12,8 @@ public class PanelTask
     private String? _taskStatus;
     private List<Comment> _listComents;
     private bool _expired;
-    //private Panel? _panel;
+    private int _estimatedEffort; // hacer el resto de las cosas
+    private int _realEffort;// lo  mismo
     private Match? _matchTaskTitle;
     private static readonly Regex RegexTaskTitle = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
 
