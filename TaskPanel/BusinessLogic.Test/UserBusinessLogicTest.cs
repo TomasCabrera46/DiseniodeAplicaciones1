@@ -1,4 +1,3 @@
-
 using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
 using Dtos;
@@ -17,6 +16,9 @@ public class UserBusinessLogicTest
     private UsersBusinessLogic _userLogic;
     private BinRepositoryMemory _binRepository;
     private SqlContext _context;
+    private UserDto _userDto;
+    private User _userNormal;
+    private User _userNormal2;
 
     
     
@@ -31,6 +33,36 @@ public class UserBusinessLogicTest
         _userRepository = new UserRepositoryMemory(_context);
         _binRepository = new BinRepositoryMemory(_context);
         _userLogic = new UsersBusinessLogic(_userRepository, _binRepository);
+        
+        
+        _userDto = new UserDto() 
+        { 
+            Name = "John",
+            LastName = "Doe",
+            Email = "john.doe@domain.com",
+            DateOfBirth = new DateTime(1990, 1, 1),
+            Password = "Passw-123",
+            Rol = "user"
+        };
+        
+        _userNormal = new User() 
+        { 
+            Name = "Juan",
+            LastName = "Smith",
+            EmailAddress = "juan.smith@domain.com",
+            DateOfBirth = new DateTime(1990, 1, 1),
+            Password = "Passw-123",
+            Rol = "user"
+        };
+        _userNormal2 = new User() 
+        { 
+            Name = "Julieta",
+            LastName = "Smith",
+            EmailAddress = "julieta.smith@domain.com",
+            DateOfBirth = new DateTime(1990, 1, 1),
+            Password = "Passw-123",
+            Rol = "user"
+         };
 
 
     }
@@ -48,7 +80,6 @@ public class UserBusinessLogicTest
     public void CheckPermissionsAdminNonAdminUserThrowException()
     {
         User nonAdminUser = new User { Rol = "user" };
-
         _userLogic.CheckPermissionsAdmin(nonAdminUser);
 
     }
@@ -57,7 +88,6 @@ public class UserBusinessLogicTest
     public void CheckPermissionsAdminAdminUser()
     {
         User adminUser = new User { Rol = "administrator" };
-
         _userLogic.CheckPermissionsAdmin(adminUser);
     }
     
@@ -65,17 +95,8 @@ public class UserBusinessLogicTest
     public void AddUserAdminUser()
     {
         User adminUser = new User { Rol = "administrator", EmailAddress = "admin@domain.com" };
-        UserDto newUserDto = new UserDto
-        {
-            Name = "John",
-            LastName = "Doe",
-            Email = "john.doe@domain.com",
-            DateOfBirth = new DateTime(1990, 1, 1),
-            Password = "Gg8-ttttt",
-            Rol = "user"
-        };
 
-        _userLogic.AddUser(adminUser, newUserDto);
+        _userLogic.AddUser(adminUser, _userDto);
 
         User addedUser = _userLogic.FindUserByEmail("john.doe@domain.com");
         Assert.IsNotNull(addedUser);
@@ -90,17 +111,9 @@ public class UserBusinessLogicTest
     public void AddUserNonAdminUserThrowException()
     {
         User nonAdminUser = new User { Rol = "user", EmailAddress = "user@domain.com" };
-        UserDto newUserDto = new UserDto
-        {
-            Name = "John",
-            LastName = "Doe",
-            Email = "john.doe@domain.com",
-            DateOfBirth = new DateTime(1990, 1, 1),
-            Password = "Gg8-ttttt",
-            Rol = "user"
-        };
+        
 
-        _userLogic.AddUser(nonAdminUser, newUserDto);
+        _userLogic.AddUser(nonAdminUser, _userDto);
 
     } 
     
@@ -108,28 +121,10 @@ public class UserBusinessLogicTest
     public void UpdateAdminUser()
     {
         User adminUser = new User { Rol = "administrator", EmailAddress = "admin@domain.com" };
-        User existingUser = new User
-        {
-            Name = "John",
-            LastName = "Doe",
-            EmailAddress = "john.doe@domain.com",
-            DateOfBirth = new DateTime(1990, 1, 1),
-            Password = "Gg8-ttttt",
-            Rol = "user"
-        };
-        _userRepository.Add(existingUser);
+        
+        _userRepository.Add(_userNormal);
 
-        UserDto updatedUserDto = new UserDto
-        {
-            Name = "John",
-            LastName = "Smith",
-            Email = "john.doe@domain.com",
-            DateOfBirth = new DateTime(1990, 1, 1),
-            Password = "Gg8-tttttN",
-            Rol = "user"
-        };
-
-        _userLogic.Update(adminUser, updatedUserDto);
+        _userLogic.Update(adminUser, _userDto);
 
         User updatedUser = _userLogic.FindUserByEmail("john.doe@domain.com");
         Assert.AreEqual("Smith", updatedUser.LastName);
@@ -171,10 +166,9 @@ public class UserBusinessLogicTest
     public void DeleteUserNonAdminUserThrowException()
     {
         User nonAdminUser = new User { Rol = "user", EmailAddress = "regular@domain.com" };
-        User userToDelete = new User { EmailAddress = "user@domain.com" };
-        _userRepository.Add(userToDelete);
+        _userRepository.Add(_userNormal);
 
-        _userLogic.DeleteUser(nonAdminUser, "user@domain.com");
+        _userLogic.DeleteUser(nonAdminUser, _userNormal.EmailAddress);
 
     }
 
@@ -182,12 +176,11 @@ public class UserBusinessLogicTest
     public void DeleteUserAdminUser()
     {
         User adminUser = new User { Rol = "administrator", EmailAddress = "admin@domain.com" };
-        User userToDelete = new User { EmailAddress = "user@domain.com" };
-        _userRepository.Add(userToDelete);
+        _userRepository.Add(_userNormal);
 
-        _userLogic.DeleteUser(adminUser, "user@domain.com");
+        _userLogic.DeleteUser(adminUser, _userNormal.EmailAddress);
 
-        User result = _userLogic.FindUserByEmail("user@domain.com");
+        User result = _userLogic.FindUserByEmail(_userNormal.EmailAddress);
         Assert.IsNull(result);
     }
     
@@ -195,38 +188,20 @@ public class UserBusinessLogicTest
     [TestMethod]
     public void ConvertToDtoUser()
     {
-        User user = new User
-        {
-            Name = "John",
-            LastName = "Doe",
-            EmailAddress = "john.doe@domain.com",
-            DateOfBirth = new DateTime(1990, 1, 1),
-            Password = "Gg8-tttttN",
-            Rol = "user"
-        };
-
-        UserDto userDto = _userLogic.ConvertToDto(user);
+        
+        UserDto userDto = _userLogic.ConvertToDto(_userNormal);
 
         Assert.IsNotNull(userDto);
-        Assert.AreEqual("John", userDto.Name);
-        Assert.AreEqual("Doe", userDto.LastName);
-        Assert.AreEqual("john.doe@domain.com", userDto.Email);
+        Assert.AreEqual("Juan", userDto.Name);
+        Assert.AreEqual("Smith", userDto.LastName);
+        Assert.AreEqual("juan.smith@domain.com", userDto.Email);
     }
 
     [TestMethod]
     public void ConvertDtoToDomainUserDto()
     {
-        UserDto userDto = new UserDto
-        {
-            Name = "John",
-            LastName = "Doe",
-            Email = "john.doe@domain.com",
-            DateOfBirth = new DateTime(1990, 1, 1),
-            Password = "Gg8-tttttN",
-            Rol = "user"
-        };
-
-        User user = _userLogic.ConvertDtoToDomain(userDto);
+        
+        User user = _userLogic.ConvertDtoToDomain(_userDto);
 
         Assert.IsNotNull(user);
         Assert.AreEqual("John", user.Name);
@@ -247,29 +222,26 @@ public class UserBusinessLogicTest
     public void GetListUsersAdminUser()
     {
         User adminUser = new User { Rol = "administrator", EmailAddress = "admin@domain.com" };
-        _userRepository.Add(new User { Name = "John", LastName = "Doe", EmailAddress = "john.doe@domain.com" });
-        _userRepository.Add(new User { Name = "Jane", LastName = "Smith", EmailAddress = "jane.smith@domain.com" });
-
-
+        _userRepository.Add(_userNormal);
+        _userRepository.Add(_userNormal2);
         
         List<User> result = _userLogic.GetListUsers(adminUser);
 
-        Assert.AreEqual(4, result.Count);  
+        Assert.AreEqual(2, result.Count);  
     }
 
     [TestMethod]
     public void GetListUsersDtoAdminUser()
     {
         var adminUser = new User { Rol = "administrator", EmailAddress = "admin@domain.com" };
-        _userRepository.Add(new User { Name = "John", LastName = "Doe", EmailAddress = "john.doe@domain.com" });
-        _userRepository.Add(new User { Name = "Jane", LastName = "Smith", EmailAddress = "jane.smith@domain.com" });
-
+        _userRepository.Add(_userNormal);
+        _userRepository.Add(_userNormal2);
         List<UserDto> result = _userLogic.GetListUsersDto(adminUser);
 
         Assert.IsNotNull(result);
-        Assert.AreEqual(4, result.Count);
-        Assert.AreEqual("John", result[2].Name);
-        Assert.AreEqual("Jane", result[3].Name);
+        Assert.AreEqual(2, result.Count);
+        Assert.AreEqual("Juan", result[0].Name);
+        Assert.AreEqual("Julieta", result[1].Name);
     }
 
     [TestMethod]
@@ -280,7 +252,7 @@ public class UserBusinessLogicTest
         List<UserDto> result = _userLogic.GetListUsersDto(adminUser);
 
         Assert.IsNotNull(result);
-        Assert.AreEqual(2, result.Count);
+        Assert.AreEqual(0, result.Count);
     }
 
     [TestMethod]
