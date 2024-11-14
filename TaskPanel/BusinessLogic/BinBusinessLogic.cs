@@ -67,19 +67,45 @@ public class BinBusinessLogic
     }
 
 
+    public void RemoveTaskFromBin(PanelTask task, User user)
+    {
+        if (user == null)
+        {
+            throw new ArgumentNullException(nameof(user), "User cannot be null.");
+        }
 
+        // Obtener la papelera del usuario directamente desde el repositorio
+        var userBin = _binrepository.FindByParameter(user.EmailAddress);
+
+        if (userBin == null)
+        {
+            throw new InvalidOperationException("El Bin del usuario no existe en el repositorio.");
+        }
+
+        // Verificar si la tarea está en la papelera
+        if (task.BinId != userBin.Id)
+            throw new BinLogicException("La tarea no está en la papelera del usuario.");
+
+        // Remover la tarea del Bin
+        task.BinId = null;
+        task.IsInBin = false;
+        _taskrepository.Update(task);
+
+        // Decrementar el contador y actualizar el Bin en el repositorio
+        userBin.CantAct--;
+        _binrepository.Update(userBin);
+        _sessionBusinessLogic.RefreshSessionUser();
+    }
 
 
     public void DeleteTask(PanelTaskDto taskDto, User loggedUser)
     {
         if (loggedUser == null) throw new BinLogicException("Usuario no válido.");
 
-        // Cargar el `Bin` del usuario desde el repositorio
         var userBin = _binrepository.FindByParameter(loggedUser.EmailAddress);
         if (userBin == null || userBin.Tasks == null)
             throw new BinLogicException("La papelera del usuario no contiene tareas.");
 
-        // Buscar la tarea en el bin actualizado
         var taskInBin = userBin.Tasks.FirstOrDefault(t =>
             t.TaskTitle != null &&
             string.Equals(t.TaskTitle, taskDto.Title, StringComparison.OrdinalIgnoreCase) &&
@@ -87,15 +113,12 @@ public class BinBusinessLogic
 
         if (taskInBin != null)
         {
-            // Eliminar la tarea y actualizar el contador en el `Bin`
             userBin.RemoveTask(taskInBin);
             userBin.CantAct--;
 
-            // Actualizar `Bin` y eliminar la tarea en el repositorio
             _binrepository.Update(userBin);
             _taskrepository.Remove(taskInBin);
 
-            // Refrescar la sesión para actualizar el usuario y el bin en memoria
             _sessionBusinessLogic.RefreshSessionUser();
         }
         else
@@ -115,7 +138,7 @@ public class BinBusinessLogic
             throw new BinLogicException("Please sign in.");
         }
 
-        // Asegura la carga de `Panel` al obtener las tareas
+        _sessionBusinessLogic.RefreshSessionUser();
         List<PanelTask> taskss = _taskrepository.GetList().ToList();
             var tasks = taskss
             .Where(t => t.IsInBin && t.BinId == loggedUser.binUser.Id)
@@ -125,20 +148,40 @@ public class BinBusinessLogic
         {
             throw new BinLogicException("The Bin is empty.");
         }
-
         return ConvertListToDto(tasks);
     }
 
 
-    public void DeleteAllTasks(User loogedUser)
+    public void DeleteAllTasks(User loggedUser)
     {
-        if (loogedUser == null)
+        if (loggedUser == null) throw new BinLogicException("Usuario no válido.");
+
+        // Obtener la papelera del usuario
+        var userBin = _binrepository.FindByParameter(loggedUser.EmailAddress);
+        if (userBin == null || userBin.Tasks == null || !userBin.Tasks.Any())
+            throw new BinLogicException("La papelera del usuario no contiene tareas.");
+
+        // Copiar la lista de tareas para evitar problemas de modificación mientras iteramos
+        var tasksToDelete = new List<PanelTask>(userBin.Tasks);
+
+        // Iterar sobre cada tarea y llamar a DeleteTask para eliminarlas
+        foreach (var task in tasksToDelete)
         {
-            throw new BinLogicException("Please login to delete bin.");
+            var taskDto = new PanelTaskDto
+            {
+                Title = task.TaskTitle,
+                PanelName = task.Panel?.PanelName
+            };
+
+            DeleteTask(taskDto, loggedUser);
         }
 
-        loogedUser.binUser.Tasks = new List<PanelTask>();
-        loogedUser.binUser.CantAct = 0;
+        // Finalmente, aseguramos que la papelera y el contador de tareas están actualizados
+        userBin.Tasks.Clear();
+        userBin.CantAct = 0;
+
+        _binrepository.Update(userBin); // Actualizar una vez al final para optimizar
+        _sessionBusinessLogic.RefreshSessionUser(); // Refrescar sesión una vez al final
     }
 
     public List<PanelTaskDto> ConvertListToDto(List<PanelTask> list)

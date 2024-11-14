@@ -81,6 +81,8 @@ using (var scope = app.Services.CreateScope())
                                       .GetList()
                                       .FirstOrDefault();
     sessionlogic.LoggedUser = user; // Solo asigna el usuario existente sin modificar `Id`
+    var sessionBusinessLogic = scope.ServiceProvider.GetRequiredService<SessionBusinessLogic>();
+    sessionBusinessLogic.RefreshSessionUser();
 }
 
 app.Run();

@@ -70,7 +70,22 @@ public class PanelTasksBusinessLogic
         _taskrepository.Update(task); 
     }
 
-    
+    public void ReactiveTask(string taskTitle, User loggedUser)
+    {
+        Console.WriteLine($"Attempting to reactive task with title: {taskTitle} from bin");
+
+        // Llama a GetTask con los nombres del panel y equipo si están disponibles
+        var task = _taskrepository.FindByParameter(taskTitle);
+        if (task == null)
+        {
+            Console.WriteLine($"Task with title: {taskTitle} not found in repository");
+            throw new PanelTaskLogicException("Task not found.");
+        }
+
+        _binBusinessLogic.RemoveTaskFromBin(task, loggedUser);
+        task.IsInBin = false;
+        _taskrepository.Update(task);
+    }
    
 
     public List<PanelTask> GetAllTasksFromPanel(string name, string teamName)
