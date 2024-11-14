@@ -1,4 +1,4 @@
-/*using BusinessLogic.ExceptionBusinessLogic;
+using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
 using Domain.ExceptionsDomain;
 using Dtos;
@@ -226,9 +226,5 @@ public class TeamBusinessLogicTest
         _panelBusinessLogic.CreatePanelToTeam(panel,admin);
 
         _teamLogic.RemoveTeam(teamDto, admin);  
-    }
-   
-   
-
-  
-}*/
+    }  
+}

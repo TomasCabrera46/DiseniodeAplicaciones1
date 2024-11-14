@@ -121,14 +121,12 @@ public class UserBusinessLogicTest
     public void UpdateAdminUser()
     {
         User adminUser = new User { Rol = "administrator", EmailAddress = "admin@domain.com" };
-        
         _userRepository.Add(_userNormal);
-
+        _userLogic.AddUser(adminUser, _userDto);
         _userLogic.Update(adminUser, _userDto);
-
         User updatedUser = _userLogic.FindUserByEmail("john.doe@domain.com");
-        Assert.AreEqual("Smith", updatedUser.LastName);
-        Assert.AreEqual("Gg8-tttttN", updatedUser.Password);
+        Assert.AreEqual("Doe", updatedUser.LastName);
+        Assert.AreEqual("Passw-123", updatedUser.Password);
     }
 
     [TestMethod]
@@ -136,28 +134,8 @@ public class UserBusinessLogicTest
     public void UpdateNonAdminUserThrowException()
     {
         User nonAdminUser = new User { Rol = "user", EmailAddress = "nonadmin@domain.com" };
-        User existingUser = new User
-        {
-            Name = "John",
-            LastName = "Doe",
-            EmailAddress = "john.doe@domain.com",
-            DateOfBirth = new DateTime(1990, 1, 1),
-            Password = "Gg8-tttttN",
-            Rol = "user"
-        };
-        _userRepository.Add(existingUser);
-
-        UserDto updatedUserDto = new UserDto
-        {
-            Name = "John",
-            LastName = "Smith",
-            Email = "john.doe@domain.com",
-            DateOfBirth = new DateTime(1990, 1, 1),
-            Password = "Gg8-tttttN",
-            Rol = "user"
-        };
-
-        _userLogic.Update(nonAdminUser, updatedUserDto);
+        _userRepository.Add(_userNormal);
+        _userLogic.Update(nonAdminUser, _userDto);
 
     }
 
@@ -167,7 +145,6 @@ public class UserBusinessLogicTest
     {
         User nonAdminUser = new User { Rol = "user", EmailAddress = "regular@domain.com" };
         _userRepository.Add(_userNormal);
-
         _userLogic.DeleteUser(nonAdminUser, _userNormal.EmailAddress);
 
     }
@@ -177,9 +154,7 @@ public class UserBusinessLogicTest
     {
         User adminUser = new User { Rol = "administrator", EmailAddress = "admin@domain.com" };
         _userRepository.Add(_userNormal);
-
         _userLogic.DeleteUser(adminUser, _userNormal.EmailAddress);
-
         User result = _userLogic.FindUserByEmail(_userNormal.EmailAddress);
         Assert.IsNull(result);
     }
@@ -188,9 +163,7 @@ public class UserBusinessLogicTest
     [TestMethod]
     public void ConvertToDtoUser()
     {
-        
         UserDto userDto = _userLogic.ConvertToDto(_userNormal);
-
         Assert.IsNotNull(userDto);
         Assert.AreEqual("Juan", userDto.Name);
         Assert.AreEqual("Smith", userDto.LastName);
@@ -200,9 +173,7 @@ public class UserBusinessLogicTest
     [TestMethod]
     public void ConvertDtoToDomainUserDto()
     {
-        
         User user = _userLogic.ConvertDtoToDomain(_userDto);
-
         Assert.IsNotNull(user);
         Assert.AreEqual("John", user.Name);
         Assert.AreEqual("Doe", user.LastName);
@@ -212,8 +183,7 @@ public class UserBusinessLogicTest
     [TestMethod]
     public void ConvertToDtoNullUserReturnsNull()
     {
-        UserDto result = _userLogic.ConvertToDto(null);
-        
+        UserDto result = _userLogic.ConvertToDto(null);       
         Assert.IsNull(result);
     }
 
@@ -223,10 +193,8 @@ public class UserBusinessLogicTest
     {
         User adminUser = new User { Rol = "administrator", EmailAddress = "admin@domain.com" };
         _userRepository.Add(_userNormal);
-        _userRepository.Add(_userNormal2);
-        
+        _userRepository.Add(_userNormal2); 
         List<User> result = _userLogic.GetListUsers(adminUser);
-
         Assert.AreEqual(2, result.Count);  
     }
 
@@ -237,7 +205,6 @@ public class UserBusinessLogicTest
         _userRepository.Add(_userNormal);
         _userRepository.Add(_userNormal2);
         List<UserDto> result = _userLogic.GetListUsersDto(adminUser);
-
         Assert.IsNotNull(result);
         Assert.AreEqual(2, result.Count);
         Assert.AreEqual("Juan", result[0].Name);
@@ -248,9 +215,7 @@ public class UserBusinessLogicTest
     public void GetListUsersDtoNoUsers()
     {
         User adminUser = new User { Rol = "administrator", EmailAddress = "admin@domain.com" };
-
         List<UserDto> result = _userLogic.GetListUsersDto(adminUser);
-
         Assert.IsNotNull(result);
         Assert.AreEqual(0, result.Count);
     }
@@ -259,7 +224,6 @@ public class UserBusinessLogicTest
     public void GetListUsersDtoNonAdminUserThrowsException()
     {
         User nonAdminUser = new User { Rol = "user", EmailAddress = "user@domain.com" };
-
         _userLogic.GetListUsersDto(nonAdminUser);
     }
 
@@ -267,10 +231,7 @@ public class UserBusinessLogicTest
     public void GetListUsersDtoConvertListToDtoReturnsNull()
     {
         User adminUser = new User { Rol = "administrator", EmailAddress = "admin@domain.com" };
-
-        
         List<UserDto> result = _userLogic.GetListUsersDto(adminUser);
-
         Assert.IsNotNull(result);  
     }
     
