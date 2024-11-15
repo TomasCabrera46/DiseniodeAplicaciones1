@@ -7,17 +7,17 @@ namespace BusinessLogic;
 
 public class PanelTasksBusinessLogic
 {
-    private readonly IRepository<PanelTask, string> _taskrepository;
+    private readonly BinBusinessLogic _binBusinessLogic;
     private readonly PanelBusinessLogic _panelBusinessLogic;
     private readonly IRepository<Panel, string> _panelrepository;
+    private readonly IRepository<PanelTask, string> _taskrepository;
     private readonly IRepository<Team, string> _teamrepository;
-    private readonly BinBusinessLogic _binBusinessLogic;
     private readonly IRepository<User, string> _userrepository;
 
 
-    public PanelTasksBusinessLogic(IRepository<PanelTask, String> panelTaskRepository,
+    public PanelTasksBusinessLogic(IRepository<PanelTask, string> panelTaskRepository,
         PanelBusinessLogic panelBusinessLogic,
-        IRepository<Panel, String> panelrepository, IRepository<Team, string> teamrepository,
+        IRepository<Panel, string> panelrepository, IRepository<Team, string> teamrepository,
         BinBusinessLogic binBusinessLogic, IRepository<User, string> userrepository)
     {
         _taskrepository = panelTaskRepository;
@@ -31,16 +31,14 @@ public class PanelTasksBusinessLogic
 
     public void CreatePanelTaskToPanel(PanelTaskDto taskDto, string panelName, string panelTeamName)
     {
-        List<PanelTask> panelTasks = GetAllTasksFromPanel(panelName, panelTeamName);
+        var panelTasks = GetAllTasksFromPanel(panelName, panelTeamName);
         if (panelTasks.Any(p =>
                 p.TaskTitle.Equals(taskDto.Title, StringComparison.OrdinalIgnoreCase)))
-        {
             throw new PanelTaskLogicException(
                 $"Title '{taskDto.Title}' is already in use in this panel.");
-        }
 
         taskDto.Status = "active";
-        PanelTask task = ConvertToDomain(taskDto);
+        var task = ConvertToDomain(taskDto);
 
         // Asignar el panel pero sin asignar un BinId aún
         task.Panel = _panelBusinessLogic.FindByTwoParameters(panelTeamName, panelName);
@@ -66,20 +64,19 @@ public class PanelTasksBusinessLogic
         }
 
         _binBusinessLogic.AddTaskToBin(task, loggedUser);
-        task.IsInBin = true; 
-        _taskrepository.Update(task); 
+        task.IsInBin = true;
+        _taskrepository.Update(task);
     }
 
-    
-   
 
     public List<PanelTask> GetAllTasksFromPanel(string name, string teamName)
     {
-        List<PanelTask> tasks = _taskrepository.GetList().ToList();
+        var tasks = _taskrepository.GetList().ToList();
         var filteredTasks = tasks.Where(pt => pt.Panel != null
                                               && pt.Panel.Team != null
                                               && pt.Panel.PanelName.Equals(name, StringComparison.OrdinalIgnoreCase)
-                                              && pt.Panel.Team.TeamName.Equals(teamName, StringComparison.OrdinalIgnoreCase))
+                                              && pt.Panel.Team.TeamName.Equals(teamName,
+                                                  StringComparison.OrdinalIgnoreCase))
             .ToList();
         Console.WriteLine($"Tasks found for panel '{name}' and team '{teamName}': {filteredTasks.Count}");
         return filteredTasks;
@@ -87,9 +84,9 @@ public class PanelTasksBusinessLogic
 
     public List<PanelTaskDto> GetTasksForPanel(string name, string teamName)
     {
-        List<PanelTask> allTasks = GetAllTasksFromPanel(name, teamName);
+        var allTasks = GetAllTasksFromPanel(name, teamName);
 
-        List<PanelTask> activeTasks =
+        var activeTasks =
             allTasks.FindAll(task => !task.IsInBin && task.TaskExpirationDate >= DateTime.Now.Date);
 
         return ConvertListToDto(activeTasks);
@@ -97,54 +94,43 @@ public class PanelTasksBusinessLogic
 
     public List<PanelTaskDto> GetExpiredTasksForPanel(string name, string teamName)
     {
-        List<PanelTask> allTasks = GetAllTasksFromPanel(name, teamName);
-        List<PanelTask> activeTasks = allTasks.FindAll(task => task.TaskExpirationDate < DateTime.Now.Date);
+        var allTasks = GetAllTasksFromPanel(name, teamName);
+        var activeTasks = allTasks.FindAll(task => task.TaskExpirationDate < DateTime.Now.Date);
         return ConvertListToDto(activeTasks);
     }
 
     public void ModifyPanelTask(User user, PanelTaskDto taskDto, string panelName, string panelTeamName,
         string originalTitle)
     {
-        List<PanelTask> panelTasks = GetAllTasksFromPanel(panelName, panelTeamName);
-        PanelTask taskToModify = GetTask(panelName, panelTeamName, originalTitle);
+        var panelTasks = GetAllTasksFromPanel(panelName, panelTeamName);
+        var taskToModify = GetTask(panelName, panelTeamName, originalTitle);
         if (taskToModify.TaskTitle != taskDto.Title && panelTasks.Any(p =>
                 p.TaskTitle.ToLower().Equals(taskDto.Title.ToLower(), StringComparison.OrdinalIgnoreCase)))
-        {
             throw new PanelTaskLogicException(
                 $"Title '{taskDto.Title}' is already in use in this panel.");
-        }
 
 
         taskToModify.TaskTitle = taskDto.Title;
         taskToModify.TaskDescription = taskDto.Description;
         taskToModify.TaskPriority = taskDto.Priority;
-        if (taskDto.ExpirationDate != taskDto.ExpirationDate)
-        {
-            taskDto.ExpirationDate = taskDto.ExpirationDate;
-        }
+        if (taskDto.ExpirationDate != taskDto.ExpirationDate) taskDto.ExpirationDate = taskDto.ExpirationDate;
     }
 
-    public void DeletePanelTask(User loggedUser, string panelName, string panelTeamName, string taskTitle, bool confirmed)
+    public void DeletePanelTask(User loggedUser, string panelName, string panelTeamName, string taskTitle,
+        bool confirmed)
     {
         Console.WriteLine($"Attempting to delete task with title: {taskTitle}");
 
         // Utiliza GetTask para obtener una búsqueda precisa
-        PanelTask panelTask = GetTask(panelName, panelTeamName, taskTitle);
-        if (panelTask == null)
-        {
-            throw new PanelTaskLogicException("Task to delete was not found.");
-        }
+        var panelTask = GetTask(panelName, panelTeamName, taskTitle);
+        if (panelTask == null) throw new PanelTaskLogicException("Task to delete was not found.");
 
         if (_binBusinessLogic.IsBinFull(loggedUser))
         {
             if (confirmed)
-            {
                 _taskrepository.Remove(panelTask);
-            }
             else
-            {
                 throw new PanelTaskLogicException("Bin is full");
-            }
         }
         else
         {
@@ -153,51 +139,46 @@ public class PanelTasksBusinessLogic
     }
 
 
-        public PanelTask GetTask(string panelName, string teamName, string title)
-        {
-            // Realiza la consulta directamente a la base de datos en lugar de usar GetList
-            var task = _taskrepository.GetList()
-                .Where(t => t.TaskTitle.Equals(title, StringComparison.OrdinalIgnoreCase) &&
-                            t.Panel != null &&
-                            t.Panel.PanelName.Equals(panelName, StringComparison.OrdinalIgnoreCase) &&
-                            t.Panel.Team != null &&
-                            t.Panel.Team.TeamName.Equals(teamName, StringComparison.OrdinalIgnoreCase))
-                .FirstOrDefault();
+    public PanelTask GetTask(string panelName, string teamName, string title)
+    {
+        // Realiza la consulta directamente a la base de datos en lugar de usar GetList
+        var task = _taskrepository.GetList()
+            .Where(t => t.TaskTitle.Equals(title, StringComparison.OrdinalIgnoreCase) &&
+                        t.Panel != null &&
+                        t.Panel.PanelName.Equals(panelName, StringComparison.OrdinalIgnoreCase) &&
+                        t.Panel.Team != null &&
+                        t.Panel.Team.TeamName.Equals(teamName, StringComparison.OrdinalIgnoreCase))
+            .FirstOrDefault();
 
-            if (task == null)
-            {
-                throw new PanelTaskLogicException("Task to delete was not found.");
-            }
+        if (task == null) throw new PanelTaskLogicException("Task to delete was not found.");
 
-            return task;
-        }
+        return task;
+    }
 
 
     public PanelTaskDto GetTaskForFront(string panelName, string teamName, string title)
     {
-        PanelTask task = GetTask(panelName, teamName, title);
+        var task = GetTask(panelName, teamName, title);
         return ConvertToDto(task);
     }
 
     public List<PanelTaskDto> ConvertListToDto(List<PanelTask> list)
     {
-        List<PanelTaskDto> dtos = new List<PanelTaskDto>();
+        var dtos = new List<PanelTaskDto>();
         foreach (var panelTask in list)
         {
-            PanelTaskDto panelTaskDto = ConvertToDto(panelTask);
+            var panelTaskDto = ConvertToDto(panelTask);
             dtos.Add(panelTaskDto);
         }
+
         return list.Select(task => ConvertToDto(task)).ToList();
     }
 
     public PanelTaskDto ConvertToDto(PanelTask task)
     {
-        if (task == null)
-        {
-            throw new ArgumentNullException(nameof(task), "TeamDto can not be null.");
-        }
+        if (task == null) throw new ArgumentNullException(nameof(task), "TeamDto can not be null.");
 
-        return new PanelTaskDto()
+        return new PanelTaskDto
         {
             Title = task.TaskTitle,
             Description = task.TaskDescription,
@@ -211,18 +192,15 @@ public class PanelTasksBusinessLogic
 
     public PanelTask ConvertToDomain(PanelTaskDto taskDto)
     {
-        if (taskDto == null)
-        {
-            throw new ArgumentNullException(nameof(taskDto), "TeamDto can not be null.");
-        }
+        if (taskDto == null) throw new ArgumentNullException(nameof(taskDto), "TeamDto can not be null.");
 
-        return new PanelTask()
+        return new PanelTask
         {
             TaskTitle = taskDto.Title,
             TaskDescription = taskDto.Description,
             TaskStatus = taskDto.Status,
             TaskPriority = taskDto.Priority,
-            TaskExpirationDate = taskDto.ExpirationDate, 
+            TaskExpirationDate = taskDto.ExpirationDate,
             BinId = null, // Asegura que BinId sea null
             IsInBin = false
         };

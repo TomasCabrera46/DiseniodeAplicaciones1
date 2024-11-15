@@ -29,10 +29,10 @@ namespace Repository.Test
         {
             _commentRepository.Add(null);
         }
-        
+
         [TestMethod]
         public void Remove_Comment_Should_Remove_Comment_From_Repository()
-        { 
+        {
             var comment = new Comment { CommentTitle = "Comment A" };
             _commentRepository.Add(comment);
             _commentRepository.Remove(comment);
@@ -45,10 +45,10 @@ namespace Repository.Test
         {
             _commentRepository.Remove(null);
         }
-        
+
         [TestMethod]
         public void FindByParameter_Should_Return_Correct_Comment_By_Title()
-        { 
+        {
             var comment = new Comment { CommentTitle = "Comment A" };
             _commentRepository.Add(comment);
             var result = _commentRepository.FindByParameter("Comment A");
@@ -100,3 +100,4 @@ namespace Repository.Test
     }
 }
 */
+

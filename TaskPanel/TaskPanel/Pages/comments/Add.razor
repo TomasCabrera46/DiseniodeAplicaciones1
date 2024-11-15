@@ -1,10 +1,9 @@
 ﻿@page "/comments/add/{PanelName}/{PanelTeamName}/{TaskTitle}"
-
+@using BusinessLogic
 @using Dtos
-@using BusinessLogic;
 
-@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
-@inject BusinessLogic.CommentBusinessLogic CommentBusinessLogic
+@inject SessionBusinessLogic SessionBusinessLogic
+@inject CommentBusinessLogic CommentBusinessLogic
 @inject NavigationManager NavigationManager
 
 
@@ -28,9 +27,9 @@
 </form>
 
 @code {
-    private CommentDto _comment = new CommentDto();
-    private String? _errorMessage = string.Empty;
-    private String? _successMessage = string.Empty;
+    private readonly CommentDto _comment = new();
+    private string? _errorMessage = string.Empty;
+    private string? _successMessage = string.Empty;
 
     [Parameter] public string PanelName { get; set; }
     [Parameter] public string PanelTeamName { get; set; }
@@ -49,9 +48,9 @@
             _errorMessage = string.Empty;
             _successMessage = $"Comment {_comment.Title} created successfully";
             await Task.Delay(1000);
-            string encodedPanelName = Uri.EscapeDataString(PanelName);
-            string encodedPanelTeamName = Uri.EscapeDataString(PanelTeamName);
-            string encodedTaskTitle = Uri.EscapeDataString(TaskTitle);
+            var encodedPanelName = Uri.EscapeDataString(PanelName);
+            var encodedPanelTeamName = Uri.EscapeDataString(PanelTeamName);
+            var encodedTaskTitle = Uri.EscapeDataString(TaskTitle);
             NavigationManager.NavigateTo($"comments/list/{encodedPanelName}/{encodedPanelTeamName}/{encodedTaskTitle}");
         }
         catch (Exception ex)

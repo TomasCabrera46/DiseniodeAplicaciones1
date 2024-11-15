@@ -74,21 +74,21 @@ namespace Repository.Test
             Assert.IsTrue(result.Contains(user1));
             Assert.IsTrue(result.Contains(user2));
         }
-        
+
         [TestMethod]
         [ExpectedException(typeof(NotImplementedException))]
         public void FindByName_Should_Throw_NotImplementedException()
         {
             _userRepository.FindByName("123");
         }
-        
+
         [TestMethod]
         [ExpectedException(typeof(NotImplementedException))]
         public void Exists_Should_Throw_NotImplementedException()
         {
             _userRepository.Exists("test@example.com");
         }
-        
+
         [TestMethod]
         [ExpectedException(typeof(NotImplementedException))]
         public void FindByName_Should_Throw_NotImplementedException_With_Valid_Id()
@@ -133,3 +133,4 @@ namespace Repository.Test
     }
 }
 */
+

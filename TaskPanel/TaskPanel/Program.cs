@@ -1,9 +1,5 @@
 using BusinessLogic;
-using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.Web;
-using TaskPanel.Data;
 using Domain;
-using Dtos;
 using Microsoft.EntityFrameworkCore;
 using Repository;
 
@@ -16,7 +12,7 @@ builder.Services.AddDbContextFactory<SqlContext>(
     options => options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection"),
         providerOptions => providerOptions.EnableRetryOnFailure())
-    );
+);
 
 builder.Services.AddScoped<IRepository<User, string>, UserRepositoryMemory>();
 builder.Services.AddScoped<IRepository<Bin, string>, BinRepositoryMemory>();
@@ -25,7 +21,7 @@ builder.Services.AddScoped<IRepository<Panel, string>, PanelRepositoryMemory>();
 builder.Services.AddScoped<IRepository<PanelTask, string>, PanelTasksRepositoryMemory>();
 builder.Services.AddScoped<IRepository<Comment, string>, CommentRepositoryMemory>();
 builder.Services.AddSingleton<SessionRepository>();
-    
+
 builder.Services.AddScoped<SessionBusinessLogic>();
 builder.Services.AddScoped<BinBusinessLogic>();
 builder.Services.AddScoped<UsersBusinessLogic>();
@@ -70,16 +66,16 @@ app.MapFallbackToPage("/_Host");
     var user = scope.ServiceProvider.GetRequiredService<IRepository<User, string>>().GetList().FirstOrDefault();
     sessionlogic.LoggedUser = user;
 
-    
-    
+
+
 }*/
 
 using (var scope = app.Services.CreateScope())
 {
     var sessionlogic = scope.ServiceProvider.GetRequiredService<SessionRepository>();
     var user = scope.ServiceProvider.GetRequiredService<IRepository<User, string>>()
-                                      .GetList()
-                                      .FirstOrDefault();
+        .GetList()
+        .FirstOrDefault();
     sessionlogic.LoggedUser = user; // Solo asigna el usuario existente sin modificar `Id`
 }
 

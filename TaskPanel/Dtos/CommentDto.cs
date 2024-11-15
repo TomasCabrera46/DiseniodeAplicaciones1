@@ -1,5 +1,3 @@
-using Dtos;
-
 namespace Dtos;
 
 public class CommentDto

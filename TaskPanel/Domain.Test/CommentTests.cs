@@ -194,9 +194,10 @@ public class CommentTests
         Comment comment = new Comment();
         comment.CommentResolved = true;
         comment.CommentDate = DateTime.Now;
-        
+
         comment.CommentResolvedDate = comment.CommentDate.AddDays(-1);
     }
-    
+
 
 }*/
+

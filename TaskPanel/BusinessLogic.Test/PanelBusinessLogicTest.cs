@@ -35,15 +35,15 @@ public class PanelBusinessLogicTest
         _teamLogic = new TeamsBusinessLogic(_teamRepository, _usersLogic, _panelRepository);
 
     }
-     
-    
+
+
     [TestMethod]
     public void CreatePanelAdminUserCreatesPanel()
     {
         User admin = new User { Rol = "administrator" };
         TeamDto teamDto = new TeamDto { Name = "Team A", Description = "Team description", MaxUsers = 5 };
         List<string> members = new List<string> { "user1@example.com" };
-        
+
         _teamLogic.CreateTeamToRepo(admin, teamDto, members);
 
         PanelDto panelDto = new PanelDto { Name = "Panel A", Description = "Panel description", TeamName = "Team A", Creator = admin };
@@ -64,11 +64,11 @@ public class PanelBusinessLogicTest
         List<string> members = new List<string> { "user1@example.com" };
 
         _teamLogic.CreateTeamToRepo(admin, teamDto, members);
-        
+
         PanelDto panelDto = new PanelDto { Name = "Panel A", Description = "Panel description", TeamName = "Team A", Creator = admin };
 
         _panelLogic.CreatePanelToTeam(panelDto, admin);
-        _panelLogic.CreatePanelToTeam(panelDto, admin); 
+        _panelLogic.CreatePanelToTeam(panelDto, admin);
     }
 
     [TestMethod]
@@ -88,7 +88,7 @@ public class PanelBusinessLogicTest
         List<PanelDto> panels = _panelLogic.GetAllPanelsForUserDto(userDom);
         Assert.AreEqual(1, panels.Count);
     }
-    
+
 
     [TestMethod]
     public void GetPanelExistingPanelReturnsPanel()
@@ -97,7 +97,7 @@ public class PanelBusinessLogicTest
         TeamDto teamDto = new TeamDto { Name = "Team A", Description = "Team description", MaxUsers = 5 };
         PanelDto panelDto = new PanelDto { Name = "Panel A", TeamName = "Team A", Description = "Panel description", Creator = admin };
         List<string> members = new List<string> { "user1@example.com" };
-        
+
         _teamLogic.CreateTeamToRepo(admin, teamDto, members);
         _panelLogic.CreatePanelToTeam(panelDto, admin);
 
@@ -155,7 +155,7 @@ public class PanelBusinessLogicTest
         TeamDto teamDto = new TeamDto { Name = "Team A", Description = "Team description", MaxUsers = 5 };
         List<string> members = new List<string> { "user1@example.com" };
         _teamLogic.CreateTeamToRepo(admin, teamDto, members);
-        
+
         _panelLogic.CreatePanelToTeam(panelDto, admin);
 
         PanelDto modifiedPanelDto = new PanelDto { Name = "Panel A", TeamName = "Team A", Description = "New description", Creator = admin };
@@ -186,7 +186,7 @@ public class PanelBusinessLogicTest
         TeamDto teamDto = new TeamDto { Name = "Team A", Description = "Team description", MaxUsers = 5 };
         List<string> members = new List<string> { "user1@example.com" };
         _teamLogic.CreateTeamToRepo(admin, teamDto, members);
-        
+
         Panel domainPanel = _panelLogic.ConvertToDomain(panelDto);
 
         Assert.AreEqual("Panel A", domainPanel.PanelName);
@@ -198,7 +198,7 @@ public class PanelBusinessLogicTest
         User admin = new User { Rol = "administrator" };
         Team teamDom = new Team { TeamName = "Team A", TeamDescription = "Team description", MaxUsers = 5 };
         Panel panelDom = new Panel { PanelName = "Panel A", PanelTeam = teamDom, PanelDescription = "Old description", CreatorUser = admin };
-        
+
         PanelDto panelDto = _panelLogic.ConvertToDto(panelDom);
 
         Assert.AreEqual("Panel A", panelDto.Name);

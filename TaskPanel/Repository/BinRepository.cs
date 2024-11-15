@@ -1,4 +1,3 @@
-using Domain;
 using Microsoft.EntityFrameworkCore;
 
 namespace Repository;
@@ -39,9 +38,7 @@ public class BinRepositoryMemory : IRepository<Bin, string>
     public Bin FindByParameter(string email)
     {
         if (string.IsNullOrWhiteSpace(email))
-        {
             throw new ArgumentException("The parameter cannot be empty or null.", nameof(email));
-        }
 
         var loweredEmail = email.ToLower();
 
@@ -52,8 +49,6 @@ public class BinRepositoryMemory : IRepository<Bin, string>
     }
 
 
-
-
     public IList<Bin> GetList()
     {
         return _context.Bin.Include(b => b.Tasks).ToList();
@@ -61,11 +56,8 @@ public class BinRepositoryMemory : IRepository<Bin, string>
 
     public bool Exists(string binId)
     {
-        if (int.TryParse(binId, out int parsedBinId))
-        {
-            return _context.Bin.Any(b => b.Id == parsedBinId);
-        }
-    
+        if (int.TryParse(binId, out var parsedBinId)) return _context.Bin.Any(b => b.Id == parsedBinId);
+
         throw new ArgumentException("El binId proporcionado no es válido.");
     }
 

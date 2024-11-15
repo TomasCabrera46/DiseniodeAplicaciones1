@@ -3,17 +3,25 @@ using Domain;
 
 public class Bin
 {
-    private int _cantMax;
-    private int _cantAct;
+    public Bin()
+    {
+        CantMax = 10;
+    }
+
+    public Bin(int cantMax)
+    {
+        Tasks = new List<PanelTask>();
+        CantMax = 10;
+        CantAct = 0;
+    }
 
     public virtual List<PanelTask> Tasks { get; set; }
 
     public int Id { get; set; }
-    
+
     public virtual User? userBin { get; set; }
-    
-    [ForeignKey("User")]
-    public int? UserId { get; set; }
+
+    [ForeignKey("User")] public int? UserId { get; set; }
 
     /*
     public List<PanelTask> Tasks
@@ -23,55 +31,25 @@ public class Bin
     }
     */
 
-    public int CantMax
-    {
-        get { return _cantMax; }
-        set { _cantMax = value; }
-    }
+    public int CantMax { get; set; }
 
-    public int CantAct
-    {
-        get { return _cantAct; }
-        set => _cantAct = value;
-    }
-
-
-    public Bin()
-    {
-        CantMax = 10;
-
-    }
-
-    public Bin(int cantMax)
-    {
-        Tasks = new List<PanelTask>();
-        _cantMax = 10;
-        _cantAct = 0;
-    }
+    public int CantAct { get; set; }
 
     public void RemoveTask(PanelTask task)
     {
-        if (task == null)
-        {
-            throw new ArgumentNullException(nameof(task), "La tarea no puede ser nula.");
-        }
+        if (task == null) throw new ArgumentNullException(nameof(task), "La tarea no puede ser nula.");
 
         if (!Tasks.Contains(task))
-        {
             throw new InvalidOperationException("La tarea no se encuentra en la lista de tareas.");
-        }
 
         Tasks.Remove(task);
     }
 
     public void AddTask(PanelTask task)
     {
-        if (task == null)
-        {
-            throw new ArgumentNullException(nameof(task), "La tarea no puede ser nula.");
-        }
-        
-        task.BinId = this.Id; // Asigna el BinId a la tarea
+        if (task == null) throw new ArgumentNullException(nameof(task), "La tarea no puede ser nula.");
+
+        task.BinId = Id; // Asigna el BinId a la tarea
         Tasks.Add(task);
     }
 }

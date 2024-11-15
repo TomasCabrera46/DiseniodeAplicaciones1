@@ -50,7 +50,7 @@ public class PanelTaskBusinessLogicTest
         Assert.AreEqual("Task 3", createdTask.TaskTitle);
         Assert.AreEqual("active", createdTask.TaskStatus);
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(PanelTaskLogicException))]
     public void CreatePanelTaskToPanelDuplicateTitleThrowsException()
@@ -73,7 +73,7 @@ public class PanelTaskBusinessLogicTest
         _panelTaskLogic.MoveTaskToBin("Task 3", user);
 
         PanelTask binTask = _taskRepository.FindByParameter("Task 3");
-        Assert.IsNull(binTask); 
+        Assert.IsNull(binTask);
     }
 
     [TestMethod]
@@ -88,14 +88,14 @@ public class PanelTaskBusinessLogicTest
     [TestMethod]
     public void GetAllTasksFromPanelExistingTasksReturnsTasks()
     {
-        
+
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
         _panelRepository.Add(panel);
         _taskRepository.Add(new PanelTask { TaskTitle = "Task 3", Panel = panel });
         _taskRepository.Add(new PanelTask { TaskTitle = "Task 2", Panel = panel });
 
         List<PanelTask> tasks = _panelTaskLogic.GetAllTasksFromPanel("Panel A", "Team A");
-        
+
         Assert.AreEqual(2, tasks.Count);
     }
 
@@ -109,9 +109,9 @@ public class PanelTaskBusinessLogicTest
 
         List<PanelTaskDto> tasks = _panelTaskLogic.GetTasksForPanel("Panel A", "Team A");
 
-        Assert.AreEqual(1, tasks.Count); 
+        Assert.AreEqual(1, tasks.Count);
     }
-    
+
     [TestMethod]
     public void ConvertToDtoValidPanelTaskReturnsCorrectDto()
     {
@@ -140,7 +140,7 @@ public class PanelTaskBusinessLogicTest
         Assert.AreEqual("Team A", dto.PanelTeam);
     }
 
-    
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
     public void ConvertToDtoNullPanelTaskThrowsException()
@@ -155,7 +155,7 @@ public class PanelTaskBusinessLogicTest
         {
             new PanelTask
             {
-                TaskTitle = "Task 3", TaskDescription = "Description", TaskStatus = "active", TaskPriority = "Low", 
+                TaskTitle = "Task 3", TaskDescription = "Description", TaskStatus = "active", TaskPriority = "Low",
                 TaskExpirationDate = DateTime.Now.AddDays(5),
                 Panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } }
             },
@@ -185,11 +185,11 @@ public class PanelTaskBusinessLogicTest
         Assert.AreEqual(0, dtos.Count);
     }
 
-    
+
     [TestMethod]
     public void ConvertToDomainValidDtoReturnsCorrectPanelTask()
     {
-        
+
         PanelTaskDto taskDto = new PanelTaskDto
         {
             Title = "Task 3",
@@ -217,7 +217,7 @@ public class PanelTaskBusinessLogicTest
         _panelTaskLogic.ConvertToDomain(null);
     }
 
-    
+
     [TestMethod]
     public void GetExpiredTasksForPanelExpiredTasksReturnsExpiredTasks()
     {
@@ -228,7 +228,7 @@ public class PanelTaskBusinessLogicTest
 
         List<PanelTaskDto> expiredTasks = _panelTaskLogic.GetExpiredTasksForPanel("Panel A", "Team A");
 
-        
+
         Assert.AreEqual(0, expiredTasks.Count);
     }
 
@@ -239,7 +239,7 @@ public class PanelTaskBusinessLogicTest
         _panelRepository.Add(panel);
         _taskRepository.Add(new PanelTask { TaskTitle = "Task 3", TaskExpirationDate = DateTime.Now.AddDays(5), Panel = panel });
 
-        
+
         List<PanelTaskDto> expiredTasks = _panelTaskLogic.GetExpiredTasksForPanel("Panel A", "Team A");
 
         Assert.AreEqual(0, expiredTasks.Count);
@@ -277,7 +277,7 @@ public class PanelTaskBusinessLogicTest
         _panelTaskLogic.ModifyPanelTask(new User(), taskDto, "Panel A", "Team A", "Task 3");
     }
 
-    
+
     [TestMethod]
     public void DeletePanelTaskValidTaskRemovesTaskFromRepository()
     {
@@ -303,10 +303,10 @@ public class PanelTaskBusinessLogicTest
     [TestMethod]
     public void DeletePanelTaskBinFullWithConfirmationRemovesTasks()
     {
-        User user = new User 
-        { 
-            Name = "User", 
-            BinUser = new Bin { CantAct = 10, CantMax = 10 }  
+        User user = new User
+        {
+            Name = "User",
+            BinUser = new Bin { CantAct = 10, CantMax = 10 }
         };
 
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
@@ -326,7 +326,7 @@ public class PanelTaskBusinessLogicTest
         for (int i = 1; i <= 10; i++)
         {
             PanelTask deletedTask = _taskRepository.FindByParameter($"Task {i}");
-            Assert.IsNull(deletedTask);  
+            Assert.IsNull(deletedTask);
         }
     }
 
@@ -336,10 +336,10 @@ public class PanelTaskBusinessLogicTest
     [ExpectedException(typeof(PanelTaskLogicException))]
     public void DeletePanelTaskBinFullWithoutConfirmationThrowsException()
     {
-        User user = new User 
-        { 
-            Name = "User", 
-            BinUser = new Bin { CantAct = 10, CantMax = 10 }  
+        User user = new User
+        {
+            Name = "User",
+            BinUser = new Bin { CantAct = 10, CantMax = 10 }
         };
 
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
@@ -375,3 +375,4 @@ public class PanelTaskBusinessLogicTest
 
 
 }*/
+

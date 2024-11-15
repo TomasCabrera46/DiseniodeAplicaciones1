@@ -16,13 +16,13 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\BusinessLogic\BusinessLogic.csproj" />
-      <ProjectReference Include="..\Dtos\Dtos.csproj" />
-      <ProjectReference Include="..\Repository\Repository.csproj" />
+        <ProjectReference Include="..\BusinessLogic\BusinessLogic.csproj"/>
+        <ProjectReference Include="..\Dtos\Dtos.csproj"/>
+        <ProjectReference Include="..\Repository\Repository.csproj"/>
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="XlsxTest\" />
+        <Folder Include="XlsxTest\"/>
     </ItemGroup>
 
 </Project>

@@ -3,28 +3,14 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Repository;
 
-public class UserRepositoryMemory : IRepository<User,string>
+public class UserRepositoryMemory : IRepository<User, string>
 {
     private readonly SqlContext _context;
     
-    /*public static List<User> userPreLoad = new List<User>()
-    {
-        new User("Name", "Lastname", "emailadmin@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
-            "administrator"),
-        new User("User", "Lastname", "emailuser@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
-        "user")
-    };*/
-        
     public UserRepositoryMemory(SqlContext context)
     {
         _context = context;
     }
-
-    public UserRepositoryMemory()
-    {
-        throw new NotImplementedException();
-    }
-
 
     public User Add(User u)
     {
@@ -37,11 +23,6 @@ public class UserRepositoryMemory : IRepository<User,string>
     {
         _context.Users.Remove(user);
         _context.SaveChanges();
-    }
-
-    public User FindByName(string id)
-    {
-        throw new NotImplementedException();
     }
 
     public IList<User> GetList()
@@ -57,22 +38,14 @@ public class UserRepositoryMemory : IRepository<User,string>
 
     public User FindByParameter(string email)
     {
-        if (string.IsNullOrEmpty(email))
-        {
-            throw new ArgumentException("Email cannot be null or empty", nameof(email));
-        }
+        if (string.IsNullOrEmpty(email)) throw new ArgumentException("Email cannot be null or empty", nameof(email));
 
         // Incluye la carga de `binUser`
-            var user = _context.Users
+        var user = _context.Users
             .Include(u => u.binUser)
-            .ThenInclude(b=>b.Tasks)
+            .ThenInclude(b => b.Tasks)
             .FirstOrDefault(u => u.EmailAddress.ToLower() == email.ToLower());
         return user;
-    }
-
-    public IEnumerable<User> GetAll()
-    {
-        return _context.Users.ToList();
     }
 
     public void Update(User user)
@@ -85,13 +58,19 @@ public class UserRepositoryMemory : IRepository<User,string>
         _context.Users.Update(user);
         _context.SaveChanges();
         //}
-        
-        
     }
-    
 
-    
-    
+    public User FindByName(string id)
+    {
+        throw new NotImplementedException();
+    }
+
+    public IEnumerable<User> GetAll()
+    {
+        return _context.Users.ToList();
+    }
+
+
     public void Clear()
     {
     }

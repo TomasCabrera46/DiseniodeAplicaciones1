@@ -7,29 +7,24 @@ namespace BusinessLogic;
 
 public class BinBusinessLogic
 {
-    private readonly IRepository<PanelTask, string> _taskrepository;
     private readonly IRepository<Bin, string> _binrepository;
     private readonly SessionBusinessLogic _sessionBusinessLogic;
+    private readonly IRepository<PanelTask, string> _taskrepository;
 
-    public BinBusinessLogic(IRepository<PanelTask,string> taskrepository, IRepository<Bin,string> binrepository, SessionBusinessLogic sessionBusinessLogic)
+    public BinBusinessLogic(IRepository<PanelTask, string> taskrepository, IRepository<Bin, string> binrepository,
+        SessionBusinessLogic sessionBusinessLogic)
     {
         _taskrepository = taskrepository;
         _binrepository = binrepository;
         _sessionBusinessLogic = sessionBusinessLogic;
     }
-    
+
     public bool IsBinFull(User user)
     {
-        if (user == null)
-        {
-            throw new ArgumentNullException(nameof(user), "User cannot be null.");
-        }
+        if (user == null) throw new ArgumentNullException(nameof(user), "User cannot be null.");
 
         // Aquí asumimos que estás accediendo a `user.Bin` u otras propiedades relacionadas.
-        if (user.binUser == null)
-        {
-            throw new InvalidOperationException("User's bin is not initialized.");
-        }
+        if (user.binUser == null) throw new InvalidOperationException("User's bin is not initialized.");
 
         // Suponiendo que estás verificando si `Bin` tiene capacidad máxima
         return user.binUser.CantAct >= user.binUser.CantMax;
@@ -37,18 +32,12 @@ public class BinBusinessLogic
 
     public void AddTaskToBin(PanelTask task, User user)
     {
-        if (user == null)
-        {
-            throw new ArgumentNullException(nameof(user), "User cannot be null.");
-        }
+        if (user == null) throw new ArgumentNullException(nameof(user), "User cannot be null.");
 
         // Obtener la papelera del usuario directamente desde el repositorio
         var userBin = _binrepository.FindByParameter(user.EmailAddress);
 
-        if (userBin == null)
-        {
-            throw new InvalidOperationException("El Bin del usuario no existe en el repositorio.");
-        }
+        if (userBin == null) throw new InvalidOperationException("El Bin del usuario no existe en el repositorio.");
 
         // Verifica si el Bin tiene espacio disponible
         if (userBin.CantAct >= userBin.CantMax)
@@ -63,11 +52,7 @@ public class BinBusinessLogic
         userBin.CantAct++;
         _binrepository.Update(userBin);
         _sessionBusinessLogic.RefreshSessionUser();
-
     }
-
-
-
 
 
     public void DeleteTask(PanelTaskDto taskDto, User loggedUser)
@@ -105,26 +90,17 @@ public class BinBusinessLogic
     }
 
 
-
-
-
     public List<PanelTaskDto> GetUserBinTasks(User loggedUser)
     {
-        if (loggedUser == null)
-        {
-            throw new BinLogicException("Please sign in.");
-        }
+        if (loggedUser == null) throw new BinLogicException("Please sign in.");
 
         // Asegura la carga de `Panel` al obtener las tareas
-        List<PanelTask> taskss = _taskrepository.GetList().ToList();
-            var tasks = taskss
+        var taskss = _taskrepository.GetList().ToList();
+        var tasks = taskss
             .Where(t => t.IsInBin && t.BinId == loggedUser.binUser.Id)
             .ToList();
 
-        if (!tasks.Any())
-        {
-            throw new BinLogicException("The Bin is empty.");
-        }
+        if (!tasks.Any()) throw new BinLogicException("The Bin is empty.");
 
         return ConvertListToDto(tasks);
     }
@@ -132,10 +108,7 @@ public class BinBusinessLogic
 
     public void DeleteAllTasks(User loogedUser)
     {
-        if (loogedUser == null)
-        {
-            throw new BinLogicException("Please login to delete bin.");
-        }
+        if (loogedUser == null) throw new BinLogicException("Please login to delete bin.");
 
         loogedUser.binUser.Tasks = new List<PanelTask>();
         loogedUser.binUser.CantAct = 0;
@@ -143,15 +116,12 @@ public class BinBusinessLogic
 
     public List<PanelTaskDto> ConvertListToDto(List<PanelTask> list)
     {
-        if (list == null)
-        {
-            throw new BinLogicException("Bin is null.");
-        }
+        if (list == null) throw new BinLogicException("Bin is null.");
 
-        List<PanelTaskDto> dtos = new List<PanelTaskDto>();
+        var dtos = new List<PanelTaskDto>();
         foreach (var panelTask in list)
         {
-            PanelTaskDto panelTaskDto = ConvertToDto(panelTask);
+            var panelTaskDto = ConvertToDto(panelTask);
             dtos.Add(panelTaskDto);
         }
 
@@ -160,14 +130,11 @@ public class BinBusinessLogic
 
     public PanelTaskDto ConvertToDto(PanelTask task)
     {
-        if (task == null)
-        {
-            throw new ArgumentNullException(nameof(task), "TeamDto can not be null.");
-        }
+        if (task == null) throw new ArgumentNullException(nameof(task), "TeamDto can not be null.");
 
-        return new PanelTaskDto()
+        return new PanelTaskDto
         {
-            Title = task?.TaskTitle ?? "Task title", 
+            Title = task?.TaskTitle ?? "Task title",
             Description = task?.TaskDescription ?? "Task Description",
             Status = task?.TaskStatus ?? string.Empty,
             Priority = task?.TaskPriority ?? "low",

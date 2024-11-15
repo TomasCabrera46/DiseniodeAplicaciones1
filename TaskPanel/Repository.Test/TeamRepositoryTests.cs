@@ -14,7 +14,7 @@ public class TeamsRepositoryMemoryTests
     {
         _teamsRepository = new TeamsRepositoryMemory();
     }
-    
+
     [TestMethod]
     public void Add_Team_Should_Add_Team_To_Repository()
     {
@@ -30,7 +30,7 @@ public class TeamsRepositoryMemoryTests
     {
         _teamsRepository.Add(null);
     }
-    
+
     [TestMethod]
     public void Remove_Team_Should_Remove_Team_From_Repository()
     {
@@ -46,7 +46,7 @@ public class TeamsRepositoryMemoryTests
     {
         _teamsRepository.Remove(null);
     }
-    
+
     [TestMethod]
     public void FindByParameter_Should_Return_Correct_Team_By_Name()
     {
@@ -69,7 +69,7 @@ public class TeamsRepositoryMemoryTests
     {
         _teamsRepository.FindByParameter(null);
     }
-    
+
     [TestMethod]
     public void Exists_Should_Return_True_If_Team_Exists()
     {
@@ -85,7 +85,7 @@ public class TeamsRepositoryMemoryTests
         var result = _teamsRepository.Exists("Nonexistent Team");
         Assert.IsFalse(result);
     }
-    
+
     [TestMethod]
     public void GetList_Should_Return_All_Teams()
     {
@@ -97,7 +97,7 @@ public class TeamsRepositoryMemoryTests
         Assert.IsTrue(result.Contains(team1));
         Assert.IsTrue(result.Contains(team2));
     }
-    
+
     [TestMethod]
     public void Update_Team_Should_Update_Existing_Team()
     {
@@ -110,3 +110,4 @@ public class TeamsRepositoryMemoryTests
     }
 }
 */
+

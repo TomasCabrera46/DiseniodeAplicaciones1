@@ -1,13 +1,12 @@
 ﻿@page "/comments/list/{PanelName}/{TeamName}/{TaskTitle}"
+@using BusinessLogic
+@using Dtos
 
 <PageTitle>@TaskTitle</PageTitle>
 
-@using Dtos
-@using BusinessLogic;
-
-@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
-@inject BusinessLogic.PanelTasksBusinessLogic PanelTasksBusinessLogic
-@inject BusinessLogic.CommentBusinessLogic CommentBusinessLogic
+@inject SessionBusinessLogic SessionBusinessLogic
+@inject PanelTasksBusinessLogic PanelTasksBusinessLogic
+@inject CommentBusinessLogic CommentBusinessLogic
 @inject NavigationManager NavigationManager
 
 <h1>Task</h1>
@@ -39,7 +38,7 @@ else
             <tr>
                 <td>@comment.Title</td>
                 <td>@comment.Body</td>
-                @if (@comment.Resolved)
+                @if (comment.Resolved)
                 {
                     <td>Resolved</td>
                     <td>@comment.UserResolvedEmail</td>
@@ -64,9 +63,9 @@ else
 
 
 @code {
-    private List<CommentDto>? _comments = new List<CommentDto>();
+    private List<CommentDto>? _comments = new();
 
-    private String? _errorMessage = string.Empty;
+    private string? _errorMessage = string.Empty;
 
     [Parameter] public string? PanelName { get; set; }
     [Parameter] public string? TeamName { get; set; }

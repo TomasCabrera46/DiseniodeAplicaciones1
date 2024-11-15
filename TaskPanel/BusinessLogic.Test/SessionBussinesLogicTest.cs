@@ -53,8 +53,8 @@ public class SessionBussinesLogicTest
         {
             Email = "emailfake@gmail.com",
             Password = "Gg8-tttttXXX",
-        };        
-        
+        };
+
         bool result = _sessionLogic.CheckSession();
         Assert.IsTrue(result);
     }
@@ -121,3 +121,4 @@ public class SessionBussinesLogicTest
         Assert.IsTrue(logged);
     }
 }*/
+

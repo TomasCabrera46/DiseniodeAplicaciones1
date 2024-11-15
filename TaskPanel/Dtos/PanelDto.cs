@@ -1,5 +1,5 @@
-﻿using Dtos;
-using Domain;
+﻿using Domain;
+
 namespace Dtos;
 
 public class PanelDto

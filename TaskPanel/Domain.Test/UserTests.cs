@@ -1,33 +1,30 @@
 using Domain.ExceptionsDomain;
 
 namespace User.Tests;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Domain;
-using Domain.ExceptionsDomain;
 
 [TestClass]
 public class UserTests
 {
-    
     [TestMethod]
-    public void  CreateUserTest()
+    public void CreateUserTest()
     {
-        User newUsuario = new User();
-        
+        var newUsuario = new Domain.User();
+
         Assert.IsNotNull(newUsuario);
     }
-    
+
     [TestMethod]
     public void CreateUserWithAllParametersTest()
     {
-        string nameExpected = "GonzaloTomasInaki";
-        string lastNameExpected = "PerezCabreraDartayete";
-        string emailExpected = "perezcabrera@gmail.com";
-        DateTime birthDateExpected = new DateTime(1980, 12, 31);
-        string passwordExpected = "Gg8-ttttt";
-        string rol = "User";
+        var nameExpected = "GonzaloTomasInaki";
+        var lastNameExpected = "PerezCabreraDartayete";
+        var emailExpected = "perezcabrera@gmail.com";
+        var birthDateExpected = new DateTime(1980, 12, 31);
+        var passwordExpected = "Gg8-ttttt";
+        var rol = "User";
 
-        User user = new User(nameExpected, lastNameExpected, emailExpected, birthDateExpected, passwordExpected, rol);
+        var user = new Domain.User(nameExpected, lastNameExpected, emailExpected, birthDateExpected, passwordExpected,
+            rol);
 
         Assert.AreEqual(nameExpected, user.Name);
         Assert.AreEqual(lastNameExpected, user.LastName);
@@ -35,106 +32,97 @@ public class UserTests
         Assert.AreEqual(birthDateExpected, user.DateOfBirth);
         Assert.AreEqual(passwordExpected, user.Password);
         Assert.AreEqual(rol.ToLower(), user.Rol);
-        
     }
 
     [TestMethod]
     public void CreateUserWithName()
     {
-        User user = new User();
+        var user = new Domain.User();
         var nameExpected = "GonzaloTomasInaki";
         user.Name = nameExpected;
         Assert.AreEqual(nameExpected, user.Name);
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void NameEmptyException()
     {
-
-        User user = new User();
+        var user = new Domain.User();
         user.Name = "";
         var emptyName = "";
         Assert.ThrowsException<UserException>((Action)(() => user.Name = emptyName));
     }
-    
+
     [TestMethod]
     public void CreateUserWithLastName()
     {
         var LastNameExpected = "PerezCabreraDartayete";
-        User user = new User();
+        var user = new Domain.User();
         user.LastName = LastNameExpected;
         Assert.AreEqual(LastNameExpected, user.LastName);
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void LastNameEmptyException()
     {
-
-        User user = new User();
+        var user = new Domain.User();
         user.LastName = "";
         var emptyLastName = "";
         var exception = Assert.ThrowsException<UserException>((Action)(() => user.LastName = emptyLastName));
         Assert.AreEqual("The lastname can not be empty", exception.Message);
-
     }
 
     [TestMethod]
     [ExpectedException(typeof(UserException))]
-
     public void NameNullException()
     {
-        String nameComplete = null;
+        string nameComplete = null;
 
-        User user = new User();
+        var user = new Domain.User();
         user.Name = nameComplete;
-        Assert.ThrowsException<UserException>((() => user.Name = nameComplete));
-
+        Assert.ThrowsException<UserException>(() => user.Name = nameComplete);
     }
 
     [TestMethod]
     [ExpectedException(typeof(UserException))]
-
     public void LastNameNullException()
     {
-        String lastNameComplete = null;
+        string lastNameComplete = null;
 
-        User user = new User();
+        var user = new Domain.User();
         user.LastName = lastNameComplete;
 
-        Assert.ThrowsException<UserException>((() => user.LastName = lastNameComplete));
-
+        Assert.ThrowsException<UserException>(() => user.LastName = lastNameComplete);
     }
 
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void NameWithNumbersException()
     {
-        String nameComplete = "1899";
+        var nameComplete = "1899";
 
-        User user = new User();
+        var user = new Domain.User();
         user.Name = nameComplete;
-        Assert.ThrowsException<UserException>((() => user.Name = nameComplete));
+        Assert.ThrowsException<UserException>(() => user.Name = nameComplete);
     }
 
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void LastNameWithNumbersException()
     {
-        String lastNameComplete = "1899";
+        var lastNameComplete = "1899";
 
-        User user = new User();
+        var user = new Domain.User();
         user.LastName = lastNameComplete;
 
-        Assert.ThrowsException<UserException>((() => user.LastName = lastNameComplete));
-
+        Assert.ThrowsException<UserException>(() => user.LastName = lastNameComplete);
     }
 
     [TestMethod]
     public void CreateUserWithEmailTest()
     {
-        User newUser = new User();
+        var newUser = new Domain.User();
         var emailExpected = "gonzaTomi@gmail.com";
         newUser.EmailAddress = emailExpected;
         Assert.AreEqual(emailExpected, newUser.EmailAddress);
@@ -144,18 +132,17 @@ public class UserTests
     [ExpectedException(typeof(UserException))]
     public void EmailEmptyExceptionTest()
     {
-        User newUser = new User();
+        var newUser = new Domain.User();
         var emailExpected = "";
         newUser.EmailAddress = emailExpected;
         Assert.ThrowsException<UserException>(() => newUser.EmailAddress = emailExpected);
-
     }
 
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void EmailWithoutFormatException()
     {
-        User newUser = new User();
+        var newUser = new Domain.User();
         var emailExpected = "emailWithoutFormat";
         newUser.EmailAddress = emailExpected;
         Assert.ThrowsException<UserException>(() => newUser.EmailAddress = emailExpected);
@@ -165,151 +152,146 @@ public class UserTests
     [ExpectedException(typeof(UserException))]
     public void EmailNullException()
     {
-        User newUser = new User();
-        String emailExpected = null;
+        var newUser = new Domain.User();
+        string emailExpected = null;
         newUser.EmailAddress = emailExpected;
-        Assert.ThrowsException<UserException>((() => newUser.EmailAddress = emailExpected));
+        Assert.ThrowsException<UserException>(() => newUser.EmailAddress = emailExpected);
     }
 
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void EmailWithMoreThan80CaractersException()
     {
-        User newUser = new User();
-        String emailExpected =
+        var newUser = new Domain.User();
+        var emailExpected =
             "ochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochentaochenta@gmail.com";
         newUser.EmailAddress = emailExpected;
-        Assert.ThrowsException<UserException>((() => newUser.EmailAddress = emailExpected));
+        Assert.ThrowsException<UserException>(() => newUser.EmailAddress = emailExpected);
     }
 
     [TestMethod]
     public void CrateUserWithDateOfBirth()
     {
-        User newUser = new User();
-        DateTime date = new DateTime(1998, 01, 01);
+        var newUser = new Domain.User();
+        var date = new DateTime(1998, 01, 01);
         newUser.DateOfBirth = date;
         Assert.AreEqual(date, newUser.DateOfBirth);
-
     }
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void DateOfBirthGreaterThanCurrent()
     {
-        User newUser = new User();
-        DateTime dateFuture = DateTime.Now.AddYears(1);
+        var newUser = new Domain.User();
+        var dateFuture = DateTime.Now.AddYears(1);
         newUser.DateOfBirth = dateFuture;
-        Assert.ThrowsException<UserException>((() => newUser.DateOfBirth = dateFuture));
-
+        Assert.ThrowsException<UserException>(() => newUser.DateOfBirth = dateFuture);
     }
 
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void DateBirthMustBeOlderOfAge()
     {
-        User newUser = new User();
-        DateTime dateBirth18Age = DateTime.Now.AddYears(-15);
+        var newUser = new Domain.User();
+        var dateBirth18Age = DateTime.Now.AddYears(-15);
         newUser.DateOfBirth = dateBirth18Age;
-        Assert.ThrowsException<UserException>((() => newUser.DateOfBirth = dateBirth18Age));
+        Assert.ThrowsException<UserException>(() => newUser.DateOfBirth = dateBirth18Age);
     }
 
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void BirthDateMustNotBeTooOld()
     {
-        User newUser = new User();
-        DateTime dateTooOld = new DateTime(1800, 1, 1);
+        var newUser = new Domain.User();
+        var dateTooOld = new DateTime(1800, 1, 1);
         newUser.DateOfBirth = dateTooOld;
-        Assert.ThrowsException<UserException>((() => newUser.DateOfBirth = dateTooOld));
-
+        Assert.ThrowsException<UserException>(() => newUser.DateOfBirth = dateTooOld);
     }
 
     [TestMethod]
     public void CreateUserWithPasswordTest()
     {
-        User newUser = new User();
+        var newUser = new Domain.User();
         var passwordExpected = "Gg8-ttttt";
         newUser.Password = passwordExpected;
         Assert.AreEqual(passwordExpected, newUser.Password);
     }
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void PasswordWithLessThanEightCaractersExceptionTest()
     {
-        User newUser = new User();
-        String password = "MaKin@7";
+        var newUser = new Domain.User();
+        var password = "MaKin@7";
         newUser.Password = password;
-        Assert.ThrowsException<UserException>((() => newUser.Password = password));
+        Assert.ThrowsException<UserException>(() => newUser.Password = password);
     }
 
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void PasswordNullExceptionTest()
     {
-        User newUser = new User();
-        String password = null;
+        var newUser = new Domain.User();
+        string password = null;
         newUser.Password = password;
-        Assert.ThrowsException<UserException>((() => newUser.Password = password));
-
+        Assert.ThrowsException<UserException>(() => newUser.Password = password);
     }
 
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void PasswordWithoutEspecialCaractersExceptionTest()
     {
-        User newUser = new User();
-        String password = "Arb0lest";
+        var newUser = new Domain.User();
+        var password = "Arb0lest";
         newUser.Password = password;
-        Assert.ThrowsException<UserException>((() => newUser.Password = password));
-
+        Assert.ThrowsException<UserException>(() => newUser.Password = password);
     }
 
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void PasswordWithoutCapitalLetterExceptionTest()
     {
-        User newUser = new User();
-        String password = "arb0les#";
+        var newUser = new Domain.User();
+        var password = "arb0les#";
         newUser.Password = password;
-        Assert.ThrowsException<UserException>((() => newUser.Password = password));
-
+        Assert.ThrowsException<UserException>(() => newUser.Password = password);
     }
 
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void PasswordWithoutLowerCaseLetterExceptionTest()
     {
-        User newUser = new User();
-        String password = "ARB0LES#";
+        var newUser = new Domain.User();
+        var password = "ARB0LES#";
         newUser.Password = password;
-        Assert.ThrowsException<UserException>((() => newUser.Password = password));
-
+        Assert.ThrowsException<UserException>(() => newUser.Password = password);
     }
 
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void PasswordWithoutNumberExceptionTest()
     {
-        User newUser = new User();
-        String password = "Arboles#";
+        var newUser = new Domain.User();
+        var password = "Arboles#";
         newUser.Password = password;
-        Assert.ThrowsException<UserException>((() => newUser.Password = password));
+        Assert.ThrowsException<UserException>(() => newUser.Password = password);
     }
 
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void PasswordWithSpacesWithoutEightCaractersExceptionTest()
     {
-        User newUser = new User();
-        String password = "A r # 2 ";
+        var newUser = new Domain.User();
+        var password = "A r # 2 ";
         newUser.Password = password;
-        Assert.ThrowsException<UserException>((() => newUser.Password = password));
+        Assert.ThrowsException<UserException>(() => newUser.Password = password);
     }
 
 
     [TestMethod]
     public void UserShouldAcceptValidRoles()
     {
-        User user = new User();
+        var user = new Domain.User();
         var validRoles = new[] { "Administrator", "administrator", "ADMINISTRATOR", "User", "user", "USER" };
 
         foreach (var role in validRoles)
@@ -323,46 +305,43 @@ public class UserTests
     [ExpectedException(typeof(UserException))]
     public void UserWithInvalidRoles()
     {
-        var user = new User();
-        User u1 = new User();
-        User u2 = new User();
-        User u3 = new User();
+        var user = new Domain.User();
+        var u1 = new Domain.User();
+        var u2 = new Domain.User();
+        var u3 = new Domain.User();
 
         u1.Rol = "Admin";
         u2.Rol = "Guest";
         u3.Rol = "adminuser";
-        
-        Assert.ThrowsException<UserException>((() => u1.Rol = "Admin"));
-        Assert.ThrowsException<UserException>((() => u2.Rol = "Guest"));
-        Assert.ThrowsException<UserException>((() => u3.Rol = "adminuser"));
 
+        Assert.ThrowsException<UserException>(() => u1.Rol = "Admin");
+        Assert.ThrowsException<UserException>(() => u2.Rol = "Guest");
+        Assert.ThrowsException<UserException>(() => u3.Rol = "adminuser");
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(UserException))]
     public void UserWithInvalidRolesWithNumbers()
     {
-        var user = new User();
-        User u1 = new User();
-        User u2 = new User();
-        User u3 = new User();
+        var user = new Domain.User();
+        var u1 = new Domain.User();
+        var u2 = new Domain.User();
+        var u3 = new Domain.User();
 
         u1.Rol = "User2";
         u2.Rol = "guest2";
         u3.Rol = "administrator1";
-        
-        Assert.ThrowsException<UserException>((() => u1.Rol = "User2"));
-        Assert.ThrowsException<UserException>((() => u2.Rol = "guest2"));
-        Assert.ThrowsException<UserException>((() => u3.Rol = "administrator1"));
 
+        Assert.ThrowsException<UserException>(() => u1.Rol = "User2");
+        Assert.ThrowsException<UserException>(() => u2.Rol = "guest2");
+        Assert.ThrowsException<UserException>(() => u3.Rol = "administrator1");
     }
-    
+
     [TestMethod]
     public void UserShouldThrowExceptionForEmptyOrNullRole()
     {
-        var user = new User();
+        var user = new Domain.User();
         Assert.ThrowsException<UserException>(() => user.Rol = "");
         Assert.ThrowsException<UserException>(() => user.Rol = null);
     }
 }
-

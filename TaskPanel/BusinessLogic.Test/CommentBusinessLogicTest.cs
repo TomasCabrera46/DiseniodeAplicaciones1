@@ -59,18 +59,18 @@ public class CommentBusinessLogicTest
         Assert.AreEqual("Comment 1", result[0].Title);
         Assert.AreEqual("Comment 2", result[1].Title);
     }
-    
-    
+
+
     [TestMethod]
     public void GetCommentsFromTasksTaskNotFoundReturnsEmptyList()
     {
-        
+
         List<CommentDto> result = _commentLogic.GetCommentsFromTasks("Nonexistent Panel", "Nonexistent Team", "Nonexistent Task");
 
         Assert.AreEqual(0, result.Count);
     }
-    
-    
+
+
     [TestMethod]
     public void GetCommentsFromTasksTaskWithoutCommentsReturnsEmptyList()
     {
@@ -85,7 +85,7 @@ public class CommentBusinessLogicTest
         Assert.AreEqual(0, result.Count);
     }
 
-    
+
     [TestMethod]
     public void CreateCommentToPanelTaskValidCommentAddsCommentToRepository()
     {
@@ -106,8 +106,8 @@ public class CommentBusinessLogicTest
         Assert.AreEqual("Comment 1", comment.CommentTitle);
         Assert.AreEqual("This is a comment", comment.CommentBody);
     }
-    
-    
+
+
     [TestMethod]
     [ExpectedException(typeof(CommentLogicException))]
     public void CreateCommentToPanelTaskDuplicateCommentTitleThrowsException()
@@ -125,13 +125,13 @@ public class CommentBusinessLogicTest
 
         _commentLogic.CreateCommentToPanelTask(commentDto, user, "Panel A", "Team A", "Task 3");
     }
-    
-    
+
+
     [TestMethod]
     [ExpectedException(typeof(CommentLogicException))]
     public void CreateCommentToPanelTaskUserNotInTeamThrowsException()
     {
-        
+
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
         PanelTask task= new PanelTask { TaskTitle = "Task 3", Panel = panel };
         User user = new User { EmailAddress = "user@example.com", Rol = "user" };
@@ -145,8 +145,8 @@ public class CommentBusinessLogicTest
 
         _commentLogic.CreateCommentToPanelTask(commentDto, userNotInTeam, "Panel A", "Team A", "Task 3");
     }
-    
-    
+
+
     [TestMethod]
     public void CreateCommentToPanelTaskAdminUserAddsCommentToRepository()
     {
@@ -155,16 +155,16 @@ public class CommentBusinessLogicTest
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = team, PanelDescription = "panel a" , CreatorUser = adminUser, ListPanelTask = new List<PanelTask>()};
         PanelTask task= new PanelTask { TaskTitle = "Task 3", Panel = panel };
         CommentDto commentDto = new CommentDto { Title = "Admin Comment", Body = "This is an admin comment" };
-       
+
         _teamRepository.Add(team);
-            
-        
-        
+
+
+
         PanelDto panelDto = _panelLogic.ConvertToDto(panel);
         _panelLogic.CreatePanelToTeam(panelDto, adminUser);
         _tasksRepository.Add(task);
 
-        
+
         _commentLogic.CreateCommentToPanelTask(commentDto, adminUser, "Panel A", "Team A", "Task 3");
 
         Comment comment = _commentRepository.GetList().FirstOrDefault();
@@ -173,7 +173,7 @@ public class CommentBusinessLogicTest
         Assert.AreEqual("This is an admin comment", comment.CommentBody);
     }
 
-    
+
     [TestMethod]
     public void DeleteCommentFromPanelTaskValidCommentDeletesComment()
     {
@@ -193,18 +193,18 @@ public class CommentBusinessLogicTest
         Comment deletedComment = _commentRepository.GetList().FirstOrDefault();
         Assert.IsNull(deletedComment);
     }
-    
-    
+
+
     [TestMethod]
     [ExpectedException(typeof(CommentLogicException))]
     public void DeleteCommentFromPanelTaskUserWithoutPermissionThrowsException()
     {
-        
+
         Panel panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } };
         PanelTask task= new PanelTask { TaskTitle = "Task 3", Panel = panel };
         User user = new User { EmailAddress = "user@example.com", Rol = "user" };
         User userNotInTeam = new User { EmailAddress = "userNotInTeam@example.com", Rol = "user" };
-        Team team = new Team { TeamName = "Team A", MaxUsers = 10, ListUser = new List<User> { user } }; 
+        Team team = new Team { TeamName = "Team A", MaxUsers = 10, ListUser = new List<User> { user } };
         Comment comment = new Comment("Comment 1", "Body", task);
 
         _teamRepository.Add(team);
@@ -214,7 +214,7 @@ public class CommentBusinessLogicTest
 
         _commentLogic.DeleteCommentFromPanelTask(userNotInTeam, "Panel A", "Team A", "Task 3", "Comment 1");
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(CommentLogicException))]
     public void DeleteCommentFromPanelTaskCommentNotFoundThrowsException()
@@ -228,11 +228,11 @@ public class CommentBusinessLogicTest
         _panelRepository.Add(panel);
         _tasksRepository.Add(task);
 
-        
+
         _commentLogic.DeleteCommentFromPanelTask(user, "Panel A", "Team A", "Task 3", "Nonexistent Comment");
     }
 
-    
+
     [TestMethod]
     public void ResolvedCommentValidCommentResolvesComment()
     {
@@ -247,16 +247,16 @@ public class CommentBusinessLogicTest
         _tasksRepository.Add(task);
         _commentRepository.Add(comment);
 
-        
+
         _commentLogic.ResolvedComment(user, "Panel A", "Team A", "Task 3", "Comment 1");
 
-        
+
         Assert.IsTrue(comment.CommentResolved);
         Assert.AreEqual(user, comment.CommentResolvedBy);
         Assert.IsNotNull(comment.CommentResolvedDate);
     }
-    
-    
+
+
     [TestMethod]
     [ExpectedException(typeof(CommentLogicException))]
     public void ResolvedCommentUserWithoutPermissionThrowsException()
@@ -265,7 +265,7 @@ public class CommentBusinessLogicTest
         PanelTask task= new PanelTask { TaskTitle = "Task 3", Panel = panel };
         User user = new User { EmailAddress = "user@example.com", Rol = "user"};
         User userNotInTeam = new User { EmailAddress = "userNotInTeam@example.com", Rol = "user" };
-        Team team = new Team { TeamName = "Team A", MaxUsers = 10, ListUser = new List<User> { user } }; 
+        Team team = new Team { TeamName = "Team A", MaxUsers = 10, ListUser = new List<User> { user } };
         Comment comment = new Comment("Comment 1", "Body", task) { CommentResolved = false };
 
         _teamRepository.Add(team);
@@ -275,8 +275,8 @@ public class CommentBusinessLogicTest
 
         _commentLogic.ResolvedComment(userNotInTeam, "Panel A", "Team A", "Task 3", "Comment 1");
     }
-    
-    
+
+
     [TestMethod]
     public void ConvertListToDtoValidCommentsReturnsCorrectDtos()
     {
@@ -295,7 +295,7 @@ public class CommentBusinessLogicTest
         Assert.AreEqual("Body 2", result[1].Body);
     }
 
-    
+
     [TestMethod]
     public void ConvertListToDtoEmptyListReturnsEmptyDtoList()
     {
@@ -303,16 +303,16 @@ public class CommentBusinessLogicTest
 
         List<CommentDto> result = _commentLogic.ConvertListToDto(comments);
 
-        
-        Assert.AreEqual(0, result.Count); 
+
+        Assert.AreEqual(0, result.Count);
     }
-    
-    
+
+
     [TestMethod]
     public void ConvertToDtoValidCommentReturnsCorrectDto()
     {
         PanelTask task= new PanelTask { TaskTitle = "Task 3", Panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } } };
-        Comment comment = new Comment("Comment 1", "Body 1", task) 
+        Comment comment = new Comment("Comment 1", "Body 1", task)
         {
             CommentResolved = true,
             CommentResolvedBy = new User { EmailAddress = "resolver@example.com" },
@@ -327,9 +327,9 @@ public class CommentBusinessLogicTest
         Assert.AreEqual("Team A", result.PanelTeam);
         Assert.AreEqual("resolver@example.com", result.UserResolvedEmail);
         Assert.IsTrue(result.Resolved);
-        Assert.IsNotNull(result.ResolvedDate); 
+        Assert.IsNotNull(result.ResolvedDate);
     }
-    
+
 
     [TestMethod]
     [ExpectedException(typeof(CommentLogicException))]
@@ -337,8 +337,8 @@ public class CommentBusinessLogicTest
     {
         _commentLogic.ConvertToDto(null);
     }
-    
-    
+
+
     [TestMethod]
     public void ConvertToDomainValidDtoReturnsCorrectComment()
     {
@@ -352,7 +352,7 @@ public class CommentBusinessLogicTest
         Assert.AreEqual(task, result.PanelTask);
     }
 
-    
+
     [TestMethod]
     [ExpectedException(typeof(CommentLogicException))]
     public void ConvertToDomainNullDtoThrowsException()
@@ -361,3 +361,4 @@ public class CommentBusinessLogicTest
     }
 
 }*/
+

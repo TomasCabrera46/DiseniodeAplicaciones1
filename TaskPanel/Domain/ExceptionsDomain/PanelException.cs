@@ -2,5 +2,7 @@ namespace Domain.ExceptionsDomain;
 
 public class PanelException : Exception
 {
-    public PanelException(String message) : base(message){}
+    public PanelException(string message) : base(message)
+    {
+    }
 }

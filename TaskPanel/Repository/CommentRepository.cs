@@ -1,5 +1,4 @@
 using Domain;
-using Microsoft.EntityFrameworkCore;
 
 namespace Repository;
 
@@ -34,9 +33,7 @@ public class CommentRepositoryMemory : IRepository<Comment, string>
     public Comment FindByParameter(string t)
     {
         if (string.IsNullOrWhiteSpace(t))
-        {
             throw new ArgumentException("El titulo del comentario no puede estar vacío o nulo.", nameof(t));
-        }
 
         return _context.Comments
             .FirstOrDefault(u => u.CommentTitle.ToLower().Equals(t.ToLower(), StringComparison.OrdinalIgnoreCase));

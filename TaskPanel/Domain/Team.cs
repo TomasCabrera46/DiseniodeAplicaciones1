@@ -1,30 +1,60 @@
 using System.Text.RegularExpressions;
 using Domain.ExceptionsDomain;
-using InvalidOperationException = System.InvalidOperationException;
 
 namespace Domain;
 
 public class Team
 {
-    private String? _teamName;
+    private static readonly Regex RegexTeamName = new(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
+
     private DateTime _creationDate;
-    private string? _teamDescription;
-    private int _maxUsers;
-   // private List<User> _ListUsers = new List<User>();
+
+    // private List<User> _ListUsers = new List<User>();
     private List<Panel> _ListPanels;
-    private Match? _matchTeamName;
     private Match? _matchTeamDescription;
-    private static readonly Regex RegexTeamName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
+    private Match? _matchTeamName;
+    private int _maxUsers;
+    private string? _teamDescription;
+    private string? _teamName;
+
+    /*public List<User> ListUser
+    {
+        get { return _ListUsers; }
+        set
+        {
+            if (!value.Any() || value == null)
+                throw new TeamException("The ListUser can not be empty");
+            ValidateListUser(value);
+            _ListUsers = value;
+        }
+    }*/
+
+
+    public Team()
+    {
+        Users = new List<User>();
+    }
+
+    public Team(string teamName, User creator, DateTime creationDate, string teamDescription, int maxUsers,
+        List<User> users)
+    {
+        ValidateAdmin(creator);
+        TeamName = teamName;
+        CreationDate = DateTime.Today;
+        TeamDescription = teamDescription;
+        MaxUsers = maxUsers;
+        Users = new List<User>();
+    }
 
     public int Id { get; set; }
-    
-   public virtual List<User> Users { get; set; }
-   
-   public virtual List<Panel> Panels { get; set; }
+
+    public virtual List<User> Users { get; set; }
+
+    public virtual List<Panel> Panels { get; set; }
 
     public string? TeamName
     {
-        get { return _teamName; }
+        get => _teamName;
         set
         {
             if (value == null)
@@ -36,10 +66,10 @@ public class Team
 
     public DateTime CreationDate
     {
-        get { return (DateTime)_creationDate; }
+        get => _creationDate;
         set
         {
-            if(value == null)
+            if (value == null)
                 throw new TeamException("The creation date can not be null");
             if (value > DateTime.Now)
                 throw new TeamException("The date of creation can not be in the future");
@@ -49,9 +79,10 @@ public class Team
             _creationDate = value;
         }
     }
+
     public string? TeamDescription
     {
-        get { return _teamDescription; }
+        get => _teamDescription;
         set
         {
             if (value == null)
@@ -61,77 +92,40 @@ public class Team
         }
     }
 
-    public int MaxUsers 
-    { 
-        get{ return _maxUsers; }
+    public int MaxUsers
+    {
+        get => _maxUsers;
         set
         {
-            if(value <= 0)
+            if (value <= 0)
                 throw new TeamException("The maximum number of users cannot be 0");
             _maxUsers = value;
-        } 
-        
+        }
     }
 
-    /*public List<User> ListUser
-    {
-        get { return _ListUsers; } 
-        set
-        {
-            if (!value.Any() || value == null)
-                throw new TeamException("The ListUser can not be empty");
-            ValidateListUser(value);
-            _ListUsers = value;
-        } 
-    }*/
-
-
-    
-    public Team()
-    {
-        Users = new List<User>();
-    }
-    
-    public Team(string teamName,User creator, DateTime creationDate, string teamDescription, int maxUsers, List<User> users)
-    {
-        ValidateAdmin(creator);
-        TeamName = teamName;
-        CreationDate = DateTime.Today;
-        TeamDescription = teamDescription;
-        MaxUsers = maxUsers;
-        Users = new List<User>();
-    }
-    
-    private void ValidateTeamName(String teamName)
+    private void ValidateTeamName(string teamName)
     {
         _matchTeamName = RegexTeamName.Match(teamName);
-        
+
         if (teamName == "") throw new TeamException("The team name can not be empty");
     }
-    private void ValidateTeamDescription(String teamDescription)
+
+    private void ValidateTeamDescription(string teamDescription)
     {
         _matchTeamDescription = RegexTeamName.Match(teamDescription);
-        
+
         if (teamDescription == "") throw new TeamException("The team description can not be empty");
     }
 
     private void ValidateListUser(List<User> users)
     {
-
         if (users.Count > _maxUsers)
-        {
             throw new TeamException($"The list does not meet the condition of having less than {_maxUsers} users.");
-        }
     }
-    
+
     private void ValidateAdmin(User creator)
     {
         if (!creator.IsAdmin)
             throw new TeamException("Only administrators can create teams.");
     }
-    
-    
-   
-
-    
 }

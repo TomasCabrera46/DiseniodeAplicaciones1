@@ -8,17 +8,17 @@ namespace BusinessLogic.Test;
 [TestClass]
 public class BinBusinessLogicTest
 {
-    
+
     private BinRepositoryMemory _binRepository;
     private BinBusinessLogic _binLogic;
-    
+
     [TestInitialize]
     public void Setup()
     {
         _binRepository = new BinRepositoryMemory();
         _binLogic = new BinBusinessLogic();
     }
-   
+
     [TestMethod]
     public void IsBinFullBinNotFullReturnsFalse()
     {
@@ -76,18 +76,18 @@ public class BinBusinessLogicTest
         Assert.AreEqual(1, user.BinUser.Tasks.Count);
         Assert.AreEqual("Task 4", user.BinUser.Tasks[0].TaskTitle);
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(BinLogicException))]
     public void AddTaskToBinBinFullThrowsException()
     {
-        
+
         User user = new User
         {
             BinUser = new Bin
             {
                 CantMax = 10,
-                CantAct = 10, 
+                CantAct = 10,
                 Tasks = new List<PanelTask>()
             }
         };
@@ -95,8 +95,8 @@ public class BinBusinessLogicTest
 
         _binLogic.AddTaskToBin(task, user);
     }
-    
-    
+
+
     [TestMethod]
     public void DeleteTaskValidTaskRemovesTaskFromBin()
     {
@@ -112,7 +112,7 @@ public class BinBusinessLogicTest
                 }
             }
         };
-        
+
         PanelTaskDto taskDto = new PanelTaskDto { Title = "Task 4", PanelName = "Panel A" };
 
         _binLogic.DeleteTask(taskDto, user);
@@ -120,8 +120,8 @@ public class BinBusinessLogicTest
         Assert.AreEqual(0, user.BinUser.Tasks.Count);
         Assert.AreEqual(0, user.BinUser.CantAct);
     }
-    
-    
+
+
     [TestMethod]
     [ExpectedException(typeof(BinLogicException))]
     public void DeleteTaskTaskNotFoundThrowsException()
@@ -142,8 +142,8 @@ public class BinBusinessLogicTest
 
         _binLogic.DeleteTask(taskDto, user);
     }
-    
-    
+
+
     [TestMethod]
     public void GetUserBinTasksValidUserReturnsTasks()
     {
@@ -167,17 +167,17 @@ public class BinBusinessLogicTest
         Assert.AreEqual("Task 4", result[0].Title);
         Assert.AreEqual("Task 2", result[1].Title);
     }
-    
-    
+
+
     [TestMethod]
     [ExpectedException(typeof(BinLogicException))]
     public void GetUserBinTasksNullUserThrowsException()
     {
         _binLogic.GetUserBinTasks(null);
     }
-    
-    
-    
+
+
+
     [TestMethod]
     [ExpectedException(typeof(BinLogicException))]
     public void GetUserBinTasksEmptyBinThrowsException()
@@ -194,8 +194,8 @@ public class BinBusinessLogicTest
 
         _binLogic.GetUserBinTasks(user);
     }
-    
-    
+
+
     [TestMethod]
     public void DeleteAllTasksValidUserDeletesAllTasks()
     {
@@ -212,22 +212,22 @@ public class BinBusinessLogicTest
                 }
             }
         };
-        
+
         _binLogic.DeleteAllTasks(user);
 
         Assert.AreEqual(0, user.BinUser.Tasks.Count);
         Assert.AreEqual(0, user.BinUser.CantAct);
     }
-    
-    
+
+
     [TestMethod]
     [ExpectedException(typeof(BinLogicException))]
     public void DeleteAllTasksNullUserThrowsException()
     {
         _binLogic.DeleteAllTasks(null);
     }
-    
-    
+
+
     [TestMethod]
     public void ConvertListToDtoValidListReturnsDtoList()
     {
@@ -245,18 +245,18 @@ public class BinBusinessLogicTest
         Assert.AreEqual("Task 2", dtos[1].Title);
         Assert.AreEqual("Panel B", dtos[1].PanelName);
     }
-    
-    
-    
+
+
+
     [TestMethod]
     [ExpectedException(typeof(BinLogicException))]
     public void ConvertListToDtoNullListThrowsException()
     {
         _binLogic.ConvertListToDto(null);
     }
-    
-    
-    
+
+
+
     [TestMethod]
     public void ConvertToDtoValidTaskReturnsDto()
     {
@@ -280,8 +280,8 @@ public class BinBusinessLogicTest
         Assert.AreEqual("Panel A", dto.PanelName);
         Assert.AreEqual("Team A", dto.PanelTeam);
     }
-    
-    
+
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
     public void ConvertToDtoNullTaskThrowsException()
@@ -291,3 +291,4 @@ public class BinBusinessLogicTest
 
 
 }*/
+

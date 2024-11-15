@@ -7,29 +7,29 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\BusinessLogic\BusinessLogic.csproj" />
-      <ProjectReference Include="..\Dtos\Dtos.csproj" />
+        <ProjectReference Include="..\BusinessLogic\BusinessLogic.csproj"/>
+        <ProjectReference Include="..\Dtos\Dtos.csproj"/>
     </ItemGroup>
 
     <ItemGroup>
-      <AdditionalFiles Include="Pages\comments\Add.razor" />
-      <AdditionalFiles Include="Pages\comments\List.razor" />
-      <AdditionalFiles Include="Pages\panels\Edit.razor" />
-      <AdditionalFiles Include="Pages\panelTasks\Edit.razor" />
-      <AdditionalFiles Include="Pages\teams\Add.razor" />
-      <AdditionalFiles Include="Pages\teams\List.razor" />
+        <AdditionalFiles Include="Pages\comments\Add.razor"/>
+        <AdditionalFiles Include="Pages\comments\List.razor"/>
+        <AdditionalFiles Include="Pages\panels\Edit.razor"/>
+        <AdditionalFiles Include="Pages\panelTasks\Edit.razor"/>
+        <AdditionalFiles Include="Pages\teams\Add.razor"/>
+        <AdditionalFiles Include="Pages\teams\List.razor"/>
     </ItemGroup>
 
     <ItemGroup>
-      <_ContentIncludedByDefault Remove="Pages\bin\List.razor" />
+        <_ContentIncludedByDefault Remove="Pages\bin\List.razor"/>
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="EPPlus" Version="7.4.2" />
-      <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="6.0.35">
-        <PrivateAssets>all</PrivateAssets>
-        <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-      </PackageReference>
+        <PackageReference Include="EPPlus" Version="7.4.2"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="6.0.35">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
     </ItemGroup>
 
 </Project>

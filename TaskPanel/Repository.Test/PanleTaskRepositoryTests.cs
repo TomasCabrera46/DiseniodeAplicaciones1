@@ -16,7 +16,7 @@ namespace Repository.Test
 
         [TestMethod]
         public void Add_Task_Should_Add_Task_To_Repository()
-        { 
+        {
             var task = new PanelTask { TaskTitle = "Task A" };
             var result = _tasksRepository.Add(task);
             Assert.IsTrue(_tasksRepository.GetList().Contains(task));
@@ -49,7 +49,7 @@ namespace Repository.Test
         [TestMethod]
         public void FindByParameter_Should_Return_Correct_Task_By_Title()
         {
-        
+
             var task = new PanelTask { TaskTitle = "Task A" };
             _tasksRepository.Add(task);
             var result = _tasksRepository.FindByParameter("Task A");
@@ -91,7 +91,7 @@ namespace Repository.Test
 
         [TestMethod]
         public void Update_Task_Should_Update_Existing_Task()
-        { 
+        {
             var task = new PanelTask { TaskTitle = "Task A" };
             _tasksRepository.Add(task);
             var updatedTask = new PanelTask { TaskTitle = "Task A", TaskDescription = "Updated Task A" };
@@ -102,3 +102,4 @@ namespace Repository.Test
     }
 }
 */
+

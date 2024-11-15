@@ -1,8 +1,7 @@
 ﻿@using BusinessLogic
 @using Dtos
-
-@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
-@inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
+@inject SessionBusinessLogic SessionBusinessLogic
+@inject UsersBusinessLogic UsersBusinessLogic
 @inject NavigationManager NavigationManager
 
 
@@ -62,7 +61,7 @@
 
 @code {
     private bool _collapseNavMenu = true;
-    private UserDto loggedUser = new UserDto();
+    private UserDto loggedUser = new();
     private string? NavMenuCssClass => _collapseNavMenu ? "collapse" : null;
 
     protected override async Task OnInitializedAsync()
@@ -71,7 +70,6 @@
         {
             var user = SessionBusinessLogic.GetSessionUser();
             loggedUser = UsersBusinessLogic.ConvertToDto(user);
-
         }
         catch (Exception e)
         {
@@ -79,7 +77,7 @@
             throw;
         }
     }
-    
+
     private void ToggleNavMenu()
     {
         _collapseNavMenu = !_collapseNavMenu;

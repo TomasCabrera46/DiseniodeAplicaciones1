@@ -11,7 +11,7 @@ public class TeamTests
     public void CreateTeam()
     {
         Team newTeam = new Team();
-        
+
         Assert.IsNotNull(newTeam);
     }
     [TestMethod]
@@ -29,16 +29,16 @@ public class TeamTests
            new User { Name = "UserTwo" },
            new User { Name = "UserThree" }
        };
- 
+
        Team team = new Team(nameExpected,createUser, creationDateExpected, descriptionExpected, maxUsersExpected,users);
-    
+
        Assert.AreEqual(nameExpected, team.TeamName);
        Assert.AreEqual(creationDateExpected, DateTime.Today);
        Assert.AreEqual(descriptionExpected, team.TeamDescription);
        Assert.AreEqual(maxUsersExpected, team.MaxUsers);
-       Assert.AreEqual(users.Count, team.ListUser.Count); 
-       CollectionAssert.AreEqual(users, team.ListUser); 
-       
+       Assert.AreEqual(users.Count, team.ListUser.Count);
+       CollectionAssert.AreEqual(users, team.ListUser);
+
     }
     [TestMethod]
     public void CreateTeam_ShouldThrowException_WhenUserIsNotAdmin()
@@ -59,9 +59,9 @@ public class TeamTests
             new Team("TeamName", createUserNoAdmin, DateTime.Now, "Test",10,users);
         }, "Only administrators can create teams.");
     }
-    
-    
-    
+
+
+
     [TestMethod]
     [ExpectedException(typeof(TeamException))]
     public void TeamNameEmptyException()
@@ -71,7 +71,7 @@ public class TeamTests
         team.TeamName = nameExpected;
         Assert.ThrowsException<TeamException>((() => team.TeamName = nameExpected));
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(TeamException))]
     public void TeamNameNullException()
@@ -82,7 +82,7 @@ public class TeamTests
         Assert.ThrowsException<TeamException>((() => team.TeamName = nameExpected));
 
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(TeamException))]
     public void DateOfCreationGreaterThanCurrent()
@@ -93,7 +93,7 @@ public class TeamTests
         Assert.ThrowsException<TeamException>((() => newTeam.CreationDate = dateFuture));
 
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(TeamException))]
     public void CreationDateMustNotBeTooOld()
@@ -104,19 +104,19 @@ public class TeamTests
         Assert.ThrowsException<TeamException>((() => newTeam.CreationDate = dateTooOld));
 
     }
-    
-    
+
+
     [TestMethod]
     [ExpectedException(typeof(TeamException))]
     public void TeamDescriptionEmptyException()
     {
-        
+
         string descriptionExpected = "";
         Team team = new Team();
         team.TeamDescription = descriptionExpected;
         Assert.ThrowsException<TeamException>((Action)(() => team.TeamDescription = descriptionExpected));
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(TeamException))]
     public void TeamDescriptionNullException()
@@ -126,7 +126,7 @@ public class TeamTests
         team.TeamDescription = descriptionExpected;
         Assert.ThrowsException<TeamException>((() => team.TeamDescription = descriptionExpected));
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(TeamException))]
     public void TeamMaxUsers0Exception()
@@ -136,9 +136,9 @@ public class TeamTests
         team.MaxUsers = maxUsers;
         Assert.ThrowsException<TeamException>((() => team.MaxUsers = maxUsers));
     }
-   
 
-    [TestMethod]    
+
+    [TestMethod]
     public void Team_WhenUserListIsEmpty_ShouldThrowTeamException()
     {
         // Arrange
@@ -148,11 +148,11 @@ public class TeamTests
         DateTime creationDate = DateTime.Now;
         string teamDescription = "Description of the team";
         int maxUsers = 5;
-        List<User> emptyUsersList = new List<User>();  
+        List<User> emptyUsersList = new List<User>();
 
         Assert.ThrowsException<TeamException>(() => new Team(teamName,createUser, creationDate, teamDescription, maxUsers, emptyUsersList));
     }
-    
+
     [TestMethod]
     public void TeamWhenUserListExceedsMaxUserShouldThrowTeamException()
     {
@@ -161,17 +161,17 @@ public class TeamTests
         string teamName = "Team A";
         DateTime creationDate = DateTime.Now;
         string teamDescription = "Description of the team";
-        int maxUsers = 3;  
+        int maxUsers = 3;
         List<User> users = new List<User>
         {
             new User { Name = "UserOne" },
             new User { Name = "UserTwo" },
             new User { Name = "UserThree" },
-            new User { Name = "UserFour" }  
+            new User { Name = "UserFour" }
         };
 
-        
-        
+
+
         Assert.ThrowsException<TeamException>(() => new Team(teamName,createUser, creationDate, teamDescription, maxUsers, users));
     }
 

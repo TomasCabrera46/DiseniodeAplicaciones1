@@ -1,25 +1,44 @@
-using System.Text.RegularExpressions;
 using Domain.ExceptionsDomain;
+
 namespace Domain;
 
 public class Comment
 {
-    private string _commentTitle;
     private string _commentBody;
     private DateTime _commentDate;
     private bool _commentResolved;
     private User? _commentResolvedBy;
-    private DateTime? _commentResolvedDate; 
+    private DateTime? _commentResolvedDate;
+    private string _commentTitle;
     private PanelTask? _panelTask;
+
+    public Comment()
+    {
+        CommentResolved = false;
+        CommentResolvedBy = null;
+        CommentResolvedDate = null;
+    }
+
+    public Comment(string commentTitle, string commentBody, PanelTask taskPanel)
+    {
+        CommentTitle = commentTitle;
+        CommentBody = commentBody;
+        CommentDate = DateTime.Today;
+        PanelTask = taskPanel;
+        CommentResolved = false;
+        CommentResolvedBy = null;
+        CommentResolvedDate = null;
+    }
 
     public int Id { get; set; }
 
     public int PanelTaskId { get; set; }
-    
+
     public virtual PanelTask Task { get; set; }
+
     public string? CommentTitle
     {
-        get { return _commentTitle; }
+        get => _commentTitle;
         set
         {
             if (value == null)
@@ -27,12 +46,11 @@ public class Comment
             ValidateCommentTitle(value);
             _commentTitle = value;
         }
-         
     }
-    
+
     public string? CommentBody
     {
-        get { return _commentBody; }
+        get => _commentBody;
         set
         {
             if (value == null)
@@ -40,25 +58,21 @@ public class Comment
             ValidateCommentBody(value);
             _commentBody = value;
         }
-         
     }
-    
+
     public DateTime CommentDate
     {
-        get { return _commentDate; }
+        get => _commentDate;
         set
         {
-            if (value.Date != DateTime.Today)
-            {
-                throw new CommentException("The comment date must be the current date.");
-            }
+            if (value.Date != DateTime.Today) throw new CommentException("The comment date must be the current date.");
             _commentDate = value;
         }
     }
 
-    public Boolean CommentResolved
+    public bool CommentResolved
     {
-        get { return _commentResolved; }
+        get => _commentResolved;
         set
         {
             _commentResolved = value;
@@ -72,7 +86,7 @@ public class Comment
 
     public User? CommentResolvedBy
     {
-        get { return _commentResolvedBy; }
+        get => _commentResolvedBy;
         set
         {
             if (CommentResolved)
@@ -88,18 +102,16 @@ public class Comment
             }
         }
     }
-    
+
     public DateTime? CommentResolvedDate
     {
-        get { return _commentResolvedDate; }
+        get => _commentResolvedDate;
         set
         {
             if (CommentResolved)
             {
                 if (value.HasValue && value.Value.Date < _commentDate.Date)
-                {
                     throw new CommentException("The comment resolved date cannot be before the comment date.");
-                }
                 _commentResolvedDate = value;
             }
             else
@@ -109,29 +121,13 @@ public class Comment
             }
         }
     }
-    
+
     public PanelTask PanelTask
     {
-        get { return _panelTask; }
+        get => _panelTask;
         set => _panelTask = value ?? throw new PanelException("The panelTask must have a team associated");
     }
-    public Comment()
-    {
-        CommentResolved = false;
-        CommentResolvedBy = null;
-        CommentResolvedDate = null;
-    }
-    public Comment(string commentTitle, string commentBody, PanelTask taskPanel)
-    {
-        CommentTitle = commentTitle;
-        CommentBody = commentBody;
-        CommentDate = DateTime.Today;
-        PanelTask = taskPanel;
-        CommentResolved = false;
-        CommentResolvedBy = null;
-        CommentResolvedDate = null;
-    }
-    
+
     private void ValidateCommentTitle(string commentTitle)
     {
         if (string.IsNullOrWhiteSpace(commentTitle))
@@ -149,5 +145,4 @@ public class Comment
         if (string.IsNullOrWhiteSpace(commentResolvedBy))
             throw new CommentException("The comment resolved by cannot be empty.");
     }
-    
 }

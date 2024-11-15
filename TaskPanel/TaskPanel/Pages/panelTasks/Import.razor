@@ -1,10 +1,8 @@
 ﻿@page "/panelTasks/import"
-@using BusinessLogic;
-@using Domain
-@using OfficeOpenXml;
+@using BusinessLogic
 
-@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
-@inject BusinessLogic.ImportBusinessLogic ImportBusinessLogic
+@inject SessionBusinessLogic SessionBusinessLogic
+@inject ImportBusinessLogic ImportBusinessLogic
 @inject NavigationManager NavigationManager
 
 <h3>Import Tasks</h3>
@@ -25,7 +23,7 @@
 @code {
     private string? _errorMessage = string.Empty;
     private string? _successMessage = string.Empty;
-    private bool _fileLoaded = false; // Para habilitar el botón
+    private bool _fileLoaded; // Para habilitar el botón
     private Stream? _fileStream; // Para almacenar el stream del archivo cargado
     private string? _fileExtension; // Para almacenar la extensión del archivo cargado
 

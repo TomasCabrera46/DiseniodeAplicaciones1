@@ -1,24 +1,17 @@
-using Repository;
 using Domain;
 using Microsoft.EntityFrameworkCore;
-
 
 namespace Repository;
 
 public class TeamsRepositoryMemory : IRepository<Team, string>
 {
     private readonly SqlContext _context;
-
-    /*public static List<Team> teamsPreLoad = new List<Team>()
-    {
-        new Team("Team1", UserRepositoryMemory.userPreLoad[0], DateTime.Today, "Team loaded in preload.", 10, UserRepositoryMemory.userPreLoad)
-    };*/
     
     public TeamsRepositoryMemory(SqlContext context)
     {
         _context = context;
     }
-
+    
     public Team Add(Team team)
     {
         if (team == null)
@@ -41,22 +34,18 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
     public Team FindByParameter(string teamName)
     {
         if (string.IsNullOrWhiteSpace(teamName))
-        {
             throw new ArgumentException("El nombre del equipo no puede estar vacío o nulo.", nameof(teamName));
-        }
 
         return _context.Teams.FirstOrDefault(t => t.TeamName.ToLower() == teamName.ToLower());
-
     }
 
     public bool Exists(string teamName)
     {
         if (string.IsNullOrWhiteSpace(teamName))
-        {
             throw new ArgumentException("The team name cannot be empty or null.", nameof(teamName));
-        }
 
-        return _context.Teams.Any(t => t.TeamName.ToLower() == teamName.ToLower());    }
+        return _context.Teams.Any(t => t.TeamName.ToLower() == teamName.ToLower());
+    }
 
     public IList<Team> GetList()
     {
