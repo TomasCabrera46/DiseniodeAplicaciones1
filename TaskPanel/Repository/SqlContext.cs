@@ -11,7 +11,8 @@ public class SqlContext : DbContext
     public DbSet<Panel> Panels { get; set; }
     public DbSet<PanelTask> PanelTasks { get; set; }
     public DbSet<Bin> Bin { get; set; }
- 
+    public DbSet<Epic> Epics { get; set; }
+
 
     public SqlContext(DbContextOptions<SqlContext> options) : base(options)
     {
@@ -34,8 +35,6 @@ public class SqlContext : DbContext
             .HasMany<User>(x => x.Users)
             .WithMany(x => x.Teams);
         
-        
-        
         modelBuilder.Entity<Panel>()
             .HasMany(t => t.Tasks)
             .WithOne(p => p.Panel)
@@ -52,6 +51,12 @@ public class SqlContext : DbContext
             .HasMany(t => t.Comments)
             .WithOne(p => p.PanelTask)
             .HasForeignKey(p => p.PanelTaskId)
+            .OnDelete(DeleteBehavior.NoAction);
+        
+        modelBuilder.Entity<Epic>()
+            .HasMany(e => e.PanelTasks)
+            .WithOne(p => p.Epic)
+            .HasForeignKey(p => p.EpicId)
             .OnDelete(DeleteBehavior.NoAction);
         
         /*modelBuilder.Entity<User>()

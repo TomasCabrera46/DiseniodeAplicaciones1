@@ -23,7 +23,8 @@ public class PanelTask
     public int PanelId {get; set;}
     
     public virtual Panel Panel { get; set; }
-    
+    public virtual Epic? Epic { get; set; }
+    public int? EpicId { get; set; }
     
     public virtual List<Comment> Comments { get; set; }
 

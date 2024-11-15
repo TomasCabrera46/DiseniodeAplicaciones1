@@ -14,7 +14,7 @@ public class Epic
     private Match? _matchEpicTitle;
     private Match? _matchEpicDescription;
     private static readonly Regex RegexEpicTitle = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
-    public virtual List<PanelTask> PanelTasks { get; set; }
+    public virtual List<PanelTask>? PanelTasks { get; set; }
 
     public string? Title
     {
