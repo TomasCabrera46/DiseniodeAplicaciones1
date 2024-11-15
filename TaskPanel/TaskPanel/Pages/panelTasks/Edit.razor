@@ -78,7 +78,7 @@
             var loggedUser = SessionBusinessLogic.GetSessionUser();
             PanelTasksBusinessLogic.ModifyPanelTask(loggedUser, _task, PanelName, TeamName, TaskTitle);
             _errorMessage = string.Empty;
-            _successMessage = $"Task {_task.PanelName} updated successfully";
+            _successMessage = $"Task {_task.Title} updated successfully";
             await Task.Delay(1000);
             NavigationManager.NavigateTo($"/panelTasks/list/{PanelName}/{TeamName}");
         }

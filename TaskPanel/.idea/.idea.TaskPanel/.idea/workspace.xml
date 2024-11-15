@@ -11,23 +11,29 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/BusinessLogic/ExceptionBusinessLogic/NotificationLogicException.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/BusinessLogic/NotificationBusinessLogic.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Domain/Notification.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Dtos/NotificationDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Repository/NotificationRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/TaskPanel/Pages/notifications/List.razor" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic/CommentBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/CommentBusinessLogic.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic/PanelTasksBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/PanelTasksBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/TeamsBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/TeamsBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain.Test/PanelTaskTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/PanelTaskTests.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/PanelTask.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/PanelTask.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Dtos/PanelTaskDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Dtos/PanelTaskDto.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Comment.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Comment.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Panel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Panel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/User.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/User.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Dtos/CommentDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Dtos/CommentDto.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/CommentRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/CommentRepository.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Repository/Migrations/SqlContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/Migrations/SqlContextModelSnapshot.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/PanelRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/PanelRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/PanelTasksRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/PanelTasksRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/SqlContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/SqlContext.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Repository/TeamsRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/TeamsRepository.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Repository/UserRepositoryMemory.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/UserRepositoryMemory.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/Add.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/Add.razor" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/comments/List.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/comments/List.razor" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/Edit.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/Edit.razor" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/List.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/List.razor" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/panels/Edit.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/panels/Edit.razor" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/trash/List.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/trash/List.razor" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Shared/NavMenu.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Shared/NavMenu.razor" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -79,6 +85,7 @@
     <setting file="file://$PROJECT_DIR$/Repository/IRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/PanelTasksRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/SqlContext.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/TaskPanel/bin/Debug/net6.0/TaskPanel.deps.json" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/TaskPanel/wwwroot/css/bootstrap/bootstrap.min.css.map" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="KubernetesApiPersistence">{}</component>
@@ -122,6 +129,7 @@
     "88234d37-ad79-4337-a61b-420a44ef8982.executor": "Debug",
     "8d129776-5568-4f63-b4ba-cbb73e6d2c62.executor": "Debug",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "XThreadsFramesViewSplitterKey": "0.3785395",
     "a384082b-9f74-4318-a1a1-8593263ed1f6.executor": "Debug",
     "a7329d01-96f5-4273-bb1e-baab75bed843.executor": "Debug",
     "abd3d1f5-ca3b-4e98-96ab-8d21c369a304.executor": "Debug",
@@ -198,7 +206,7 @@
       <workItem from="1730923464381" duration="21420000" />
       <workItem from="1730981347657" duration="56713000" />
       <workItem from="1731430982842" duration="20458000" />
-      <workItem from="1731521861641" duration="22313000" />
+      <workItem from="1731521861641" duration="45365000" />
     </task>
     <servers />
   </component>
@@ -252,9 +260,17 @@
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/TaskPanel/Pages/trash/List.razor</url>
-          <line>110</line>
-          <option name="timeStamp" value="30" />
+          <url>file://$PROJECT_DIR$/BusinessLogic/NotificationBusinessLogic.cs</url>
+          <line>24</line>
+          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\BusinessLogic\NotificationBusinessLogic.cs" containingFunctionPresentation="Method 'DeleteNotification'">
+            <startOffsets>
+              <option value="720" />
+            </startOffsets>
+            <endOffsets>
+              <option value="745" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="55" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

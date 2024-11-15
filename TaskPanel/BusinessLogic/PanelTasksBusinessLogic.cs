@@ -146,7 +146,6 @@ public class PanelTasksBusinessLogic
     {
         Console.WriteLine($"Attempting to delete task with title: {taskTitle}");
 
-        // Utiliza GetTask para obtener una búsqueda precisa
         PanelTask panelTask = GetTask(panelName, panelTeamName, taskTitle);
         if (panelTask == null)
         {

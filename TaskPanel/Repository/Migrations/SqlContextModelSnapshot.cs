@@ -74,6 +74,9 @@ namespace Repository.Migrations
                     b.Property<string>("CommentTitle")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("CreatorUserId")
+                        .HasColumnType("int");
+
                     b.Property<int>("PanelTaskId")
                         .HasColumnType("int");
 
@@ -84,11 +87,34 @@ namespace Repository.Migrations
 
                     b.HasIndex("CommentResolvedById");
 
+                    b.HasIndex("CreatorUserId");
+
                     b.HasIndex("PanelTaskId");
 
                     b.HasIndex("TaskId");
 
                     b.ToTable("Comments");
+                });
+
+            modelBuilder.Entity("Domain.Notification", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+
+                    b.Property<string>("Message")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Notifications");
                 });
 
             modelBuilder.Entity("Domain.Panel", b =>
@@ -258,6 +284,12 @@ namespace Repository.Migrations
                         .WithMany()
                         .HasForeignKey("CommentResolvedById");
 
+                    b.HasOne("Domain.User", "CreatorUser")
+                        .WithMany()
+                        .HasForeignKey("CreatorUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("Domain.PanelTask", "PanelTask")
                         .WithMany("Comments")
                         .HasForeignKey("PanelTaskId")
@@ -272,9 +304,22 @@ namespace Repository.Migrations
 
                     b.Navigation("CommentResolvedBy");
 
+                    b.Navigation("CreatorUser");
+
                     b.Navigation("PanelTask");
 
                     b.Navigation("Task");
+                });
+
+            modelBuilder.Entity("Domain.Notification", b =>
+                {
+                    b.HasOne("Domain.User", "User")
+                        .WithMany("Notifications")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Domain.Panel", b =>
@@ -351,6 +396,8 @@ namespace Repository.Migrations
 
             modelBuilder.Entity("Domain.User", b =>
                 {
+                    b.Navigation("Notifications");
+
                     b.Navigation("binUser");
                 });
 #pragma warning restore 612, 618

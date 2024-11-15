@@ -11,6 +11,8 @@ public class SqlContext : DbContext
     public DbSet<Panel> Panels { get; set; }
     public DbSet<PanelTask> PanelTasks { get; set; }
     public DbSet<Bin> Bin { get; set; }
+    
+    public DbSet<Notification> Notifications { get; set; }
  
 
     public SqlContext(DbContextOptions<SqlContext> options) : base(options)
@@ -52,6 +54,12 @@ public class SqlContext : DbContext
             .HasMany(t => t.Comments)
             .WithOne(p => p.PanelTask)
             .HasForeignKey(p => p.PanelTaskId)
+            .OnDelete(DeleteBehavior.NoAction);
+        
+        modelBuilder.Entity<User>()
+            .HasMany(t => t.Notifications)
+            .WithOne(p => p.User)
+            .HasForeignKey(p => p.UserId)
             .OnDelete(DeleteBehavior.NoAction);
         
         /*modelBuilder.Entity<User>()
