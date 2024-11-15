@@ -137,6 +137,9 @@ public class PanelTasksBusinessLogic
         {
             taskDto.ExpirationDate = taskDto.ExpirationDate;
         }
+        taskToModify.EstimateTime = taskDto.EstimateTime;
+        taskToModify.RealTime = taskDto.RealTime;
+        _taskrepository.Update(taskToModify);
     }
 
     public void DeletePanelTask(User loggedUser, string panelName, string panelTeamName, string taskTitle, bool confirmed)
@@ -219,6 +222,8 @@ public class PanelTasksBusinessLogic
             Status = task.TaskStatus,
             Priority = task.TaskPriority,
             ExpirationDate = task.TaskExpirationDate,
+            EstimateTime = task.EstimateTime,
+            RealTime = task.RealTime,
             PanelName = task.Panel.PanelName,
             PanelTeam = task.Panel.Team.TeamName
         };
@@ -238,7 +243,9 @@ public class PanelTasksBusinessLogic
             TaskStatus = taskDto.Status,
             TaskPriority = taskDto.Priority,
             TaskExpirationDate = taskDto.ExpirationDate, 
-            BinId = null, // Asegura que BinId sea null
+            EstimateTime = taskDto.EstimateTime,
+            RealTime = taskDto.RealTime,
+            BinId = null, 
             IsInBin = false
         };
     }

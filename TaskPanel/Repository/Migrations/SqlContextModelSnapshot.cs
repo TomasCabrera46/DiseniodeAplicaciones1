@@ -131,10 +131,16 @@ namespace Repository.Migrations
                     b.Property<int?>("BinId")
                         .HasColumnType("int");
 
+                    b.Property<int>("EstimateTime")
+                        .HasColumnType("int");
+
                     b.Property<bool>("IsInBin")
                         .HasColumnType("bit");
 
                     b.Property<int>("PanelId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RealTime")
                         .HasColumnType("int");
 
                     b.Property<string>("TaskDescription")

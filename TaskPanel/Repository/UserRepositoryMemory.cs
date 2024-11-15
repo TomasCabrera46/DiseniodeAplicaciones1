@@ -73,17 +73,39 @@ public class UserRepositoryMemory : IRepository<User,string>
 
     public void Update(User user)
     {
-        //var existingItem = FindByParameter(user.EmailAddress);
-        //if (existingItem != null)
-        //{
-        //_context.Remove(existingItem);
-        //_context.Add(user);
-        _context.Users.Update(user);
-        _context.SaveChanges();
-        //}
-        
-        
+        // Buscar el usuario existente en la base de datos usando el Id e incluyendo las relaciones
+        var existingUser = _context.Users
+            .Include(u => u.Teams)    // Incluir los equipos asociados al usuario
+            .Include(u => u.binUser)  // Incluir el objeto binUser
+            .FirstOrDefault(u => u.Id == user.Id);
+
+        if (existingUser == null)
+        {
+            throw new ArgumentException($"No se encontró el usuario con el Id '{user.Id}'.");
+        }
+
+        // Actualizar solo los campos que han cambiado
+        existingUser.Name = user.Name;
+        existingUser.LastName = user.LastName;
+        existingUser.DateOfBirth = user.DateOfBirth;
+        existingUser.EmailAddress = user.EmailAddress;
+        existingUser.Password = user.Password;
+        existingUser.Rol = user.Rol;
+
+        try
+        {
+            // Guardar cambios en el contexto
+            _context.Users.Update(existingUser);
+            _context.SaveChanges();
+        }
+        catch (Exception ex)
+        {
+            // Manejo de excepciones
+            Console.WriteLine($"Error al actualizar el usuario: {ex.Message}");
+            throw new InvalidOperationException("Hubo un problema al actualizar el usuario.", ex);
+        }
     }
+
     
 
     
