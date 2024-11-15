@@ -86,6 +86,7 @@ public class Epic
 
     private void ValidateTaskDescription(String taskDescription)
     {
+        _matchEpicDescription = RegexEpicTitle.Match(taskDescription);
         if (taskDescription == "") throw new EpicException("The description can not be empty");
     }
 
