@@ -41,7 +41,7 @@ public class PanelBusinessLogic
 
         var creatorUser =
             _userrepository.FindByParameter(user
-                .EmailAddress); // Asegúrate de que `FindByParameter` obtenga el usuario desde la DB
+                .EmailAddress);
 
         if (creatorUser == null) throw new PanelLogicException("Creator user not found in the database.");
 
@@ -136,6 +136,10 @@ public class PanelBusinessLogic
         var isMember = teamToModify.Users.Contains(userRequestingChange);
         if (!isAdmin && !isMember)
             throw new UnauthorizedAccessException("Only administrators or group members can update a Panel.");
+        if (panelDto == null)
+            throw new PanelLogicException("Panel DTO cannot be null.");
+        if (string.IsNullOrEmpty(panelDto.Description))
+            throw new PanelLogicException("Panel description cannot be null or empty.");
 
         var team = _teamBusinessLogic.FindByParameter(panelDto.TeamName);
         panelToModify.PanelName = panelDto.Name;
@@ -155,6 +159,8 @@ public class PanelBusinessLogic
     public Panel ConvertToDomain(PanelDto dto)
     {
         if (dto == null) throw new PanelLogicException("Panel dto can not be null");
+        if (string.IsNullOrEmpty(dto.Description))
+            throw new PanelLogicException("Panel description cannot be null or empty.");
 
         Console.WriteLine($"name: {dto.Name}");
         return new Panel

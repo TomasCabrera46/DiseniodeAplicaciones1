@@ -17,6 +17,7 @@ public class TeamBusinessLogicTest
     private UsersBusinessLogic _usersBusinessLogic;
     private PanelRepositoryMemory _panelRepository;
     private PanelBusinessLogic _panelBusinessLogic;
+    
     private User _admin;
     private User _user;
     private User _user2;

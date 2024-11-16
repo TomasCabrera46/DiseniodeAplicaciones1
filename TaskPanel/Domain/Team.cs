@@ -17,22 +17,11 @@ public class Team
     private string? _teamDescription;
     private string? _teamName;
 
-    /*public List<User> ListUser
-    {
-        get { return _ListUsers; }
-        set
-        {
-            if (!value.Any() || value == null)
-                throw new TeamException("The ListUser can not be empty");
-            ValidateListUser(value);
-            _ListUsers = value;
-        }
-    }*/
-
 
     public Team()
     {
         Users = new List<User>();
+        Panels = new List<Panel>();
     }
 
     public Team(string teamName, User creator, DateTime creationDate, string teamDescription, int maxUsers,
@@ -44,6 +33,7 @@ public class Team
         TeamDescription = teamDescription;
         MaxUsers = maxUsers;
         Users = new List<User>();
+        Panels = new List<Panel>();
     }
 
     public int Id { get; set; }
@@ -108,6 +98,8 @@ public class Team
         _matchTeamName = RegexTeamName.Match(teamName);
 
         if (teamName == "") throw new TeamException("The team name can not be empty");
+        if (!_matchTeamName.Success) throw new TeamException("The team name is not valid");
+
     }
 
     private void ValidateTeamDescription(string teamDescription)
@@ -115,6 +107,8 @@ public class Team
         _matchTeamDescription = RegexTeamName.Match(teamDescription);
 
         if (teamDescription == "") throw new TeamException("The team description can not be empty");
+        if (!_matchTeamDescription.Success) throw new TeamException("The team description is not valid");
+
     }
 
     private void ValidateListUser(List<User> users)
