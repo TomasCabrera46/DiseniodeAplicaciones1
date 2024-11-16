@@ -73,7 +73,7 @@ public class ImportBusinessLogic
         {
             var columns = lines[i].Split(',');
 
-            if (columns.Length < 5)
+            if (columns.Length < 6)
             {
                 LogError(lines[i], "Número incorrecto de columnas", logFilePath);
                 errorCount++;
@@ -85,6 +85,8 @@ public class ImportBusinessLogic
             var expirationDateText = columns[2].Trim();
             var panelName = columns[3].Trim();
             var teamName = columns[4].Trim();
+            int estimatedTime = int.Parse(columns[5].Trim());
+            //int epicId = columns[6].Trim();
 
             if (!DateTime.TryParseExact(expirationDateText, "yyyy-MM-dd", CultureInfo.InvariantCulture,
                     DateTimeStyles.None, out var expirationDate))
@@ -121,7 +123,8 @@ public class ImportBusinessLogic
                 TaskDescription = description,
                 Panel = panel,
                 TaskExpirationDate = expirationDate,
-                TaskStatus = "active"
+                TaskStatus = "active",
+                EstimateTime = estimatedTime,
                 //Epic = epic
             };
 
@@ -153,7 +156,8 @@ public class ImportBusinessLogic
             var expirationDateText = worksheet.Cells[row, 3].Text.Trim();
             var panelName = worksheet.Cells[row, 4].Text.Trim();
             var teamName = worksheet.Cells[row, 5].Text.Trim();
-            //string epicIdText = worksheet.Cells[row, 6].Text.Trim();
+            int estimatedTime = int.Parse(worksheet.Cells[row, 6].Text.Trim());
+            //int epicId = int.Parse(worksheet.Cells[row, 7].Text.Trim());
 
             if (!DateTime.TryParseExact(expirationDateText, "yyyy-MM-dd", CultureInfo.InvariantCulture,
                     DateTimeStyles.None, out var expirationDate))
@@ -190,7 +194,8 @@ public class ImportBusinessLogic
                 TaskDescription = description,
                 Panel = panel,
                 TaskExpirationDate = expirationDate,
-                TaskStatus = "active"
+                TaskStatus = "active",
+                EstimateTime = estimatedTime,
                 //Epic = epic
             };
 
@@ -205,250 +210,3 @@ public class ImportBusinessLogic
         File.AppendAllText(logFilePath, $"Error en '{source}': {message}{Environment.NewLine}");
     }
 }
-
-
-/*using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.IO;
-using System.Linq;
-using System.Text;
-using BusinessLogic.ExceptionBusinessLogic;
-using Domain;
-using OfficeOpenXml;
-using Repository;
-
-namespace BusinessLogic
-{
-public class ImportBusinessLogic
-{
-    private readonly IRepository<Panel, string> _panelRepository;
-    private readonly IRepository<PanelTask, string> _panelTaskRepository;
-    private readonly PanelBusinessLogic _panelBusinessLogic;
-
-    public ImportBusinessLogic(IRepository<Panel, string> panelRepository,
-        IRepository<PanelTask, string> panelTaskRepository, PanelBusinessLogic panelBusinessLogic)
-    {
-        _panelRepository = panelRepository;
-        _panelTaskRepository = panelTaskRepository;
-        _panelBusinessLogic = panelBusinessLogic;
-    }
-
-    public void ImportTasks(string[] lines, User loggedUser)
-    {
-        var projectDirectory = Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName;
-        var logFileName = $"ErrorsImport-{loggedUser.Name}.txt";
-        var logFilePath = Path.Combine(projectDirectory, logFileName);
-        if (!lines.Any())
-        {
-            var errorMsg = $"{DateTime.Now}: Imported file empty.";
-            LogError(string.Empty, errorMsg, logFilePath);
-            throw new ImportLogicException("The CSV file is empty, no tasks were imported.");
-        }
-
-        int errorCount = 0;
-        try
-        {
-            foreach (var line in lines)
-            {
-                var columns = line.Split(',');
-
-                if (columns.Length != 5)
-                {
-                    LogError(line, "Wrong number of columns", logFilePath);
-                    errorCount++;
-                    continue;
-                }
-
-                string title = columns[0].Trim();
-                string description = columns[1].Trim();
-                string panelName = columns[3].Trim();
-                string panelTeamName = columns[4].Trim();
-
-                if (!DateTime.TryParseExact(columns[2], new[] { "yyyy-MM-dd" }, CultureInfo.InvariantCulture,
-                        DateTimeStyles.None, out var expirationDate))
-                {
-                    LogError(line, "Invalid date format", logFilePath);
-                    errorCount++;
-                    continue;
-                }
-
-                var panel = _panelBusinessLogic.FindByTwoParameters(panelTeamName, panelName);
-                if (panel == null)
-                {
-                    LogError(line, $"Panel '{panelName}' not found", logFilePath);
-                    errorCount++;
-                    continue;
-                }
-
-                if (panel.Tasks == null)
-                {
-                    panel.Tasks = new List<PanelTask>();
-                }
-
-                var existingTaskInPanel = panel.Tasks.FirstOrDefault(t => t.TaskTitle == title);
-                if (existingTaskInPanel != null)
-                {
-                    var errorMsg = $"A task with title '{title}' already exists in panel '{panelName}'";
-                    LogError(line, errorMsg, logFilePath);
-                    throw new ImportLogicException(errorMsg);
-                }
-
-                var task = new PanelTask
-                {
-                    TaskTitle = title,
-                    TaskPriority = "medium",
-                    TaskDescription = description,
-                    Panel = panel,
-                    TaskExpirationDate = expirationDate,
-                    TaskStatus = "active"
-                };
-
-                panel.Tasks.Add(task);
-
-                _panelTaskRepository.Add(task);
-            }
-
-            if (errorCount > 0)
-            {
-                Console.WriteLine($"{errorCount} errors were logged in log file: {logFileName}");
-                throw new ImportLogicException($"{errorCount} errors were logged in log file: {logFileName}");
-            }
-        }
-        catch (Exception ex)
-        {
-            LogError(string.Empty, $"Unexpected error: {ex.Message}", logFilePath);
-            throw new ImportLogicException($"Unexpected error during import: {ex.Message}");
-        }
-    }
-
-    private void LogError(string originalLine, string errorMessage, string logFilePath)
-    {
-        var logMessage = $"{DateTime.UtcNow:O} | Error: {errorMessage} | Línea: {originalLine}";
-        File.AppendAllText(logFilePath, logMessage + Environment.NewLine);
-    }
-}
-}*/
-
-
-/*using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.IO;
-using System.Linq;
-using System.Text;
-using BusinessLogic.ExceptionBusinessLogic;
-using Domain;
-using Repository;
-
-namespace BusinessLogic
-{
-    public class ImportBusinessLogic
-    {
-        private readonly IRepository<Panel, string> _panelRepository;
-        private readonly IRepository<PanelTask, string> _panelTaskRepository;
-        private readonly PanelBusinessLogic _panelBusinessLogic;
-
-        public ImportBusinessLogic(IRepository<Panel, string> panelRepository,
-            IRepository<PanelTask, string> panelTaskRepository, PanelBusinessLogic panelBusinessLogic)
-        {
-            _panelRepository = panelRepository;
-            _panelTaskRepository = panelTaskRepository;
-            _panelBusinessLogic = panelBusinessLogic;
-        }
-
-        public void ImportTasks(string[] lines, User loggedUser)
-        {
-            var projectDirectory = Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName;
-            var logFileName = $"ErrorsImport-{loggedUser.Name}.txt";
-            var logFilePath = Path.Combine(projectDirectory, logFileName);
-            if (!lines.Any())
-            {
-                var errorMsg = $"{DateTime.Now}: Imported file empty.";
-                LogError(string.Empty, errorMsg, logFilePath);
-                throw new ImportLogicException("The CSV file is empty, no tasks were imported.");
-            }
-
-            int errorCount = 0;
-            try
-            {
-                foreach (var line in lines)
-                {
-                    var columns = line.Split(',');
-
-                    if (columns.Length != 5)
-                    {
-                        LogError(line, "Wrong number of columns", logFilePath);
-                        errorCount++;
-                        continue;
-                    }
-
-                    string title = columns[0].Trim();
-                    string description = columns[1].Trim();
-                    string panelName = columns[3].Trim();
-                    string panelTeamName = columns[4].Trim();
-
-                    if (!DateTime.TryParseExact(columns[2], new[] { "yyyy-MM-dd" }, CultureInfo.InvariantCulture,
-                            DateTimeStyles.None, out var expirationDate))
-                    {
-                        LogError(line, "Invalid date format", logFilePath);
-                        errorCount++;
-                        continue;
-                    }
-
-                    var panel = _panelBusinessLogic.FindByTwoParameters(panelTeamName, panelName);
-                    if (panel == null)
-                    {
-                        LogError(line, $"Panel '{panelName}' not found", logFilePath);
-                        errorCount++;
-                        continue;
-                    }
-
-                    if (panel.Tasks == null)
-                    {
-                        panel.Tasks = new List<PanelTask>();
-                    }
-
-                    var existingTaskInPanel = panel.Tasks.FirstOrDefault(t => t.TaskTitle == title);
-                    if (existingTaskInPanel != null)
-                    {
-                        var errorMsg = $"A task with title '{title}' already exists in panel '{panelName}'";
-                        LogError(line, errorMsg, logFilePath);
-                        throw new ImportLogicException(errorMsg);
-                    }
-
-                    var task = new PanelTask
-                    {
-                        TaskTitle = title,
-                        TaskPriority = "medium",
-                        TaskDescription = description,
-                        Panel = panel,
-                        TaskExpirationDate = expirationDate,
-                        TaskStatus = "active"
-                    };
-
-                    panel.Tasks.Add(task);
-
-                    _panelTaskRepository.Add(task);
-                }
-
-                if (errorCount > 0)
-                {
-                    Console.WriteLine($"{errorCount} errors were logged in log file: {logFileName}");
-                    throw new ImportLogicException($"{errorCount} errors were logged in log file: {logFileName}");
-                }
-            }
-            catch (Exception ex)
-            {
-                LogError(string.Empty, $"Unexpected error: {ex.Message}", logFilePath);
-                throw new ImportLogicException($"Unexpected error during import: {ex.Message}");
-            }
-        }
-
-        private void LogError(string originalLine, string errorMessage, string logFilePath)
-        {
-            var logMessage = $"{DateTime.UtcNow:O} | Error: {errorMessage} | Línea: {originalLine}";
-            File.AppendAllText(logFilePath, logMessage + Environment.NewLine);
-        }
-    }
-}*/
