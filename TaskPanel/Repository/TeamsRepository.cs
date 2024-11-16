@@ -81,8 +81,12 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
             Console.WriteLine($"Error al actualizar el equipo: {ex.Message}");
             throw new InvalidOperationException("Hubo un problema al actualizar el equipo.", ex);
         }
+        
+        
     }
-
-
-
+    public void Clear()
+    {
+        _context.Users.RemoveRange(_context.Users);
+        _context.SaveChanges();
+    }
 }

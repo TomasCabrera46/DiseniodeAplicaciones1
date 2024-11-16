@@ -1,4 +1,4 @@
-/*
+using Microsoft.EntityFrameworkCore;
 using Domain;
 
 
@@ -8,11 +8,44 @@ namespace Repository.Test;
 public class TeamsRepositoryMemoryTests
 {
     private TeamsRepositoryMemory _teamsRepository;
+    private SqlContext _context;
+    private User _user;
+    private User _user2;
 
     [TestInitialize]
     public void Setup()
     {
-        _teamsRepository = new TeamsRepositoryMemory();
+        var options = new DbContextOptionsBuilder<SqlContext>()
+            .UseInMemoryDatabase("TestDatabase")
+            .Options;
+
+        _context = new SqlContext(options);
+        
+        _teamsRepository = new TeamsRepositoryMemory(_context);
+        _context.Database.EnsureDeleted();
+        _context.Database.EnsureCreated();
+        
+        _user = new User
+        {
+            Id = -1,
+            Name = "John",
+            LastName = "Doe",
+            EmailAddress = "john.doe@example.com",
+            Password = "Passw_@123",
+            Rol = "user",
+            DateOfBirth = new DateTime(1990, 1, 1)
+        };
+
+        _user2 = new User
+        {
+            Id = -2,
+            Name = "Pepe",
+            LastName = "Doe",
+            EmailAddress = "pepe.doe@example.com",
+            Password = "Passw_@123",
+            Rol = "user",
+            DateOfBirth = new DateTime(1990, 1, 1)
+        };
     }
 
     [TestMethod]
@@ -101,13 +134,16 @@ public class TeamsRepositoryMemoryTests
     [TestMethod]
     public void Update_Team_Should_Update_Existing_Team()
     {
-        var team = new Team { TeamName = "Team A" };
+        var team = new Team { Id = 1,TeamName = "Team A" };
         _teamsRepository.Add(team);
-        var updatedTeam = new Team { TeamName = "Team A", TeamDescription = "Updated Team A" };
+        var updatedTeam = new Team { Id = 1 ,TeamName = "Team A", TeamDescription = "Updated Team A" , MaxUsers = 10};
         _teamsRepository.Update(updatedTeam);
         var result = _teamsRepository.FindByParameter("Team A");
         Assert.AreEqual("Updated Team A", result.TeamDescription);
     }
+    
+    
+    
 }
-*/
+
 
