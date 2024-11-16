@@ -33,7 +33,9 @@ public class UserRepositoryMemory : IRepository<User, string>
 
     public bool Exists(string key)
     {
-        throw new NotImplementedException();
+    if (string.IsNullOrEmpty(key)) throw new ArgumentException("Key cannot be null or empty.", nameof(key));
+
+    return _context.Users.Any(u => u.EmailAddress.Equals(key, StringComparison.OrdinalIgnoreCase));
     }
 
 
@@ -81,6 +83,7 @@ public class UserRepositoryMemory : IRepository<User, string>
     
     public void Clear()
     {
-        
+        _context.Users.RemoveRange(_context.Users);
+        _context.SaveChanges();
     }
 }
