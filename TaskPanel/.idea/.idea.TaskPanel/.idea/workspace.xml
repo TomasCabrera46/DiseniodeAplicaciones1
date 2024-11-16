@@ -11,47 +11,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/BusinessLogic/ExceptionBusinessLogic/NotificationLogicException.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BusinessLogic/NotificationBusinessLogic.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Notification.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Dtos/NotificationDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Repository/Migrations/20241114190849_AddEstimateAndRealTime.Designer.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Repository/Migrations/20241114190849_AddEstimateAndRealTime.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Repository/Migrations/20241115181318_AddNotifications.Designer.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Repository/Migrations/20241115181318_AddNotifications.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Repository/Migrations/20241115210757_AddCreatoruserComment.Designer.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Repository/Migrations/20241115210757_AddCreatoruserComment.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Repository/NotificationRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/TaskPanel/Pages/notifications/List.razor" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/BinBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/BinBusinessLogic.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic/CommentBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/CommentBusinessLogic.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/PanelTasksBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/PanelTasksBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/TeamsBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/TeamsBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain.Test/PanelTaskTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/PanelTaskTests.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Domain/Comment.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Comment.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Panel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Panel.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Domain/PanelTask.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/PanelTask.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Domain/User.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/User.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Dtos/CommentDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Dtos/CommentDto.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Dtos/PanelTaskDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Dtos/PanelTaskDto.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Repository/CommentRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/CommentRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/Migrations/SqlContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/Migrations/SqlContextModelSnapshot.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/PanelRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/PanelRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/PanelTasksRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/PanelTasksRepository.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Repository/SqlContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/SqlContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/TeamsRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/TeamsRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/UserRepositoryMemory.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/UserRepositoryMemory.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/comments/List.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/comments/List.razor" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/Add.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/Add.razor" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/Edit.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/Edit.razor" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/List.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/List.razor" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/panels/Edit.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/panels/Edit.razor" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/trash/List.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/trash/List.razor" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel/Shared/NavMenu.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Shared/NavMenu.razor" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -181,7 +149,7 @@
     "f51463e6-b439-4aa2-a38e-ad52c1502657.executor": "Debug",
     "fe277c81-de62-4d75-9e1a-944ac6ea80cc.executor": "Debug",
     "ff94dda4-2536-4792-947b-ebddb193e261.executor": "Debug",
-    "git-widget-placeholder": "Merging feature/fix__tests",
+    "git-widget-placeholder": "feature/fix__tests",
     "ignore.virus.scanning.warn.message": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -254,39 +222,39 @@
       <expand>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 20% 3115/3914" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 4837/4837" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 20% 3115/3914" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 33% 475/712" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 4837/4837" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 843/843" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 20% 3115/3914" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 33% 475/712" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 33% 475/712" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 4837/4837" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 843/843" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 843/843" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 20% 3115/3914" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 33% 475/712" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 33% 475/712" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="TeamsBusinessLogic 99% 1/104" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 4837/4837" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 843/843" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 843/843" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="PanelBusinessLogic 0% 107/107" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 20% 3115/3914" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 33% 475/712" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 33% 475/712" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="PanelBusinessLogic 90% 11/106" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 4837/4837" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 843/843" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 843/843" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="TeamsBusinessLogic 0% 105/105" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 20% 3115/3914" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 33% 475/712" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 33% 475/712" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="UsersBusinessLogic 39% 47/77" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 4837/4837" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 843/843" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 843/843" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="UsersBusinessLogic 0% 78/78" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
       </expand>
       <select />

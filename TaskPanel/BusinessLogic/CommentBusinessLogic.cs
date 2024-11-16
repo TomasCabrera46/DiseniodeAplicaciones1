@@ -11,6 +11,7 @@ public class CommentBusinessLogic
     private readonly IRepository<User, string> _userRepository;
     private readonly IRepository<Team, string> _teamRepository; 
     private readonly UsersBusinessLogic _userBusinessLogic;
+    private readonly PanelTasksBusinessLogic _panelTasksBusinessLogic;
 
     public CommentBusinessLogic(IRepository<Comment, string> commentRepository,
         IRepository<User, string> userRepository

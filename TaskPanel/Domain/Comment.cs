@@ -20,7 +20,7 @@ public class Comment
         CommentResolvedDate = null;
     }
 
-    public Comment(string commentTitle, string commentBody, PanelTask taskPanel)
+    public Comment(string commentTitle, string commentBody, PanelTask taskPanel, User? commentDtoCreatorComment)
     {
         CommentTitle = commentTitle;
         CommentBody = commentBody;
@@ -138,7 +138,7 @@ public class Comment
         get => _panelTask;
         set => _panelTask = value ?? throw new PanelException("The panelTask must have a team associated");
     }
-    public Comment()
+    /*public Comment()
     {
         CommentResolved = false;
         CommentResolvedBy = null;
@@ -154,7 +154,7 @@ public class Comment
         CommentResolvedBy = null;
         CommentResolvedDate = null;
         CreatorUser = creatorCommentUser;
-    }
+    }*/
     
     private void ValidateCommentTitle(string commentTitle)
     {

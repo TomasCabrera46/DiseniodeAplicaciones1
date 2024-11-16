@@ -53,22 +53,6 @@ public class User
     public virtual Bin? binUser { get; set; }
 
     public virtual List<Notification> Notifications { get; set; } = new List<Notification>();
-    
-
-
-     
-     public string? Name
-     {
-         get { return _name; }
-         set
-         {
-             if (value == null)
-                 throw new UserException("The name can not be null");
-             ValidateName(value);
-             _name = value;
-         }
-         
-     }
 
     public string? Name
     {

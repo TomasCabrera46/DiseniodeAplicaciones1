@@ -140,8 +140,7 @@ public class PanelBusinessLogic
             throw new PanelLogicException("Panel DTO cannot be null.");
         if (string.IsNullOrEmpty(panelDto.Description))
             throw new PanelLogicException("Panel description cannot be null or empty.");
-
-        var team = _teamBusinessLogic.FindByParameter(panelDto.TeamName);
+        
         panelToModify.PanelName = panelDto.Name;
         Team team = _teamBusinessLogic.FindByParameter(panelDto.TeamName);
         panelToModify.Team = team;
