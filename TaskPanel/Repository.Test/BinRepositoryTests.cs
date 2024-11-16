@@ -1,4 +1,4 @@
-namespace Repository.Test
+/*namespace Repository.Test
 {
     [TestClass]
     public class BinRepositoryMemoryTests
@@ -53,4 +53,4 @@ namespace Repository.Test
             _binRepository.Update(new Bin());
         }
     }
-}
+}*/

@@ -12,8 +12,8 @@ using Repository;
 namespace Repository.Migrations
 {
     [DbContext(typeof(SqlContext))]
-    [Migration("20241029131337_Initial")]
-    partial class Initial
+    [Migration("20241114190849_AddEstimateAndRealTime")]
+    partial class AddEstimateAndRealTime
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -38,9 +38,59 @@ namespace Repository.Migrations
                     b.Property<int>("CantMax")
                         .HasColumnType("int");
 
+                    b.Property<int?>("UserId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
+                    b.HasIndex("UserId")
+                        .IsUnique()
+                        .HasFilter("[UserId] IS NOT NULL");
+
                     b.ToTable("Bin");
+                });
+
+            modelBuilder.Entity("Domain.Comment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+
+                    b.Property<string>("CommentBody")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CommentDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("CommentResolved")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("CommentResolvedById")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("CommentResolvedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CommentTitle")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("PanelTaskId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TaskId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CommentResolvedById");
+
+                    b.HasIndex("PanelTaskId");
+
+                    b.HasIndex("TaskId");
+
+                    b.ToTable("Comments");
                 });
 
             modelBuilder.Entity("Domain.Panel", b =>
@@ -60,16 +110,16 @@ namespace Repository.Migrations
                     b.Property<string>("PanelName")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("PanelTeamId")
+                    b.Property<int>("TeamId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
                     b.HasIndex("CreatorUserId");
 
-                    b.HasIndex("PanelTeamId");
+                    b.HasIndex("TeamId");
 
-                    b.ToTable("Panel");
+                    b.ToTable("Panels");
                 });
 
             modelBuilder.Entity("Domain.PanelTask", b =>
@@ -83,10 +133,16 @@ namespace Repository.Migrations
                     b.Property<int?>("BinId")
                         .HasColumnType("int");
 
+                    b.Property<int>("EstimateTime")
+                        .HasColumnType("int");
+
                     b.Property<bool>("IsInBin")
                         .HasColumnType("bit");
 
                     b.Property<int>("PanelId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RealTime")
                         .HasColumnType("int");
 
                     b.Property<string>("TaskDescription")
@@ -110,7 +166,7 @@ namespace Repository.Migrations
 
                     b.HasIndex("PanelId");
 
-                    b.ToTable("PanelTask");
+                    b.ToTable("PanelTasks");
                 });
 
             modelBuilder.Entity("Domain.Team", b =>
@@ -135,7 +191,7 @@ namespace Repository.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Team");
+                    b.ToTable("Teams");
                 });
 
             modelBuilder.Entity("Domain.User", b =>
@@ -145,9 +201,6 @@ namespace Repository.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
-
-                    b.Property<int>("BinUserId")
-                        .HasColumnType("int");
 
                     b.Property<DateTime>("DateOfBirth")
                         .HasColumnType("datetime2");
@@ -171,16 +224,59 @@ namespace Repository.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("TeamId")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
-                    b.HasIndex("BinUserId");
-
-                    b.HasIndex("TeamId");
-
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("TeamUser", b =>
+                {
+                    b.Property<int>("TeamsId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UsersId")
+                        .HasColumnType("int");
+
+                    b.HasKey("TeamsId", "UsersId");
+
+                    b.HasIndex("UsersId");
+
+                    b.ToTable("TeamUser");
+                });
+
+            modelBuilder.Entity("Bin", b =>
+                {
+                    b.HasOne("Domain.User", "userBin")
+                        .WithOne("binUser")
+                        .HasForeignKey("Bin", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.Navigation("userBin");
+                });
+
+            modelBuilder.Entity("Domain.Comment", b =>
+                {
+                    b.HasOne("Domain.User", "CommentResolvedBy")
+                        .WithMany()
+                        .HasForeignKey("CommentResolvedById");
+
+                    b.HasOne("Domain.PanelTask", "PanelTask")
+                        .WithMany("Comments")
+                        .HasForeignKey("PanelTaskId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("Domain.PanelTask", "Task")
+                        .WithMany()
+                        .HasForeignKey("TaskId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CommentResolvedBy");
+
+                    b.Navigation("PanelTask");
+
+                    b.Navigation("Task");
                 });
 
             modelBuilder.Entity("Domain.Panel", b =>
@@ -191,45 +287,48 @@ namespace Repository.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Domain.Team", "PanelTeam")
-                        .WithMany()
-                        .HasForeignKey("PanelTeamId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                    b.HasOne("Domain.Team", "Team")
+                        .WithMany("Panels")
+                        .HasForeignKey("TeamId")
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("CreatorUser");
 
-                    b.Navigation("PanelTeam");
+                    b.Navigation("Team");
                 });
 
             modelBuilder.Entity("Domain.PanelTask", b =>
                 {
-                    b.HasOne("Bin", null)
+                    b.HasOne("Bin", "bin")
                         .WithMany("Tasks")
-                        .HasForeignKey("BinId");
+                        .HasForeignKey("BinId")
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.HasOne("Domain.Panel", "Panel")
-                        .WithMany("ListPanelTask")
+                        .WithMany("Tasks")
                         .HasForeignKey("PanelId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("Panel");
+
+                    b.Navigation("bin");
                 });
 
-            modelBuilder.Entity("Domain.User", b =>
+            modelBuilder.Entity("TeamUser", b =>
                 {
-                    b.HasOne("Bin", "BinUser")
+                    b.HasOne("Domain.Team", null)
                         .WithMany()
-                        .HasForeignKey("BinUserId")
+                        .HasForeignKey("TeamsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Domain.Team", null)
-                        .WithMany("ListUser")
-                        .HasForeignKey("TeamId");
-
-                    b.Navigation("BinUser");
+                    b.HasOne("Domain.User", null)
+                        .WithMany()
+                        .HasForeignKey("UsersId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Bin", b =>
@@ -239,12 +338,22 @@ namespace Repository.Migrations
 
             modelBuilder.Entity("Domain.Panel", b =>
                 {
-                    b.Navigation("ListPanelTask");
+                    b.Navigation("Tasks");
+                });
+
+            modelBuilder.Entity("Domain.PanelTask", b =>
+                {
+                    b.Navigation("Comments");
                 });
 
             modelBuilder.Entity("Domain.Team", b =>
                 {
-                    b.Navigation("ListUser");
+                    b.Navigation("Panels");
+                });
+
+            modelBuilder.Entity("Domain.User", b =>
+                {
+                    b.Navigation("binUser");
                 });
 #pragma warning restore 612, 618
         }

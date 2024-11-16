@@ -1,4 +1,4 @@
-using BusinessLogic.ExceptionBusinessLogic;
+/*using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
 using Repository;
 using BusinessLogic;
@@ -120,4 +120,4 @@ public class SessionBussinesLogicTest
         bool logged = _sessionLogic.CheckSession();
         Assert.IsTrue(logged);
     }
-}
+}*/

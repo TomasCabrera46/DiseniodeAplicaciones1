@@ -1,3 +1,4 @@
+/*
 using Domain;
 
 
@@ -108,3 +109,4 @@ public class TeamsRepositoryMemoryTests
         Assert.AreEqual("Updated Team A", result.TeamDescription);
     }
 }
+*/

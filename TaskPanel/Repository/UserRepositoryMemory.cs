@@ -1,33 +1,31 @@
 using Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace Repository;
 
 public class UserRepositoryMemory : IRepository<User,string>
 {
-    private readonly List<User> _users;
+    private readonly SqlContext _context;
     
-    public static List<User> userPreLoad = new List<User>()
-    {
-        new User("Name", "Lastname", "emailadmin@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
-            "administrator"),
-        new User("User", "Lastname", "emailuser@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
-        "user")
-    };
         
-    public UserRepositoryMemory()
+    public UserRepositoryMemory(SqlContext context)
     {
-        _users = new List<User>(userPreLoad);
+        _context = context;
     }
-    
+
+   
+
     public User Add(User u)
     {
-        _users.Add(u);
+        _context.Users.Add(u);
+        _context.SaveChanges();
         return u;
     }
 
     public void Remove(User user)
     {
-        _users.Remove(user);
+        _context.Users.Remove(user);
+        _context.SaveChanges();
     }
 
     public User FindByName(string id)
@@ -37,7 +35,7 @@ public class UserRepositoryMemory : IRepository<User,string>
 
     public IList<User> GetList()
     {
-        return _users;
+        return _context.Users.ToList();
     }
 
     public bool Exists(string key)
@@ -52,27 +50,52 @@ public class UserRepositoryMemory : IRepository<User,string>
         {
             throw new ArgumentException("Email cannot be null or empty", nameof(email));
         }
-        return _users.FirstOrDefault(u => u.EmailAddress.ToLower().Equals(email.ToLower(), StringComparison.OrdinalIgnoreCase));
+
+            var user = _context.Users
+            .Include(u => u.binUser)
+            .ThenInclude(b=>b.Tasks)
+            .FirstOrDefault(u => u.EmailAddress.ToLower() == email.ToLower());
+        return user;
     }
 
     public IEnumerable<User> GetAll()
     {
-        return _users;
+        return _context.Users.ToList();
     }
 
     public void Update(User user)
     {
-        var existingItem = FindByParameter(user.EmailAddress);
-        if (existingItem != null)
+        var existingUser = _context.Users
+            .Include(u => u.Teams)    
+            .Include(u => u.binUser)  
+            .FirstOrDefault(u => u.Id == user.Id);
+
+        if (existingUser == null)
         {
-            _users.Remove(existingItem);
-            _users.Add(user);
+            throw new ArgumentException($"No se encontró el usuario con el Id '{user.Id}'.");
+        }
+
+        existingUser.Name = user.Name;
+        existingUser.LastName = user.LastName;
+        existingUser.DateOfBirth = user.DateOfBirth;
+        existingUser.EmailAddress = user.EmailAddress;
+        existingUser.Password = user.Password;
+        existingUser.Rol = user.Rol;
+
+        try
+        {
+            _context.Users.Update(existingUser);
+            _context.SaveChanges();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error al actualizar el usuario: {ex.Message}");
+            throw new InvalidOperationException("Hubo un problema al actualizar el usuario.", ex);
         }
     }
     
     public void Clear()
     {
-        _users.Clear();  // Limpia la lista de usuarios
+        
     }
-    
 }

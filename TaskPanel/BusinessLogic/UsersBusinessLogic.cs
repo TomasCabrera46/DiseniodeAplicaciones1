@@ -8,11 +8,15 @@ namespace BusinessLogic;
 public class UsersBusinessLogic
 {
     private readonly IRepository<User, String> _userRepository;
+    private readonly IRepository<Bin, String> _binRepository;
 
-    public UsersBusinessLogic(IRepository<User, String> userRepository)
+
+    public UsersBusinessLogic(IRepository<User, String> userRepository, IRepository<Bin, String> binRepository)
     {
         _userRepository = userRepository;
+        _binRepository = binRepository;
     }
+  
 
     public List<User> GetListUsers(User user)
     {
@@ -39,17 +43,22 @@ public class UsersBusinessLogic
         }
     }
     
-    public void AddUser(User administrator, UserDto newUser) // revisar test
+    public void AddUser(User administrator, UserDto newUser)
     {
         CheckPermissionsAdmin(administrator);
+
         if (newUser == null)
             throw new UserLogicException("Please fill in the user inputs.");
+    
         User user = ConvertDtoToDomain(newUser);
-        if (user == null)
-            throw new UserLogicException("Could not create new user.");
         _userRepository.Add(user);
-    }
 
+        // Guardar el Bin y asignarlo al usuario
+        var userBin = new Bin { UserId = user.Id };
+        _binRepository.Add(userBin); // Guardamos el Bin primero
+        user.binUser = userBin;
+        _userRepository.Update(user); // Luego actualizamos el usuario con el Bin asignado
+    }
     public void DeleteUser(User administrator, string email)
     {
         CheckPermissionsAdmin(administrator);
@@ -57,6 +66,7 @@ public class UsersBusinessLogic
         if (userToDelete == null)
             throw new UserLogicException("User not found.");
         _userRepository.Remove(userToDelete);
+        
     }
 
 
@@ -74,6 +84,7 @@ public class UsersBusinessLogic
             userToModify.LastName = updatedUser.LastName;
             userToModify.DateOfBirth = updatedUser.DateOfBirth;
             userToModify.Password = updatedUser.Password;
+            _userRepository.Update(userToModify);
         }
         else
         {

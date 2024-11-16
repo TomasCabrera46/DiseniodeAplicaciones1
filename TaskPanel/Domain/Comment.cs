@@ -11,10 +11,24 @@ public class Comment
     private User? _commentResolvedBy;
     private DateTime? _commentResolvedDate; 
     private PanelTask? _panelTask;
+    private User? _creatorUser;
 
     public int Id { get; set; }
 
+    public int PanelTaskId { get; set; }
     
+    public virtual PanelTask Task { get; set; }
+    
+    public User CreatorUser
+    {
+        get { return _creatorUser; }
+        set
+        {
+            if (value == null)
+                throw new PanelException("The comment must have a creator user");
+            _creatorUser = value;
+        }
+    }
     public string? CommentTitle
     {
         get { return _commentTitle; }
@@ -119,7 +133,7 @@ public class Comment
         CommentResolvedBy = null;
         CommentResolvedDate = null;
     }
-    public Comment(string commentTitle, string commentBody, PanelTask taskPanel)
+    public Comment(string commentTitle, string commentBody, PanelTask taskPanel, User creatorCommentUser)
     {
         CommentTitle = commentTitle;
         CommentBody = commentBody;
@@ -128,6 +142,7 @@ public class Comment
         CommentResolved = false;
         CommentResolvedBy = null;
         CommentResolvedDate = null;
+        CreatorUser = creatorCommentUser;
     }
     
     private void ValidateCommentTitle(string commentTitle)

@@ -1,18 +1,27 @@
+using System.ComponentModel.DataAnnotations.Schema;
 using Domain;
 
 public class Bin
 {
-    private List<PanelTask> _tasks = new List<PanelTask>();
     private int _cantMax;
     private int _cantAct;
 
+    public virtual List<PanelTask> Tasks { get; set; }
+
     public int Id { get; set; }
     
+    public virtual User? userBin { get; set; }
+    
+    [ForeignKey("User")]
+    public int? UserId { get; set; }
+
+    /*
     public List<PanelTask> Tasks
     {
         get { return _tasks; }
         set { _tasks = value;}
     }
+    */
 
     public int CantMax
     {
@@ -35,19 +44,34 @@ public class Bin
 
     public Bin(int cantMax)
     {
-        _tasks = new List<PanelTask>();
+        Tasks = new List<PanelTask>();
         _cantMax = 10;
         _cantAct = 0;
     }
 
     public void RemoveTask(PanelTask task)
     {
+        if (task == null)
+        {
+            throw new ArgumentNullException(nameof(task), "La tarea no puede ser nula.");
+        }
+
+        if (!Tasks.Contains(task))
+        {
+            throw new InvalidOperationException("La tarea no se encuentra en la lista de tareas.");
+        }
+
         Tasks.Remove(task);
     }
 
-
     public void AddTask(PanelTask task)
     {
+        if (task == null)
+        {
+            throw new ArgumentNullException(nameof(task), "La tarea no puede ser nula.");
+        }
+        
+        task.BinId = this.Id; // Asigna el BinId a la tarea
         Tasks.Add(task);
     }
 }

@@ -32,6 +32,8 @@ else
             <th>Description</th>
             <th>Priority</th>
             <th>Expiration Date</th>
+            <th>Estimate Time</th>
+            <th>Real Time</th>
             <th>Comments</th>
             <th>Actions</th>
         </tr>
@@ -44,11 +46,13 @@ else
                 <td>@task.Description</td>
                 <td>@task.Priority</td>
                 <td>@task.ExpirationDate.ToString("yyyy-MM-dd")</td>
+                <td>@task.EstimateTime</td>
+                <td>@task.RealTime</td>
                 <td>
                     <button class="btn btn-primary" @onclick="() => NavigateTo(task.Title, _comments)">Comments</button>
                 </td>
                 <td>
-                    <button class="btn btn-primary mx-1" @onclpick="() => NavigateTo(task.Title, _edit)">Edit</button><button class="btn btn-danger" @onclick="() => DeleteTask(task)">Delete</button>
+                    <button class="btn btn-primary mx-1" @onclick="() => NavigateTo(task.Title, _edit)">Edit</button><button class="btn btn-danger" @onclick="() => DeleteTask(task)">Delete</button>
                 </td>
             </tr>
         }
@@ -73,6 +77,8 @@ else
             <th>Description</th>
             <th>Priority</th>
             <th>Expiration Date</th>
+            <th>Estimate Time</th>
+            <th>Real Time</th>
             <th>Comments</th>
             <th>Actions</th>
         </tr>
@@ -85,6 +91,8 @@ else
                 <td>@task.Description</td>
                 <td>@task.Priority</td>
                 <td>@task.ExpirationDate.ToString("yyyy-MM-dd")</td>
+                <td>@task.EstimateTime</td>
+                <td>@task.RealTime</td>
                 <td>
                     <button class="btn btn-primary" @onclick="() => NavigateTo(task.Title, _comments)">Comments</button>
                 </td>
@@ -120,10 +128,13 @@ else
         {
             _panelTasks = PanelTasksBusinessLogic.GetTasksForPanel(PanelName, TeamName);
             _panelTasksExpired = PanelTasksBusinessLogic.GetExpiredTasksForPanel(PanelName, TeamName);
+            StateHasChanged(); // Forzar actualización
+
         }
         catch (Exception ex)
         {
             _errorMessage = $"Error getting Tasks for Panel {PanelName} : {ex.Message}";
+            Console.WriteLine(ex); // Muestra detalles adicionales del error
         }
     }
 
@@ -132,15 +143,29 @@ else
         try
         {
             var loggedUser = SessionBusinessLogic.GetSessionUser();
+            
+            if (loggedUser == null || loggedUser.binUser == null)
+            {
+                throw new InvalidOperationException("User's bin is not initialized.");
+            }
+            
             if (loggedUser == null)
             {
                 throw new Exception("Please sign in to delete tasks.");
             }
+
+            if (loggedUser.binUser == null)
+            {
+                throw new InvalidOperationException("User's bin is not initialized.");
+            }
+
+            Console.WriteLine($"Trying to delete task: {dto.Title} from Panel '{PanelName}' and Team '{TeamName}'");
+
             bool confirmed = false;
             try
             {
-                PanelTasksBusinessLogic.DeletePanelTask(loggedUser, PanelName, TeamName,dto.Title, confirmed);
-                LoadTasks();
+                PanelTasksBusinessLogic.DeletePanelTask(loggedUser, PanelName, TeamName, dto.Title, confirmed);
+                LoadTasks(); // Recargar las tareas después de eliminar
             }
             catch (Exception ex)
             {
@@ -150,20 +175,24 @@ else
                     if (confirmed)
                     {
                         PanelTasksBusinessLogic.DeletePanelTask(loggedUser, PanelName, TeamName, dto.Title, confirmed);
-                        LoadTasks();
+                        LoadTasks(); // Recargar las tareas después de eliminar
                     }
                 }
                 else
                 {
                     _errorMessage = $"Error deleting task {dto.Title}: {ex.Message}";
+                    Console.WriteLine(ex); // Mostrar el detalle del error en la consola
                 }
             }
         }
         catch (Exception ex)
         {
             _errorMessage = $"Error deleting task {dto.Title}: {ex.Message}";
+            Console.WriteLine(ex); // Mostrar el detalle del error en la consola
         }
     }
+
+
 
 
     private void NavigateTo(string title, string route)

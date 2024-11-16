@@ -3,6 +3,7 @@ using Domain;
 using Domain.ExceptionsDomain;
 using Repository;
 using Dtos;
+using Microsoft.EntityFrameworkCore;
 
 namespace BusinessLogic;
 
@@ -12,16 +13,20 @@ public class PanelBusinessLogic
     private readonly UsersBusinessLogic _userBusinessLogic;
     private readonly IRepository<Team, string> _teamrepository;
     private readonly TeamsBusinessLogic _teamBusinessLogic;
+    private readonly IRepository<User, string> _userrepository;
+
+
     
 
     public PanelBusinessLogic(IRepository<Panel, String> panelRepository, UsersBusinessLogic userBusinessLogic,
         IRepository<Team, String> teamRepository,
-        TeamsBusinessLogic teamBusinessLogic )
+        TeamsBusinessLogic teamBusinessLogic, IRepository<User, string> usersRepository)
     {
         _panelrepository = panelRepository;
         _userBusinessLogic = userBusinessLogic;
         _teamBusinessLogic = teamBusinessLogic;
         _teamrepository = teamRepository;
+        _userrepository = usersRepository;
     }
 
 
@@ -35,15 +40,22 @@ public class PanelBusinessLogic
 
         if (_panelrepository.GetList().Any(p =>
                 p.PanelName.ToLower().Equals(newPanel.Name.ToLower(), StringComparison.OrdinalIgnoreCase) &&
-                p.PanelTeam.TeamName.Equals(newPanel.TeamName, StringComparison.OrdinalIgnoreCase)))
+                p.Team.TeamName.Equals(newPanel.TeamName, StringComparison.OrdinalIgnoreCase)))
         {
             throw new PanelLogicException(
                 $"A panel with the name '{newPanel.Name}' already exists in the team '{newPanel.TeamName}'.");
         }
 
-        newPanel.Creator = user;
+        var creatorUser = _userrepository.FindByParameter(user.EmailAddress); // Asegúrate de que `FindByParameter` obtenga el usuario desde la DB
+
+        if (creatorUser == null)
+        {
+            throw new PanelLogicException("Creator user not found in the database.");
+        }
+        
+        newPanel.Creator = creatorUser;
         Panel panelNew = ConvertToDomain(newPanel);
-        if (team.ListUser.Contains(user))
+        if (team.Users.Contains(user))
         {
             _panelrepository.Add(panelNew);
         }
@@ -73,10 +85,10 @@ public class PanelBusinessLogic
         {
             List<TeamDto> teams = _teamBusinessLogic.GetTeamsForUser(loggedUser);
             panels = panels
-                .Where(p => teams.Any(t => t.Name.Equals(p.PanelTeam.TeamName, StringComparison.OrdinalIgnoreCase)))
+                .Where(p => teams.Any(t => t.Name.Equals(p.Team.TeamName, StringComparison.OrdinalIgnoreCase)))
                 .ToList();
         }
-
+        
         return ConvertListToDto(panels);
     }
 
@@ -88,18 +100,38 @@ public class PanelBusinessLogic
 
     public void DeletePanelFromTeam(User user, PanelDto panelDto)
     {
-        Panel panel = FindByTwoParameters(panelDto.TeamName, panelDto.Name);
-        if (panel == null)
+        
+        try
         {
-            throw new PanelLogicException($"No panel by name: {panelDto.Name} was found.");
+            // Consulta el panel e incluye las tareas
+            Panel panel = FindByTwoParameters(panelDto.TeamName, panelDto.Name);
+
+            if (panel == null)
+            {
+                throw new PanelLogicException($"No se encontró un panel con el nombre: {panelDto.Name}.");
+            }
+
+            // Verificar permisos del usuario
+            if (!user.IsAdmin && panel.CreatorUser.EmailAddress.ToLower() != user.EmailAddress.ToLower())
+            {
+                throw new PanelLogicException("Solo los administradores o el creador del panel pueden eliminarlo.");
+            }
+
+            // Verifica si hay tareas asociadas al panel
+            if (panel.Tasks.Any())
+            {
+                throw new PanelLogicException($"No se puede eliminar el panel {panelDto.Name} porque tiene tareas asociadas.");
+            }
+
+            // Si no tiene tareas, eliminar el panel
+            _panelrepository.Remove(panel);
+        }
+        catch (DbUpdateException ex)
+        {
+            // Captura la excepción específica de base de datos y lanza un error más detallado
+            throw new PanelLogicException($"No se puede eliminar el panel {panelDto.Name} porque tiene tareas asociadas.");
         }
 
-        if (!user.IsAdmin && panel.CreatorUser.EmailAddress.ToLower() != user.EmailAddress.ToLower())
-        {
-            throw new PanelLogicException("Only administrators or the creator of a panel can delete one.");
-        }
-
-        _panelrepository.Remove(panel);
     }
 
     public Panel FindByTwoParameters(string teamOriginal, string nameOriginal)
@@ -107,10 +139,10 @@ public class PanelBusinessLogic
         var panels = _panelrepository.GetList();
 
         return panels.FirstOrDefault(p =>
-            p.PanelTeam != null && 
-            !string.IsNullOrEmpty(p.PanelTeam.TeamName) && 
+            p.Team != null && 
+            !string.IsNullOrEmpty(p.Team.TeamName) && 
             p.PanelName != null && 
-            p.PanelTeam.TeamName.ToLower() == teamOriginal.ToLower() &&
+            p.Team.TeamName.ToLower() == teamOriginal.ToLower() &&
             p.PanelName.ToLower() == nameOriginal.ToLower());
     }
 
@@ -119,18 +151,19 @@ public class PanelBusinessLogic
         Panel panelToModify = FindByTwoParameters(teamOriginal, nameOriginal);
         Team teamToModify = _teamrepository.FindByParameter(teamOriginal);
         bool isAdmin = userRequestingChange.IsAdmin;
-        bool isMember = teamToModify.ListUser.Contains(userRequestingChange);
+        bool isMember = teamToModify.Users.Contains(userRequestingChange);
         if (!isAdmin && !isMember)
         {
             throw new UnauthorizedAccessException("Only administrators or group members can update a Panel.");
         }
-
-        Team team = _teamBusinessLogic.FindByParameter(panelDto.TeamName);
+        
         panelToModify.PanelName = panelDto.Name;
-        panelToModify.PanelTeam = team;
+        Team team = _teamBusinessLogic.FindByParameter(panelDto.TeamName);
+        panelToModify.Team = team;
         panelToModify.PanelDescription = panelDto.Description;
+        _panelrepository.Update(panelToModify);
     }
-
+    
 
     public List<PanelDto> ConvertListToDto(List<Panel> _panels)
     {
@@ -156,8 +189,8 @@ public class PanelBusinessLogic
             PanelName = dto.Name,
             PanelDescription = dto.Description,
             CreatorUser = dto.Creator,
-            ListPanelTask = null,
-            PanelTeam = _teamBusinessLogic.FindByParameter(dto.TeamName)
+            //ListPanelTask = null,
+            Team = _teamBusinessLogic.FindByParameter(dto.TeamName)
         };
     }
 
@@ -173,8 +206,8 @@ public class PanelBusinessLogic
             Name = domain.PanelName,
             Description = domain.PanelDescription,
             Creator = domain.CreatorUser,
-            Team = _teamBusinessLogic.ConvertToDto(domain.PanelTeam),
-            TeamName = domain.PanelTeam.TeamName
+            Team = _teamBusinessLogic.ConvertToDto(domain.Team),
+            TeamName = domain.Team.TeamName
         };
     }
 }

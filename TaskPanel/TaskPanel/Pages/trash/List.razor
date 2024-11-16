@@ -10,6 +10,7 @@
 @inject IJSRuntime JS
 @inject BusinessLogic.BinBusinessLogic BinBusinessLogic
 @inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject BusinessLogic.PanelTasksBusinessLogic PanelTasksBusinessLogic
 @inject BusinessLogic.PanelTasksBusinessLogic TaskLogic
 @inject NavigationManager NavigationManager
 
@@ -44,6 +45,7 @@
                 <td>@task.PanelTeam</td>
                 <td>@task.Status</td>
                 <td>
+                    <button class="btn btn-success" @onclick="() => ConfirmReactiveTask(task)">Reactive</button>
                     <button class="btn btn-danger" @onclick="() => ConfirmDeleteTask(task)">Delete</button>
                 </td>
             </tr>
@@ -58,19 +60,23 @@
     private string? _errorMessage = string.Empty;
     private string? _successMessage = string.Empty;
 
+    [Parameter] public string? TaskName { get; set; }
 
-    protected override async Task OnInitializedAsync()
+
+    protected override async void OnInitialized()
     {
         LoadDeletedTasks();
     }
 
-    private void  LoadDeletedTasks()
+    private void LoadDeletedTasks()
     {
         try
         {
-            var loggedUser = ChechSession();
+            var loggedUser = SessionBusinessLogic.GetSessionUser();
             _panelTasks = new List<PanelTaskDto>();
             _panelTasks = BinBusinessLogic.GetUserBinTasks(loggedUser);
+
+
         }
         catch (Exception ex)
         {
@@ -95,6 +101,30 @@
             DeleteTask(task);
         }
     }
+    
+    private async Task ConfirmReactiveTask(PanelTaskDto task)
+    {
+        bool confirmed = await JS.InvokeAsync<bool>("confirm", $"¿Estás seguro de que deseas reactivar la tarea: {task.Title}?");
+        if (confirmed)
+        {
+            ReactiveTask(task);
+        }
+    }
+    private void ReactiveTask(PanelTaskDto task)
+    {
+        try
+        {
+            var loggedUser = ChechSession();
+            PanelTasksBusinessLogic.ReactiveTask(task.Title, loggedUser);
+            LoadDeletedTasks();
+            StateHasChanged();
+            
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"Error reactivating task {task.Title}: {ex.Message}";
+        }
+    }
 
     private void DeleteTask(PanelTaskDto taskDto)
     {
@@ -103,6 +133,7 @@
             var loggedUser = ChechSession();
             BinBusinessLogic.DeleteTask(taskDto, loggedUser);
             LoadDeletedTasks();
+            StateHasChanged();
         }
         catch (Exception ex)
         {
@@ -126,7 +157,7 @@
         try
         {
             var loggedUser = ChechSession();
-            BinBusinessLogic.DeleteAllTasks(loggedUser);
+           BinBusinessLogic.DeleteAllTasks(loggedUser);
             LoadDeletedTasks();
         }
         catch (Exception ex)

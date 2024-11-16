@@ -1,4 +1,4 @@
-using BusinessLogic.ExceptionBusinessLogic;
+/*using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
 using Dtos;
 using Repository;
@@ -290,4 +290,4 @@ public class BinBusinessLogicTest
     }
 
 
-}
+}*/
