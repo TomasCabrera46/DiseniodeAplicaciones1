@@ -11,6 +11,7 @@ public class Comment
     private DateTime? _commentResolvedDate;
     private string _commentTitle;
     private PanelTask? _panelTask;
+    private User? _creatorUser;
 
     public Comment()
     {
@@ -35,7 +36,17 @@ public class Comment
     public int PanelTaskId { get; set; }
 
     public virtual PanelTask Task { get; set; }
-
+    
+    public User CreatorUser
+    {
+        get { return _creatorUser; }
+        set
+        {
+            if (value == null)
+                throw new PanelException("The comment must have a creator user");
+            _creatorUser = value;
+        }
+    }
     public string? CommentTitle
     {
         get => _commentTitle;
@@ -127,7 +138,24 @@ public class Comment
         get => _panelTask;
         set => _panelTask = value ?? throw new PanelException("The panelTask must have a team associated");
     }
-
+    public Comment()
+    {
+        CommentResolved = false;
+        CommentResolvedBy = null;
+        CommentResolvedDate = null;
+    }
+    public Comment(string commentTitle, string commentBody, PanelTask taskPanel, User creatorCommentUser)
+    {
+        CommentTitle = commentTitle;
+        CommentBody = commentBody;
+        CommentDate = DateTime.Today;
+        PanelTask = taskPanel;
+        CommentResolved = false;
+        CommentResolvedBy = null;
+        CommentResolvedDate = null;
+        CreatorUser = creatorCommentUser;
+    }
+    
     private void ValidateCommentTitle(string commentTitle)
     {
         if (string.IsNullOrWhiteSpace(commentTitle))

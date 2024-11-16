@@ -16,6 +16,15 @@ public class SqlContext : DbContext
     public DbSet<Panel> Panels { get; set; }
     public DbSet<PanelTask> PanelTasks { get; set; }
     public DbSet<Bin> Bin { get; set; }
+    
+    public DbSet<Notification> Notifications { get; set; }
+ 
+
+    public SqlContext(DbContextOptions<SqlContext> options) : base(options)
+    {
+        //Database.Migrate();
+
+    }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -50,7 +59,13 @@ public class SqlContext : DbContext
             .WithOne(p => p.PanelTask)
             .HasForeignKey(p => p.PanelTaskId)
             .OnDelete(DeleteBehavior.NoAction);
-
+        
+        modelBuilder.Entity<User>()
+            .HasMany(t => t.Notifications)
+            .WithOne(p => p.User)
+            .HasForeignKey(p => p.UserId)
+            .OnDelete(DeleteBehavior.NoAction);
+        
         /*modelBuilder.Entity<User>()
             .HasOne(u => u.binUser)
             .WithOne(b => b.userBin)

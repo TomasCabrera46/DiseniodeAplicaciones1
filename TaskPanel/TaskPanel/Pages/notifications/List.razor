@@ -1,0 +1,126 @@
+@page "/notifications/list"
+
+<PageTitle>Notifications</PageTitle>
+
+@using Dtos
+@using BusinessLogic;
+@using Repository
+@using Domain
+
+@inject IJSRuntime JS
+@inject BusinessLogic.NotificationBusinessLogic NotificationBusinessLogic
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject NavigationManager NavigationManager
+
+<h1>Notifications</h1>
+
+
+
+<table class="table">
+    <tbody>
+    @foreach (var noti in _notifications)
+    {
+        <tr>
+            <td>@noti.message</td>
+            <td>
+                
+            <button class="btn btn-danger" @onclick="() => ConfirmDeleteNotification(noti)">Delete</button>
+        
+            </td>
+            
+        </tr>
+    }
+    </tbody>
+</table>
+
+
+@code {
+    private List<NotificationDto> _notifications = new List<NotificationDto>();
+    private string? _errorMessage = string.Empty;
+    private string? _successMessage = string.Empty;
+
+    [Parameter] public string? TaskName { get; set; }
+
+
+    protected override async void OnInitialized()
+    {
+        LoadNotifications();
+    }
+
+    private void LoadNotifications()
+    {
+        try
+        {
+            var loggedUser = ChechSession();
+            _notifications = NotificationBusinessLogic.GetAllNotificationsForUser(loggedUser);
+        }
+        catch (Exception ex)
+        {
+            if (ex.Message.Equals("You dont have notifications."))
+            {
+                _successMessage = ex.Message;
+                _errorMessage = string.Empty;
+            }
+            else
+            {
+                _successMessage = string.Empty;
+                _errorMessage = $"Error loading notifications: {ex.Message}";
+            }
+
+        }
+    }
+
+
+    private async Task ConfirmDeleteNotification(NotificationDto noti)
+    {
+        bool confirmed = await JS.InvokeAsync<bool>("confirm", $"¿Estás seguro de que deseas eliminar la tarea: {noti.message}?");
+        if (confirmed)
+        {
+            DeleteNotification(noti);
+        }
+    }
+    
+
+    private void DeleteNotification(NotificationDto notiDto)
+    {
+        try
+        {
+            var loggedUser = ChechSession();
+            NotificationBusinessLogic.DeleteNotification(notiDto.message);
+            LoadNotifications();
+            StateHasChanged();
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"Error deleting notification {notiDto.message}: {ex.Message}";
+        }
+    }
+
+    private User ChechSession()
+    {
+        var loggedUser = SessionBusinessLogic.GetSessionUser();
+        if (loggedUser == null)
+        {
+            throw new Exception("Please sign in.");
+        }
+
+        return loggedUser;
+    }
+
+    
+
+}
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <div class="alert alert-danger">
+        @_errorMessage
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(_successMessage))
+{
+    <div class="alert alert-success">
+        @_successMessage
+    </div>
+}

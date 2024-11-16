@@ -20,6 +20,7 @@ builder.Services.AddScoped<IRepository<Team, string>, TeamsRepositoryMemory>();
 builder.Services.AddScoped<IRepository<Panel, string>, PanelRepositoryMemory>();
 builder.Services.AddScoped<IRepository<PanelTask, string>, PanelTasksRepositoryMemory>();
 builder.Services.AddScoped<IRepository<Comment, string>, CommentRepositoryMemory>();
+builder.Services.AddScoped<IRepository<Notification, string>, NotificationRepositoryMemory>();
 builder.Services.AddSingleton<SessionRepository>();
 
 builder.Services.AddScoped<SessionBusinessLogic>();
@@ -30,6 +31,7 @@ builder.Services.AddScoped<PanelBusinessLogic>();
 builder.Services.AddScoped<PanelTasksBusinessLogic>();
 builder.Services.AddScoped<CommentBusinessLogic>();
 builder.Services.AddScoped<ImportBusinessLogic>();
+builder.Services.AddScoped<NotificationBusinessLogic>();
 
 builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
@@ -77,6 +79,8 @@ using (var scope = app.Services.CreateScope())
         .GetList()
         .FirstOrDefault();
     sessionlogic.LoggedUser = user; // Solo asigna el usuario existente sin modificar `Id`
+    var sessionBusinessLogic = scope.ServiceProvider.GetRequiredService<SessionBusinessLogic>();
+    sessionBusinessLogic.RefreshSessionUser();
 }
 
 app.Run();

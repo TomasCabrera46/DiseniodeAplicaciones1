@@ -7,6 +7,7 @@ public class UserRepositoryMemory : IRepository<User, string>
 {
     private readonly SqlContext _context;
     
+        
     public UserRepositoryMemory(SqlContext context)
     {
         _context = context;
@@ -40,8 +41,7 @@ public class UserRepositoryMemory : IRepository<User, string>
     {
         if (string.IsNullOrEmpty(email)) throw new ArgumentException("Email cannot be null or empty", nameof(email));
 
-        // Incluye la carga de `binUser`
-        var user = _context.Users
+            var user = _context.Users
             .Include(u => u.binUser)
             .ThenInclude(b => b.Tasks)
             .FirstOrDefault(u => u.EmailAddress.ToLower() == email.ToLower());
@@ -50,28 +50,37 @@ public class UserRepositoryMemory : IRepository<User, string>
 
     public void Update(User user)
     {
-        //var existingItem = FindByParameter(user.EmailAddress);
-        //if (existingItem != null)
-        //{
-        //_context.Remove(existingItem);
-        //_context.Add(user);
-        _context.Users.Update(user);
-        _context.SaveChanges();
-        //}
+        var existingUser = _context.Users
+            .Include(u => u.Teams)    
+            .Include(u => u.binUser)  
+            .FirstOrDefault(u => u.Id == user.Id);
+
+        if (existingUser == null)
+        {
+            throw new ArgumentException($"No se encontró el usuario con el Id '{user.Id}'.");
+        }
+
+        existingUser.Name = user.Name;
+        existingUser.LastName = user.LastName;
+        existingUser.DateOfBirth = user.DateOfBirth;
+        existingUser.EmailAddress = user.EmailAddress;
+        existingUser.Password = user.Password;
+        existingUser.Rol = user.Rol;
+
+        try
+        {
+            _context.Users.Update(existingUser);
+            _context.SaveChanges();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error al actualizar el usuario: {ex.Message}");
+            throw new InvalidOperationException("Hubo un problema al actualizar el usuario.", ex);
+        }
     }
-
-    public User FindByName(string id)
-    {
-        throw new NotImplementedException();
-    }
-
-    public IEnumerable<User> GetAll()
-    {
-        return _context.Users.ToList();
-    }
-
-
+    
     public void Clear()
     {
+        
     }
 }

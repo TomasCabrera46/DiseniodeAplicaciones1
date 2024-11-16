@@ -11,11 +11,47 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/BusinessLogic/ExceptionBusinessLogic/NotificationLogicException.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/BusinessLogic/NotificationBusinessLogic.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Domain/Notification.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Dtos/NotificationDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Repository/Migrations/20241114190849_AddEstimateAndRealTime.Designer.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Repository/Migrations/20241114190849_AddEstimateAndRealTime.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Repository/Migrations/20241115181318_AddNotifications.Designer.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Repository/Migrations/20241115181318_AddNotifications.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Repository/Migrations/20241115210757_AddCreatoruserComment.Designer.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Repository/Migrations/20241115210757_AddCreatoruserComment.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Repository/NotificationRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/TaskPanel/Pages/notifications/List.razor" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/PanelBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/PanelBusinessLogicTest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/TeamBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/TeamBusinessLogicTest.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic/BinBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/BinBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic/CommentBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/CommentBusinessLogic.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Team.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Team.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic/PanelTasksBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/PanelTasksBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic/TeamsBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/TeamsBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain.Test/PanelTaskTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/PanelTaskTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Comment.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Comment.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Panel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Panel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/PanelTask.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/PanelTask.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/User.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/User.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Dtos/CommentDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Dtos/CommentDto.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Dtos/PanelTaskDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Dtos/PanelTaskDto.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/CommentRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/CommentRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/SqlContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/Migrations/SqlContextModelSnapshot.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/PanelRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/PanelRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/PanelTasksRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/PanelTasksRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/SqlContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/SqlContext.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/TeamsRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/TeamsRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/UserRepositoryMemory.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/UserRepositoryMemory.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/comments/List.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/comments/List.razor" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/Add.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/Add.razor" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/Edit.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/Edit.razor" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/List.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/panelTasks/List.razor" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/panels/Edit.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/panels/Edit.razor" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/trash/List.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/trash/List.razor" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Shared/NavMenu.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Shared/NavMenu.razor" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,11 +82,20 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/e300fc3bcf2547fd9aa67e2916204333a25118/41/b00d577f/NotImplementedException.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/e300fc3bcf2547fd9aa67e2916204333a25118/eb/16c18f13/Dictionary`2.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/5330988bfaacf93f15e30f9b3dd6018a768f89da3b38d874fda77299c62164/DbContext.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/bad27a288fa986391ec44df5a9f7ae9f182e72d3b84127749f8ad88ffadf423/EntityGraphAttacher.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/167547fa9ead4f32822edf71173bcc85201418/55/acee5e24/InternalDbSet`1.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/167547fa9ead4f32822edf71173bcc85201418/ee/07f3cb66/DbSet`1.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/167547fa9ead4f32822edf71173bcc85201418/f3/a97cd9d1/EntityFrameworkQueryableExtensions.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/63ee384769844530bc73c5391d8c6ee014710/9f/2b8b15cd/ServiceCollectionServiceExtensions.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/6cda9e6df631438ab87df7518cd66540264a0/36/21abf5b0/Console.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/efab35798e534512a0d8defeff8078ff86eb0/1f/25e51fd4/ComponentBase.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/efab35798e534512a0d8defeff8078ff86eb0/77/e40b6876/ComponentState.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/3ea95343b9387b73062a9b61b7538f826c54ce3529632b4472ba4494044d23/AsyncTaskMethodBuilderT.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/b2c3e28468b2a9ae5485968818c48fd40338a6b8ae1295f29a355225a8d238/First.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/c6ad457575d35dcbff26c9a5e3fb1d92f1d3c55f25ef6ebf475367b5d8/List.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/d2b60674f3b5ef49d23f8128ac988fd6c59e49f0c19b383143182268f392/Queryable.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/f4708639776589f5ac2739f6fcbfc67343b1f9dac51cc1dbfdb003eef77cc1c/Monitor.CoreCLR.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/f5a2ccf8d64e7aa05089a63a768244d9f2dc55854b3a5ab1b61126bdc8f7ebe2/ToCollection.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/BlazorApp1/obj/Debug/net6.0/BlazorApp1.RazorAssemblyInfo.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/BusinessLogic.Test/bin/Debug/net6.0/BusinessLogic.Test.deps.json" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/BusinessLogic/SessionBusinessLogic.cs" root0="FORCE_HIGHLIGHTING" />
@@ -65,10 +110,6 @@
     <setting file="file://$PROJECT_DIR$/Repository/PanelRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/PanelTasksRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/SqlContext.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Repository/TeamsRepository.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Repository/UserRepositoryMemory.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/TaskPanel/Pages/teams/Edit.razor" root0="FORCE_HIGHLIGHTING" root1="FORCE_HIGHLIGHTING" root2="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/TaskPanel/Pages/users/List.razor" root0="FORCE_HIGHLIGHTING" root1="FORCE_HIGHLIGHTING" root2="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/TaskPanel/bin/Debug/net6.0/TaskPanel.deps.json" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/TaskPanel/wwwroot/css/bootstrap/bootstrap.min.css.map" root0="FORCE_HIGHLIGHTING" />
   </component>
@@ -116,6 +157,7 @@
     "8d129776-5568-4f63-b4ba-cbb73e6d2c62.executor": "Debug",
     "942262cb-bb80-4fe6-9efc-3ce1cea465a6.executor": "Debug",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "XThreadsFramesViewSplitterKey": "0.3785395",
     "a384082b-9f74-4318-a1a1-8593263ed1f6.executor": "Debug",
     "a7329d01-96f5-4273-bb1e-baab75bed843.executor": "Debug",
     "abd3d1f5-ca3b-4e98-96ab-8d21c369a304.executor": "Debug",
@@ -139,7 +181,7 @@
     "f51463e6-b439-4aa2-a38e-ad52c1502657.executor": "Debug",
     "fe277c81-de62-4d75-9e1a-944ac6ea80cc.executor": "Debug",
     "ff94dda4-2536-4792-947b-ebddb193e261.executor": "Debug",
-    "git-widget-placeholder": "feature/fix__tests",
+    "git-widget-placeholder": "Merging feature/fix__tests",
     "ignore.virus.scanning.warn.message": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -149,7 +191,7 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager" selected=".NET Launch Settings Profile.TaskPanel: BlazorApp1">
+  <component name="RunManager">
     <configuration name="TaskPanel: BlazorApp1" type="LaunchSettings" factoryName=".NET Launch Settings Profile" temporary="true">
       <option name="LAUNCH_PROFILE_PROJECT_FILE_PATH" value="$PROJECT_DIR$/TaskPanel/TaskPanel.csproj" />
       <option name="LAUNCH_PROFILE_TFM" value="net6.0" />
@@ -195,12 +237,8 @@
       <workItem from="1730835907429" duration="23666000" />
       <workItem from="1730923464381" duration="21420000" />
       <workItem from="1730981347657" duration="56713000" />
-      <workItem from="1731430982842" duration="18453000" />
-      <workItem from="1731586632394" duration="1494000" />
-      <workItem from="1731588500803" duration="2880000" />
-      <workItem from="1731592590581" duration="823000" />
-      <workItem from="1731618575967" duration="1049000" />
-      <workItem from="1731619689574" duration="30897000" />
+      <workItem from="1731430982842" duration="20458000" />
+      <workItem from="1731521861641" duration="45365000" />
     </task>
     <servers />
   </component>
@@ -272,12 +310,28 @@
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
   </component>
   <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/BusinessLogic/NotificationBusinessLogic.cs</url>
+          <line>24</line>
+          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\BusinessLogic\NotificationBusinessLogic.cs" containingFunctionPresentation="Method 'DeleteNotification'" />
+          <option name="timeStamp" value="55" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
     <pin-to-top-manager>
       <pinned-members>
         <PinnedItemInfo parentTag="Type#Domain.Team" memberName="ListUser" />
         <PinnedItemInfo parentTag="Type#Repository.TeamsRepositoryMemory" memberName="_teams" />
       </pinned-members>
     </pin-to-top-manager>
+    <watches-manager>
+      <configuration name="LaunchSettings">
+        <watch expression="taskTitle" />
+        <watch expression="allTasks" />
+      </configuration>
+    </watches-manager>
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

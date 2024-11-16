@@ -6,6 +6,8 @@ namespace Repository;
 public class TeamsRepositoryMemory : IRepository<Team, string>
 {
     private readonly SqlContext _context;
+
+ 
     
     public TeamsRepositoryMemory(SqlContext context)
     {
@@ -54,11 +56,33 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
 
     public void Update(Team team)
     {
-        var existingItem = FindByParameter(team.TeamName);
-        if (existingItem != null)
+        var existingItem = _context.Teams
+            .Include(t => t.Users)    
+            .Include(t => t.Panels)   
+            .FirstOrDefault(t => t.Id == team.Id);
+
+        if (existingItem == null)
         {
-            _context.Teams.Update(team);
+            throw new ArgumentException($"No se encontró el equipo con el Id '{team.Id}'.");
+        }
+
+        existingItem.TeamName = team.TeamName;
+        existingItem.TeamDescription = team.TeamDescription;
+        existingItem.MaxUsers = team.MaxUsers;
+        existingItem.Users = team.Users;
+
+        try
+        {
+            _context.Teams.Update(existingItem);
             _context.SaveChanges();
         }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error al actualizar el equipo: {ex.Message}");
+            throw new InvalidOperationException("Hubo un problema al actualizar el equipo.", ex);
+        }
     }
+
+
+
 }

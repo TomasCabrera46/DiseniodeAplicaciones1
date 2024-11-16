@@ -30,6 +30,8 @@ else
             <th>Description</th>
             <th>Priority</th>
             <th>Expiration Date</th>
+            <th>Estimate Time</th>
+            <th>Real Time</th>
             <th>Comments</th>
             <th>Actions</th>
         </tr>
@@ -42,6 +44,8 @@ else
                 <td>@task.Description</td>
                 <td>@task.Priority</td>
                 <td>@task.ExpirationDate.ToString("yyyy-MM-dd")</td>
+                <td>@task.EstimateTime</td>
+                <td>@task.RealTime</td>
                 <td>
                     <button class="btn btn-primary" @onclick="() => NavigateTo(task.Title, _comments)">Comments</button>
                 </td>
@@ -71,6 +75,8 @@ else
             <th>Description</th>
             <th>Priority</th>
             <th>Expiration Date</th>
+            <th>Estimate Time</th>
+            <th>Real Time</th>
             <th>Comments</th>
             <th>Actions</th>
         </tr>
@@ -83,6 +89,8 @@ else
                 <td>@task.Description</td>
                 <td>@task.Priority</td>
                 <td>@task.ExpirationDate.ToString("yyyy-MM-dd")</td>
+                <td>@task.EstimateTime</td>
+                <td>@task.RealTime</td>
                 <td>
                     <button class="btn btn-primary" @onclick="() => NavigateTo(task.Title, _comments)">Comments</button>
                 </td>

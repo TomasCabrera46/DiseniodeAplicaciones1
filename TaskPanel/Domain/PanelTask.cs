@@ -120,9 +120,30 @@ public class PanelTask
             set => _panel = value ?? throw new PanelException("The panelTask must have a panel associated");
         }*/
 
-    public bool IsInBin { get; set; } = false;
+    public bool IsInBin { get; set; } = false; 
+    
+    public int EstimateTime { get; set; }
+    public int RealTime { get; set; }
 
-    private void ValidateTaskTitle(string taskTitle)
+        public PanelTask()
+        {
+            
+    }
+
+        public PanelTask(string taskTitle, string taskPriority, string taskDescription, DateTime taskExpirationDate,
+            Panel panel, string taskStatus,int estimateTime, int realTime)
+        {
+            TaskTitle = taskTitle;
+            TaskPriority = taskPriority;
+            TaskDescription = taskDescription;
+            Panel = panel;
+            TaskExpirationDate = taskExpirationDate;
+            EstimateTime = estimateTime;
+            RealTime = 0;
+            TaskStatus = taskStatus;
+        }
+
+    private void ValidateTaskTitle(String taskTitle)
     {
         _matchTaskTitle = RegexTaskTitle.Match(taskTitle);
 

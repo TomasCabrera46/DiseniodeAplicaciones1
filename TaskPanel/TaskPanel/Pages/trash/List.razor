@@ -6,9 +6,10 @@
 <PageTitle>Bin</PageTitle>
 
 @inject IJSRuntime JS
-@inject BinBusinessLogic BinBusinessLogic
-@inject SessionBusinessLogic SessionBusinessLogic
-@inject PanelTasksBusinessLogic TaskLogic
+@inject BusinessLogic.BinBusinessLogic BinBusinessLogic
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject BusinessLogic.PanelTasksBusinessLogic PanelTasksBusinessLogic
+@inject BusinessLogic.PanelTasksBusinessLogic TaskLogic
 @inject NavigationManager NavigationManager
 
 <h1>Bin Tasks</h1>
@@ -42,6 +43,7 @@
                 <td>@task.PanelTeam</td>
                 <td>@task.Status</td>
                 <td>
+                    <button class="btn btn-success" @onclick="() => ConfirmReactiveTask(task)">Reactive</button>
                     <button class="btn btn-danger" @onclick="() => ConfirmDeleteTask(task)">Delete</button>
                 </td>
             </tr>
@@ -56,6 +58,8 @@
     private string? _errorMessage = string.Empty;
     private string? _successMessage = string.Empty;
 
+    [Parameter] public string? TaskName { get; set; }
+
 
     protected override async void OnInitialized()
     {
@@ -66,11 +70,11 @@
     {
         try
         {
-            // Recargar el usuario desde la sesión para asegurarse de que su papelera esté actualizada
             var loggedUser = SessionBusinessLogic.GetSessionUser();
-
-            // Volver a cargar las tareas de la papelera desde el repositorio
+            _panelTasks = new List<PanelTaskDto>();
             _panelTasks = BinBusinessLogic.GetUserBinTasks(loggedUser);
+
+
         }
         catch (Exception ex)
         {
@@ -93,6 +97,30 @@
         if (confirmed)
         {
             DeleteTask(task);
+        }
+    }
+    
+    private async Task ConfirmReactiveTask(PanelTaskDto task)
+    {
+        bool confirmed = await JS.InvokeAsync<bool>("confirm", $"¿Estás seguro de que deseas reactivar la tarea: {task.Title}?");
+        if (confirmed)
+        {
+            ReactiveTask(task);
+        }
+    }
+    private void ReactiveTask(PanelTaskDto task)
+    {
+        try
+        {
+            var loggedUser = ChechSession();
+            PanelTasksBusinessLogic.ReactiveTask(task.Title, loggedUser);
+            LoadDeletedTasks();
+            StateHasChanged();
+            
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"Error reactivating task {task.Title}: {ex.Message}";
         }
     }
 

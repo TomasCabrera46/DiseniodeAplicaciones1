@@ -40,6 +40,14 @@
             <label for="expirationDate">Expiration Date:</label>
             <input type="date" name="expirationDate" id="expirationDate" @bind="_task.ExpirationDate"/>
         </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="EstimateTime">Estimate Time (Hours):</label>
+            <input type="number" min="0" name="EstimateTime"  @bind="_task.EstimateTime"/>
+        </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="RealTime">Real Time (Hours):</label>
+            <input type="number" min="0" name="RealTime"  @bind="_task.RealTime"/>
+        </div>
     </div>
     <div class="d-flex justify-content-end pd-2">
         <button class="btn btn-primary" type="button" @onclick="SaveTask">Save</button>
@@ -68,7 +76,7 @@
             var loggedUser = SessionBusinessLogic.GetSessionUser();
             PanelTasksBusinessLogic.ModifyPanelTask(loggedUser, _task, PanelName, TeamName, TaskTitle);
             _errorMessage = string.Empty;
-            _successMessage = $"Task {_task.PanelName} updated successfully";
+            _successMessage = $"Task {_task.Title} updated successfully";
             await Task.Delay(1000);
             NavigationManager.NavigateTo($"/panelTasks/list/{PanelName}/{TeamName}");
         }

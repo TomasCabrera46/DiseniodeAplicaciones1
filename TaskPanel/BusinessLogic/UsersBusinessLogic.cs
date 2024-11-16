@@ -76,6 +76,7 @@ public class UsersBusinessLogic
             userToModify.LastName = updatedUser.LastName;
             userToModify.DateOfBirth = updatedUser.DateOfBirth;
             userToModify.Password = updatedUser.Password;
+            _userRepository.Update(userToModify);
         }
         else
         {

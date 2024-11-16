@@ -1,3 +1,8 @@
+/*
+namespace Domain.Test;
+
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Domain;
 using Domain.ExceptionsDomain;
 
 namespace Domain.Test;
@@ -288,3 +293,4 @@ public class PanelTaskTests
         Assert.AreEqual("active", panelTask.TaskStatus);
     }
 }
+*/

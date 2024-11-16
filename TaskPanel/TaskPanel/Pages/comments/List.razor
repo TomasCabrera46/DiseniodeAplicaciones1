@@ -9,7 +9,7 @@
 @inject CommentBusinessLogic CommentBusinessLogic
 @inject NavigationManager NavigationManager
 
-<h1>Task</h1>
+<h1>Comment</h1>
 
 <a href="comments/add/@PanelName/@TeamName/@TaskTitle" class="btn btn-success btn-sm" style="float: right;margin-right: 40px;">Add +</a>
 
@@ -81,6 +81,8 @@ else
         try
         {
             _comments = CommentBusinessLogic.GetCommentsFromTasks(PanelName, TeamName, TaskTitle);
+            StateHasChanged(); // Forzar actualización
+
         }
         catch (Exception ex)
         {
@@ -95,6 +97,7 @@ else
             var loggedUser = SessionBusinessLogic.GetSessionUser();
             CommentBusinessLogic.ResolvedComment(loggedUser, PanelName, TeamName, TaskTitle, title);
             updateComments();
+            StateHasChanged(); // Forzar actualización
         }
         catch (Exception ex)
         {

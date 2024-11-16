@@ -76,7 +76,7 @@ public class Panel
         {
             if (value == null)
                 throw new PanelException("The panel must have a creator user");
-            //ValidatePanelCreator(value);
+            ValidatePanelCreator(value);
             _creatorUser = value;
         }
     }

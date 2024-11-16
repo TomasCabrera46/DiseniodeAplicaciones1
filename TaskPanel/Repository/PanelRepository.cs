@@ -37,14 +37,59 @@ public class PanelRepositoryMemory : IRepository<Panel, string>
         _context.SaveChanges();
     }
 
-
-    public Panel FindByParameter(string t)
+   
+    
+    public Panel FindByParameter(string panelName)
     {
-        if (string.IsNullOrWhiteSpace(t))
-            throw new ArgumentException("The panel name cannot be empty or null.", nameof(t));
+        if (string.IsNullOrWhiteSpace(panelName))
+        {
+            throw new ArgumentException("El nombre del panel no puede estar vacío o nulo.", nameof(panelName));
+        }
+
+        // Ajuste de entrada
+        panelName = panelName.ToLower();
+
+        // Log detallado para ver si el nombre que buscamos coincide con los almacenados
+        Console.WriteLine($"Buscando Panel con nombre: '{panelName}'");
+
+        // Incluir Team y Tasks para cargar datos relacionados
+        var panel = _context.Panels
+            .Include(p => p.Team)
+            .Include(p => p.Tasks)
+            .FirstOrDefault(p => p.PanelName.ToLower() == panelName);
+
+        if (panel == null)
+        {
+            var allPanelNames = _context.Panels.Select(p => p.PanelName.ToLower()).ToList();
+            Console.WriteLine("Nombres de paneles en la base de datos:");
+            foreach (var name in allPanelNames)
+            {
+                Console.WriteLine(name);
+            }
+        }
+        
+        
+        if (panel == null)
+        {
+            Console.WriteLine($"No se encontró el panel con nombre: '{panelName}' en la base de datos.");
+        }
+        else
+        {
+            Console.WriteLine($"Panel encontrado: '{panel.PanelName}' para el equipo '{panel.Team.TeamName}'");
+        }
+
+        return panel;
+    }
+
+
+    public Panel FindByTwoParameters(string teamOriginal, string nameOriginal)
+    {
         return _context.Panels
             .Include(p => p.Team)
-            .FirstOrDefault(u => u.PanelName.ToLower().Equals(t.ToLower(), StringComparison.OrdinalIgnoreCase));
+            .Include(p => p.Tasks) 
+            .FirstOrDefault(p =>
+                p.Team.TeamName.ToLower() == teamOriginal.ToLower() &&
+                p.PanelName.ToLower() == nameOriginal.ToLower());
     }
 
     public IList<Panel> GetList()
@@ -60,23 +105,29 @@ public class PanelRepositoryMemory : IRepository<Panel, string>
         return _context.Panels.Any(t => t.PanelName.Equals(key, StringComparison.OrdinalIgnoreCase));
     }
 
-    public void Update(Panel item)
+    public void Update(Panel updatedPanel)
     {
-        var existingItem = FindByParameter(item.PanelName);
-        if (existingItem != null)
+        var existingPanel = _context.Panels
+            .Include(p => p.Team)  // Incluir Team si es necesario
+            .FirstOrDefault(p => p.Id == updatedPanel.Id);  // Buscar por clave primaria
+
+        if (existingPanel != null)
         {
-            _context.Panels.Update(item);
+            // Actualizamos los valores del Panel existente
+            existingPanel.PanelName = updatedPanel.PanelName;
+            existingPanel.PanelDescription = updatedPanel.PanelDescription;
+            existingPanel.TeamId = updatedPanel.TeamId;
+
+            // Opcional: forzar estado a 'Modified' si fuera necesario
+            _context.Entry(existingPanel).State = EntityState.Modified;
+
+            // Guardamos cambios
             _context.SaveChanges();
+        }
+        else
+        {
+            throw new InvalidOperationException("El panel a actualizar no se encontró en la base de datos.");
         }
     }
 
-    public Panel FindByTwoParameters(string teamOriginal, string nameOriginal)
-    {
-        return _context.Panels
-            .Include(p => p.Team)
-            .Include(p => p.Tasks)
-            .FirstOrDefault(p =>
-                p.Team.TeamName.ToLower() == teamOriginal.ToLower() &&
-                p.PanelName.ToLower() == nameOriginal.ToLower());
-    }
 }

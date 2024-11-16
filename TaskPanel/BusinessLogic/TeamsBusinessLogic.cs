@@ -36,6 +36,7 @@ public class TeamsBusinessLogic
         teamToModify.TeamDescription = teamDto.Description;
         teamToModify.MaxUsers = teamDto.MaxUsers;
         teamToModify.Users = CreateListUsers(members);
+        _teamrepository.Update(teamToModify);
     }
 
     public void checkUniqueName(string name)
