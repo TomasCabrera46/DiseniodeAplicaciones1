@@ -12,7 +12,17 @@
   <component name="ChangeListManager">
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository.Test/PanleTaskRepositoryTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository.Test/PanleTaskRepositoryTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241111213345_Initial.Designer.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241111213345_Initial.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241112181733_T2.Designer.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241112181733_T2.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241114190849_AddEstimateAndRealTime.Designer.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241114190849_AddEstimateAndRealTime.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241115181318_AddNotifications.Designer.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241115181318_AddNotifications.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241115210757_AddCreatoruserComment.Designer.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241115210757_AddCreatoruserComment.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/SqlContextModelSnapshot.cs" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -152,7 +162,7 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager" selected=".NET Launch Settings Profile.TaskPanel: BlazorApp1">
+  <component name="RunManager">
     <configuration name="TaskPanel: BlazorApp1" type="LaunchSettings" factoryName=".NET Launch Settings Profile" temporary="true">
       <option name="LAUNCH_PROFILE_PROJECT_FILE_PATH" value="$PROJECT_DIR$/TaskPanel/TaskPanel.csproj" />
       <option name="LAUNCH_PROFILE_TFM" value="net6.0" />
@@ -215,78 +225,78 @@
       <expand>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 6% 4901/5187" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 4193/4193" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 6% 4901/5187" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="Repository.Test 27% 250/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-        </path>
-        <path>
-          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 6% 4901/5187" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="Repository.Test 27% 250/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="Repository.Test 27% 250/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-        </path>
-        <path>
-          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 6% 4901/5187" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="Repository.Test 27% 250/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="Repository.Test 27% 250/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="PanelRepositoryMemoryTests 0% 90/90" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-        </path>
-        <path>
-          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 6% 4901/5187" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="Repository.Test 27% 250/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="Repository.Test 27% 250/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="TeamsRepositoryMemoryTests 0% 64/64" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-        </path>
-        <path>
-          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 6% 4901/5187" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="Repository.Test 27% 250/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="Repository.Test 27% 250/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="UserRepositoryMemoryTests 0% 92/92" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-        </path>
-        <path>
-          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 6% 4901/5187" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 4193/4193" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
           <item name="BusinessLogic 0% 843/843" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 6% 4901/5187" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 4193/4193" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
           <item name="BusinessLogic 0% 843/843" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
           <item name="BusinessLogic 0% 843/843" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 6% 4901/5187" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 4193/4193" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
           <item name="BusinessLogic 0% 843/843" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
           <item name="BusinessLogic 0% 843/843" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
           <item name="NotificationBusinessLogic 0% 52/52" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 6% 4901/5187" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 4193/4193" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
           <item name="BusinessLogic 0% 843/843" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
           <item name="BusinessLogic 0% 843/843" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
           <item name="PanelBusinessLogic 0% 107/107" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 6% 4901/5187" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 4193/4193" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
           <item name="BusinessLogic 0% 843/843" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
           <item name="BusinessLogic 0% 843/843" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
           <item name="TeamsBusinessLogic 0% 105/105" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 6% 4901/5187" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 4193/4193" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
           <item name="BusinessLogic 0% 843/843" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
           <item name="BusinessLogic 0% 843/843" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
           <item name="UsersBusinessLogic 0% 78/78" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 4193/4193" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository.Test 0% 344/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 4193/4193" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository.Test 0% 344/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository.Test 0% 344/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 4193/4193" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository.Test 0% 344/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository.Test 0% 344/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="PanelRepositoryMemoryTests 0% 90/90" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 4193/4193" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository.Test 0% 344/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository.Test 0% 344/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="TeamsRepositoryMemoryTests 0% 64/64" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 4193/4193" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository.Test 0% 344/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository.Test 0% 344/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="UserRepositoryMemoryTests 0% 92/92" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
       </expand>
       <select />
