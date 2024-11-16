@@ -13,11 +13,6 @@ public class PanelRepositoryMemory : IRepository<Panel, string>
         _context = context;
     }
 
-    public PanelRepositoryMemory()
-    {
-        throw new NotImplementedException();
-    }
-
     public Panel Add(Panel item)
     {
         if (item == null)

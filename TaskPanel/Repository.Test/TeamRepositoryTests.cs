@@ -9,8 +9,6 @@ public class TeamsRepositoryMemoryTests
 {
     private TeamsRepositoryMemory _teamsRepository;
     private SqlContext _context;
-    private User _user;
-    private User _user2;
 
     [TestInitialize]
     public void Setup()
@@ -25,27 +23,6 @@ public class TeamsRepositoryMemoryTests
         _context.Database.EnsureDeleted();
         _context.Database.EnsureCreated();
         
-        _user = new User
-        {
-            Id = -1,
-            Name = "John",
-            LastName = "Doe",
-            EmailAddress = "john.doe@example.com",
-            Password = "Passw_@123",
-            Rol = "user",
-            DateOfBirth = new DateTime(1990, 1, 1)
-        };
-
-        _user2 = new User
-        {
-            Id = -2,
-            Name = "Pepe",
-            LastName = "Doe",
-            EmailAddress = "pepe.doe@example.com",
-            Password = "Passw_@123",
-            Rol = "user",
-            DateOfBirth = new DateTime(1990, 1, 1)
-        };
     }
 
     [TestMethod]
