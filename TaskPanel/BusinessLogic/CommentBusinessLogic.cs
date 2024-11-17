@@ -32,12 +32,12 @@ public class CommentBusinessLogic
         // Filtrar los comentarios asegurándose de que todas las propiedades necesarias no sean nulas
         List<Comment> taskComments = allComments
             .Where(c => 
-                c.PanelTask != null && 
-                c.PanelTask.Panel != null && 
-                c.PanelTask.Panel.Team != null &&
-                string.Equals(c.PanelTask.TaskTitle?.Trim(), taskTitle?.Trim(), StringComparison.OrdinalIgnoreCase) &&
-                string.Equals(c.PanelTask.Panel.PanelName?.Trim(), panelName?.Trim(), StringComparison.OrdinalIgnoreCase) &&
-                string.Equals(c.PanelTask.Panel.Team.TeamName?.Trim(), teamName?.Trim(), StringComparison.OrdinalIgnoreCase)
+                c.Task != null && 
+                c.Task.Panel != null && 
+                c.Task.Panel.Team != null &&
+                string.Equals(c.Task.TaskTitle?.Trim(), taskTitle?.Trim(), StringComparison.OrdinalIgnoreCase) &&
+                string.Equals(c.Task.Panel.PanelName?.Trim(), panelName?.Trim(), StringComparison.OrdinalIgnoreCase) &&
+                string.Equals(c.Task.Panel.Team.TeamName?.Trim(), teamName?.Trim(), StringComparison.OrdinalIgnoreCase)
             )
             .ToList();
 
@@ -129,13 +129,13 @@ public class CommentBusinessLogic
 
     public Comment GetComment(string panelName, string panelTeamName, string taskTitle, string commentTitle)
     {
-        var allComments = _commentRepository.GetList().ToList();
-        var comment = allComments.FirstOrDefault(comment =>
-            comment.PanelTask != null &&
-            comment.PanelTask.Panel != null &&
-            comment.PanelTask?.Panel?.PanelName == panelName &&
-            comment.PanelTask?.Panel?.Team?.TeamName == panelTeamName &&
-            comment.PanelTask?.TaskTitle == taskTitle &&
+        List<Comment> allComments = _commentRepository.GetList().ToList();
+        Comment comment = allComments.FirstOrDefault(comment =>
+            comment.Task != null &&
+            comment.Task.Panel != null &&
+            comment.Task?.Panel?.PanelName == panelName &&
+            comment.Task?.Panel?.Team?.TeamName == panelTeamName &&
+            comment.Task?.TaskTitle == taskTitle &&
             comment.CommentTitle == commentTitle);
         if (comment == null)
             throw new CommentLogicException("Clould not find comment");
@@ -164,10 +164,10 @@ public class CommentBusinessLogic
             Body = comment.CommentBody ?? "Unknown Body",
             CreationDate = comment.CommentDate,
             ResolvedDate = comment.CommentResolvedDate,
-            Resolved = comment.CommentResolved,
-            TaskTitle = comment.PanelTask?.TaskTitle ?? "Unknown Task",
-            PanelName = comment.PanelTask?.Panel?.PanelName ?? "Unknown Panel",
-            PanelTeam = comment.PanelTask?.Panel?.Team?.TeamName ?? "Unknown Team",
+            Resolved = comment.CommentResolved, 
+            TaskTitle = comment.Task?.TaskTitle ?? "Unknown Task", 
+            PanelName = comment.Task?.Panel?.PanelName ?? "Unknown Panel", 
+            PanelTeam = comment.Task?.Panel?.Team?.TeamName ?? "Unknown Team", 
             UserResolvedEmail =
                 comment.CommentResolvedBy?.EmailAddress ?? "Unresolved",
             CreatorComment = comment.CreatorUser

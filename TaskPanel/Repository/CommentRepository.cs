@@ -43,7 +43,7 @@ public class CommentRepositoryMemory : IRepository<Comment, string>
     public IList<Comment> GetList()
     {
         return _context.Comments
-            .Include(c => c.PanelTask) // Incluye la relación con PanelTask
+            .Include(c => c.Task) // Incluye la relación con PanelTask
             .ThenInclude(pt => pt.Panel) // Incluye la relación anidada con Panel
             .ThenInclude(p => p.Team) // Incluye la relación anidada con Team
             .ToList();

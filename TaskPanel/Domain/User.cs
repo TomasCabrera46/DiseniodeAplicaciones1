@@ -140,6 +140,9 @@ public class User
         if (DateTime.Now.DayOfYear < dateOfBirth.DayOfYear) age--;
         return age;
     }
+    
+    public virtual List<Panel> Panels { get; set; } = new List<Panel>();
+
 
 
     // VALIDATES

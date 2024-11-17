@@ -5,9 +5,11 @@ namespace Domain;
 
 public class Panel
 {
-    private static readonly Regex RegexPanelName = new(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
-    private User? _creatorUser;
-
+    private String? _panelName;
+    private String? _panelDescription;
+  //  private User? _creatorUser;
+   // private Team? _panelTeam;
+    private Match? _matchPanelName;
     private Match? _matchPanelDescription;
 
     // private Team? _panelTeam;
@@ -41,7 +43,11 @@ public class Panel
 
     public int TeamId { get; set; }
     public virtual Team Team { get; set; }
-
+    
+    public int? CreatorUserId { get; set; }
+    
+    public virtual User? CreatorUser { get; set; }
+    
     public virtual List<PanelTask> Tasks { get; set; }
 
 
@@ -69,7 +75,7 @@ public class Panel
         }
     }
 
-    public User CreatorUser
+    /*public User CreatorUser
     {
         get => _creatorUser;
         set
@@ -79,7 +85,14 @@ public class Panel
             ValidatePanelCreator(value);
             _creatorUser = value;
         }
-    }
+    }*/
+    
+    /*public Team PanelTeam
+    {
+        get { return Team; }
+        set => Team = value ?? throw new PanelException("The panel must have a team associated");
+    }*/
+    
 
     private void ValidatePanelName(string panelName)
     {

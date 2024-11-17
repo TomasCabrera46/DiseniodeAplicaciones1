@@ -10,9 +10,7 @@ public class Comment
     private bool _commentResolved;
     private User? _commentResolvedBy;
     private DateTime? _commentResolvedDate; 
-    private PanelTask? _panelTask;
-    
-    
+   // private PanelTask? _panelTask;
     private User? _creatorUser;
 
     public int Id { get; set; }
@@ -124,11 +122,11 @@ public class Comment
         }
     }
     
-    public PanelTask PanelTask
+    /*public PanelTask PanelTask
     {
         get { return _panelTask; }
         set => _panelTask = value ?? throw new PanelException("The panelTask must have a team associated");
-    }
+    }*/
     public Comment()
     {
         CommentResolved = false;
@@ -140,7 +138,7 @@ public class Comment
         CommentTitle = commentTitle;
         CommentBody = commentBody;
         CommentDate = DateTime.Today;
-        PanelTask = taskPanel;
+        Task = taskPanel;
         CommentResolved = false;
         CommentResolvedBy = null;
         CommentResolvedDate = null;
