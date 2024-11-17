@@ -11,11 +11,13 @@ public class Epic
     private String? _description;
     private DateTime _expirationDate;
     private List<PanelTask> _listPanelTasks;
+    private Panel _panel;
     private Match? _matchEpicTitle;
     private Match? _matchEpicDescription;
     private static readonly Regex RegexEpicTitle = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
     public virtual List<PanelTask>? PanelTasks { get; set; }
-
+    public int PanelId { get; set; }
+    public virtual Panel Panel { get; set; }
     public string? Title
     {
         get { return _title; }
@@ -90,13 +92,14 @@ public class Epic
         if (taskDescription == "") throw new EpicException("The description can not be empty");
     }
 
-    public Epic(string title, string priority, string description, DateTime expirationDate)
+    public Epic(string title, string priority, string description, DateTime expirationDate, Panel panel)
     {
         Title = title;
         Priority = priority;
         Description = description;
         ExpirationDate = expirationDate;
         PanelTasks = new List<PanelTask>();
+        
     }
 
     public Epic()

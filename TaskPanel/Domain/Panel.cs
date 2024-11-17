@@ -19,7 +19,7 @@ public class Panel
     public virtual Team Team { get; set; }
     
     public virtual List<PanelTask> Tasks { get; set; }
-
+    public virtual List<Epic> Epics { get; set; }
 
     
     public string? PanelName

@@ -1,0 +1,52 @@
+﻿@page "/panels/epic"
+
+@using Dtos
+@using BusinessLogic;
+
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject NavigationManager NavigationManager
+
+<h1>Detail Epic</h1>
+
+@code {
+    private EpicDto _epic = new EpicDto();
+    private DateTime _today = DateTime.Today;
+    private String? _successMessage = string.Empty;
+    private String? _errorMessage = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+    }
+
+    private async Task CreatePanel()
+    {
+        try
+        {
+            var loggedUser = SessionBusinessLogic.GetSessionUser();
+            _errorMessage = string.Empty;
+            _successMessage = $"Epic {_epic.Title} created successfully";
+            await Task.Delay(1000);
+            NavigationManager.NavigateTo($"/epics/list");
+        }
+        catch (Exception ex)
+        {
+            _successMessage = string.Empty;
+            _errorMessage = $"Error creating Epic {_epic.Title}: {ex.Message}";
+        }
+    }
+
+}
+
+@if (!string.IsNullOrEmpty(_successMessage))
+{
+    <div class="alert alert-success">
+        @_successMessage
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <div class="alert alert-danger">
+        @_errorMessage
+    </div>
+}

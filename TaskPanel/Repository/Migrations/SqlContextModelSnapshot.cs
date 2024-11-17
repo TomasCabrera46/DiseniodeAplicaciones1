@@ -105,6 +105,9 @@ namespace Repository.Migrations
                     b.Property<DateTime>("ExpirationDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("PanelId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Priority")
                         .HasColumnType("nvarchar(max)");
 
@@ -112,6 +115,8 @@ namespace Repository.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("PanelId");
 
                     b.ToTable("Epics");
                 });
@@ -301,6 +306,17 @@ namespace Repository.Migrations
                     b.Navigation("Task");
                 });
 
+            modelBuilder.Entity("Domain.Epic", b =>
+                {
+                    b.HasOne("Domain.Panel", "Panel")
+                        .WithMany("Epics")
+                        .HasForeignKey("PanelId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Panel");
+                });
+
             modelBuilder.Entity("Domain.Panel", b =>
                 {
                     b.HasOne("Domain.User", "CreatorUser")
@@ -372,6 +388,8 @@ namespace Repository.Migrations
 
             modelBuilder.Entity("Domain.Panel", b =>
                 {
+                    b.Navigation("Epics");
+
                     b.Navigation("Tasks");
                 });
 

@@ -41,6 +41,12 @@ public class SqlContext : DbContext
             .HasForeignKey(p => p.PanelId)
             .OnDelete(DeleteBehavior.NoAction);
         
+        modelBuilder.Entity<Panel>()
+            .HasMany(p => p.Epics)
+            .WithOne(e => e.Panel)
+            .HasForeignKey(e => e.PanelId)
+            .OnDelete(DeleteBehavior.NoAction);
+        
         modelBuilder.Entity<Team>()
             .HasMany(t => t.Panels)
             .WithOne(p => p.Team)
