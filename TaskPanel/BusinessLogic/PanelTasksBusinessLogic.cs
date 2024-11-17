@@ -70,7 +70,22 @@ public class PanelTasksBusinessLogic
         _taskrepository.Update(task); 
     }
 
-    
+    public void ReactiveTask(string taskTitle, User loggedUser)
+    {
+        Console.WriteLine($"Attempting to reactive task with title: {taskTitle} from bin");
+
+        // Llama a GetTask con los nombres del panel y equipo si están disponibles
+        var task = _taskrepository.FindByParameter(taskTitle);
+        if (task == null)
+        {
+            Console.WriteLine($"Task with title: {taskTitle} not found in repository");
+            throw new PanelTaskLogicException("Task not found.");
+        }
+
+        _binBusinessLogic.RemoveTaskFromBin(task, loggedUser);
+        task.IsInBin = false;
+        _taskrepository.Update(task);
+    }
    
 
     public List<PanelTask> GetAllTasksFromPanel(string name, string teamName)
@@ -122,13 +137,15 @@ public class PanelTasksBusinessLogic
         {
             taskDto.ExpirationDate = taskDto.ExpirationDate;
         }
+        taskToModify.EstimateTime = taskDto.EstimateTime;
+        taskToModify.RealTime = taskDto.RealTime;
+        _taskrepository.Update(taskToModify);
     }
 
     public void DeletePanelTask(User loggedUser, string panelName, string panelTeamName, string taskTitle, bool confirmed)
     {
         Console.WriteLine($"Attempting to delete task with title: {taskTitle}");
 
-        // Utiliza GetTask para obtener una búsqueda precisa
         PanelTask panelTask = GetTask(panelName, panelTeamName, taskTitle);
         if (panelTask == null)
         {
@@ -204,6 +221,8 @@ public class PanelTasksBusinessLogic
             Status = task.TaskStatus,
             Priority = task.TaskPriority,
             ExpirationDate = task.TaskExpirationDate,
+            EstimateTime = task.EstimateTime,
+            RealTime = task.RealTime,
             PanelName = task.Panel.PanelName,
             PanelTeam = task.Panel.Team.TeamName
         };
@@ -223,7 +242,9 @@ public class PanelTasksBusinessLogic
             TaskStatus = taskDto.Status,
             TaskPriority = taskDto.Priority,
             TaskExpirationDate = taskDto.ExpirationDate, 
-            BinId = null, // Asegura que BinId sea null
+            EstimateTime = taskDto.EstimateTime,
+            RealTime = taskDto.RealTime,
+            BinId = null, 
             IsInBin = false
         };
     }

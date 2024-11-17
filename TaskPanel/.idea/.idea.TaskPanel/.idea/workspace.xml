@@ -12,18 +12,23 @@
   <component name="ChangeListManager">
     <list default="true" id="e2fc4fc5-3769-4341-8b0b-fc304f1ca23f" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/BinBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/BinBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/SessionBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/SessionBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain.Test/CommentTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/CommentTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic/CommentBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/CommentBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Comment.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Comment.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Domain/Panel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Panel.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/Migrations/SqlContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/Migrations/SqlContextModelSnapshot.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/PanelRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/PanelRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/PanelTasksRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/PanelTasksRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/User.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/User.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/CommentRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/CommentRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241111213345_Initial.Designer.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241111213345_Initial.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241112181733_T2.Designer.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241112181733_T2.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241114190849_AddEstimateAndRealTime.Designer.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241114190849_AddEstimateAndRealTime.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241115181318_AddNotifications.Designer.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241115181318_AddNotifications.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241115210757_AddCreatoruserComment.Designer.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241115210757_AddCreatoruserComment.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/Migrations/SqlContextModelSnapshot.cs" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Repository/SqlContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/SqlContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/UserRepositoryMemory.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/UserRepositoryMemory.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/trash/List.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/trash/List.razor" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskPanel/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Program.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -36,7 +41,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$/.." value="develop" />
+        <entry key="$PROJECT_DIR$/.." value="feature/fix_tests" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
@@ -50,26 +55,40 @@
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/IngSoft-DA1/272016_287003_255957.git&quot;,
-    &quot;accountId&quot;: &quot;cc93c0cd-b9b8-4f6a-9d35-5cef90d890bc&quot;
+    &quot;accountId&quot;: &quot;1df8937d-b7dd-4ee8-953c-5724c10d8338&quot;
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/167547fa9ead4f32822edf71173bcc85201418/55/acee5e24/InternalDbSet`1.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/167547fa9ead4f32822edf71173bcc85201418/ee/07f3cb66/DbSet`1.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/167547fa9ead4f32822edf71173bcc85201418/f3/a97cd9d1/EntityFrameworkQueryableExtensions.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/63ee384769844530bc73c5391d8c6ee014710/9f/2b8b15cd/ServiceCollectionServiceExtensions.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/6cda9e6df631438ab87df7518cd66540264a0/36/21abf5b0/Console.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/efab35798e534512a0d8defeff8078ff86eb0/1f/25e51fd4/ComponentBase.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/efab35798e534512a0d8defeff8078ff86eb0/77/e40b6876/ComponentState.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/efab35798e534512a0d8defeff8078ff86eb0/a8/45735f9d/Renderer.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/3ea95343b9387b73062a9b61b7538f826c54ce3529632b4472ba4494044d23/AsyncTaskMethodBuilderT.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/b2c3e28468b2a9ae5485968818c48fd40338a6b8ae1295f29a355225a8d238/First.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/c6ad457575d35dcbff26c9a5e3fb1d92f1d3c55f25ef6ebf475367b5d8/List.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/d2b60674f3b5ef49d23f8128ac988fd6c59e49f0c19b383143182268f392/Queryable.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/f4708639776589f5ac2739f6fcbfc67343b1f9dac51cc1dbfdb003eef77cc1c/Monitor.CoreCLR.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/f5a2ccf8d64e7aa05089a63a768244d9f2dc55854b3a5ab1b61126bdc8f7ebe2/ToCollection.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/BlazorApp1/obj/Debug/net6.0/BlazorApp1.RazorAssemblyInfo.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/BusinessLogic.Test/bin/Debug/net6.0/BusinessLogic.Test.deps.json" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/BusinessLogic/SessionBusinessLogic.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/BusinessLogic/TeamsBusinessLogic.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/BusinessLogic/UsersBusinessLogic.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Domain.Test/bin/Debug/net6.0/Domain.Test.deps.json" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Dtos/bin/Debug/net6.0/Dtos.deps.json" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository.Test/bin/Debug/net6.0/Repository.Test.deps.json" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/BinRepository.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Repository/CommentRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/IRepository.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Repository/PanelRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/PanelTasksRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/SqlContext.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/TaskPanel/bin/Debug/net6.0/TaskPanel.deps.json" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/TaskPanel/wwwroot/css/bootstrap/bootstrap.min.css.map" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="KubernetesApiPersistence">{}</component>
@@ -78,7 +97,7 @@
 }</component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProblemsViewState">
-    <option name="selectedTabId" value="CurrentFile" />
+    <option name="selectedTabId" value="QODANA_PROBLEMS_VIEW_TAB" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 7
@@ -91,6 +110,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     ".NET Launch Settings Profile.TaskPanel: BlazorApp1.executor": "Run",
+    "03037b0c-bf2e-4c6e-8583-74525a1d455b.executor": "Debug",
     "0d3e656a-949c-401d-896c-af2361a45917.executor": "Debug",
     "1017c624-340b-4f1c-ae58-9214abd9ad6d.executor": "Debug",
     "12972f54-50ce-45fa-b694-8e643d9a1913.executor": "Debug",
@@ -99,6 +119,7 @@
     "2a1f0010-9ab9-4e07-8629-b92f6d4860c5.executor": "Debug",
     "2d8c93f7-21ed-461d-a4cb-8446d2d079c2.executor": "Debug",
     "2ed05d56-c73e-4f3a-a2e9-c02b26f9422e.executor": "Debug",
+    "2f8f8508-90c9-4221-96c0-eebcf3a58ef2.executor": "Debug",
     "3380cad8-d5dc-45cb-a512-7c5aa163b748.executor": "Debug",
     "46b8bcd1-836a-4c4b-8521-d21bd41a6101.executor": "Debug",
     "4727c3dc-f3b4-4733-ab33-2e75b05e36d1.executor": "Debug",
@@ -107,11 +128,13 @@
     "6605d8cc-6cc6-458c-bdca-f2e8911debbf.executor": "Debug",
     "661d7479-d85c-4587-b461-a384240e9200.executor": "Debug",
     "66be7fed-d8cc-4c3b-9944-8d656ce2d047.executor": "Debug",
+    "6879b354-cf19-4991-aea3-fcffcc3a1c78.executor": "Debug",
     "69786949-bf3a-499c-a530-3d77510ce074.executor": "Debug",
     "7febb501-e3e4-4a03-b6ae-c97611393581.executor": "Debug",
     "82bbae4a-ec91-46d2-90ff-7b2ee6f24124.executor": "Debug",
     "88234d37-ad79-4337-a61b-420a44ef8982.executor": "Debug",
     "8d129776-5568-4f63-b4ba-cbb73e6d2c62.executor": "Debug",
+    "942262cb-bb80-4fe6-9efc-3ce1cea465a6.executor": "Debug",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "a384082b-9f74-4318-a1a1-8593263ed1f6.executor": "Debug",
     "a7329d01-96f5-4273-bb1e-baab75bed843.executor": "Debug",
@@ -120,11 +143,14 @@
     "addd608b-d435-4a6f-972b-f055879c9f4e.executor": "Debug",
     "af2d78f7-ad7e-4988-ab62-ae7b30d1ac7f.executor": "Debug",
     "af841ff7-b54e-4550-8b0d-6e6c743e6fcc.executor": "Debug",
+    "afe2cc06-d0f2-4edb-9aa4-606151b9f19c.executor": "Debug",
     "bbdb0b2a-3fc7-4a0c-9f2b-9a48fbb1773f.executor": "Debug",
     "bf210b98-599e-43d0-b3fa-0b9764d2194f.executor": "Debug",
     "c0f98517-a309-43c1-89fc-33bf6060746d.executor": "Debug",
     "c7411562-2a03-4321-8ac0-812cee290c30.executor": "Debug",
     "d3c7d858-ff55-4ecd-aabc-f031a9e63057.executor": "Run",
+    "database.data.extractors.current.export.id": "CSV-Groovy.csv.groovy",
+    "database.data.extractors.current.id": "CSV-Groovy.csv.groovy",
     "dc89e3ca-79f4-41ca-8095-cfd19b77986d.executor": "Debug",
     "e0f8ace8-5e55-441c-a328-b43b15bcb539.executor": "Debug",
     "e740ab23-5733-4656-b033-a7719da4811a.executor": "Run",
@@ -134,11 +160,12 @@
     "fe277c81-de62-4d75-9e1a-944ac6ea80cc.executor": "Debug",
     "ff94dda4-2536-4792-947b-ebddb193e261.executor": "Debug",
     "git-widget-placeholder": "feature/database",
+    "ignore.virus.scanning.warn.message": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "settings.editor.selected.configurable": "RiderUnitTestingPageId",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
@@ -160,6 +187,8 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue=".NET Launch Settings Profile.TaskPanel: BlazorApp1" />
+        <item itemvalue=".NET Launch Settings Profile.TaskPanel: BlazorApp1" />
         <item itemvalue=".NET Launch Settings Profile.TaskPanel: BlazorApp1" />
       </list>
     </recent_temporary>
@@ -188,7 +217,9 @@
       <workItem from="1730835907429" duration="23666000" />
       <workItem from="1730923464381" duration="21420000" />
       <workItem from="1730981347657" duration="56713000" />
-      <workItem from="1731430982842" duration="18453000" />
+      <workItem from="1731430982842" duration="20458000" />
+      <workItem from="1731521861641" duration="45365000" />
+      <workItem from="1731850861513" duration="3766000" />
     </task>
     <servers />
   </component>
@@ -199,23 +230,83 @@
     <option name="coveragePercentColumnWidth" value="64" />
     <option name="sortOrder" value="DESCENDING" />
     <option name="sortedColumn" value="1" />
-    <option name="symbolColumnWidth" value="259" />
+    <option name="symbolColumnWidth" value="397" />
     <coverage-tree-state>
       <expand>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 22% 389/499" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 4628/4628" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 22% 389/499" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 22% 389/499" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 4628/4628" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 845/845" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 22% 389/499" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 22% 389/499" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 22% 389/499" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 4628/4628" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 845/845" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 845/845" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 4628/4628" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 845/845" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 845/845" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="NotificationBusinessLogic 0% 52/52" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 4628/4628" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 845/845" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 845/845" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="PanelBusinessLogic 0% 107/107" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 4628/4628" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 845/845" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 845/845" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="TeamsBusinessLogic 0% 105/105" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 4628/4628" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 845/845" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 845/845" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="UsersBusinessLogic 0% 78/78" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 4628/4628" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository.Test 0% 344/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 4628/4628" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository.Test 0% 344/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository.Test 0% 344/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 4628/4628" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository.Test 0% 344/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository.Test 0% 344/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="PanelRepositoryMemoryTests 0% 90/90" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 4628/4628" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository.Test 0% 344/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository.Test 0% 344/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="TeamsRepositoryMemoryTests 0% 64/64" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+        </path>
+        <path>
+          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
+          <item name="Total 0% 4628/4628" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository.Test 0% 344/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository.Test 0% 344/344" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="UserRepositoryMemoryTests 0% 92/92" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
       </expand>
       <select />
@@ -242,30 +333,43 @@
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Repository/PanelRepository.cs</url>
-          <line>21</line>
-          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\Repository\PanelRepository.cs" containingFunctionPresentation="Method 'Add'">
+          <url>file://$PROJECT_DIR$/BusinessLogic/NotificationBusinessLogic.cs</url>
+          <line>24</line>
+          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\BusinessLogic\NotificationBusinessLogic.cs" containingFunctionPresentation="Method 'DeleteNotification'">
             <startOffsets>
-              <option value="424" />
+              <option value="720" />
             </startOffsets>
             <endOffsets>
-              <option value="450" />
+              <option value="745" />
             </endOffsets>
           </properties>
-          <option name="timeStamp" value="20" />
+          <option name="timeStamp" value="55" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/BusinessLogic/PanelBusinessLogic.cs</url>
-          <line>56</line>
-          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\BusinessLogic\PanelBusinessLogic.cs" containingFunctionPresentation="Method 'CreatePanelToTeam'">
+          <url>file://$PROJECT_DIR$/BusinessLogic/CommentBusinessLogic.cs</url>
+          <line>67</line>
+          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\BusinessLogic\CommentBusinessLogic.cs" containingFunctionPresentation="Method 'CreateCommentToPanelTask'">
             <startOffsets>
-              <option value="2069" />
+              <option value="2868" />
             </startOffsets>
             <endOffsets>
-              <option value="2112" />
+              <option value="2937" />
             </endOffsets>
           </properties>
-          <option name="timeStamp" value="26" />
+          <option name="timeStamp" value="57" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Repository/CommentRepository.cs</url>
+          <line>20</line>
+          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\Repository\CommentRepository.cs" containingFunctionPresentation="Method 'Add'">
+            <startOffsets>
+              <option value="458" />
+            </startOffsets>
+            <endOffsets>
+              <option value="481" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="58" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
@@ -275,5 +379,15 @@
         <PinnedItemInfo parentTag="Type#Repository.TeamsRepositoryMemory" memberName="_teams" />
       </pinned-members>
     </pin-to-top-manager>
+    <watches-manager>
+      <configuration name="LaunchSettings">
+        <watch expression="taskTitle" />
+        <watch expression="allTasks" />
+      </configuration>
+    </watches-manager>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>

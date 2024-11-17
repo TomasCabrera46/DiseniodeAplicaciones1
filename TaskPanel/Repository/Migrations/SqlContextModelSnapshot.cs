@@ -74,24 +74,54 @@ namespace Repository.Migrations
                     b.Property<string>("CommentTitle")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("PanelTaskId")
+                    b.Property<int>("CreatorUserId")
                         .HasColumnType("int");
 
-                    b.Property<int>("TaskId")
+                    b.Property<int>("PanelTaskId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
                     b.HasIndex("CommentResolvedById");
 
-                    b.HasIndex("PanelTaskId");
+                    b.HasIndex("CreatorUserId");
 
-                    b.HasIndex("TaskId");
+                    b.HasIndex("PanelTaskId");
 
                     b.ToTable("Comments");
                 });
 
-            modelBuilder.Entity("Domain.Epic", b =>
+            modelBuilder.Entity("Domain.Epic", b =>{
+                b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+
+                b.Property<string>("Description")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<DateTime>("ExpirationDate")
+                    .HasColumnType("datetime2");
+
+                b.Property<int>("PanelId")
+                    .HasColumnType("int");
+
+                b.Property<string>("Priority")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Title")
+                    .HasColumnType("nvarchar(max)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("PanelId");
+
+                b.ToTable("Epics");
+
+            });
+            
+            modelBuilder.Entity("Domain.Notification", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -99,26 +129,17 @@ namespace Repository.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
 
-                    b.Property<string>("Description")
+                    b.Property<string>("Message")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("ExpirationDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int>("PanelId")
+                    b.Property<int>("UserId")
                         .HasColumnType("int");
-
-                    b.Property<string>("Priority")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Title")
-                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("PanelId");
+                    b.HasIndex("UserId");
 
-                    b.ToTable("Epics");
+                    b.ToTable("Notifications");
                 });
 
             modelBuilder.Entity("Domain.Panel", b =>
@@ -129,7 +150,7 @@ namespace Repository.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
 
-                    b.Property<int>("CreatorUserId")
+                    b.Property<int?>("CreatorUserId")
                         .HasColumnType("int");
 
                     b.Property<string>("PanelDescription")
@@ -161,13 +182,17 @@ namespace Repository.Migrations
                     b.Property<int?>("BinId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("EpicId")
+                    //b.Property<int?>("EpicId")
+                    b.Property<int>("EstimateTime")
                         .HasColumnType("int");
 
                     b.Property<bool>("IsInBin")
                         .HasColumnType("bit");
 
                     b.Property<int>("PanelId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RealTime")
                         .HasColumnType("int");
 
                     b.Property<string>("TaskDescription")
@@ -325,6 +350,37 @@ namespace Repository.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Domain.PanelTask", "Task")
+                        .WithMany("Comments")
+                        .HasForeignKey("PanelTaskId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("CommentResolvedBy");
+
+                    b.Navigation("CreatorUser");
+
+                    b.Navigation("Task");
+                });
+
+            modelBuilder.Entity("Domain.Notification", b =>
+                {
+                    b.HasOne("Domain.User", "User")
+                        .WithMany("Notifications")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Domain.Panel", b =>
+                {
+                    b.HasOne("Domain.User", "CreatorUser")
+                        .WithMany("Panels")
+                        .HasForeignKey("CreatorUserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("Domain.Team", "Team")
                         .WithMany("Panels")
                         .HasForeignKey("TeamId")
@@ -405,6 +461,10 @@ namespace Repository.Migrations
 
             modelBuilder.Entity("Domain.User", b =>
                 {
+                    b.Navigation("Notifications");
+
+                    b.Navigation("Panels");
+
                     b.Navigation("binUser");
                 });
 #pragma warning restore 612, 618

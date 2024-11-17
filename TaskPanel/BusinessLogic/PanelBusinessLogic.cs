@@ -156,13 +156,14 @@ public class PanelBusinessLogic
         {
             throw new UnauthorizedAccessException("Only administrators or group members can update a Panel.");
         }
-
-        Team team = _teamBusinessLogic.FindByParameter(panelDto.TeamName);
+        
         panelToModify.PanelName = panelDto.Name;
+        Team team = _teamBusinessLogic.FindByParameter(panelDto.TeamName);
         panelToModify.Team = team;
         panelToModify.PanelDescription = panelDto.Description;
+        _panelrepository.Update(panelToModify);
     }
-
+    
 
     public List<PanelDto> ConvertListToDto(List<Panel> _panels)
     {

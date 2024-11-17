@@ -104,12 +104,29 @@ public class PanelTasksRepositoryMemory : IRepository<PanelTask,string>
 
     public void Update(PanelTask item)
     {
+        // Buscar el item existente en la base de datos
         var existingItem = FindByParameter(item.TaskTitle);
+    
         if (existingItem != null)
         {
-            _context.PanelTasks.Update(item);
+            existingItem.TaskTitle = item.TaskTitle;
+            existingItem.TaskDescription = item.TaskDescription;
+            existingItem.TaskPriority = item.TaskPriority;
+            existingItem.TaskStatus = item.TaskStatus;
+            existingItem.TaskExpirationDate = item.TaskExpirationDate;
+            existingItem.EstimateTime = item.EstimateTime;
+            existingItem.RealTime = item.RealTime;
+            existingItem.Panel = item.Panel;
+            existingItem.BinId = item.BinId;
+            existingItem.IsInBin = item.IsInBin;
+
             _context.SaveChanges();
-        }    
+        }
+        else
+        {
+            throw new InvalidOperationException("The item to update was not found in the database.");
+        }
     }
+
 
 }

@@ -106,6 +106,9 @@ public class PanelTask
         }*/
 
     public bool IsInBin { get; set; } = false; 
+    
+    public int EstimateTime { get; set; }
+    public int RealTime { get; set; }
 
         public PanelTask()
         {
@@ -113,13 +116,15 @@ public class PanelTask
     }
 
         public PanelTask(string taskTitle, string taskPriority, string taskDescription, DateTime taskExpirationDate,
-            Panel panel, string taskStatus)
+            Panel panel, string taskStatus,int estimateTime, int realTime)
         {
             TaskTitle = taskTitle;
             TaskPriority = taskPriority;
             TaskDescription = taskDescription;
             Panel = panel;
             TaskExpirationDate = taskExpirationDate;
+            EstimateTime = estimateTime;
+            RealTime = 0;
             TaskStatus = taskStatus;
         }
 

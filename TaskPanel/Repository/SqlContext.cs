@@ -13,6 +13,9 @@ public class SqlContext : DbContext
     public DbSet<Bin> Bin { get; set; }
     public DbSet<Epic> Epics { get; set; }
 
+    
+    public DbSet<Notification> Notifications { get; set; }
+ 
 
     public SqlContext(DbContextOptions<SqlContext> options) : base(options)
     {
@@ -53,9 +56,15 @@ public class SqlContext : DbContext
             .HasForeignKey(p => p.TeamId)
             .OnDelete(DeleteBehavior.NoAction);
         
+        modelBuilder.Entity<User>()
+            .HasMany(t => t.Panels)
+            .WithOne(p => p.CreatorUser)
+            .HasForeignKey(p => p.CreatorUserId)
+            .OnDelete(DeleteBehavior.SetNull);
+        
         modelBuilder.Entity<PanelTask>()
             .HasMany(t => t.Comments)
-            .WithOne(p => p.PanelTask)
+            .WithOne(p => p.Task)
             .HasForeignKey(p => p.PanelTaskId)
             .OnDelete(DeleteBehavior.NoAction);
         
@@ -64,6 +73,11 @@ public class SqlContext : DbContext
             .WithOne(p => p.Epic)
             .HasForeignKey(p => p.EpicId)
             .OnDelete(DeleteBehavior.NoAction);
+        modelBuilder.Entity<User>()
+            .HasMany(t => t.Notifications)
+            .WithOne(p => p.User)
+            .HasForeignKey(p => p.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
         
         /*modelBuilder.Entity<User>()
             .HasOne(u => u.binUser)

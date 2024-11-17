@@ -7,13 +7,6 @@ public class UserRepositoryMemory : IRepository<User,string>
 {
     private readonly SqlContext _context;
     
-    /*public static List<User> userPreLoad = new List<User>()
-    {
-        new User("Name", "Lastname", "emailadmin@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
-            "administrator"),
-        new User("User", "Lastname", "emailuser@gmail.com", new DateTime(1990, 1, 1), "Gg8-ttttt",
-        "user")
-    };*/
         
     public UserRepositoryMemory(SqlContext context)
     {
@@ -58,7 +51,6 @@ public class UserRepositoryMemory : IRepository<User,string>
             throw new ArgumentException("Email cannot be null or empty", nameof(email));
         }
 
-        // Incluye la carga de `binUser`
             var user = _context.Users
             .Include(u => u.binUser)
             .ThenInclude(b=>b.Tasks)
@@ -73,22 +65,37 @@ public class UserRepositoryMemory : IRepository<User,string>
 
     public void Update(User user)
     {
-        //var existingItem = FindByParameter(user.EmailAddress);
-        //if (existingItem != null)
-        //{
-        //_context.Remove(existingItem);
-        //_context.Add(user);
-        _context.Users.Update(user);
-        _context.SaveChanges();
-        //}
-        
-        
-    }
-    
+        var existingUser = _context.Users
+            .Include(u => u.Teams)    
+            .Include(u => u.binUser)  
+            .FirstOrDefault(u => u.Id == user.Id);
 
-    
+        if (existingUser == null)
+        {
+            throw new ArgumentException($"No se encontró el usuario con el Id '{user.Id}'.");
+        }
+
+        existingUser.Name = user.Name;
+        existingUser.LastName = user.LastName;
+        existingUser.DateOfBirth = user.DateOfBirth;
+        existingUser.EmailAddress = user.EmailAddress;
+        existingUser.Password = user.Password;
+        existingUser.Rol = user.Rol;
+
+        try
+        {
+            _context.Users.Update(existingUser);
+            _context.SaveChanges();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error al actualizar el usuario: {ex.Message}");
+            throw new InvalidOperationException("Hubo un problema al actualizar el usuario.", ex);
+        }
+    }
     
     public void Clear()
     {
+        
     }
 }

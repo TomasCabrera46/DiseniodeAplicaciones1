@@ -33,6 +33,12 @@ namespace Domain;
      public virtual List<Team> Teams { get; set; } = new List<Team>();
     public virtual Bin? binUser { get; set; }
 
+    public virtual List<Notification> Notifications { get; set; } = new List<Notification>();
+    
+    public virtual List<Panel> Panels { get; set; } = new List<Panel>();
+
+
+
      
      public string? Name
      {

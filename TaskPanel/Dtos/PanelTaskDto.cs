@@ -11,5 +11,9 @@ public class PanelTaskDto
  
  public string PanelName { get; set; }
  public string PanelTeam { get; set; }
+ 
+ public int EstimateTime { get; set; }
+ 
+ public int RealTime { get; set; }
 
 }
