@@ -80,7 +80,8 @@ namespace Repository.Migrations
                         name: "FK_Notifications_Users_UserId",
                         column: x => x.UserId,
                         principalTable: "Users",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -90,9 +91,9 @@ namespace Repository.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     TeamId = table.Column<int>(type: "int", nullable: false),
+                    CreatorUserId = table.Column<int>(type: "int", nullable: true),
                     PanelName = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    PanelDescription = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    CreatorUserId = table.Column<int>(type: "int", nullable: false)
+                    PanelDescription = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -107,7 +108,7 @@ namespace Repository.Migrations
                         column: x => x.CreatorUserId,
                         principalTable: "Users",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.SetNull);
                 });
 
             migrationBuilder.CreateTable(
@@ -173,7 +174,6 @@ namespace Repository.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     PanelTaskId = table.Column<int>(type: "int", nullable: false),
-                    TaskId = table.Column<int>(type: "int", nullable: false),
                     CreatorUserId = table.Column<int>(type: "int", nullable: false),
                     CommentTitle = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CommentBody = table.Column<string>(type: "nvarchar(max)", nullable: true),
@@ -190,12 +190,6 @@ namespace Repository.Migrations
                         column: x => x.PanelTaskId,
                         principalTable: "PanelTasks",
                         principalColumn: "Id");
-                    table.ForeignKey(
-                        name: "FK_Comments_PanelTasks_TaskId",
-                        column: x => x.TaskId,
-                        principalTable: "PanelTasks",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Comments_Users_CommentResolvedById",
                         column: x => x.CommentResolvedById,
@@ -230,11 +224,6 @@ namespace Repository.Migrations
                 name: "IX_Comments_PanelTaskId",
                 table: "Comments",
                 column: "PanelTaskId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Comments_TaskId",
-                table: "Comments",
-                column: "TaskId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Notifications_UserId",

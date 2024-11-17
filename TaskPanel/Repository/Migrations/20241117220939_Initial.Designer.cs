@@ -12,7 +12,7 @@ using Repository;
 namespace Repository.Migrations
 {
     [DbContext(typeof(SqlContext))]
-    [Migration("20241117135310_Initial")]
+    [Migration("20241117220939_Initial")]
     partial class Initial
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -82,9 +82,6 @@ namespace Repository.Migrations
                     b.Property<int>("PanelTaskId")
                         .HasColumnType("int");
 
-                    b.Property<int>("TaskId")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
                     b.HasIndex("CommentResolvedById");
@@ -92,8 +89,6 @@ namespace Repository.Migrations
                     b.HasIndex("CreatorUserId");
 
                     b.HasIndex("PanelTaskId");
-
-                    b.HasIndex("TaskId");
 
                     b.ToTable("Comments");
                 });
@@ -127,7 +122,7 @@ namespace Repository.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
 
-                    b.Property<int>("CreatorUserId")
+                    b.Property<int?>("CreatorUserId")
                         .HasColumnType("int");
 
                     b.Property<string>("PanelDescription")
@@ -292,23 +287,15 @@ namespace Repository.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Domain.PanelTask", "PanelTask")
+                    b.HasOne("Domain.PanelTask", "Task")
                         .WithMany("Comments")
                         .HasForeignKey("PanelTaskId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
-                    b.HasOne("Domain.PanelTask", "Task")
-                        .WithMany()
-                        .HasForeignKey("TaskId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.Navigation("CommentResolvedBy");
 
                     b.Navigation("CreatorUser");
-
-                    b.Navigation("PanelTask");
 
                     b.Navigation("Task");
                 });
@@ -318,7 +305,7 @@ namespace Repository.Migrations
                     b.HasOne("Domain.User", "User")
                         .WithMany("Notifications")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.NoAction)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("User");
@@ -327,10 +314,9 @@ namespace Repository.Migrations
             modelBuilder.Entity("Domain.Panel", b =>
                 {
                     b.HasOne("Domain.User", "CreatorUser")
-                        .WithMany()
+                        .WithMany("Panels")
                         .HasForeignKey("CreatorUserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Domain.Team", "Team")
                         .WithMany("Panels")
@@ -399,6 +385,8 @@ namespace Repository.Migrations
             modelBuilder.Entity("Domain.User", b =>
                 {
                     b.Navigation("Notifications");
+
+                    b.Navigation("Panels");
 
                     b.Navigation("binUser");
                 });
