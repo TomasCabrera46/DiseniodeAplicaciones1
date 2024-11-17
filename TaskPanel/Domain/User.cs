@@ -35,6 +35,8 @@ namespace Domain;
 
     public virtual List<Notification> Notifications { get; set; } = new List<Notification>();
     
+    public virtual List<Panel> Panels { get; set; } = new List<Panel>();
+
 
 
      

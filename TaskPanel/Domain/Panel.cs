@@ -7,7 +7,7 @@ public class Panel
 {
     private String? _panelName;
     private String? _panelDescription;
-    private User? _creatorUser;
+  //  private User? _creatorUser;
    // private Team? _panelTeam;
     private Match? _matchPanelName;
     private Match? _matchPanelDescription;
@@ -17,6 +17,10 @@ public class Panel
     
     public int TeamId { get; set; }
     public virtual Team Team { get; set; }
+    
+    public int? CreatorUserId { get; set; }
+    
+    public virtual User? CreatorUser { get; set; }
     
     public virtual List<PanelTask> Tasks { get; set; }
 
@@ -46,7 +50,7 @@ public class Panel
         }
     }
 
-    public User CreatorUser
+    /*public User CreatorUser
     {
         get { return _creatorUser; }
         set
@@ -56,7 +60,7 @@ public class Panel
             ValidatePanelCreator(value);
             _creatorUser = value;
         }
-    }
+    }*/
     
     /*public Team PanelTeam
     {

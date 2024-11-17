@@ -44,7 +44,7 @@ else
                 </td>
                 <td>
                     <button class="btn btn-primary mx-1" @onclick="() => NavigateTo(_edit, panel.Name, panel.Team.Name)">Edit</button>
-                    @if (CanDelete(panel.Creator.EmailAddress))
+                    @if (CanDelete(panel.Creator?.EmailAddress))
                     {
                         <button class="btn btn-danger" @onclick="() => DeletePanel(panel)">Delete</button>
                     }
@@ -82,7 +82,7 @@ else
         }
     }
 
-    private bool CanDelete(string creatorEmail)
+    private bool CanDelete(string? creatorEmail)
     {
         var loggedUser = SessionBusinessLogic.GetSessionUser();
         try
