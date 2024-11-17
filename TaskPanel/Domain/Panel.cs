@@ -11,36 +11,10 @@ public class Panel
    // private Team? _panelTeam;
     private Match? _matchPanelName;
     private Match? _matchPanelDescription;
-
-    // private Team? _panelTeam;
-    private Match? _matchPanelName;
-    private string? _panelDescription;
-    private string? _panelName;
-
-    /*public Team PanelTeam
-    {
-        get { return Team; }
-        set => Team = value ?? throw new PanelException("The panel must have a team associated");
-    }*/
-
-
-    public Panel()
-    {
-        Tasks = new List<PanelTask>();
-    }
-
-    public Panel(string panelName, string panelDescription, User creatorPanelUser, Team panelTeam,
-        List<PanelTask> panelTasks)
-    {
-        PanelName = panelName;
-        PanelDescription = panelDescription;
-        ValidatePanelCreator(creatorPanelUser);
-        CreatorUser = creatorPanelUser;
-        Tasks = new List<PanelTask>();
-    }
+    private static readonly Regex RegexPanelName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
 
     public int Id { get; set; }
-
+    
     public int TeamId { get; set; }
     public virtual Team Team { get; set; }
     
@@ -51,9 +25,10 @@ public class Panel
     public virtual List<PanelTask> Tasks { get; set; }
 
 
+    
     public string? PanelName
     {
-        get => _panelName;
+        get {return _panelName;}
         set
         {
             if (value == null)
@@ -62,10 +37,10 @@ public class Panel
             _panelName = value;
         }
     }
-
+    
     public string? PanelDescription
     {
-        get => _panelDescription;
+        get { return _panelDescription; }
         set
         {
             if (value == null)
@@ -77,7 +52,7 @@ public class Panel
 
     /*public User CreatorUser
     {
-        get => _creatorUser;
+        get { return _creatorUser; }
         set
         {
             if (value == null)
@@ -94,23 +69,45 @@ public class Panel
     }*/
     
 
-    private void ValidatePanelName(string panelName)
+    public Panel()
+    {
+        Tasks = new List<PanelTask>();
+
+    }
+    
+    public Panel(string panelName, string panelDescription, User creatorPanelUser, Team panelTeam,List<PanelTask> panelTasks)
+    {
+        PanelName = panelName;
+        PanelDescription = panelDescription;
+        ValidatePanelCreator(creatorPanelUser);
+        CreatorUser = creatorPanelUser;
+        Tasks = new List<PanelTask>();
+
+        
+    }
+    
+    private void ValidatePanelName(String panelName)
     {
         _matchPanelName = RegexPanelName.Match(panelName);
-        if (panelName == "")
+        if (panelName == "") 
             throw new PanelException("The panel name can not be empty");
     }
-
-    private void ValidatePanelDescription(string panelDescription)
+    
+    private void ValidatePanelDescription(String panelDescription)
     {
         _matchPanelDescription = RegexPanelName.Match(panelDescription);
-        if (panelDescription == "")
+        if (panelDescription == "") 
             throw new PanelException("The panel description can not be empty");
     }
 
     private void ValidatePanelCreator(User creatorUser)
     {
-        if (Team != null && !Team.Users.Contains(creatorUser) && creatorUser.Rol != "administrator")
-            throw new PanelException("The creator user does not belong to the assigned team.");
+
+        if (Team != null && (!Team.Users.Contains(creatorUser) && creatorUser.Rol != "administrator"))
+        {
+           throw new PanelException("The creator user does not belong to the assigned team.");
+        }
     }
+
+   
 }
