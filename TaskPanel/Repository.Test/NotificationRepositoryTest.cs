@@ -152,6 +152,21 @@ public class NotificationRepositoryMemoryTests
         
         Assert.IsNull(result, "The result should be null for a nonexistent message.");
     }
+    
+    [TestMethod]
+    public void Add_Notification_Should_Maintain_User_Relationship()
+    {
+        var notification = new Notification
+        {
+            Message = "Notification with User",
+            User = _user
+        };
+        
+        var result = _notificationRepository.Add(notification);
+        
+        Assert.IsNotNull(result.User, "The associated user should not be null.");
+        Assert.AreEqual(_user.Id, result.User.Id, "The user ID of the associated user does not match.");
+    }
 
 
 
