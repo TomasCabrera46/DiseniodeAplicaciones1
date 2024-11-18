@@ -56,5 +56,21 @@ public class NotificationRepositoryMemoryTests
     {
         _notificationRepository.Add(null);
     }
+    [TestMethod]
+    public void Remove_Notification_Should_Remove_Notification_From_Repository()
+    {
+        var notification = new Notification
+        {
+            Message = "Notification to Remove",
+            User = _user
+        };
+        _notificationRepository.Add(notification);
+
+        _notificationRepository.Remove(notification);
+
+        var result = _notificationRepository.GetList();
+        Assert.IsFalse(result.Any(n => n.Message == "Notification to Remove"), "The notification was not removed.");
+    }
+
 
 }
