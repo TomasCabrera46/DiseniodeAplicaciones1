@@ -84,23 +84,20 @@ namespace Repository.Test
         {
             _commentRepository.FindByParameter(null);
         }
-        /*[TestMethod]
+        [TestMethod]
         public void GetList_Should_Return_All_Comments()
         {
-            // Arrange
             var comment1 = new Comment { CommentTitle = "Comment A" };
             var comment2 = new Comment { CommentTitle = "Comment B" };
             _commentRepository.Add(comment1);
             _commentRepository.Add(comment2);
 
-            // Act
             var result = _commentRepository.GetList();
 
-            // Assert
             Assert.AreEqual(2, result.Count, "El número de comentarios devueltos es incorrecto.");
             Assert.IsTrue(result.Any(c => c.CommentTitle == "Comment A"));
             Assert.IsTrue(result.Any(c => c.CommentTitle == "Comment B"));
-        }*/
+        }
 
         [TestMethod]
         public void Exists_Should_Return_True_If_Comment_Exists()
