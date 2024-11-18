@@ -1,38 +1,54 @@
 using Microsoft.EntityFrameworkCore;
 using Domain;
 
-namespace Repository.Test
+namespace Repository.Test;
+
+[TestClass]
+public class NotificationRepositoryMemoryTests
 {
-    [TestClass]
-    public class NotificationRepositoryMemoryTests
+    private NotificationRepositoryMemory _notificationRepository;
+    private SqlContext _context;
+    private User _user;
+
+    [TestInitialize]
+    public void Setup()
     {
-        private NotificationRepositoryMemory _notificationRepository;
-        private SqlContext _context;
-        private User _user;
+        var options = new DbContextOptionsBuilder<SqlContext>()
+            .UseInMemoryDatabase("TestDatabase")
+            .Options;
 
-        [TestInitialize]
-        public void Setup()
+        _context = new SqlContext(options);
+        _notificationRepository = new NotificationRepositoryMemory(_context);
+        
+        _context.Database.EnsureDeleted();
+        _context.Database.EnsureCreated();
+        
+        _user = new User
         {
-            var options = new DbContextOptionsBuilder<SqlContext>()
-                .UseInMemoryDatabase("TestDatabase")
-                .Options;
-
-            _context = new SqlContext(options);
-            _notificationRepository = new NotificationRepositoryMemory(_context);
-            
-            _context.Database.EnsureDeleted();
-            _context.Database.EnsureCreated();
-            
-            _user = new User
-            {
-                Id = -1,
-                Name = "John",
-                LastName = "Doe",
-                EmailAddress = "john.doe@example.com",
-                Password = "Passw_@123",
-                Rol = "administrator",
-                DateOfBirth = new DateTime(1990, 1, 1)
-            };
-        }
+            Id = -1,
+            Name = "John",
+            LastName = "Doe",
+            EmailAddress = "john.doe@example.com",
+            Password = "Passw_@123",
+            Rol = "administrator",
+            DateOfBirth = new DateTime(1990, 1, 1)
+        };
     }
+    
+    [TestMethod]
+    public void Add_Notification_Should_Add_Notification_To_Repository()
+    {
+        var notification = new Notification
+        {
+            Message = "Test Notification",
+            User = _user
+        };
+
+        var result = _notificationRepository.Add(notification);
+
+        Assert.IsNotNull(result, "The returned notification should not be null.");
+        Assert.AreEqual("Test Notification", result.Message, "The notification message does not match.");
+        Assert.AreEqual(_user.Id, result.User.Id, "The associated user does not match.");
+    }
+    
 }
