@@ -97,6 +97,13 @@ public class NotificationRepositoryMemoryTests
         Assert.AreEqual("Unique Notification", result.Message, "The notification message does not match.");
         Assert.AreEqual(_user.Id, result.User.Id, "The associated user does not match.");
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void FindByParameter_Should_Throw_ArgumentException_When_Message_Is_Null()
+    {
+        _notificationRepository.FindByParameter(null);
+    }
 
 
 
