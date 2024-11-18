@@ -135,6 +135,15 @@ public class NotificationRepositoryMemoryTests
         Assert.IsTrue(result.Any(n => n.Message == "Notification 1"), "The first notification was not found.");
         Assert.IsTrue(result.Any(n => n.Message == "Notification 2"), "The second notification was not found.");
     }
+    
+    [TestMethod]
+    public void GetList_Should_Return_Empty_When_No_Notifications_Are_Added()
+    {
+        var result = _notificationRepository.GetList();
+        
+        Assert.IsNotNull(result, "The result should not be null even if no notifications exist.");
+        Assert.AreEqual(0, result.Count, "The list of notifications should be empty.");
+    }
 
 
 
