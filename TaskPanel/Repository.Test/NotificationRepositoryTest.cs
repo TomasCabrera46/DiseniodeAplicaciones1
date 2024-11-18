@@ -167,8 +167,18 @@ public class NotificationRepositoryMemoryTests
         Assert.IsNotNull(result.User, "The associated user should not be null.");
         Assert.AreEqual(_user.Id, result.User.Id, "The user ID of the associated user does not match.");
     }
-
-
-
-
+    
+    [TestMethod]
+    public void Add_Notification_Should_Handle_Special_Characters_In_Message()
+    {
+        var notification = new Notification
+        {
+            Message = "Special Characters: @#$%^&*()_+{}|:\"<>?",
+            User = _user
+        };
+        
+        var result = _notificationRepository.Add(notification);
+        Assert.AreEqual("Special Characters: @#$%^&*()_+{}|:\"<>?", result.Message, "The special characters in the message should be preserved.");
+    }
+    
 }
