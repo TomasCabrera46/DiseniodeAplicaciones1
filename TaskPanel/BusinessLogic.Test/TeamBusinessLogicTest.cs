@@ -25,7 +25,6 @@ public class TeamBusinessLogicTest
     private PanelDto _panel;
     private UserDto _userDto;
     private TeamDto _teamDto;
-    private List<string> _members;
 
 
 
@@ -91,7 +90,6 @@ public class TeamBusinessLogicTest
         _userRepository.Add(_user2);
         _userRepository.Add(_userAdd);
         
-        _members = new List<string> { "user1@example.com", "newuser@example.com" };
         
         TeamDto team = new TeamDto
         {

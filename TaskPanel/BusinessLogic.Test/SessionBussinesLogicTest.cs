@@ -1,28 +1,67 @@
-/*using BusinessLogic.ExceptionBusinessLogic;
+using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
 using Repository;
-using BusinessLogic;
+using Microsoft.EntityFrameworkCore;
 using Dtos;
 
 namespace BusinessLogic.Test;
 
 [TestClass]
-public class SessionBussinesLogicTest
+public class SessionBusinessLogicTest
 {
     private UserRepositoryMemory _userRepository;
     private SessionBusinessLogic _sessionLogic;
+    private SessionRepository _sessionRepository;
+    private SqlContext _context;
+    private User _admin;
 
     [TestInitialize]
     public void Setup()
     {
-        _userRepository = new UserRepositoryMemory();
-       _sessionLogic = new SessionBusinessLogic(_userRepository);
+        var options = new DbContextOptionsBuilder<SqlContext>()
+            .UseInMemoryDatabase("TestDatabase")
+            .Options;
+
+        _context = new SqlContext(options);
+        _userRepository = new UserRepositoryMemory(_context);
+        _sessionRepository = new SessionRepository();
+        _sessionLogic = new SessionBusinessLogic(_userRepository, _sessionRepository);
+
+        _context.Database.EnsureDeleted();
+        _context.Database.EnsureCreated();
+
+        _admin = new User
+        {
+            Name = "Juan",
+            LastName = "Smith",
+            EmailAddress = "juan.smith@domain.com",
+            DateOfBirth = new DateTime(1990, 1, 1),
+            Password = "Passw-123",
+            Rol = "administrator"
+        };
+
+        _userRepository.Add(_admin);
+    }
+
+    [TestMethod]
+    public void Login()
+    {
+        var dto = new UserDto
+        {
+            Email = "juan.smith@domain.com",
+            Password = "Passw-123"
+        };
+
+        _sessionLogic.Login(dto);
+        Assert.IsTrue(_sessionLogic.CheckSession(), "The session should be active after a successful login.");
     }
 
     [TestMethod]
     public void Logout()
     {
+        Login();
         _sessionLogic.Logout();
+        Assert.IsFalse(_sessionLogic.CheckSession(), "The session should be closed after logout.");
     }
 
     [TestMethod]
@@ -34,29 +73,16 @@ public class SessionBussinesLogicTest
     }
 
     [TestMethod]
-    public void Login()
-    {
-        UserDto dto = new UserDto
-        {
-            Email = "emailadmin@gmail.com",
-            Password = "Gg8-ttttt"
-        };
-        _sessionLogic.Login(dto);
-        bool result = _sessionLogic.CheckSession();
-        Assert.IsTrue(result);
-    }
-
-    [TestMethod]
+    [ExpectedException(typeof(SessionLogicException))]
     public void LoginWrongEmail()
     {
-        UserDto dto = new UserDto
+        var dto = new UserDto
         {
-            Email = "emailfake@gmail.com",
-            Password = "Gg8-tttttXXX",
+            Email = "wrong.email@domain.com",
+            Password = "Passw-123"
         };
 
-        bool result = _sessionLogic.CheckSession();
-        Assert.IsTrue(result);
+        _sessionLogic.Login(dto);
     }
 
     [TestMethod]
@@ -65,9 +91,10 @@ public class SessionBussinesLogicTest
     {
         UserDto dto = new UserDto
         {
-            Email = "emailadmin@gmail.com",
-            Password = "Gg8-tttttXXX",
+            Email = "juan.smith@domain.com",
+            Password = "WrongPass-123"
         };
+
         _sessionLogic.Login(dto);
         bool result = _sessionLogic.CheckSession();
         Assert.IsFalse(result);
@@ -75,34 +102,35 @@ public class SessionBussinesLogicTest
 
     [TestMethod]
     [ExpectedException(typeof(SessionLogicException))]
-
     public void LoginWrongEmailAndPassword()
     {
         UserDto dto = new UserDto
         {
-            Email = "XXXemailadmin@gmail.com",
-            Password = "Gg8-tttttXXX",
+            Email = "nonexistent.email@domain.com",
+            Password = "WrongPass-123"
         };
+
         _sessionLogic.Login(dto);
         bool result = _sessionLogic.CheckSession();
         Assert.IsFalse(result);
     }
 
     [TestMethod]
-    public void GetLoggesUser()
+    public void GetLoggedUser()
     {
-        User user = _sessionLogic.GetSessionUser();
-        Assert.IsNotNull(user);
+        Login();
+        var user = _sessionLogic.GetSessionUser();
+        Assert.IsNotNull(user, "There should be a logged-in user.");
+        Assert.AreEqual("juan.smith@domain.com", user.EmailAddress, "The email of the logged-in user does not match.");
     }
 
     [TestMethod]
     public void GetLoggedUserWithLogin()
     {
-        User u = _userRepository.FindByParameter("emailadmin@gmail.com");
         Login();
-        User user = _sessionLogic.GetSessionUser();
-        Assert.IsNotNull(user);
-        Assert.AreEqual(user, u);
+        var user = _sessionLogic.GetSessionUser();
+        Assert.IsNotNull(user, "There should be a logged-in user.");
+        Assert.AreEqual(_admin.EmailAddress, user.EmailAddress, "The logged-in user does not match the expected user.");
     }
 
     [TestMethod]
@@ -120,5 +148,4 @@ public class SessionBussinesLogicTest
         bool logged = _sessionLogic.CheckSession();
         Assert.IsTrue(logged);
     }
-}*/
-
+}
