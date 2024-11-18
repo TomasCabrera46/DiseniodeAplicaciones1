@@ -19,7 +19,6 @@ public class PanelBusinessLogicTest
     private UsersBusinessLogic _usersLogic;
     private PanelBusinessLogic _panelLogic;
     private TeamsBusinessLogic _teamLogic;
-    //private SessionBusinessLogic _sessionBusinessLogic;
     private SqlContext _context;
     private BinBusinessLogic _binLogic;
     private BinRepositoryMemory _binRepository;
@@ -27,11 +26,7 @@ public class PanelBusinessLogicTest
     private User _admin;
     private User _user;
     private User _user2;
-    //private User _userAdd;
     private PanelDto _panel;
-    //private UserDto _userDto;
-    //private TeamDto _teamDto;
-    //private List<string> _members;
 
 
     [TestInitialize]

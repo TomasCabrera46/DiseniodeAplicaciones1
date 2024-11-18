@@ -39,12 +39,11 @@ public class ImportBusinessLogic
         }
         else
         {
-            throw new ImportLogicException("Formato de archivo no soportado. Solo se permiten archivos .csv y .xlsx.");
+            throw new ImportLogicException("File format not supported. Only .csv and .xlsx files are allowed.");
         }
 
         if (errorCount > 0)
-            throw new ImportLogicException(
-                $"{errorCount} errores fueron registrados en el archivo de log: {logFileName}");
+            throw new ImportLogicException($"{errorCount} errors were logged in the log file: {logFileName}");
     }
 
     public Panel FindByTwoParameters(string teamOriginal, string nameOriginal)
@@ -75,7 +74,7 @@ public class ImportBusinessLogic
 
             if (columns.Length < 6)
             {
-                LogError(lines[i], "Número incorrecto de columnas", logFilePath);
+                LogError(lines[i], "Wrong number of columns", logFilePath);
                 errorCount++;
                 continue;
             }
@@ -91,7 +90,7 @@ public class ImportBusinessLogic
             if (!DateTime.TryParseExact(expirationDateText, "yyyy-MM-dd", CultureInfo.InvariantCulture,
                     DateTimeStyles.None, out var expirationDate))
             {
-                LogError(lines[i], "Formato de fecha inválido", logFilePath);
+                LogError(lines[i], "Invalid date format", logFilePath);
                 errorCount++;
                 continue;
             }
@@ -99,7 +98,7 @@ public class ImportBusinessLogic
             var panel = FindByTwoParameters(teamName, panelName);
             if (panel == null)
             {
-                LogError(line, $"Panel con nombre '{panelName}' y equipo '{teamName}' no encontrado", logFilePath);
+                LogError(line, $"Panel with name '{panelName}' and team '{teamName}' not found", logFilePath);
                 errorCount++;
                 continue;
             }
@@ -107,10 +106,10 @@ public class ImportBusinessLogic
             /*Epic epic = null;
             if (!string.IsNullOrEmpty(epicIdText) && int.TryParse(epicIdText, out int epicId))
             {
-                epic = FindEpicById(epicId); // Asume que existe un método FindEpicById para buscar la épica
+                epic = FindEpicById(epicId);
                 if (epic == null)
                 {
-                    LogError(line, $"Épica con ID {epicId} no encontrada", logFilePath);
+                    LogError(line, $"Epic with ID {epicId} not found", logFilePath);
                     errorCount++;
                     continue;
                 }
@@ -144,9 +143,9 @@ public class ImportBusinessLogic
 
         if (worksheet.Dimension == null)
         {
-            var errorMsg = $"{DateTime.UtcNow:O}: El archivo .xlsx está vacío.";
+            var errorMsg = $"{DateTime.UtcNow:O}: The .xlsx file is empty.";
             LogError(string.Empty, errorMsg, logFilePath);
-            throw new ImportLogicException("El archivo .xlsx está vacío, no se importaron tareas.");
+            throw new ImportLogicException("The .xlsx file is empty, no tasks were imported.");
         }
 
         for (var row = 1; row <= worksheet.Dimension.End.Row; row++)
@@ -162,7 +161,8 @@ public class ImportBusinessLogic
             if (!DateTime.TryParseExact(expirationDateText, "yyyy-MM-dd", CultureInfo.InvariantCulture,
                     DateTimeStyles.None, out var expirationDate))
             {
-                LogError($"Fila {row}", "Formato de fecha inválido", logFilePath);
+                LogError($"Fila {row}", 
+                    "Invalid date format", logFilePath);
                 errorCount++;
                 continue;
             }
@@ -170,10 +170,10 @@ public class ImportBusinessLogic
             /*Epic epic = null;
             if (!string.IsNullOrEmpty(epicIdText) && int.TryParse(epicIdText, out int epicId))
             {
-                epic = FindEpicById(epicId); // Asume que existe un método FindEpicById para buscar la épica
+                epic = FindEpicById(epicId);
                 if (epic == null)
                 {
-                    LogError($"Fila {row}", $"Épica con ID {epicId} no encontrada", logFilePath);
+                    LogError($"Row {row}", $"Epic with ID {epicId} not found", logFilePath);
                     errorCount++;
                     continue;
                 }
@@ -181,7 +181,7 @@ public class ImportBusinessLogic
             var panel = FindByTwoParameters(teamName, panelName);
             if (panel == null)
             {
-                LogError($"Fila {row}", $"Panel con nombre '{panelName}' y equipo '{teamName}' no encontrado",
+                LogError($"Row {row}", $"Panel with name '{panelName}' and team '{teamName}' not found",
                     logFilePath);
                 errorCount++;
                 continue;

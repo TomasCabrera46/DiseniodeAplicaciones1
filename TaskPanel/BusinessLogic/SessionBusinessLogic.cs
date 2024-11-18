@@ -24,14 +24,10 @@ public class SessionBusinessLogic
     {
         if (_sessionRepository.LoggedUser?.EmailAddress != null)
         {
-            // Cargar el usuario y su papelera de la base de datos nuevamente para tener datos frescos
             var refreshedUser = _usersRepository.FindByParameter(_sessionRepository.LoggedUser.EmailAddress);
-
-
-            if (refreshedUser != null) _sessionRepository.LoggedUser = refreshedUser; // Actualizar el usuario en sesión
+            if (refreshedUser != null) _sessionRepository.LoggedUser = refreshedUser;
         }
     }
-
 
     public void Login(UserDto userDto)
     {

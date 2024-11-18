@@ -23,10 +23,8 @@ public class BinBusinessLogic
     {
         if (user == null) throw new ArgumentNullException(nameof(user), "User cannot be null.");
 
-        // Aquí asumimos que estás accediendo a `user.Bin` u otras propiedades relacionadas.
         if (user.binUser == null) throw new InvalidOperationException("User's bin is not initialized.");
 
-        // Suponiendo que estás verificando si `Bin` tiene capacidad máxima
         return user.binUser.CantAct >= user.binUser.CantMax;
     }
 
@@ -34,21 +32,17 @@ public class BinBusinessLogic
     {
         if (user == null) throw new ArgumentNullException(nameof(user), "User cannot be null.");
 
-        // Obtener la papelera del usuario directamente desde el repositorio
         var userBin = _binrepository.FindByParameter(user.EmailAddress);
 
-        if (userBin == null) throw new InvalidOperationException("El Bin del usuario no existe en el repositorio.");
+        if (userBin == null) throw new InvalidOperationException("The user's Bin does not exist in the repository.");
 
-        // Verifica si el Bin tiene espacio disponible
         if (userBin.CantAct >= userBin.CantMax)
-            throw new BinLogicException("La papelera está llena.");
+            throw new BinLogicException("The bin is full.");
 
-        // Asignar la tarea al Bin
         task.BinId = userBin.Id;
         task.IsInBin = true;
         _taskrepository.Update(task);
 
-        // Incrementar el contador y actualizar el Bin en el repositorio
         userBin.CantAct++;
         _binrepository.Update(userBin);
         _sessionBusinessLogic.RefreshSessionUser();
@@ -62,24 +56,20 @@ public class BinBusinessLogic
             throw new ArgumentNullException(nameof(user), "User cannot be null.");
         }
 
-        // Obtener la papelera del usuario directamente desde el repositorio
         var userBin = _binrepository.FindByParameter(user.EmailAddress);
 
         if (userBin == null)
         {
-            throw new InvalidOperationException("El Bin del usuario no existe en el repositorio.");
+            throw new InvalidOperationException("The user's Bin does not exist in the repository.");
         }
 
-        // Verificar si la tarea está en la papelera
         if (task.BinId != userBin.Id)
-            throw new BinLogicException("La tarea no está en la papelera del usuario.");
+            throw new BinLogicException("The task is not in the user's bin.");
 
-        // Remover la tarea del Bin
         task.BinId = null;
         task.IsInBin = false;
         _taskrepository.Update(task);
 
-        // Decrementar el contador y actualizar el Bin en el repositorio
         userBin.CantAct--;
         _binrepository.Update(userBin);
         _sessionBusinessLogic.RefreshSessionUser();
@@ -88,11 +78,11 @@ public class BinBusinessLogic
 
     public void DeleteTask(PanelTaskDto taskDto, User loggedUser)
     {
-        if (loggedUser == null) throw new BinLogicException("Usuario no válido.");
+        if (loggedUser == null) throw new BinLogicException("Invalid user.");
 
         var userBin = _binrepository.FindByParameter(loggedUser.EmailAddress);
         if (userBin == null || userBin.Tasks == null)
-            throw new BinLogicException("La papelera del usuario no contiene tareas.");
+            throw new BinLogicException("The user's bin does not contain any tasks.");
 
         var taskInBin = userBin.Tasks.FirstOrDefault(t =>
             t.TaskTitle != null &&
@@ -111,7 +101,7 @@ public class BinBusinessLogic
         }
         else
         {
-            throw new BinLogicException("Tarea no encontrada en la papelera.");
+            throw new BinLogicException("Task not found in the trash.");
         }
     }
 
@@ -136,17 +126,14 @@ public class BinBusinessLogic
 
     public void DeleteAllTasks(User loggedUser)
     {
-        if (loggedUser == null) throw new BinLogicException("Usuario no válido.");
-
-        // Obtener la papelera del usuario
+        if (loggedUser == null) throw new BinLogicException("Invalid user.");
+        
         var userBin = _binrepository.FindByParameter(loggedUser.EmailAddress);
         if (userBin == null || userBin.Tasks == null || !userBin.Tasks.Any())
-            throw new BinLogicException("La papelera del usuario no contiene tareas.");
+            throw new BinLogicException("The user's trash contains no tasks.");
 
-        // Copiar la lista de tareas para evitar problemas de modificación mientras iteramos
         var tasksToDelete = new List<PanelTask>(userBin.Tasks);
 
-        // Iterar sobre cada tarea y llamar a DeleteTask para eliminarlas
         foreach (var task in tasksToDelete)
         {
             var taskDto = new PanelTaskDto
@@ -158,12 +145,11 @@ public class BinBusinessLogic
             DeleteTask(taskDto, loggedUser);
         }
 
-        // Finalmente, aseguramos que la papelera y el contador de tareas están actualizados
         userBin.Tasks.Clear();
         userBin.CantAct = 0;
 
-        _binrepository.Update(userBin); // Actualizar una vez al final para optimizar
-        _sessionBusinessLogic.RefreshSessionUser(); // Refrescar sesión una vez al final
+        _binrepository.Update(userBin);
+        _sessionBusinessLogic.RefreshSessionUser();
     }
 
     public List<PanelTaskDto> ConvertListToDto(List<PanelTask> list)

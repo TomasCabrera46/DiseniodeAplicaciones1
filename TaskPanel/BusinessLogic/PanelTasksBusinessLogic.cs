@@ -40,10 +40,8 @@ public class PanelTasksBusinessLogic
         taskDto.Status = "active";
         var task = ConvertToDomain(taskDto);
 
-        // Asignar el panel pero sin asignar un BinId aún
         task.Panel = _panelBusinessLogic.FindByTwoParameters(panelTeamName, panelName);
 
-        // Asegurar que BinId esté en null al crear una nueva tarea
         task.BinId = null;
         task.IsInBin = false;
 
@@ -55,7 +53,6 @@ public class PanelTasksBusinessLogic
     {
         Console.WriteLine($"Attempting to move task with title: {taskTitle} to bin");
 
-        // Llama a GetTask con los nombres del panel y equipo si están disponibles
         var task = _taskrepository.FindByParameter(taskTitle);
         if (task == null)
         {
@@ -71,8 +68,6 @@ public class PanelTasksBusinessLogic
     public void ReactiveTask(string taskTitle, User loggedUser)
     {
         Console.WriteLine($"Attempting to reactive task with title: {taskTitle} from bin");
-
-        // Llama a GetTask con los nombres del panel y equipo si están disponibles
         var task = _taskrepository.FindByParameter(taskTitle);
         if (task == null)
         {
@@ -166,7 +161,6 @@ public class PanelTasksBusinessLogic
 
     public PanelTask GetTask(string panelName, string teamName, string title)
     {
-        // Realiza la consulta directamente a la base de datos en lugar de usar GetList
         var task = _taskrepository.GetList()
             .Where(t => t.TaskTitle.Equals(title, StringComparison.OrdinalIgnoreCase) &&
                         t.Panel != null &&

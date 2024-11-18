@@ -8,14 +8,14 @@ namespace BusinessLogic;
 public class TeamsBusinessLogic
 {
     private readonly IRepository<Panel, string> _panelRepository;
-    private readonly IRepository<Team, string> _teamrepository;
+    private readonly IRepository<Team, string> _teamRepository;
     private readonly UsersBusinessLogic _userBusinessLogic;
 
 
     public TeamsBusinessLogic(IRepository<Team, string> teamRepository, UsersBusinessLogic userBusinessLogic,
         IRepository<Panel, string> panelRepository)
     {
-        _teamrepository = teamRepository;
+        _teamRepository = teamRepository;
         _userBusinessLogic = userBusinessLogic;
         _panelRepository = panelRepository;
     }
@@ -24,28 +24,28 @@ public class TeamsBusinessLogic
     {
         _userBusinessLogic.CheckPermissionsAdmin(administrator);
         var team = ConvertDtoToDomain(newTeam, members);
-        checkUniqueName(team.TeamName);
-        _teamrepository.Add(team);
+        CheckUniqueName(team.TeamName);
+        _teamRepository.Add(team);
     }
 
     public void UpdateTeam(User admin, TeamDto teamDto, List<string> members, string originalName)
     {
         _userBusinessLogic.CheckPermissionsAdmin(admin);
-        var teamToModify = _teamrepository.FindByParameter(originalName);
+        var teamToModify = _teamRepository.FindByParameter(originalName);
         teamToModify.TeamName = teamDto.Name;
         teamToModify.TeamDescription = teamDto.Description;
         teamToModify.MaxUsers = teamDto.MaxUsers;
         teamToModify.Users = CreateListUsers(members);
-        _teamrepository.Update(teamToModify);
+        _teamRepository.Update(teamToModify);
     }
 
-    public void checkUniqueName(string name)
+    public void CheckUniqueName(string name)
     {
-        if (_teamrepository.Exists(name.ToLower()))
+        if (_teamRepository.Exists(name.ToLower()))
             throw new TeamLogicException("The Team Name is already use by another team.");
     }
 
-    public (TeamDto, List<string>) getTeamForFront(string name)
+    public (TeamDto, List<string>) GetTeamForFront(string name)
     {
         var team = FindByParameter(name);
         var members = new List<string>();
@@ -64,13 +64,13 @@ public class TeamsBusinessLogic
 
     public Team FindByParameter(string name)
     {
-        return _teamrepository.FindByParameter(name);
+        return _teamRepository.FindByParameter(name);
     }
 
     public List<TeamDto> GetAll(User admin)
     {
         _userBusinessLogic.CheckPermissionsAdmin(admin);
-        var teams = _teamrepository.GetList().ToList();
+        var teams = _teamRepository.GetList().ToList();
         return ConvertListToDto(teams);
     }
 
@@ -82,7 +82,7 @@ public class TeamsBusinessLogic
         var teamPanels = TeamPanels(team);
         if (teamPanels.Any())
             throw new TeamLogicException("Cannot delete a team if there are panels in this team.");
-        _teamrepository.Remove(team);
+        _teamRepository.Remove(team);
     }
 
     public List<Panel> TeamPanels(Team team)
@@ -97,10 +97,10 @@ public class TeamsBusinessLogic
     {
         List<Team> teams;
         if (user.IsAdmin)
-            teams = _teamrepository.GetList().ToList(); // Devuelve todos los equipos
+            teams = _teamRepository.GetList().ToList();
         else
-            teams = _teamrepository.GetList()
-                .Where(t => t.Users.Any(u => u.Id == user.Id)) // Solo los equipos a los que pertenece el usuario
+            teams = _teamRepository.GetList()
+                .Where(t => t.Users.Any(u => u.Id == user.Id))
                 .ToList();
 
         return ConvertListToDto(teams);

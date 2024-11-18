@@ -90,29 +90,23 @@ public class PanelBusinessLogic
     {
         try
         {
-            // Consulta el panel e incluye las tareas
             var panel = FindByTwoParameters(panelDto.TeamName, panelDto.Name);
 
             if (panel == null)
-                throw new PanelLogicException($"No se encontró un panel con el nombre: {panelDto.Name}.");
-
-            // Verificar permisos del usuario
+                throw new PanelLogicException($"A panel with the name: {panelDto.Name} was not found.");
+            
             if (!user.IsAdmin && panel.CreatorUser.EmailAddress.ToLower() != user.EmailAddress.ToLower())
-                throw new PanelLogicException("Solo los administradores o el creador del panel pueden eliminarlo.");
-
-            // Verifica si hay tareas asociadas al panel
+                throw new PanelLogicException("Only administrators or the panel creator can delete it.");
+            
             if (panel.Tasks.Any())
                 throw new PanelLogicException(
-                    $"No se puede eliminar el panel {panelDto.Name} porque tiene tareas asociadas.");
-
-            // Si no tiene tareas, eliminar el panel
+                    $"Cannot delete panel {panelDto.Name} because it has tasks associated with it.");
             _panelrepository.Remove(panel);
         }
         catch (DbUpdateException ex)
         {
-            // Captura la excepción específica de base de datos y lanza un error más detallado
             throw new PanelLogicException(
-                $"No se puede eliminar el panel {panelDto.Name} porque tiene tareas asociadas.");
+                $"Cannot delete panel {panelDto.Name} because it has tasks associated with it.");
         }
     }
 
@@ -169,7 +163,6 @@ public class PanelBusinessLogic
             PanelName = dto.Name,
             PanelDescription = dto.Description,
             CreatorUser = dto.Creator,
-            //ListPanelTask = null,
             Team = _teamBusinessLogic.FindByParameter(dto.TeamName)
         };
     }

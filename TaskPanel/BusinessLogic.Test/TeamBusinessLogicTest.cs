@@ -195,7 +195,7 @@ public class TeamBusinessLogicTest
     {
         string uniqueName = "UniqueTeamName";
 
-        _teamLogic.checkUniqueName(uniqueName);
+        _teamLogic.CheckUniqueName(uniqueName);
     }
 
 
@@ -204,14 +204,14 @@ public class TeamBusinessLogicTest
     public void CheckUniqueNameDuplicateNameThrowsException()
     {
         string duplicateName = "Team A";
-        _teamLogic.checkUniqueName(duplicateName);
+        _teamLogic.CheckUniqueName(duplicateName);
     }
 
 
     [TestMethod]
     public void GetTeamForFrontExistingTeamReturnsTeamAndMembers()
     {
-        var result = _teamLogic.getTeamForFront("Team A");
+        var result = _teamLogic.GetTeamForFront("Team A");
 
         Assert.IsNotNull(result.Item1);
         Assert.AreEqual("Team A", result.Item1.Name);
@@ -226,8 +226,7 @@ public class TeamBusinessLogicTest
     {
 
         string nonExistingTeamName = "NonExistingTeam";
-
-        var result = _teamLogic.getTeamForFront(nonExistingTeamName);
+        _teamLogic.GetTeamForFront(nonExistingTeamName);
 
     }
 
@@ -312,7 +311,7 @@ public class TeamBusinessLogicTest
     [ExpectedException(typeof(TeamLogicException))]
     public void GetTeamForFrontNonExistingTeamThrowsException()
     {
-        _teamLogic.getTeamForFront("NonExistingTeam");
+        _teamLogic.GetTeamForFront("NonExistingTeam");
     }
     
     [TestMethod]

@@ -29,7 +29,6 @@ public class CommentBusinessLogic
     {
         List<Comment> allComments = _commentRepository.GetList().ToList();
 
-        // Filtrar los comentarios asegurándose de que todas las propiedades necesarias no sean nulas
         List<Comment> taskComments = allComments
             .Where(c => 
                 c.Task != null && 
@@ -63,7 +62,7 @@ public class CommentBusinessLogic
             throw new CommentLogicException(
                 $"There is already a comment by this title in this task:'{newComment.Title}' .");
 
-        var creatorUser = _userRepository.FindByParameter(user.EmailAddress); // Asegúrate de que `FindByParameter` obtenga el usuario desde la DB
+        var creatorUser = _userRepository.FindByParameter(user.EmailAddress);
         newComment.CreatorComment = creatorUser;
         Comment comment = ConvertToDomain(newComment, taskPanel);
         _commentRepository.Add(comment);

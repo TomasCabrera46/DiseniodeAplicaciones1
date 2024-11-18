@@ -46,12 +46,11 @@ public class UsersBusinessLogic
 
         var user = ConvertDtoToDomain(newUser);
         _userRepository.Add(user);
-
-        // Guardar el Bin y asignarlo al usuario
+        
         var userBin = new Bin { UserId = user.Id };
-        _binRepository.Add(userBin); // Guardamos el Bin primero
+        _binRepository.Add(userBin);
         user.binUser = userBin;
-        _userRepository.Update(user); // Luego actualizamos el usuario con el Bin asignado
+        _userRepository.Update(user);
     }
 
     public void DeleteUser(User administrator, string email)
