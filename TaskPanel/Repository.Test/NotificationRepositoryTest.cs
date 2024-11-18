@@ -144,6 +144,14 @@ public class NotificationRepositoryMemoryTests
         Assert.IsNotNull(result, "The result should not be null even if no notifications exist.");
         Assert.AreEqual(0, result.Count, "The list of notifications should be empty.");
     }
+    
+    [TestMethod]
+    public void FindByParameter_Should_Return_Null_When_Message_Does_Not_Exist()
+    {
+        var result = _notificationRepository.FindByParameter("Nonexistent Notification");
+        
+        Assert.IsNull(result, "The result should be null for a nonexistent message.");
+    }
 
 
 
