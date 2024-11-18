@@ -111,6 +111,31 @@ public class NotificationRepositoryMemoryTests
     {
         _notificationRepository.FindByParameter("");
     }
+    
+    [TestMethod]
+    public void GetList_Should_Return_All_Notifications()
+    {
+        var notification1 = new Notification
+        {
+            Message = "Notification 1",
+            User = _user
+        };
+        var notification2 = new Notification
+        {
+            Message = "Notification 2",
+            User = _user
+        };
+
+        _notificationRepository.Add(notification1);
+        _notificationRepository.Add(notification2);
+
+        var result = _notificationRepository.GetList();
+
+        Assert.AreEqual(2, result.Count, "The number of returned notifications is incorrect.");
+        Assert.IsTrue(result.Any(n => n.Message == "Notification 1"), "The first notification was not found.");
+        Assert.IsTrue(result.Any(n => n.Message == "Notification 2"), "The second notification was not found.");
+    }
+
 
 
 
