@@ -104,6 +104,13 @@ public class NotificationRepositoryMemoryTests
     {
         _notificationRepository.FindByParameter(null);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void FindByParameter_Should_Throw_ArgumentException_When_Message_Is_Empty()
+    {
+        _notificationRepository.FindByParameter("");
+    }
 
 
 
