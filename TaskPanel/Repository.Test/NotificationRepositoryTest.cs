@@ -80,6 +80,24 @@ public class NotificationRepositoryMemoryTests
     {
         _notificationRepository.Remove(null);
     }
+    
+    [TestMethod]
+    public void FindByParameter_Should_Return_Notification_By_Message()
+    {
+        var notification = new Notification
+        {
+            Message = "Unique Notification",
+            User = _user
+        };
+        _notificationRepository.Add(notification);
+
+        var result = _notificationRepository.FindByParameter("Unique Notification");
+
+        Assert.IsNotNull(result, "The notification was not found.");
+        Assert.AreEqual("Unique Notification", result.Message, "The notification message does not match.");
+        Assert.AreEqual(_user.Id, result.User.Id, "The associated user does not match.");
+    }
+
 
 
 }
