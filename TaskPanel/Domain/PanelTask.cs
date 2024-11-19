@@ -11,7 +11,7 @@ public class PanelTask
     private DateTime _taskExpirationDate;
     private String? _taskStatus;
     private List<Comment> _listComents;
-    private bool _expired;
+    private bool _finished;
     private int _estimatedEffort; // hacer el resto de las cosas
     private int _realEffort;// lo  mismo
     private Match? _matchTaskTitle;
@@ -23,8 +23,8 @@ public class PanelTask
     public int PanelId {get; set;}
     
     public virtual Panel Panel { get; set; }
-    public virtual Epic? Epic { get; set; }
     public int? EpicId { get; set; }
+    public virtual Epic? Epic { get; set; }
     
     public virtual List<Comment> Comments { get; set; }
 
@@ -32,6 +32,11 @@ public class PanelTask
     
     public virtual Bin? bin { get; set; }
     
+    public Boolean Finished
+    {
+        get { return _finished; }
+        set { _finished = value; }
+    }
     public string? TaskTitle
     {
         get { return _taskTitle; }
@@ -126,6 +131,7 @@ public class PanelTask
             EstimateTime = estimateTime;
             RealTime = 0;
             TaskStatus = taskStatus;
+            Finished = false;
         }
 
     private void ValidateTaskTitle(String taskTitle)

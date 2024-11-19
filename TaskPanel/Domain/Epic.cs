@@ -6,11 +6,10 @@ namespace Domain;
 public class Epic
 {
     public int Id { get; set; }
-    private String? _title;
-    private String? _priority;
-    private String? _description;
+    private String _title;
+    private String _priority;
+    private String _description;
     private DateTime _expirationDate;
-    private List<PanelTask> _listPanelTasks;
     private Panel _panel;
     private Match? _matchEpicTitle;
     private Match? _matchEpicDescription;
