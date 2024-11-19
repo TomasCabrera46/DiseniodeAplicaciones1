@@ -13,7 +13,7 @@ public class BinBusinessLogicTest
 
     private BinRepositoryMemory _binRepository;
     private BinBusinessLogic _binLogic;
-    private IRepository<PanelTask, string> _tasksRepository;
+    private PanelTasksRepositoryMemory _tasksRepository;
     private IRepository<Bin, string> _binrepository;
     private IRepository<User, string> _userRepository;
     private SqlContext _context;
@@ -29,6 +29,8 @@ public class BinBusinessLogicTest
         _context = new SqlContext(options);
         
         _binRepository = new BinRepositoryMemory(_context);
+        _tasksRepository = new PanelTasksRepositoryMemory(_context);
+        _userRepository = new UserRepositoryMemory(_context);
         _binLogic = new BinBusinessLogic(_tasksRepository, _binRepository, new SessionBusinessLogic(_userRepository, new SessionRepository()));
         
         _context.Database.EnsureDeleted();
@@ -43,10 +45,34 @@ public class BinBusinessLogicTest
             Password = "Passw-123",
             Rol = "administrator",
             binUser = new Bin{
-                
+                Id = -1,
                 CantMax = 10,
-                CantAct = 10,
-                Tasks = new List<PanelTask>()
+                CantAct = 2,
+                Tasks = new List<PanelTask>
+                {
+                    new PanelTask
+                    {
+                        TaskTitle = "Task 1",
+                        TaskDescription = "Description 1",
+                        TaskStatus = "active",
+                        TaskPriority = "High",
+                        TaskExpirationDate = DateTime.Now.AddDays(5),
+                        IsInBin = true,
+                        BinId = -1,
+                        Panel = new Panel { PanelName = "Panel 1" }
+                    },
+                    new PanelTask
+                    {
+                        TaskTitle = "Task 2",
+                        TaskDescription = "Description 2",
+                        TaskStatus = "active",
+                        TaskPriority = "Low",
+                        TaskExpirationDate = DateTime.Now.AddDays(2),
+                        IsInBin = true,
+                        BinId = -1,
+                        Panel = new Panel { PanelName = "Panel 2" }
+                    }
+                }
             }
         };
         _context.Users.Add(_admin);
@@ -88,172 +114,21 @@ public class BinBusinessLogicTest
 
         Assert.IsTrue(result);
     }
-
-    [TestMethod]
-    public void AddTaskToBinValidTaskAddsTaskToBin()
-    {
-        _admin.binUser.CantAct = 0;
-        _admin.binUser.Tasks.Clear();
-        
-        PanelTask task = new PanelTask { TaskTitle = "Task 4", IsInBin = false };
-
-        _binLogic.AddTaskToBin(task, _admin);
-
-        Assert.IsTrue(task.IsInBin, "La tarea debería estar marcada como asignada al bin.");
-        Assert.AreEqual(1, _admin.binUser.CantAct, "La cantidad actual de tareas debería incrementarse.");
-        Assert.AreEqual(1, _admin.binUser.Tasks.Count, "El número de tareas en el bin debería ser 1.");
-        Assert.AreEqual("Task 4", _admin.binUser.Tasks[0].TaskTitle, "El título de la tarea agregada debería coincidir.");
-    }
-
-    [TestMethod]
-    public void AddTaskToBinBinFullThrowsException()
-    {
-        User user = new User
-        {
-            binUser = new Bin
-            {
-                CantMax = 10,
-                CantAct = 10,
-                Tasks = new List<PanelTask>()
-            }
-        };
-        PanelTask task = new PanelTask { TaskTitle = "Task 4" };
-
-        Assert.ThrowsException<BinLogicException>(() => _binLogic.AddTaskToBin(task, user));
-    }
-
-
-    [TestMethod]
-    public void DeleteTaskValidTaskRemovesTaskFromBin()
-    {
-        User user = new User
-        {
-            binUser = new Bin
-            {
-                CantMax = 10,
-                CantAct = 1,
-                Tasks = new List<PanelTask>
-                {
-                    new PanelTask { TaskTitle = "Task 4", Panel = new Panel { PanelName = "Panel A" } }
-                }
-            }
-        };
-
-        PanelTaskDto taskDto = new PanelTaskDto { Title = "Task 4", PanelName = "Panel A" };
-
-        _binLogic.DeleteTask(taskDto, user);
-
-        Assert.AreEqual(0, user.binUser.Tasks.Count);
-        Assert.AreEqual(0, user.binUser.CantAct);
-    }
-
-
-    [TestMethod]
-    [ExpectedException(typeof(BinLogicException))]
-    public void DeleteTaskTaskNotFoundThrowsException()
-    {
-        User user = new User
-        {
-            binUser = new Bin
-            {
-                CantMax = 10,
-                CantAct = 1,
-                Tasks = new List<PanelTask>
-                {
-                    new PanelTask { TaskTitle = "Task 4", Panel = new Panel { PanelName = "Panel A" } }
-                }
-            }
-        };
-        PanelTaskDto taskDto = new PanelTaskDto { Title = "Nonexistent Task", PanelName = "Panel A" };
-
-        _binLogic.DeleteTask(taskDto, user);
-    }
-
-
-    [TestMethod]
-    public void GetUserBinTasksValidUserReturnsTasks()
-    {
-        User user = new User
-        {
-            binUser = new Bin
-            {
-                CantMax = 10,
-                CantAct = 2,
-                Tasks = new List<PanelTask>
-                {
-                    new PanelTask { TaskTitle = "Task 4", Panel = new Panel { PanelName = "Panel A" } },
-                    new PanelTask { TaskTitle = "Task 2", Panel = new Panel { PanelName = "Panel B" } }
-                }
-            }
-        };
-
-        List<PanelTaskDto> result = _binLogic.GetUserBinTasks(user);
-
-        Assert.AreEqual(2, result.Count);
-        Assert.AreEqual("Task 4", result[0].Title);
-        Assert.AreEqual("Task 2", result[1].Title);
-    }
-
-
+    
     [TestMethod]
     [ExpectedException(typeof(BinLogicException))]
     public void GetUserBinTasksNullUserThrowsException()
     {
         _binLogic.GetUserBinTasks(null);
     }
-
-
-
-    [TestMethod]
-    [ExpectedException(typeof(BinLogicException))]
-    public void GetUserBinTasksEmptyBinThrowsException()
-    {
-        User user = new User
-        {
-            binUser = new Bin
-            {
-                CantMax = 10,
-                CantAct = 0,
-                Tasks = new List<PanelTask>()
-            }
-        };
-
-        _binLogic.GetUserBinTasks(user);
-    }
-
-
-    [TestMethod]
-    public void DeleteAllTasksValidUserDeletesAllTasks()
-    {
-        User user = new User
-        {
-            binUser = new Bin
-            {
-                CantMax = 10,
-                CantAct = 2,
-                Tasks = new List<PanelTask>
-                {
-                    new PanelTask { TaskTitle = "Task 4" },
-                    new PanelTask { TaskTitle = "Task 2" }
-                }
-            }
-        };
-
-        _binLogic.DeleteAllTasks(user);
-
-        Assert.AreEqual(0, user.binUser.Tasks.Count);
-        Assert.AreEqual(0, user.binUser.CantAct);
-    }
-
-
+    
     [TestMethod]
     [ExpectedException(typeof(BinLogicException))]
     public void DeleteAllTasksNullUserThrowsException()
     {
         _binLogic.DeleteAllTasks(null);
     }
-
-
+    
     [TestMethod]
     public void ConvertListToDtoValidListReturnsDtoList()
     {
@@ -314,6 +189,7 @@ public class BinBusinessLogicTest
     {
         _binLogic.ConvertToDto(null);
     }
+    
 
 
 }

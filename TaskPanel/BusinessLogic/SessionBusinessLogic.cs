@@ -10,14 +10,12 @@ public class SessionBusinessLogic
 {
     private readonly IRepository<User, string> _usersRepository;
     private readonly SessionRepository _sessionRepository;
-
-    //private User? _loggedUser;
+    
 
     public SessionBusinessLogic(IRepository<User, string> usersRepository, SessionRepository sessionRepository)
     {
         _usersRepository = usersRepository;
         _sessionRepository = sessionRepository;
-        //_sessionRepository.LoggedUser = _usersRepository.GetList().FirstOrDefault();
     }
 
     public void RefreshSessionUser()
