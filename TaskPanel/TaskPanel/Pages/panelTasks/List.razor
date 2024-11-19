@@ -8,7 +8,6 @@
 
 @inject IJSRuntime JS
 
-@inject BusinessLogic.PanelBusinessLogic PanelBusinessLogic
 @inject BusinessLogic.PanelTasksBusinessLogic PanelTasksBusinessLogic
 @inject BusinessLogic.EpicBusinessLogic EpicBusinessLogic
 @inject NavigationManager NavigationManager
@@ -201,8 +200,8 @@ else
     private List<PanelTaskDto>? _panelTasksExpired = new List<PanelTaskDto>();
     private List<PanelTaskDto>? _panelTasksFinished = new List<PanelTaskDto>();
     private string _edit = "panelTasks/edit";
-    private string _editEpic = "epic/edit";
-    private string _detail = "epic/detail";
+    private string _editEpic = "epics/edit";
+    private string _detail = "epics/detail";
     private string _comments = "comments/list";
     private String? _errorMessage = string.Empty;
     [Parameter] public string? PanelId { get; set; }
@@ -309,7 +308,7 @@ else
 
     private void AddEpic()
     {
-        NavigationManager.NavigateTo($"/epic/add/{Uri.EscapeDataString(PanelId.ToString())}");
+        NavigationManager.NavigateTo($"/epics/add/{Uri.EscapeDataString(PanelId.ToString())}");
     }
 
 }
