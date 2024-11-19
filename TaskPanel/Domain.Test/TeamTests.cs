@@ -1,4 +1,3 @@
-/*
 using Domain.ExceptionsDomain;
 
 namespace Domain.Test;
@@ -33,11 +32,11 @@ public class TeamTests
        Team team = new Team(nameExpected,createUser, creationDateExpected, descriptionExpected, maxUsersExpected,users);
 
        Assert.AreEqual(nameExpected, team.TeamName);
-       Assert.AreEqual(creationDateExpected, DateTime.Today);
+       Assert.AreEqual(creationDateExpected, team.CreationDate);
        Assert.AreEqual(descriptionExpected, team.TeamDescription);
        Assert.AreEqual(maxUsersExpected, team.MaxUsers);
-       Assert.AreEqual(users.Count, team.ListUser.Count);
-       CollectionAssert.AreEqual(users, team.ListUser);
+       Assert.AreEqual(users.Count, team.Users.Count);
+       CollectionAssert.AreEqual(users, team.Users);
 
     }
     [TestMethod]
@@ -176,5 +175,4 @@ public class TeamTests
     }
 
 }
-*/
 

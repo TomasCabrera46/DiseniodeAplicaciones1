@@ -8,8 +8,7 @@ public class Team
     private static readonly Regex RegexTeamName = new(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
 
     private DateTime _creationDate;
-
-    // private List<User> _ListUsers = new List<User>();
+    
     private List<Panel> _ListPanels;
     private Match? _matchTeamDescription;
     private Match? _matchTeamName;
@@ -32,7 +31,8 @@ public class Team
         CreationDate = DateTime.Today;
         TeamDescription = teamDescription;
         MaxUsers = maxUsers;
-        Users = new List<User>();
+        ValidateListUser(users);
+        Users = new List<User>(users);
         Panels = new List<Panel>();
     }
 
@@ -113,8 +113,12 @@ public class Team
 
     private void ValidateListUser(List<User> users)
     {
-        if (users.Count > _maxUsers)
-            throw new TeamException($"The list does not meet the condition of having less than {_maxUsers} users.");
+        if (users == null)
+            throw new TeamException("The user list cannot be null.");
+        if (users.Count == 0)
+            throw new TeamException("The user list cannot be empty.");
+        if (users.Count > MaxUsers)
+            throw new TeamException($"The user list exceeds the maximum allowed number of users ({MaxUsers}).");
     }
 
     private void ValidateAdmin(User creator)

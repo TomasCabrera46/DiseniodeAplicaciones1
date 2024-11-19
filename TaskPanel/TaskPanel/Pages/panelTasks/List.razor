@@ -203,7 +203,7 @@ else
             bool confirmed = false;
             try
             {
-                PanelTasksBusinessLogic.DeletePanelTask(_panelId, confirmed);
+                PanelTasksBusinessLogic.DeletePanelTask(dto.Id, confirmed);
                 LoadTasks(); 
             }
             catch (Exception ex)
