@@ -103,26 +103,20 @@ public class PanelBusinessLogic
         
         try
         {
-            // Consulta el panel e incluye las tareas
             Panel panel = FindByTwoParameters(panelDto.TeamName, panelDto.Name);
-
             if (panel == null)
             {
                 throw new PanelLogicException($"No se encontró un panel con el nombre: {panelDto.Name}.");
             }
-
-            // Verificar permisos del usuario
             if (!user.IsAdmin && panel.CreatorUser.EmailAddress.ToLower() != user.EmailAddress.ToLower())
             {
                 throw new PanelLogicException("Solo los administradores o el creador del panel pueden eliminarlo.");
             }
-
             // Verifica si hay tareas asociadas al panel
             if (panel.Tasks.Any())
             {
                 throw new PanelLogicException($"No se puede eliminar el panel {panelDto.Name} porque tiene tareas asociadas.");
             }
-
             // Si no tiene tareas, eliminar el panel
             _panelrepository.Remove(panel);
         }
@@ -145,6 +139,7 @@ public class PanelBusinessLogic
             p.Team.TeamName.ToLower() == teamOriginal.ToLower() &&
             p.PanelName.ToLower() == nameOriginal.ToLower());
     }
+    
 
     public void ModifyPanels(PanelDto panelDto, User userRequestingChange, string teamOriginal, string nameOriginal)
     {
@@ -183,7 +178,6 @@ public class PanelBusinessLogic
             throw new PanelLogicException("Panel dto can not be null");
         }
 
-        Console.WriteLine($"name: {dto.Name}");
         return new Panel
         {
             PanelName = dto.Name,
@@ -203,11 +197,13 @@ public class PanelBusinessLogic
 
         return new PanelDto
         {
+            Id = domain.Id,
             Name = domain.PanelName,
             Description = domain.PanelDescription,
             Creator = domain.CreatorUser,
             Team = _teamBusinessLogic.ConvertToDto(domain.Team),
             TeamName = domain.Team.TeamName
+            
         };
     }
 }
