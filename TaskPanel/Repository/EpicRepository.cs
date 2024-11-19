@@ -37,21 +37,24 @@ public class EpicRepositoryMemory : IRepository<Epic, int>
     {
         if (id < 1)
         {
-            throw new ArgumentException("The id cannot be less than 1.", nameof(id));
+            throw new ArgumentException("The Epic id cannot be less than 1.", nameof(id));
         }
-        
+
         return _context.Epics.Include(e => e.PanelTasks)
             .FirstOrDefault(e => e.Id == id);
     }
-    
+
     public Epic FindById(int id)
     {
         if (id < 1)
         {
-            throw new ArgumentException("The id cannot be less than 1.", nameof(id));
+            throw new ArgumentException("The Epic id cannot be less than 1.", nameof(id));
         }
-        
+
         return _context.Epics.Include(e => e.PanelTasks)
+            .Include(e => e.Panel)
+            .ThenInclude(p => p.Team)
+            .ThenInclude(t => t.Users)
             .FirstOrDefault(e => e.Id == id);
     }
 
@@ -64,12 +67,12 @@ public class EpicRepositoryMemory : IRepository<Epic, int>
 
         return _context.Epics.Any(e => e.Title.ToLower() == name.ToLower());
     }
-    
+
     public bool Exists(int id)
     {
         if (id < 1)
         {
-            throw new ArgumentException("Id can not be lower than 1.", nameof(id));
+            throw new ArgumentException("Epic Id can not be lower than 1.", nameof(id));
         }
 
         return _context.Epics.Any(e => e.Id == id);
@@ -82,7 +85,7 @@ public class EpicRepositoryMemory : IRepository<Epic, int>
 
     public void Update(Epic epic)
     {
-        var existingItem = FindByParameter(epic.Id);
+        var existingItem = FindById(epic.Id);
         if (existingItem != null)
         {
             _context.Epics.Update(epic);

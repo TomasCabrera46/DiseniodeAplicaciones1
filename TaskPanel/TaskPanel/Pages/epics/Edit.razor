@@ -1,9 +1,10 @@
-﻿@page "/epics/edit/{Id}"
+﻿@page "/epic/edit/{Id}"
 
 @using Dtos
 @using BusinessLogic;
 
 @inject BusinessLogic.EpicBusinessLogic EpicBusinessLogic
+@inject BusinessLogic.PanelTasksBusinessLogic PanelTasksBusinessLogic
 @inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
 @inject NavigationManager NavigationManager
 
@@ -34,6 +35,15 @@
             <label for="expirationDate">Expiration Date:</label>
             <input type="date" min="@_today.ToString("yyyy-MM-dd")" name="expirationDate" id="expirationDate" @bind="_epic.ExpirationDate"/>
         </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="tasks">Tasks:</label>
+            <select name="" id="tasks" multiple="" @onchange="OnTasksChanged">
+                @foreach (var task in _tasks)
+                {
+                    <option value="@task.Id">@task.Title</option>
+                }
+            </select>
+        </div>
     </div>
     <div class="d-flex justify-content-end pd-2">
         <button class="btn btn-primary" type="button" @onclick="SaveEpic">Save</button>
@@ -43,44 +53,65 @@
 @code {
     private EpicDto? _epic = new EpicDto();
     private readonly DateTime _today = DateTime.Today;
+    private List<PanelTaskDto>? _tasks = new List<PanelTaskDto>();
     private String? _successMessage = string.Empty;
     private String? _errorMessage = string.Empty;
-    [Parameter] public int Id { get; set; }
+    [Parameter] public string? Id { get; set; }
+    private int _epicId;
 
     protected override async Task OnInitializedAsync()
     {
         try
         {
-            LoadEpic();
-        }
-        catch (Exception ex)
-        {
-        }
-    }
-    
-    private void LoadEpic()
-    {
-        try
-        {
-            _epic = EpicBusinessLogic.GetEpic(Id);
+            if (int.TryParse(Id, out _epicId))
+            {
+                LoadEpic();
+                _tasks = EpicBusinessLogic.GetTasksForEpic(_epicId, true);
+                
+            }
+            else
+            {
+                throw new Exception("Invalid EpicId.");
+            }
+
         }
         catch (Exception ex)
         {
             _successMessage = string.Empty;
             _errorMessage = $"Error updating Epic {_epic.Title}: {ex.Message}";
         }
-        
+    }
+
+    private void OnTasksChanged(ChangeEventArgs e)
+    {
+        _epic.PanelTasksIds = (e.Value as string[])?
+            .Select(int.Parse)
+            .ToList() ?? new List<int>();
+    }
+
+    private void LoadEpic()
+    {
+        try
+        {
+            _epic = EpicBusinessLogic.GetEpic(_epicId);
+        }
+        catch (Exception ex)
+        {
+            _successMessage = string.Empty;
+            _errorMessage = $"Error updating Epic {_epic.Title}: {ex.Message}";
+        }
     }
 
     private async Task SaveEpic()
     {
         try
         {
+            _epic.Id = _epicId;
             EpicBusinessLogic.ModifyEpic(_epic);
             _errorMessage = string.Empty;
             _successMessage = $"Epic {_epic.Title} updated successfully";
             await Task.Delay(1000);
-            NavigationManager.NavigateTo($"/epics/list");
+            NavigationManager.NavigateTo($"/panelTasks/list/{_epic.PanelId}");
         }
         catch (Exception ex)
         {

@@ -11,145 +11,86 @@
 <h1>Epic Details</h1>
 
 <div class="charts-container">
-    <div>
-        <h3>Efforts </h3>
-        <canvas id="chart1" width="400" height="200"></canvas>
+    <div style="max-width: 400px" >
+        <h3>Total Efforts </h3>
+        <canvas id="effortChart" width="400" height="200"></canvas>
     </div>
-    <div>
-        <h3>Chart 2</h3>
-        <canvas id="chart2" width="400" height="200"></canvas>
-    </div>
-    <div>
-        <h3>Chart 3</h3>
-        <canvas id="chart3" width="400" height="200"></canvas>
+    <div style="max-height: 400px" >
+        <h3>Task Effort Detail </h3>
+        <canvas id="tasksChart" width="400" height="200"></canvas>
     </div>
 
-    <h1>Task</h1>
-
-    @if (_epic.PanelTasks == null)
-    {
-        <p>
-            <em>No Tasks found</em>
-        </p>
-    }
-    else
-    {
-        <table class="table">
-            <thead>
-            <tr>
-                <th>Title</th>
-                <th>Estimate Time</th>
-                <th>Real Time</th>
-                <th>Status</th>
-                <th>Accuracy</th>
-            </tr>
-            </thead>
-            <tbody>
-            @foreach (var task in _epic.PanelTasks)
-            {
-                <tr>
-                    <td>@task.Title</td>
-                    <td>@task.EstimateTime</td>
-                    <td>@task.RealTime</td>
-                    <td>@(task.Finished ? "Finished" : "Pending")</td>
-                    <td>@EvaluateTaskPerformance(task) </td>
-                </tr>
-            }
-            </tbody>
-        </table>
-    }
+    <div style="max-height: 400px" >
+        <h3>Task Effort Performance </h3>
+        <canvas id="performanceChart" width="400" height="200"></canvas>
+    </div>
 
 </div>
 
+
+@if (!string.IsNullOrEmpty(_successMessage))
+{
+    <div class="alert alert-success">
+        @_successMessage
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <div class="alert alert-danger">
+        @_errorMessage
+    </div>
+}
+
+
 @code {
     private EpicDto _epic = new EpicDto();
-    private string? _successMessage = string.Empty;
     private string? _errorMessage = string.Empty;
+    private string? _successMessage = string.Empty;
     [Parameter] public string? EpicId { get; set; }
-
-    private string EvaluateTaskPerformance(PanelTaskDto task)
-    {
-        return task switch
-        {
-            { Finished: false } => "Pending",
-            { Finished: true } when task.EstimateTime == task.RealTime => "Accurate",
-            { Finished: true } when task.EstimateTime > task.RealTime => "Overestimated effort",
-            { Finished: true } when task.EstimateTime < task.RealTime => "Underestimated effort",
-            _ => "-"
-        };
-    }
+    private int _epicId;
 
     protected override async Task OnInitializedAsync()
     {
-        var efforts = EpicBusinessLogic.GetEpicEfforts(int.Parse(EpicId));
-        await InitializeCharts();
+        try
+        {
+            if (int.TryParse(EpicId, out _epicId))
+            {
+                _epic = EpicBusinessLogic.GetEpic(_epicId);
+            }
+            else
+            {
+                throw new Exception("Invalid EpicId.");
+            }
+        }
+        catch (Exception ex)
+        {
+            _successMessage = string.Empty;
+            _errorMessage = $"Error getting Epic {EpicId}: {ex.Message}";
+        }
     }
-    
+
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
         {
-            await InitializeCharts();
+            await RenderCharts();
         }
     }
 
-    private async Task InitializeCharts()
+    private async Task RenderCharts()
     {
-        // Chart 1 data
-        var chart1Data = new
+        try
         {
-            labels = new[] { "January", "February", "March" },
-            datasets = new[]
-            {
-                new
-                {
-                    label = "Data 1",
-                    data = new[] { 10, 20, 30 },
-                    backgroundColor = new[] { "rgba(255, 99, 132, 0.2)", "rgba(54, 162, 235, 0.2)", "rgba(255, 206, 86, 0.2)" },
-                    borderColor = new[] { "rgba(255, 99, 132, 1)", "rgba(54, 162, 235, 1)", "rgba(255, 206, 86, 1)" },
-                    borderWidth = 1
-                }
-            }
-        };
-
-        // Chart 2 data
-        var chart2Data = new
+            var efforts = EpicBusinessLogic.GetEpicEfforts(_epicId);
+            await JSRuntime.InvokeVoidAsync("renderEffort", efforts.Item1, efforts.Item2);
+            await JSRuntime.InvokeVoidAsync("renderTasks", _epic.PanelTasks);
+            await JSRuntime.InvokeVoidAsync("renderTasksPerformance", _epic.PanelTasks);
+        }
+        catch (JSException ex)
         {
-            labels = new[] { "Q1", "Q2", "Q3" },
-            datasets = new[]
-            {
-                new
-                {
-                    label = "Data 2",
-                    data = new[] { 40, 25, 15 },
-                    backgroundColor = new[] { "rgba(75, 192, 192, 0.2)", "rgba(153, 102, 255, 0.2)", "rgba(255, 159, 64, 0.2)" },
-                    borderColor = new[] { "rgba(75, 192, 192, 1)", "rgba(153, 102, 255, 1)", "rgba(255, 159, 64, 1)" },
-                    borderWidth = 1
-                }
-            }
-        };
-
-        // Chart 3 data
-        var chart3Data = new
-        {
-            labels = new[] { "Product A", "Product B", "Product C" },
-            datasets = new[]
-            {
-                new
-                {
-                    label = "Data 3",
-                    data = new[] { 50, 35, 60 },
-                    backgroundColor = new[] { "rgba(255, 206, 86, 0.2)", "rgba(54, 162, 235, 0.2)", "rgba(255, 99, 132, 0.2)" },
-                    borderColor = new[] { "rgba(255, 206, 86, 1)", "rgba(54, 162, 235, 1)", "rgba(255, 99, 132, 1)" },
-                    borderWidth = 1
-                }
-            }
-        };
-
-        // Call JavaScript to initialize each chart
-        await JSRuntime.InvokeVoidAsync("initializeChart", "chart1", chart1Data);
-        await JSRuntime.InvokeVoidAsync("initializeChart", "chart2", chart2Data);
-        await JSRuntime.InvokeVoidAsync("initializeChart", "chart3", chart3Data);
+            _errorMessage = $"Error initializing charts: {ex.Message}";
+        }
     }
 
 }

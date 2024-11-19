@@ -1,4 +1,4 @@
-﻿@page "/panelTasks/edit/{Id}"
+﻿@page "/panelTasks/edit/{TaskId}"
 
 @using Dtos
 @using BusinessLogic;
@@ -49,6 +49,11 @@
             <label for="RealTime">Real Time (Hours):</label>
             <input type="number" min="0" name="RealTime"  @bind="_task.RealTime"/>
         </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="finished">Finished:</label>
+            <input type="checkbox" id="finished" @bind="_task.Finished" />
+        </div>
+        
     </div>
     <div class="d-flex justify-content-end pd-2">
         <button class="btn btn-primary" type="button" @onclick="SaveTask">Save</button>
@@ -60,12 +65,29 @@
     private DateTime _today = DateTime.Today;
     private String? _errorMessage = string.Empty;
     private String? _successMessage = string.Empty;
-
-    [Parameter] public int Id { get; set; }
+    private int _taskIdentificator;
+    [Parameter] public string? TaskId { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
-        _task = PanelTasksBusinessLogic.GetTaskForFront(Id);
+        try
+        {
+            if (int.TryParse(TaskId, out _taskIdentificator))
+            {
+                _task = PanelTasksBusinessLogic.GetTaskForFront(_taskIdentificator);
+            }
+            else
+            {
+                throw new Exception("Invalid TaskId.");
+            }
+            _task = PanelTasksBusinessLogic.GetTaskForFront(_taskIdentificator);
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw;
+        }
+       
     }
 
     private async Task SaveTask()
@@ -73,16 +95,16 @@
         try
         {
             var loggedUser = SessionBusinessLogic.GetSessionUser();
-            PanelTasksBusinessLogic.ModifyPanelTask(loggedUser, _task, Id);
+            PanelTasksBusinessLogic.ModifyPanelTask(loggedUser, _task, _taskIdentificator);
             _errorMessage = string.Empty;
             _successMessage = $"Task {_task.Title} updated successfully";
             await Task.Delay(1000);
-            NavigationManager.NavigateTo($"/panelTasks/list/{Id}");
+            NavigationManager.NavigateTo($"/panelTasks/list/{TaskId}");
         }
         catch (Exception ex)
         {
             _successMessage = string.Empty;
-            _errorMessage = $"Error updating Task by Id: {Id}: {ex.Message}";
+            _errorMessage = $"Error updating Task by Id: {TaskId}: {ex.Message}";
         }
     }
 

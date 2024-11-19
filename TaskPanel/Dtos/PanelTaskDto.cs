@@ -13,7 +13,7 @@ public class PanelTaskDto
  public string PanelName { get; set; }
  public string PanelTeam { get; set; }
  
- public bool Finished { get; set; }
+ public bool? Finished { get; set; }
  public int PanelId { get; set; }
  
  public int EstimateTime { get; set; }

@@ -35,6 +35,7 @@ public class PanelTasksBusinessLogic
         {
             throw new PanelTaskLogicException("Panel ID can not be less than 1.");
         }
+
         List<PanelTask> panelTasks = GetAllTasksFromPanel(taskDto.PanelId);
         if (panelTasks.Any(p =>
                 p.TaskTitle.Equals(taskDto.Title, StringComparison.OrdinalIgnoreCase)))
@@ -115,7 +116,6 @@ public class PanelTasksBusinessLogic
             throw new ArgumentException("The list of IDs cannot be null or empty.", nameof(ids));
         }
 
-        // Filtrar las tareas directamente por los IDs proporcionados
         return _taskrepository.GetList()
             .Where(task => ids.Contains(task.Id) && !task.IsInBin && task.TaskExpirationDate >= DateTime.Now.Date)
             .ToList();
@@ -126,13 +126,6 @@ public class PanelTasksBusinessLogic
     {
         List<PanelTask> allTasks = GetAllTasksFromPanel(id);
         List<PanelTask> activeTasks = allTasks.FindAll(task => task.TaskExpirationDate < DateTime.Now.Date);
-        return ConvertListToDto(activeTasks);
-    }
-
-    public List<PanelTaskDto> GetTasksForEpic(int id)
-    {
-        List<PanelTask> allTasks = GetAllTasksFromPanel(id);
-        List<PanelTask> activeTasks = allTasks.FindAll(task => task.Epic == null);
         return ConvertListToDto(activeTasks);
     }
 
@@ -158,6 +151,7 @@ public class PanelTasksBusinessLogic
 
         taskToModify.EstimateTime = taskDto.EstimateTime;
         taskToModify.RealTime = taskDto.RealTime;
+        taskToModify.Finished = taskDto.Finished ?? false;
         _taskrepository.Update(taskToModify);
     }
 

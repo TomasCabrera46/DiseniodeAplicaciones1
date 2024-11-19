@@ -88,7 +88,7 @@ public class PanelTasksRepositoryMemory : IRepository<PanelTask,string>
     {
         if (id < 1)
         {
-            throw new ArgumentException("Id must be at least 1.", nameof(id));
+            throw new ArgumentException("Panel Task Id must be at least 1.", nameof(id));
         }
 
         PanelTask task = _context.PanelTasks

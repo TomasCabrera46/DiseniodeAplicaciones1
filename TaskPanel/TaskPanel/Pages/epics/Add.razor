@@ -55,17 +55,17 @@
     private List<PanelTaskDto>? _tasks = new List<PanelTaskDto>();
     private String? _successMessage = string.Empty;
     private String? _errorMessage = string.Empty;
+    private int _panelId;
     [Parameter] public string? PanelId { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
         try
         {
-            int result;
-            if (int.TryParse(PanelId, out result))
+            if (int.TryParse(PanelId, out _panelId))
             {
-                _epic.PanelId = result;
-                _tasks = PanelTasksBusinessLogic.GetTasksForEpic(result);
+                _epic.PanelId = _panelId;
+                _tasks = EpicBusinessLogic.GetTasksForEpic(_panelId, false);
             }
             else
             {
@@ -81,8 +81,8 @@
     private void OnTasksChanged(ChangeEventArgs e)
     {
         _epic.PanelTasksIds = (e.Value as string[])?
-            .Select(int.Parse) // Convierte directamente a enteros
-            .ToList() ?? new List<int>(); // Asigna una lista vacía si no hay selección
+            .Select(int.Parse)
+            .ToList() ?? new List<int>();
     }
     
     
@@ -101,7 +101,7 @@
             _errorMessage = string.Empty;
             _successMessage = $"Epic {_epic.Title} created successfully";
             await Task.Delay(1000);
-            NavigationManager.NavigateTo($"/epics/list");
+            NavigationManager.NavigateTo($"/panelTasks/list/{_epic.PanelId}");
         }
         catch (Exception ex)
         {

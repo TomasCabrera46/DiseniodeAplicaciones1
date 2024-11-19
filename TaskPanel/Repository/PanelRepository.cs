@@ -100,7 +100,7 @@ public class PanelRepositoryMemory : IRepository<Panel,string>
     {
         if (id < 1)
         {
-            throw new ArgumentException("Id must be at least 1.", nameof(id));
+            throw new ArgumentException("Panel Id must be at least 1.", nameof(id));
         }
         
         Panel panel = _context.Panels

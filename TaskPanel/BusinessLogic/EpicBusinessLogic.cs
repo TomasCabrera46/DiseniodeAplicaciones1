@@ -9,7 +9,6 @@ namespace BusinessLogic;
 
 public class EpicBusinessLogic
 {
-    private readonly UsersBusinessLogic _userBusinessLogic;
     private readonly SessionBusinessLogic _sessionBusinessLogic;
     private readonly PanelBusinessLogic _panelBusinessLogic;
     private readonly IRepository<Epic, int> _epicRepository;
@@ -17,13 +16,12 @@ public class EpicBusinessLogic
     private readonly PanelTasksBusinessLogic _panelTasksBusinessLogic;
 
 
-    public EpicBusinessLogic(UsersBusinessLogic userBusinessLogic,
+    public EpicBusinessLogic(
         SessionBusinessLogic sessionBusinessLogic,
         IRepository<Epic, int> epicRepository,
         PanelBusinessLogic panelBusinessLogic,
         IRepository<Panel, string> panelrepository, PanelTasksBusinessLogic panelTasksBusinessLogic)
     {
-        _userBusinessLogic = userBusinessLogic;
         _sessionBusinessLogic = sessionBusinessLogic;
         _epicRepository = epicRepository;
         _panelBusinessLogic = panelBusinessLogic;
@@ -43,7 +41,7 @@ public class EpicBusinessLogic
         {
             throw new EpicLogicException("User is not logged in.");
         }
-        
+
         Panel panel = _panelrepository.FindById(newEpic.PanelId ?? 0);
         if (panel == null)
         {
@@ -51,38 +49,27 @@ public class EpicBusinessLogic
         }
 
         if (_epicRepository.GetList().Any(e =>
-                e.Title.Equals(newEpic.Title.ToLower(), StringComparison.OrdinalIgnoreCase)&& e.Panel.Id == panel.Id))
+                e.Title.Equals(newEpic.Title.ToLower(), StringComparison.OrdinalIgnoreCase) && e.Panel.Id == panel.Id))
         {
             throw new EpicLogicException(
                 $"An epic with the title '{newEpic.Title}' already exists in the panel '{panel.PanelName}'.");
         }
-        Console.WriteLine("pre convert domain");
+
         Epic epic = ConvertToDomain(newEpic);
         if (!loggedUser.IsAdmin && !panel.Team.Users.Contains(loggedUser))
         {
             throw new EpicLogicException(
                 "Only users that belong to the team or are administrators can create a panel.");
         }
-        Console.WriteLine("pre Add");
-
 
         _epicRepository.Add(epic);
     }
 
     public List<EpicDto> GetAllEpicsForPanel(int panelId)
     {
-        User loggedUser = _sessionBusinessLogic.GetSessionUser();
-        List<Epic> epics = new List<Epic>();
-        if (loggedUser.IsAdmin)
-        {
-            epics = _epicRepository.GetList().ToList();
-        }
-        else
-        {
-            List<Panel> panels = _panelrepository.GetList().Where(p => p.Team.Users.Contains(loggedUser)).ToList();
-            epics = panels.SelectMany(p => p.Epics).ToList();
-        }
-
+        List<Epic> epics = _epicRepository.GetList()
+            .Where(e => e.PanelId == panelId)
+            .ToList();
         return ConvertListToDto(epics);
     }
 
@@ -102,13 +89,13 @@ public class EpicBusinessLogic
 
     public EpicDto GetEpic(int id)
     {
-        Epic epic = _epicRepository.FindByParameter(id);
+        Epic epic = _epicRepository.FindById(id);
         return ConvertToDto(epic);
     }
 
     public void DeleteEpicFromPanel(int epicId)
     {
-        Epic epic = _epicRepository.FindByParameter(epicId);
+        Epic epic = _epicRepository.FindById(epicId);
 
         if (epic == null)
         {
@@ -128,28 +115,50 @@ public class EpicBusinessLogic
     public void ModifyEpic(EpicDto epicDto)
     {
         User loggedUser = _sessionBusinessLogic.GetSessionUser();
-        Panel newPanel = _panelBusinessLogic.FindByTwoParameters(epicDto.Panel.Name, epicDto.Panel.Team.Name);
-        if (epicDto.Id == null)
+        if (loggedUser == null)
         {
-            throw new EpicLogicException("The id of the epic can not be null");
+            throw new EpicLogicException("User is not logged in.");
+        }
+        
+        if (epicDto.Id == null || epicDto.Id < 1)
+        {
+            throw new EpicLogicException("The id of the epic can not be null or less than 1");
         }
 
-        Epic epicDtoToModify = _epicRepository.FindByParameter(epicDto.Id ?? 0);
+        if (epicDto.PanelId == null || epicDto.PanelId < 1)
+        {
+            throw new EpicLogicException("The id of the panel can not be null or less than 1");
+        }
+
+        Epic epicDtoToModify = _epicRepository.FindById(epicDto.Id ?? 0);
+
         if (!loggedUser.IsAdmin && !epicDtoToModify.Panel.Team.Users.Contains(loggedUser))
         {
             throw new UnauthorizedAccessException("Only administrators or group members can update an Epic.");
         }
 
         Epic checkedInputs = ConvertToDomain(epicDto);
-        epicDtoToModify.Id = checkedInputs.Id;
         epicDtoToModify.Title = checkedInputs.Title;
         epicDtoToModify.Description = checkedInputs.Description;
         epicDtoToModify.Priority = checkedInputs.Priority;
         epicDtoToModify.ExpirationDate = checkedInputs.ExpirationDate;
-        epicDtoToModify.Panel = newPanel;
-        _epicRepository.Update(checkedInputs);
+        _epicRepository.Update(epicDtoToModify);
     }
 
+    public List<PanelTaskDto> GetTasksForEpic(int id, bool isEpic)
+    {
+        int panelId = id;
+        int epicId = 0;
+        if (isEpic)
+        {
+            Epic epic = _epicRepository.FindById(id);
+            panelId = epic.PanelId;
+            epicId = id;
+        }
+        List<PanelTask> allTasks = _panelTasksBusinessLogic.GetAllTasksFromPanel(panelId);
+        List<PanelTask> activeTasks = allTasks.FindAll(task => task.EpicId == null || task.EpicId == epicId);
+        return _panelTasksBusinessLogic.ConvertListToDto(activeTasks);
+    }
 
     public List<EpicDto> ConvertListToDto(List<Epic> _epics)
     {
@@ -187,6 +196,11 @@ public class EpicBusinessLogic
             throw new EpicLogicException("Epic can not be null");
         }
 
+        if (epic.Panel == null)
+        {
+            throw new Exception("dont get panel");
+        }
+
         return new EpicDto
         {
             Id = epic.Id,
@@ -194,7 +208,10 @@ public class EpicBusinessLogic
             Description = epic.Description,
             Priority = epic.Priority,
             Panel = _panelBusinessLogic.ConvertToDto(epic.Panel),
-            ExpirationDate = epic.ExpirationDate
+            PanelId = epic.PanelId,
+            ExpirationDate = epic.ExpirationDate,
+            PanelTasksIds = epic.PanelTasks.Select(pt => pt.Id).ToList(),
+            PanelTasks = _panelTasksBusinessLogic.ConvertListToDto(epic.PanelTasks)
         };
     }
 }
