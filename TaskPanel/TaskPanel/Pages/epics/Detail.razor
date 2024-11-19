@@ -1,0 +1,96 @@
+﻿@page "/epic/detail/{EpicId}"
+
+@using Dtos
+@using BusinessLogic;
+
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject BusinessLogic.EpicBusinessLogic EpicBusinessLogic
+@inject NavigationManager NavigationManager
+@inject IJSRuntime JSRuntime
+
+<h1>Epic Details</h1>
+
+<div class="charts-container">
+    <div style="max-width: 400px" >
+        <h3>Total Efforts </h3>
+        <canvas id="effortChart" width="400" height="200"></canvas>
+    </div>
+    <div style="max-height: 400px" >
+        <h3>Task Effort Detail </h3>
+        <canvas id="tasksChart" width="400" height="200"></canvas>
+    </div>
+
+    <div style="max-height: 400px" >
+        <h3>Task Effort Performance </h3>
+        <canvas id="performanceChart" width="400" height="200"></canvas>
+    </div>
+
+</div>
+
+
+@if (!string.IsNullOrEmpty(_successMessage))
+{
+    <div class="alert alert-success">
+        @_successMessage
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <div class="alert alert-danger">
+        @_errorMessage
+    </div>
+}
+
+
+@code {
+    private EpicDto _epic = new EpicDto();
+    private string? _errorMessage = string.Empty;
+    private string? _successMessage = string.Empty;
+    [Parameter] public string? EpicId { get; set; }
+    private int _epicId;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            if (int.TryParse(EpicId, out _epicId))
+            {
+                _epic = EpicBusinessLogic.GetEpic(_epicId);
+            }
+            else
+            {
+                throw new Exception("Invalid EpicId.");
+            }
+        }
+        catch (Exception ex)
+        {
+            _successMessage = string.Empty;
+            _errorMessage = $"Error getting Epic {EpicId}: {ex.Message}";
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await RenderCharts();
+        }
+    }
+
+    private async Task RenderCharts()
+    {
+        try
+        {
+            var efforts = EpicBusinessLogic.GetEpicEfforts(_epicId);
+            await JSRuntime.InvokeVoidAsync("renderEffort", efforts.Item1, efforts.Item2);
+            await JSRuntime.InvokeVoidAsync("renderTasks", _epic.PanelTasks);
+            await JSRuntime.InvokeVoidAsync("renderTasksPerformance", _epic.PanelTasks);
+        }
+        catch (JSException ex)
+        {
+            _errorMessage = $"Error initializing charts: {ex.Message}";
+        }
+    }
+
+}

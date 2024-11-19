@@ -40,6 +40,18 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
 
         return _context.Teams.FirstOrDefault(t => t.TeamName.ToLower() == teamName.ToLower());
     }
+    
+    public Team FindById(int id)
+    {
+        
+        if (id < 1)
+        {
+            throw new ArgumentException("Id must be at least 1.", nameof(id));
+        }
+
+        return _context.Teams.FirstOrDefault(t => t.Id == id);
+
+    }
 
     public bool Exists(string teamName)
     {

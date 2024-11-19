@@ -9,7 +9,6 @@
 @inject BusinessLogic.BinBusinessLogic BinBusinessLogic
 @inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
 @inject BusinessLogic.PanelTasksBusinessLogic PanelTasksBusinessLogic
-@inject BusinessLogic.PanelTasksBusinessLogic TaskLogic
 @inject NavigationManager NavigationManager
 
 <h1>Bin Tasks</h1>
@@ -93,7 +92,7 @@
 
     private async Task ConfirmDeleteTask(PanelTaskDto task)
     {
-        var confirmed = await JS.InvokeAsync<bool>("confirm", $"¿Estás seguro de que deseas eliminar la tarea: {task.Title}?");
+        bool confirmed = await JS.InvokeAsync<bool>("confirm", $"¿Are you sure you want to delete task: {task.Title}?");
         if (confirmed)
         {
             DeleteTask(task);
@@ -102,7 +101,7 @@
     
     private async Task ConfirmReactiveTask(PanelTaskDto task)
     {
-        bool confirmed = await JS.InvokeAsync<bool>("confirm", $"¿Estás seguro de que deseas reactivar la tarea: {task.Title}?");
+        bool confirmed = await JS.InvokeAsync<bool>("confirm", $"¿Are you sure you want to reactivate task?: {task.Title}?");
         if (confirmed)
         {
             ReactiveTask(task);

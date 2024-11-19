@@ -121,6 +121,7 @@ public class PanelBusinessLogic
             p.Team.TeamName.ToLower() == teamOriginal.ToLower() &&
             p.PanelName.ToLower() == nameOriginal.ToLower());
     }
+    
 
     public void ModifyPanels(PanelDto panelDto, User userRequestingChange, string teamOriginal, string nameOriginal)
     {
@@ -157,7 +158,6 @@ public class PanelBusinessLogic
         if (string.IsNullOrEmpty(dto.Description))
             throw new PanelLogicException("Panel description cannot be null or empty.");
 
-        Console.WriteLine($"name: {dto.Name}");
         return new Panel
         {
             PanelName = dto.Name,
@@ -173,11 +173,13 @@ public class PanelBusinessLogic
 
         return new PanelDto
         {
+            Id = domain.Id,
             Name = domain.PanelName,
             Description = domain.PanelDescription,
             Creator = domain.CreatorUser,
             Team = _teamBusinessLogic.ConvertToDto(domain.Team),
             TeamName = domain.Team.TeamName
+            
         };
     }
 }

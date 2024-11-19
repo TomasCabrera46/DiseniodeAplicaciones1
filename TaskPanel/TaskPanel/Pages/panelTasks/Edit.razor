@@ -1,10 +1,9 @@
-﻿@page "/panelTasks/edit/{PanelName}/{TeamName}/{TaskTitle}"
-@using BusinessLogic
+﻿@page "/panelTasks/edit/{TaskId}"
+
 @using Dtos
 
-@inject SessionBusinessLogic SessionBusinessLogic
-@inject PanelBusinessLogic PanelBusinessLogic
-@inject PanelTasksBusinessLogic PanelTasksBusinessLogic
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject BusinessLogic.PanelTasksBusinessLogic PanelTasksBusinessLogic
 @inject NavigationManager NavigationManager
 
 <h1>Edit Task</h1>
@@ -48,6 +47,11 @@
             <label for="RealTime">Real Time (Hours):</label>
             <input type="number" min="0" name="RealTime"  @bind="_task.RealTime"/>
         </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="finished">Finished:</label>
+            <input type="checkbox" id="finished" @bind="_task.Finished" />
+        </div>
+        
     </div>
     <div class="d-flex justify-content-end pd-2">
         <button class="btn btn-primary" type="button" @onclick="SaveTask">Save</button>
@@ -57,16 +61,31 @@
 @code {
     private PanelTaskDto _task = new();
     private DateTime _today = DateTime.Today;
-    private string? _errorMessage = string.Empty;
-    private string? _successMessage = string.Empty;
-
-    [Parameter] public string TaskTitle { get; set; }
-    [Parameter] public string PanelName { get; set; }
-    [Parameter] public string TeamName { get; set; }
+    private String? _errorMessage = string.Empty;
+    private String? _successMessage = string.Empty;
+    private int _taskIdentificator;
+    [Parameter] public string? TaskId { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
-        _task = PanelTasksBusinessLogic.GetTaskForFront(PanelName, TeamName, TaskTitle);
+        try
+        {
+            if (int.TryParse(TaskId, out _taskIdentificator))
+            {
+                _task = PanelTasksBusinessLogic.GetTaskForFront(_taskIdentificator);
+            }
+            else
+            {
+                throw new Exception("Invalid TaskId.");
+            }
+            _task = PanelTasksBusinessLogic.GetTaskForFront(_taskIdentificator);
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw;
+        }
+       
     }
 
     private async Task SaveTask()
@@ -74,16 +93,16 @@
         try
         {
             var loggedUser = SessionBusinessLogic.GetSessionUser();
-            PanelTasksBusinessLogic.ModifyPanelTask(loggedUser, _task, PanelName, TeamName, TaskTitle);
+            PanelTasksBusinessLogic.ModifyPanelTask(loggedUser, _task, _taskIdentificator);
             _errorMessage = string.Empty;
             _successMessage = $"Task {_task.Title} updated successfully";
             await Task.Delay(1000);
-            NavigationManager.NavigateTo($"/panelTasks/list/{PanelName}/{TeamName}");
+            NavigationManager.NavigateTo($"/panelTasks/list/{TaskId}");
         }
         catch (Exception ex)
         {
             _successMessage = string.Empty;
-            _errorMessage = $"Error updating Task {TaskTitle}: {ex.Message}";
+            _errorMessage = $"Error updating Task by Id: {TaskId}: {ex.Message}";
         }
     }
 

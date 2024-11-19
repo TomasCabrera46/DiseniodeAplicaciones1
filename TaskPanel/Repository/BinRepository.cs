@@ -47,8 +47,20 @@ public class BinRepositoryMemory : IRepository<Bin, string>
             .Include(b => b.userBin)
             .FirstOrDefault(b => b.userBin.EmailAddress.ToLower() == loweredEmail);
     }
+    
+    public Bin FindById(int id)
+    {
+        if (id < 1)
+        {
+            throw new ArgumentException("Id must be at least 1.", nameof(id));
+        }
 
-
+        return _context.Bin
+            .Include(b => b.Tasks)
+            .Include(b => b.userBin)
+            .FirstOrDefault(b => b.Id == id);
+    }
+    
     public IList<Bin> GetList()
     {
         return _context.Bin.Include(b => b.Tasks).ToList();

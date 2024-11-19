@@ -53,7 +53,9 @@
         {
             var loggedUser = ChechSession();
             _notifications = new List<NotificationDto>();
-            _notifications = NotificationBusinessLogic.GetAllNotificationsForUser(loggedUser);
+            _notifications = NotificationBusinessLogic.GetAllNotificationsForUser(loggedUser);            
+            
+
         }
         catch (Exception ex)
         {

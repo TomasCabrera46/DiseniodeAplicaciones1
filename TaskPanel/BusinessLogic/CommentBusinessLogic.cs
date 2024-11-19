@@ -9,90 +9,99 @@ public class CommentBusinessLogic
 {
     private readonly IRepository<Comment, string> _commentRepository;
     private readonly IRepository<User, string> _userRepository;
-    private readonly IRepository<Team, string> _teamRepository; 
-    private readonly UsersBusinessLogic _userBusinessLogic;
+    private readonly IRepository<Team, string> _teamRepository;
     private readonly PanelTasksBusinessLogic _panelTasksBusinessLogic;
+    private readonly SessionBusinessLogic _sessionBusinessLogic;
 
     public CommentBusinessLogic(IRepository<Comment, string> commentRepository,
         IRepository<User, string> userRepository
-        , IRepository<Team, string> teamRepository, 
-        UsersBusinessLogic userBusinessLogic, PanelTasksBusinessLogic panelTasksBusinessLogic)
+        , IRepository<Team, string> teamRepository,
+        PanelTasksBusinessLogic panelTasksBusinessLogic,
+        SessionBusinessLogic sessionBusinessLogic)
     {
         _commentRepository = commentRepository;
         _userRepository = userRepository;
         _teamRepository = teamRepository;
-        _userBusinessLogic = userBusinessLogic;
         _panelTasksBusinessLogic = panelTasksBusinessLogic;
+        _sessionBusinessLogic = sessionBusinessLogic;
     }
 
-    public List<CommentDto> GetCommentsFromTasks(string panelName, string teamName, string taskTitle)
+    public List<CommentDto> GetCommentsFromTasks(int taskId)
     {
         List<Comment> allComments = _commentRepository.GetList().ToList();
-
         List<Comment> taskComments = allComments
-            .Where(c => 
-                c.Task != null && 
-                c.Task.Panel != null && 
-                c.Task.Panel.Team != null &&
-                string.Equals(c.Task.TaskTitle?.Trim(), taskTitle?.Trim(), StringComparison.OrdinalIgnoreCase) &&
-                string.Equals(c.Task.Panel.PanelName?.Trim(), panelName?.Trim(), StringComparison.OrdinalIgnoreCase) &&
-                string.Equals(c.Task.Panel.Team.TeamName?.Trim(), teamName?.Trim(), StringComparison.OrdinalIgnoreCase)
+            .Where(c =>
+                c.Task.Id == taskId
             )
             .ToList();
-
 
         return ConvertListToDto(taskComments);
     }
 
 
-    public void CreateCommentToPanelTask(CommentDto newComment, User user, string panelName, string panelTeamName,
-        string taskTitle)
+    public void CreateCommentToPanelTask(CommentDto newComment, int taskId)
     {
-        Team team = _teamRepository.FindByParameter(panelTeamName);
-        if (!team.Users.Contains(user) && !user.IsAdmin)
+        PanelTask taskPanel = _panelTasksBusinessLogic.GetTask(taskId);
+        if (taskPanel == null)
+        {
+            throw new CommentLogicException("Task not found.");
+        }
+
+        User user = _sessionBusinessLogic.GetSessionUser();
+
+        if (!taskPanel.Panel.Team.Users.Contains(user) && !user.IsAdmin)
         {
             throw new CommentLogicException(
                 "Only administrators or team members can make comments on tasks.");
         }
 
-        var taskPanel = _panelTasksBusinessLogic.GetTask(panelName, panelTeamName, taskTitle);
-        var comments = GetCommentsFromTasks(panelName, panelTeamName, taskTitle);
+        List<CommentDto> comments = GetCommentsFromTasks(taskId);
         if (comments.Any(c =>
                 c.Title.ToLower().Equals(newComment.Title.ToLower(), StringComparison.OrdinalIgnoreCase)))
             throw new CommentLogicException(
                 $"There is already a comment by this title in this task:'{newComment.Title}' .");
 
-        var creatorUser = _userRepository.FindByParameter(user.EmailAddress);
+        var creatorUser =
+            _userRepository.FindByParameter(user
+                .EmailAddress); // Asegúrate de que `FindByParameter` obtenga el usuario desde la DB
         newComment.CreatorComment = creatorUser;
         Comment comment = ConvertToDomain(newComment, taskPanel);
         _commentRepository.Add(comment);
     }
 
-    public void DeleteCommentFromPanelTask(User user, string panelName, string panelTeamName, string taskTitle,
-        string commentTitle)
+    public void DeleteCommentFromPanelTask(int commentId)
     {
-        Team team = _teamRepository.FindByParameter(panelTeamName);
-        if (!team.Users.Contains(user) && !user.IsAdmin)
+        Comment comment = _commentRepository.FindById(commentId);
+        if (comment == null)
+        {
+            throw new CommentLogicException("Comment not found.");
+        }
+        User user = _sessionBusinessLogic.GetSessionUser();
+        if (!comment.Task.Panel.Team.Users.Contains(user) && !user.IsAdmin)
         {
             throw new CommentLogicException(
                 "Only administrators or team members can delete comments on tasks.");
         }
 
-        var comment = GetComment(panelName, panelTeamName, taskTitle, commentTitle);
         _commentRepository.Remove(comment);
     }
 
 
-    public void ResolvedComment(User user, string panelName, string panelTeamName, string taskTitle, string commentTitle)
+    public void ResolvedComment(int commentId)
     {
-        Team team = _teamRepository.FindByParameter(panelTeamName);
-        if (!team.Users.Contains(user) && !user.IsAdmin)
+        User user = _sessionBusinessLogic.GetSessionUser();
+        
+        Comment comment = _commentRepository.FindById(commentId);
+
+        if (!comment.Task.Panel.Team.Users.Contains(user) && !user.IsAdmin)
         {
             throw new CommentLogicException("Only administrators or team members can edit comments on tasks.");
         }
 
-        var comment = GetComment(panelName, panelTeamName, taskTitle, commentTitle);
-        if (comment.CommentResolved) throw new CommentLogicException("This Comment has already been resolved.");
+        if (comment.CommentResolved)
+        {
+            throw new CommentLogicException("This Comment has already been resolved.");
+        }
 
         var resolvedByUser = _userRepository.FindByParameter(user.EmailAddress);
 
@@ -111,7 +120,8 @@ public class CommentBusinessLogic
             throw new CommentLogicException("The creator of the comment could not be found.");
         }
 
-        string notificationMessage = $"Your comment '{comment.CommentTitle}' has been resolved by {resolvedByUser.Name} {resolvedByUser.LastName}.";
+        string notificationMessage =
+            $"Your comment '{comment.CommentTitle}' has been resolved by {resolvedByUser.Name} {resolvedByUser.LastName}.";
         Notification notification = new Notification(notificationMessage)
         {
             UserId = creator.Id,
@@ -123,7 +133,6 @@ public class CommentBusinessLogic
         _commentRepository.Update(comment);
         _userRepository.Update(creator);
     }
-
 
 
     public Comment GetComment(string panelName, string panelTeamName, string taskTitle, string commentTitle)
@@ -163,13 +172,14 @@ public class CommentBusinessLogic
             Body = comment.CommentBody ?? "Unknown Body",
             CreationDate = comment.CommentDate,
             ResolvedDate = comment.CommentResolvedDate,
-            Resolved = comment.CommentResolved, 
-            TaskTitle = comment.Task?.TaskTitle ?? "Unknown Task", 
-            PanelName = comment.Task?.Panel?.PanelName ?? "Unknown Panel", 
-            PanelTeam = comment.Task?.Panel?.Team?.TeamName ?? "Unknown Team", 
+            Resolved = comment.CommentResolved,
+            TaskTitle = comment.Task?.TaskTitle ?? "Unknown Task",
+            PanelName = comment.Task?.Panel?.PanelName ?? "Unknown Panel",
+            PanelTeam = comment.Task?.Panel?.Team?.TeamName ?? "Unknown Team",
             UserResolvedEmail =
                 comment.CommentResolvedBy?.EmailAddress ?? "Unresolved",
-            CreatorComment = comment.CreatorUser
+            CreatorComment = comment.CreatorUser,
+            Id = comment.Id
         };
     }
 
@@ -178,6 +188,6 @@ public class CommentBusinessLogic
     {
         if (commentDto == null) throw new CommentLogicException("Comment can not be null");
 
-        return new Comment(commentDto.Title, commentDto.Body, taskPanel,commentDto.CreatorComment);
+        return new Comment(commentDto.Title, commentDto.Body, taskPanel, commentDto.CreatorComment);
     }
 }

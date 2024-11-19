@@ -2,6 +2,33 @@ using System.Text.RegularExpressions;
 using Domain.ExceptionsDomain;
 
 namespace Domain;
+ 
+ public class User
+ {
+     private int _idUser;
+     private String? _name;
+     private String? _lastName;
+     private String? _email;
+     private DateTime _dateOfBirth;
+     private String? _password;
+     private String? _rol;
+     //private List<Bin> _binUser = new List<Bin>(10);
+     private static readonly Regex RegexName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
+     private static readonly Regex RegexLastName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
+     private static readonly Regex RegexEmail = new Regex(@"^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$");
+     private static readonly Regex RegexPassword = new Regex(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$.,\-!])");
+     private static readonly Regex RegexRole = new Regex(@"^[a-zA-Z]+$");
+     private Match? _matchName;
+     private Match? _matchLastName;
+     private Match? _matchEmail;
+     private Match? _matchPassword;
+     private Match? _matchRole;
+     private const int maxCaractersOfEmail = 80;
+     private const int minCaractersOfPassword = 8;
+     
+     
+     public int Id { get; set; }
+     
 
 public class User
 {

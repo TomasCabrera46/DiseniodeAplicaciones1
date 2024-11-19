@@ -5,12 +5,15 @@ namespace Domain;
 
 public class PanelTask
 {
-    private static readonly Regex RegexTaskTitle = new(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
-    private bool _expired;
-
+    private String? _taskTitle;
+    private String? _taskPriority;
+    private String? _taskDescription;
+    private DateTime _taskExpirationDate;
+    private String? _taskStatus;
     private List<Comment> _listComents;
-
-    //private Panel? _panel;
+    private bool _finished;
+    private int _estimatedEffort; // hacer el resto de las cosas
+    private int _realEffort;// lo  mismo
     private Match? _matchTaskTitle;
     private string? _taskDescription;
     private DateTime _taskExpirationDate;
@@ -39,14 +42,20 @@ public class PanelTask
     public int PanelId { get; set; }
 
     public virtual Panel Panel { get; set; }
-
-
+    public int? EpicId { get; set; }
+    public virtual Epic? Epic { get; set; }
+    
     public virtual List<Comment> Comments { get; set; }
 
     public int? BinId { get; set; }
 
     public virtual Bin? bin { get; set; }
-
+    
+    public Boolean Finished
+    {
+        get { return _finished; }
+        set { _finished = value; }
+    }
     public string? TaskTitle
     {
         get => _taskTitle;
@@ -136,6 +145,7 @@ public class PanelTask
             EstimateTime = estimateTime;
             RealTime = 0;
             TaskStatus = taskStatus;
+            Finished = false;
         }
 
     private void ValidateTaskTitle(String taskTitle)

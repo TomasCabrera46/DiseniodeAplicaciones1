@@ -50,6 +50,25 @@ public class UserRepositoryMemory : IRepository<User, string>
         return user;
     }
 
+    public IEnumerable<User> GetAll()
+    {
+        return _context.Users.ToList();
+    }
+
+    public User FindById(int id)
+    {
+        if (id == 0)
+        {
+            throw new ArgumentException("id cannot be 0", nameof(id));
+        }
+
+        var user = _context.Users
+            .Include(u => u.binUser)
+            .ThenInclude(b=>b.Tasks)
+            .FirstOrDefault(u => u.Id == id);
+        return user;
+    }
+
     public void Update(User user)
     {
         var existingUser = _context.Users

@@ -39,7 +39,18 @@ public class CommentRepositoryMemory : IRepository<Comment, string>
         return _context.Comments
             .FirstOrDefault(u => u.CommentTitle.ToLower().Equals(t.ToLower(), StringComparison.OrdinalIgnoreCase));
     }
+    
+    public Comment FindById(int id)
+    {
+        if (id < 0)
+        {
+            throw new ArgumentException("Id must be at least 1.", nameof(id));
+        }
 
+        return _context.Comments
+            .FirstOrDefault(u => u.Id == id);
+    }
+    
     public IList<Comment> GetList()
     {
         return _context.Comments
