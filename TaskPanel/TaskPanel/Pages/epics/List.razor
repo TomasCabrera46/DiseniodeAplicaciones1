@@ -1,11 +1,12 @@
-﻿@page "/epics/list"
+﻿@*@page "/epics/list"
 
 <PageTitle>List Epics</PageTitle>
 
 @using Dtos
 @using BusinessLogic;
 
-@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic 
+@inject BusinessLogic.EpicBusinessLogic EpicBusinessLogic
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
 @inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
 @inject NavigationManager NavigationManager
 
@@ -44,6 +45,8 @@ else
                 <td>
                     <button class="btn btn-primary mx-1" @onclick="() => NavigateTo(_edit, epic)">Edit</button>
                 </td>
+                <td>
+                    <button class="btn btn-danger" @onclick="() => DeleteEpic(epic)">Delete</button>
             </tr>
         }
         </tbody>
@@ -61,48 +64,32 @@ else
 
     protected override async Task OnInitializedAsync()
     {
-        LoadUsers();
+        LoadEpics();
     }
 
-    private void LoadUsers()
+    private void LoadEpics()
     {
-        /*try
-        {
-            var loggedUser = SessionBusinessLogic.GetSessionUser();
-            _panels = PanelBusinessLogic.GetAllPanelsForUserDto(loggedUser);
-        }
-        catch (Exception ex)
-        {
-            _errorMessage = $"Error getting Panels: {ex.Message}";
-        }*/
-    }
-
-    private void CanDelete(string creatorEmail)
-    {
-        /*var loggedUser = SessionBusinessLogic.GetSessionUser();
         try
         {
-            UsersBusinessLogic.CheckPermissionsAdmin(loggedUser);
-            return true;
-        }
-        catch (Exception e)
-        {
-            return creatorEmail.ToLower().Equals(loggedUser.EmailAddress.ToLower(), StringComparison.Ordinal);
-        }*/
-    }
-
-    private void DeletePanel(PanelDto panel)
-    {
-        /*try
-        {
-            var loggedUser = SessionBusinessLogic.GetSessionUser();
-            PanelBusinessLogic.DeletePanelFromTeam(loggedUser, panel);
-            LoadUsers();
+            _epics = EpicBusinessLogic.GetAllEpicsForPanel();
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Error deleting panel {panel.Name}: {ex.Message}";
-        }*/
+            _errorMessage = $"Error getting Epics: {ex.Message}";
+        }
+    }
+
+    private void DeleteEpic(EpicDto epic)
+    {
+        try
+        {
+            EpicBusinessLogic.DeleteEpicFromPanel(epic);
+            LoadEpics();
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"Error deleting Epic {epic.Title}: {ex.Message}";
+        }
     }
 
     private void NavigateTo(string route, EpicDto epic)
@@ -116,4 +103,4 @@ else
     <div class="alert alert-danger">
         @_errorMessage
     </div>
-}
+}*@

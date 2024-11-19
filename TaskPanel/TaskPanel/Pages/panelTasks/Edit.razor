@@ -1,11 +1,10 @@
-﻿@page "/panelTasks/edit/{PanelName}/{TeamName}/{TaskTitle}"
+﻿@page "/panelTasks/edit/{Id}"
 
 @using Dtos
 @using BusinessLogic;
 @using Domain
 
 @inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
-@inject BusinessLogic.PanelBusinessLogic PanelBusinessLogic
 @inject BusinessLogic.PanelTasksBusinessLogic PanelTasksBusinessLogic
 @inject NavigationManager NavigationManager
 
@@ -62,13 +61,11 @@
     private String? _errorMessage = string.Empty;
     private String? _successMessage = string.Empty;
 
-    [Parameter] public string TaskTitle { get; set; }
-    [Parameter] public string PanelName { get; set; }
-    [Parameter] public string TeamName { get; set; }
+    [Parameter] public int Id { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
-        _task = PanelTasksBusinessLogic.GetTaskForFront(PanelName, TeamName, TaskTitle);
+        _task = PanelTasksBusinessLogic.GetTaskForFront(Id);
     }
 
     private async Task SaveTask()
@@ -76,16 +73,16 @@
         try
         {
             var loggedUser = SessionBusinessLogic.GetSessionUser();
-            PanelTasksBusinessLogic.ModifyPanelTask(loggedUser, _task, PanelName, TeamName, TaskTitle);
+            PanelTasksBusinessLogic.ModifyPanelTask(loggedUser, _task, Id);
             _errorMessage = string.Empty;
             _successMessage = $"Task {_task.Title} updated successfully";
             await Task.Delay(1000);
-            NavigationManager.NavigateTo($"/panelTasks/list/{PanelName}/{TeamName}");
+            NavigationManager.NavigateTo($"/panelTasks/list/{Id}");
         }
         catch (Exception ex)
         {
             _successMessage = string.Empty;
-            _errorMessage = $"Error updating Task {TaskTitle}: {ex.Message}";
+            _errorMessage = $"Error updating Task by Id: {Id}: {ex.Message}";
         }
     }
 

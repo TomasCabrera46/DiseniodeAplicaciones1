@@ -3,6 +3,7 @@
 @using Dtos
 @using BusinessLogic;
 
+@inject BusinessLogic.EpicBusinessLogic EpicBusinessLogic
 @inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
 @inject NavigationManager NavigationManager
 
@@ -35,7 +36,7 @@
         </div>
     </div>
     <div class="d-flex justify-content-end pd-2">
-        <button class="btn btn-primary" type="button" @onclick="SavePanel">Save</button>
+        <button class="btn btn-primary" type="button" @onclick="SaveEpic">Save</button>
     </div>
 </form>
 
@@ -44,32 +45,38 @@
     private readonly DateTime _today = DateTime.Today;
     private String? _successMessage = string.Empty;
     private String? _errorMessage = string.Empty;
-    [Parameter] public int? Id { get; set; }
-
+    [Parameter] public int Id { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
         try
         {
-            var loggedUser = SessionBusinessLogic.GetSessionUser();
-            LoadPanel();
+            LoadEpic();
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Error getting teams: {ex.Message}";
         }
     }
-
-    private void LoadPanel()
-    {
-    //        _epic = PanelBusinessLogic.GetPanel(Name, TeamName);
-    }
-
-    private async Task SavePanel()
+    
+    private void LoadEpic()
     {
         try
         {
-            var loggedUser = SessionBusinessLogic.GetSessionUser();
+            _epic = EpicBusinessLogic.GetEpic(Id);
+        }
+        catch (Exception ex)
+        {
+            _successMessage = string.Empty;
+            _errorMessage = $"Error updating Epic {_epic.Title}: {ex.Message}";
+        }
+        
+    }
+
+    private async Task SaveEpic()
+    {
+        try
+        {
+            EpicBusinessLogic.ModifyEpic(_epic);
             _errorMessage = string.Empty;
             _successMessage = $"Epic {_epic.Title} updated successfully";
             await Task.Delay(1000);

@@ -1,4 +1,4 @@
-﻿@page "/panelTasks/add/{panelName}/{panelTeamName}"
+﻿@page "/panelTasks/add/{PanelId}"
 
 @using Dtos
 @using BusinessLogic;
@@ -50,26 +50,40 @@
     private DateTime today = DateTime.Today;
     private String? _errorMessage = string.Empty;
     private String? _successMessage = string.Empty;
-    [Parameter] public string panelName { get; set; }
-    [Parameter] public string panelTeamName { get; set; }
-
+    [Parameter] public string? PanelId { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
-        _task.ExpirationDate = today;
+        try
+        {
+            int result;
+            if (int.TryParse(PanelId, out result))
+            {
+                _task.PanelId = result;
+            }
+            else
+            {
+                throw new Exception("PanelId is not a number");
+            }
+            _task.ExpirationDate = today;
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw;
+        }
+        
     }
 
     private async Task CreateTask()
     {
         try
         {
-            PanelTasksBusinessLogic.CreatePanelTaskToPanel(_task, panelName, panelTeamName);
+            PanelTasksBusinessLogic.CreatePanelTaskToPanel(_task);
             _errorMessage = string.Empty;
             _successMessage = $"Task {_task.Title} created successfully";
             await Task.Delay(1000);
-            string encodedPanelName = Uri.EscapeDataString(panelName);
-            string encodedPanelTeamName = Uri.EscapeDataString(panelTeamName);
-            NavigationManager.NavigateTo($"panelTasks/list/{encodedPanelName}/{encodedPanelTeamName}");
+            NavigationManager.NavigateTo($"panelTasks/list/{PanelId}");
         }
         catch (Exception ex)
         {

@@ -1,52 +1,155 @@
-﻿@page "/panels/epic"
+﻿@page "/epic/detail/{EpicId}"
 
 @using Dtos
 @using BusinessLogic;
 
 @inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject BusinessLogic.EpicBusinessLogic EpicBusinessLogic
 @inject NavigationManager NavigationManager
+@inject IJSRuntime JSRuntime
 
-<h1>Detail Epic</h1>
+<h1>Epic Details</h1>
+
+<div class="charts-container">
+    <div>
+        <h3>Efforts </h3>
+        <canvas id="chart1" width="400" height="200"></canvas>
+    </div>
+    <div>
+        <h3>Chart 2</h3>
+        <canvas id="chart2" width="400" height="200"></canvas>
+    </div>
+    <div>
+        <h3>Chart 3</h3>
+        <canvas id="chart3" width="400" height="200"></canvas>
+    </div>
+
+    <h1>Task</h1>
+
+    @if (_epic.PanelTasks == null)
+    {
+        <p>
+            <em>No Tasks found</em>
+        </p>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Title</th>
+                <th>Estimate Time</th>
+                <th>Real Time</th>
+                <th>Status</th>
+                <th>Accuracy</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var task in _epic.PanelTasks)
+            {
+                <tr>
+                    <td>@task.Title</td>
+                    <td>@task.EstimateTime</td>
+                    <td>@task.RealTime</td>
+                    <td>@(task.Finished ? "Finished" : "Pending")</td>
+                    <td>@EvaluateTaskPerformance(task) </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+
+</div>
 
 @code {
     private EpicDto _epic = new EpicDto();
-    private DateTime _today = DateTime.Today;
-    private String? _successMessage = string.Empty;
-    private String? _errorMessage = string.Empty;
+    private string? _successMessage = string.Empty;
+    private string? _errorMessage = string.Empty;
+    [Parameter] public string? EpicId { get; set; }
+
+    private string EvaluateTaskPerformance(PanelTaskDto task)
+    {
+        return task switch
+        {
+            { Finished: false } => "Pending",
+            { Finished: true } when task.EstimateTime == task.RealTime => "Accurate",
+            { Finished: true } when task.EstimateTime > task.RealTime => "Overestimated effort",
+            { Finished: true } when task.EstimateTime < task.RealTime => "Underestimated effort",
+            _ => "-"
+        };
+    }
 
     protected override async Task OnInitializedAsync()
     {
+        var efforts = EpicBusinessLogic.GetEpicEfforts(int.Parse(EpicId));
+        await InitializeCharts();
     }
-
-    private async Task CreatePanel()
+    
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        try
+        if (firstRender)
         {
-            var loggedUser = SessionBusinessLogic.GetSessionUser();
-            _errorMessage = string.Empty;
-            _successMessage = $"Epic {_epic.Title} created successfully";
-            await Task.Delay(1000);
-            NavigationManager.NavigateTo($"/epics/list");
-        }
-        catch (Exception ex)
-        {
-            _successMessage = string.Empty;
-            _errorMessage = $"Error creating Epic {_epic.Title}: {ex.Message}";
+            await InitializeCharts();
         }
     }
 
-}
+    private async Task InitializeCharts()
+    {
+        // Chart 1 data
+        var chart1Data = new
+        {
+            labels = new[] { "January", "February", "March" },
+            datasets = new[]
+            {
+                new
+                {
+                    label = "Data 1",
+                    data = new[] { 10, 20, 30 },
+                    backgroundColor = new[] { "rgba(255, 99, 132, 0.2)", "rgba(54, 162, 235, 0.2)", "rgba(255, 206, 86, 0.2)" },
+                    borderColor = new[] { "rgba(255, 99, 132, 1)", "rgba(54, 162, 235, 1)", "rgba(255, 206, 86, 1)" },
+                    borderWidth = 1
+                }
+            }
+        };
 
-@if (!string.IsNullOrEmpty(_successMessage))
-{
-    <div class="alert alert-success">
-        @_successMessage
-    </div>
-}
+        // Chart 2 data
+        var chart2Data = new
+        {
+            labels = new[] { "Q1", "Q2", "Q3" },
+            datasets = new[]
+            {
+                new
+                {
+                    label = "Data 2",
+                    data = new[] { 40, 25, 15 },
+                    backgroundColor = new[] { "rgba(75, 192, 192, 0.2)", "rgba(153, 102, 255, 0.2)", "rgba(255, 159, 64, 0.2)" },
+                    borderColor = new[] { "rgba(75, 192, 192, 1)", "rgba(153, 102, 255, 1)", "rgba(255, 159, 64, 1)" },
+                    borderWidth = 1
+                }
+            }
+        };
 
-@if (!string.IsNullOrEmpty(_errorMessage))
-{
-    <div class="alert alert-danger">
-        @_errorMessage
-    </div>
+        // Chart 3 data
+        var chart3Data = new
+        {
+            labels = new[] { "Product A", "Product B", "Product C" },
+            datasets = new[]
+            {
+                new
+                {
+                    label = "Data 3",
+                    data = new[] { 50, 35, 60 },
+                    backgroundColor = new[] { "rgba(255, 206, 86, 0.2)", "rgba(54, 162, 235, 0.2)", "rgba(255, 99, 132, 0.2)" },
+                    borderColor = new[] { "rgba(255, 206, 86, 1)", "rgba(54, 162, 235, 1)", "rgba(255, 99, 132, 1)" },
+                    borderWidth = 1
+                }
+            }
+        };
+
+        // Call JavaScript to initialize each chart
+        await JSRuntime.InvokeVoidAsync("initializeChart", "chart1", chart1Data);
+        await JSRuntime.InvokeVoidAsync("initializeChart", "chart2", chart2Data);
+        await JSRuntime.InvokeVoidAsync("initializeChart", "chart3", chart3Data);
+    }
+
 }

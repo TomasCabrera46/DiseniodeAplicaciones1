@@ -40,10 +40,10 @@ else
                 <td>@panel.Description</td>
                 <td>@panel.Team.Name</td>
                 <td>
-                    <button class="btn btn-primary" @onclick="() => NavigateTo(_panelTasks, panel.Name, panel.Team.Name)">Tasks</button>
+                    <button class="btn btn-primary" @onclick="() => NavigateToDetail(_panelTasks, panel.Id)">Tasks</button>
                 </td>
                 <td>
-                    <button class="btn btn-primary mx-1" @onclick="() => NavigateTo(_edit, panel.Name, panel.Team.Name)">Edit</button>
+                    <button class="btn btn-primary mx-1" @onclick="() => NavigateToEdit(_edit, panel.Name, panel.Team.Name)">Edit</button>
                     @if (CanDelete(panel.Creator?.EmailAddress))
                     {
                         <button class="btn btn-danger" @onclick="() => DeletePanel(panel)">Delete</button>
@@ -110,11 +110,16 @@ else
         }
     }
 
-    private void NavigateTo(string route, string name, string teamName)
+    private void NavigateToEdit(string route, string name, string teamName)
     {
         string encodedName = Uri.EscapeDataString(name);
         string encodedTeamName = Uri.EscapeDataString(teamName);
         NavigationManager.NavigateTo($"/{route}{encodedName}/{encodedTeamName}");
+    }
+
+    private void NavigateToDetail(string route, int id)
+    {
+        NavigationManager.NavigateTo($"/{route}{Uri.EscapeDataString(id.ToString())}");
     }
 
 }
