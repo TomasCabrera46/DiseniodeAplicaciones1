@@ -42,7 +42,7 @@ public class EpicTest
         Panel panel = new Panel();
         var exception =
             Assert.ThrowsException<EpicException>(() => new Epic(title, priority, description, expirationDate, panel));
-        Assert.AreEqual("Title can not be null", exception.Message);
+        Assert.AreEqual("The title can not be null", exception.Message);
     }
 
     [TestMethod]
@@ -55,7 +55,7 @@ public class EpicTest
         Panel panel = new Panel();
         var exception =
             Assert.ThrowsException<EpicException>(() => new Epic(title, priority, description, expirationDate, panel));
-        Assert.AreEqual("Priority can not be null", exception.Message);
+        Assert.AreEqual("The Priority can not be null", exception.Message);
     }
 
     [TestMethod]
@@ -68,7 +68,7 @@ public class EpicTest
         Panel panel = new Panel();
         var exception =
             Assert.ThrowsException<EpicException>(() => new Epic(title, priority, description, expirationDate, panel));
-        Assert.AreEqual("Desctiption can not be null", exception.Message);
+        Assert.AreEqual("The description can not be null", exception.Message);
     }
 
     [TestMethod]
@@ -81,7 +81,7 @@ public class EpicTest
         Panel panel = new Panel();
         var exception =
             Assert.ThrowsException<EpicException>(() => new Epic(title, priority, description, expirationDate, panel));
-        Assert.AreEqual("Expiration Date can not be in the past.", exception.Message);
+        Assert.AreEqual("The expiration date can not be in the past", exception.Message);
     }
 
     [TestMethod]
@@ -94,7 +94,7 @@ public class EpicTest
         Panel panel = new Panel();
         var exception =
             Assert.ThrowsException<EpicException>(() => new Epic(title, priority, description, expirationDate, panel));
-        Assert.AreEqual("Expriration Date can not be today.", exception.Message);
+        Assert.AreEqual("The expiration can not be today", exception.Message);
     }
 
     [TestMethod]
@@ -107,21 +107,24 @@ public class EpicTest
         Panel panel = new Panel();
         var exception =
             Assert.ThrowsException<EpicException>(() => new Epic(title, priority, description, expirationDate, panel));
-        Assert.AreEqual("Expriration Date can not be to far ahead.", exception.Message);
+        Assert.AreEqual("The expiration date is too far ahead", exception.Message);
     }
 
-    /*[TestMethod]
+    [TestMethod]
     public void CreateEpicWithExpirationDateNullTest()
     {
         string title = "Epic 1";
         string priority = "High";
         string description = "Description";
+        Panel panel = new Panel();
         DateTime? expirationDate = null;
-        var exception =
-            Assert.ThrowsException<EpicException>(() => new Epic(title, priority, description, expirationDate, panel));
-        Assert.AreEqual("Expriration Date can not be null", exception.Message);
+
+        var exception = Assert.ThrowsException<EpicException>(() => 
+            new Epic(title, priority, description, expirationDate ?? default, panel));
+    
+        Assert.AreEqual("The expiration date can not be null", exception.Message);
     }
-    */
+    
 
 
     [TestMethod]
@@ -134,7 +137,7 @@ public class EpicTest
         Panel panel = new Panel();
         var exception =
             Assert.ThrowsException<EpicException>(() => new Epic(title, priority, description, expirationDate, panel));
-        Assert.AreEqual("Title can not be empty,", exception.Message);
+        Assert.AreEqual("The task title can not be empty", exception.Message);
     }
 
     [TestMethod]
@@ -147,7 +150,7 @@ public class EpicTest
         Panel panel = new Panel();
         var exception =
             Assert.ThrowsException<EpicException>(() => new Epic(title, priority, description, expirationDate, panel));
-        Assert.AreEqual("Priority can not be empty.", exception.Message);
+        Assert.AreEqual("The priority can not be empty.", exception.Message);
     }
 
     [TestMethod]
@@ -160,7 +163,7 @@ public class EpicTest
         DateTime expirationDate = new DateTime(2025, 12, 31);
         var exception =
             Assert.ThrowsException<EpicException>(() => new Epic(title, priority, description, expirationDate, panel));
-        Assert.AreEqual("Description can not be empty.", exception.Message);
+        Assert.AreEqual("The description can not be empty.", exception.Message);
     }
 
     [TestMethod]
@@ -173,7 +176,7 @@ public class EpicTest
         DateTime expirationDate = new DateTime(2025, 12, 31);
         var exception =
             Assert.ThrowsException<EpicException>(() => new Epic(title, priority, description, expirationDate, panel));
-        Assert.AreEqual("Priority option is not valid.", exception.Message);
+        Assert.AreEqual("The priority must be 'high' or 'medium' or 'low'.", exception.Message);
     }
     
     
