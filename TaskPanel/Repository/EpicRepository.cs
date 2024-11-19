@@ -43,6 +43,17 @@ public class EpicRepositoryMemory : IRepository<Epic, int>
         return _context.Epics.Include(e => e.PanelTasks)
             .FirstOrDefault(e => e.Id == id);
     }
+    
+    public Epic FindById(int id)
+    {
+        if (id < 1)
+        {
+            throw new ArgumentException("The id cannot be less than 1.", nameof(id));
+        }
+        
+        return _context.Epics.Include(e => e.PanelTasks)
+            .FirstOrDefault(e => e.Id == id);
+    }
 
     public bool Exists(string name)
     {
