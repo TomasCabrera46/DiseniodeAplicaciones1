@@ -1,7 +1,3 @@
-/*
-namespace Domain.Test;
-
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Domain;
 using Domain.ExceptionsDomain;
 
@@ -17,11 +13,10 @@ public class PanelTaskTests
         var panel = new Panel();
         var taskStatus = "active";
 
-        var panelTask = new PanelTask("Valid Task", "high", "Valid description", validExpirationDate, panel,
-            taskStatus);
+        var panelTask = new PanelTask("Valid Task", "High", "Valid description", validExpirationDate, panel, taskStatus, 6,0);
 
         Assert.AreEqual("Valid Task", panelTask.TaskTitle);
-        Assert.AreEqual("high", panelTask.TaskPriority);
+        Assert.AreEqual("High", panelTask.TaskPriority);
         Assert.AreEqual("Valid description", panelTask.TaskDescription);
         Assert.AreEqual(validExpirationDate, panelTask.TaskExpirationDate);
         Assert.AreEqual(panel, panelTask.Panel);
@@ -247,18 +242,18 @@ public class PanelTaskTests
         var panel = new Panel();
         var taskStatus = "active";
 
-        var panelTask = new PanelTask("", "high", "Valid description", validExpirationDate, panel, taskStatus);
+        var panelTask = new PanelTask("", "High", "Valid description", validExpirationDate, panel, taskStatus, 6,0);
     }
 
     [TestMethod]
     [ExpectedException(typeof(TaskException))]
     public void ConstructorExpiredDateThrowsException()
     {
-        var expiredDate = DateTime.Now.AddDays(-1);
+        var validExpirationDate = DateTime.Now.AddDays(-1);
         var panel = new Panel();
         var taskStatus = "active";
 
-        var panelTask = new PanelTask("Valid Task", "high", "Valid description", expiredDate, panel, taskStatus);
+        var panelTask = new PanelTask("Valid Task", "High", "Valid description", validExpirationDate, panel, taskStatus, 6,0);
     }
 
     [TestMethod]
@@ -269,8 +264,7 @@ public class PanelTaskTests
         var panel = new Panel();
         var taskStatus = "invalidStatus";
 
-        var panelTask = new PanelTask("Valid Task", "high", "Valid description", validExpirationDate, panel,
-            taskStatus);
+        var panelTask = new PanelTask("Valid Task", "High", "Valid description", validExpirationDate, panel, taskStatus, 6,0);
     }
 
     [TestMethod]
@@ -293,4 +287,4 @@ public class PanelTaskTests
         Assert.AreEqual("active", panelTask.TaskStatus);
     }
 }
-*/
+
