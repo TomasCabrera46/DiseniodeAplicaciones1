@@ -177,7 +177,7 @@ else
         catch (Exception ex)
         {
             _errorMessage = $"Error getting Tasks for Panel {PanelId} : {ex.Message}";
-            Console.WriteLine(ex); // Muestra detalles adicionales del error
+            Console.WriteLine(ex); 
         }
     }
 
@@ -187,12 +187,12 @@ else
         {
             _panelTasks = PanelTasksBusinessLogic.GetTasksForPanel(_panelId);
             _panelTasksExpired = PanelTasksBusinessLogic.GetExpiredTasksForPanel(_panelId);
-            StateHasChanged(); // Forzar actualización
+            StateHasChanged(); 
         }
         catch (Exception ex)
         {
             _errorMessage = $"Error getting Tasks for Panel {PanelId} : {ex.Message}";
-            Console.WriteLine(ex); // Muestra detalles adicionales del error
+            Console.WriteLine(ex); 
         }
     }
 
@@ -204,7 +204,7 @@ else
             try
             {
                 PanelTasksBusinessLogic.DeletePanelTask(_panelId, confirmed);
-                LoadTasks(); // Recargar las tareas después de eliminar
+                LoadTasks(); 
             }
             catch (Exception ex)
             {
@@ -214,20 +214,20 @@ else
                     if (confirmed)
                     {
                         PanelTasksBusinessLogic.DeletePanelTask(_panelId, confirmed);
-                        LoadTasks(); // Recargar las tareas después de eliminar
+                        LoadTasks(); 
                     }
                 }
                 else
                 {
                     _errorMessage = $"Error deleting task {dto.Title}: {ex.Message}";
-                    Console.WriteLine(ex); // Mostrar el detalle del error en la consola
+                    Console.WriteLine(ex); 
                 }
             }
         }
         catch (Exception ex)
         {
             _errorMessage = $"Error deleting task {dto.Title}: {ex.Message}";
-            Console.WriteLine(ex); // Mostrar el detalle del error en la consola
+            Console.WriteLine(ex); 
         }
     }
 
@@ -239,7 +239,7 @@ else
             if (confirmed)
             {
                 EpicBusinessLogic.DeleteEpicFromPanel(id ?? 0);
-                //LoadEpics(); // Recargar las tareas después de eliminar
+                LoadEpics(); 
             }
         }
         catch (Exception ex)

@@ -44,7 +44,7 @@ public class CommentRepositoryMemory : IRepository<Comment, string>
     
     public Comment FindById(int id)
     {
-        if (id < 1)
+        if (id < 0)
         {
             throw new ArgumentException("Id must be at least 1.", nameof(id));
         }

@@ -65,7 +65,7 @@ public class SqlContext : DbContext
             .HasMany(t => t.Comments)
             .WithOne(p => p.Task)
             .HasForeignKey(p => p.PanelTaskId)
-            .OnDelete(DeleteBehavior.NoAction);
+            .OnDelete(DeleteBehavior.Cascade);
 
         modelBuilder.Entity<Epic>()
             .HasMany(e => e.PanelTasks)

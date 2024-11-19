@@ -326,7 +326,7 @@ namespace Repository.Migrations
                     b.HasOne("Domain.PanelTask", "Task")
                         .WithMany("Comments")
                         .HasForeignKey("PanelTaskId")
-                        .OnDelete(DeleteBehavior.NoAction)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("CommentResolvedBy");

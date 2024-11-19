@@ -183,7 +183,8 @@ public class CommentBusinessLogic
             PanelTeam = comment.Task?.Panel?.Team?.TeamName ?? "Unknown Team",
             UserResolvedEmail =
                 comment.CommentResolvedBy?.EmailAddress ?? "Unresolved",
-            CreatorComment = comment.CreatorUser
+            CreatorComment = comment.CreatorUser,
+            Id = comment.Id
         };
     }
 
