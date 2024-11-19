@@ -1,7 +1,9 @@
-/*using BusinessLogic.ExceptionBusinessLogic;
+using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
 using Dtos;
 using Repository;
+using Microsoft.EntityFrameworkCore;
+
 
 namespace BusinessLogic.Test;
 
@@ -11,12 +13,44 @@ public class BinBusinessLogicTest
 
     private BinRepositoryMemory _binRepository;
     private BinBusinessLogic _binLogic;
+    private IRepository<PanelTask, string> _tasksRepository;
+    private IRepository<Bin, string> _binrepository;
+    private IRepository<User, string> _userRepository;
+    private SqlContext _context;
+    private User _admin;
 
     [TestInitialize]
     public void Setup()
     {
-        _binRepository = new BinRepositoryMemory();
-        _binLogic = new BinBusinessLogic();
+        var options = new DbContextOptionsBuilder<SqlContext>()
+            .UseInMemoryDatabase("TestDatabase")
+            .Options;
+
+        _context = new SqlContext(options);
+        
+        _binRepository = new BinRepositoryMemory(_context);
+        _binLogic = new BinBusinessLogic(_tasksRepository, _binRepository, new SessionBusinessLogic(_userRepository, new SessionRepository()));
+        
+        _context.Database.EnsureDeleted();
+        _context.Database.EnsureCreated();
+        
+        _admin = new User
+        {
+            Name = "Juan",
+            LastName = "Smith",
+            EmailAddress = "juan.smith@domain.com",
+            DateOfBirth = new DateTime(1990, 1, 1),
+            Password = "Passw-123",
+            Rol = "administrator",
+            binUser = new Bin{
+                
+                CantMax = 10,
+                CantAct = 10,
+                Tasks = new List<PanelTask>()
+            }
+        };
+        _context.Users.Add(_admin);
+        _context.SaveChanges();
     }
 
     [TestMethod]
@@ -24,7 +58,7 @@ public class BinBusinessLogicTest
     {
         User user = new User
         {
-            BinUser = new Bin
+            binUser = new Bin
             {
                 CantMax = 10,
                 CantAct = 5,
@@ -42,7 +76,7 @@ public class BinBusinessLogicTest
     {
         User user = new User
         {
-            BinUser = new Bin
+            binUser = new Bin
             {
                 CantMax = 10,
                 CantAct = 10,
@@ -58,33 +92,25 @@ public class BinBusinessLogicTest
     [TestMethod]
     public void AddTaskToBinValidTaskAddsTaskToBin()
     {
-        User user = new User
-        {
-            BinUser = new Bin
-            {
-                CantMax = 10,
-                CantAct = 0,
-                Tasks = new List<PanelTask>()
-            }
-        };
+        _admin.binUser.CantAct = 0;
+        _admin.binUser.Tasks.Clear();
+        
         PanelTask task = new PanelTask { TaskTitle = "Task 4", IsInBin = false };
 
-        _binLogic.AddTaskToBin(task, user);
+        _binLogic.AddTaskToBin(task, _admin);
 
-        Assert.IsTrue(task.IsInBin);
-        Assert.AreEqual(1, user.BinUser.CantAct);
-        Assert.AreEqual(1, user.BinUser.Tasks.Count);
-        Assert.AreEqual("Task 4", user.BinUser.Tasks[0].TaskTitle);
+        Assert.IsTrue(task.IsInBin, "La tarea debería estar marcada como asignada al bin.");
+        Assert.AreEqual(1, _admin.binUser.CantAct, "La cantidad actual de tareas debería incrementarse.");
+        Assert.AreEqual(1, _admin.binUser.Tasks.Count, "El número de tareas en el bin debería ser 1.");
+        Assert.AreEqual("Task 4", _admin.binUser.Tasks[0].TaskTitle, "El título de la tarea agregada debería coincidir.");
     }
 
     [TestMethod]
-    [ExpectedException(typeof(BinLogicException))]
     public void AddTaskToBinBinFullThrowsException()
     {
-
         User user = new User
         {
-            BinUser = new Bin
+            binUser = new Bin
             {
                 CantMax = 10,
                 CantAct = 10,
@@ -93,7 +119,7 @@ public class BinBusinessLogicTest
         };
         PanelTask task = new PanelTask { TaskTitle = "Task 4" };
 
-        _binLogic.AddTaskToBin(task, user);
+        Assert.ThrowsException<BinLogicException>(() => _binLogic.AddTaskToBin(task, user));
     }
 
 
@@ -102,7 +128,7 @@ public class BinBusinessLogicTest
     {
         User user = new User
         {
-            BinUser = new Bin
+            binUser = new Bin
             {
                 CantMax = 10,
                 CantAct = 1,
@@ -117,8 +143,8 @@ public class BinBusinessLogicTest
 
         _binLogic.DeleteTask(taskDto, user);
 
-        Assert.AreEqual(0, user.BinUser.Tasks.Count);
-        Assert.AreEqual(0, user.BinUser.CantAct);
+        Assert.AreEqual(0, user.binUser.Tasks.Count);
+        Assert.AreEqual(0, user.binUser.CantAct);
     }
 
 
@@ -128,7 +154,7 @@ public class BinBusinessLogicTest
     {
         User user = new User
         {
-            BinUser = new Bin
+            binUser = new Bin
             {
                 CantMax = 10,
                 CantAct = 1,
@@ -149,7 +175,7 @@ public class BinBusinessLogicTest
     {
         User user = new User
         {
-            BinUser = new Bin
+            binUser = new Bin
             {
                 CantMax = 10,
                 CantAct = 2,
@@ -184,7 +210,7 @@ public class BinBusinessLogicTest
     {
         User user = new User
         {
-            BinUser = new Bin
+            binUser = new Bin
             {
                 CantMax = 10,
                 CantAct = 0,
@@ -201,7 +227,7 @@ public class BinBusinessLogicTest
     {
         User user = new User
         {
-            BinUser = new Bin
+            binUser = new Bin
             {
                 CantMax = 10,
                 CantAct = 2,
@@ -215,8 +241,8 @@ public class BinBusinessLogicTest
 
         _binLogic.DeleteAllTasks(user);
 
-        Assert.AreEqual(0, user.BinUser.Tasks.Count);
-        Assert.AreEqual(0, user.BinUser.CantAct);
+        Assert.AreEqual(0, user.binUser.Tasks.Count);
+        Assert.AreEqual(0, user.binUser.CantAct);
     }
 
 
@@ -267,7 +293,7 @@ public class BinBusinessLogicTest
             TaskStatus = "active",
             TaskPriority = "high",
             TaskExpirationDate = DateTime.Now.AddDays(5),
-            Panel = new Panel { PanelName = "Panel A", PanelTeam = new Team { TeamName = "Team A" } }
+            Panel = new Panel { PanelName = "Panel A", Team = new Team { TeamName = "Team A" } }
         };
 
         PanelTaskDto dto = _binLogic.ConvertToDto(task);
@@ -290,5 +316,5 @@ public class BinBusinessLogicTest
     }
 
 
-}*/
+}
 
