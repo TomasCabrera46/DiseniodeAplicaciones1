@@ -83,9 +83,21 @@ public class PanelTasksRepositoryMemory : IRepository<PanelTask,string>
 
         return task;
     }
+    
+    public PanelTask FindById(int id)
+    {
+        if (id < 1)
+        {
+            throw new ArgumentException("Id must be at least 1.", nameof(id));
+        }
 
-
-
+        PanelTask task = _context.PanelTasks
+            .Include(pt => pt.Panel)
+            .ThenInclude(p => p.Team)
+            .Include(pt => pt.bin) 
+            .FirstOrDefault(pt => pt.Id == id); 
+        return task;
+    }
 
     public IList<PanelTask> GetList()
     {
