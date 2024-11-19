@@ -3,7 +3,6 @@
 @using Dtos
 @using BusinessLogic;
 
-@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
 @inject BusinessLogic.CommentBusinessLogic CommentBusinessLogic
 @inject NavigationManager NavigationManager
 
@@ -31,23 +30,35 @@
     private CommentDto _comment = new CommentDto();
     private String? _errorMessage = string.Empty;
     private String? _successMessage = string.Empty;
-
-    [Parameter] public int TaskId { get; set; }
+    private int _id;
+    [Parameter] public string? TaskId { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
+        try
+        {
+            if (!int.TryParse(TaskId, out _id))
+            {
+                throw new Exception("Invalid Task Id");
+            }
+        }
+        catch (Exception ex)
+        {
+            _successMessage = string.Empty;
+            _errorMessage = $"Error creating comment {_comment.Title}: {ex.Message}";
+        }
     }
 
     private async Task CreateComment()
     {
         try
         {
-            var loggedUser = SessionBusinessLogic.GetSessionUser();
-            CommentBusinessLogic.CreateCommentToPanelTask(_comment, TaskId);
+            CommentBusinessLogic.CreateCommentToPanelTask(_comment, _id);
             _errorMessage = string.Empty;
             _successMessage = $"Comment {_comment.Title} created successfully";
             await Task.Delay(1000);
-            NavigationManager.NavigateTo($"comments/list/{TaskId}");;
+            NavigationManager.NavigateTo($"comments/list/{TaskId}");
+            ;
         }
         catch (Exception ex)
         {
