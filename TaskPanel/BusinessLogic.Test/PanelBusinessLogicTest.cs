@@ -27,6 +27,9 @@ public class PanelBusinessLogicTest
     private User _user;
     private User _user2;
     private PanelDto _panel;
+    private PanelDto _panelH;
+    private PanelDto _panel2;
+    private PanelDto _panel3;
 
 
     [TestInitialize]
@@ -42,7 +45,6 @@ public class PanelBusinessLogicTest
         _userRepository = new UserRepositoryMemory(_context);
         _taskRepository = new PanelTasksRepositoryMemory(_context);
         _usersLogic = new UsersBusinessLogic(_userRepository, new BinRepositoryMemory(_context));
-        //_binLogic = new BinBusinessLogic(_taskRepository, _binRepository, _sessionBusinessLogic);
         _teamLogic = new TeamsBusinessLogic(_teamRepository, _usersLogic, _panelRepository);
         _panelLogic =
             new PanelBusinessLogic(_panelRepository, _usersLogic, _teamRepository, _teamLogic, _userRepository);
@@ -81,22 +83,9 @@ public class PanelBusinessLogicTest
             Rol = "user"
         };
 
-        /*_userAdd = new User
-        {
-            Name = "German",
-            LastName = "Gonzalez",
-            EmailAddress = "german@domain.com",
-            DateOfBirth = new DateTime(1990, 1, 1),
-            Password = "Passw-123",
-            Rol = "user"
-        };*/
-
         _userRepository.Add(_admin);
         _userRepository.Add(_user);
         _userRepository.Add(_user2);
-        //_userRepository.Add(_userAdd);
-
-        //_members = new List<string> { "user1@example.com", "newuser@example.com" };
 
         TeamDto team = new TeamDto
         {
@@ -110,32 +99,42 @@ public class PanelBusinessLogicTest
 
         _panel = new PanelDto
         {
-            Name = "panel",
+            Name = "Panel X",
             Team = new TeamDto { Name = "Team A" },
             Creator = _admin,
             Description = "description",
             TeamName = "Team A"
         };
-
-        _panelLogic.CreatePanelToTeam(_panel, _admin);
-
-        /*_userDto = new UserDto
+        
+        _panelH = new PanelDto
         {
-            Name = "test",
-            LastName = "testtest",
-            DateOfBirth = new DateTime(1900, 01, 01),
-            Password = "Gg8-tttttN",
-            Rol = "user",
-            Email = "user1@example.com"
+            Name = "Panel H",
+            Team = new TeamDto { Name = "Team A" },
+            Creator = _admin,
+            Description = "description H",
+            TeamName = "Team A"
         };
-
-        _teamDto = new TeamDto
+        
+        _panel2 = new PanelDto
         {
-            Name = "Team B",
+            Name = "Panel Y",
+            Team = new TeamDto { Name = "Team A" },
+            Creator = _user,
             Description = "description",
-            MaxUsers = 10,
-            Members = new List<UserDto> { _userDto }
-        };*/
+            TeamName = "Team A"
+        };
+        
+        _panel3 = new PanelDto
+        {
+            Name = "Panel Z",
+            Team = new TeamDto { Name = "Team A" },
+            Description = "Panel description",
+            TeamName = "Team A",
+            Creator = _user2
+        };
+        
+        
+        
 
     }
 
@@ -149,14 +148,8 @@ public class PanelBusinessLogicTest
     [TestMethod]
     public void CreatePanelAdminUserCreatesPanel()
     {
-        // Arrange
-        PanelDto newPanel = new PanelDto
-            { Name = "Panel X", Description = "Panel description", TeamName = "Team A", Creator = _admin };
-
-        // Act
-        _panelLogic.CreatePanelToTeam(newPanel, _admin);
-
-        // Assert
+        _panelLogic.CreatePanelToTeam(_panel, _admin);
+        
         Panel panelCreated = _panelRepository.FindByParameter("Panel X");
         Assert.IsNotNull(panelCreated);
         Assert.AreEqual("Panel X", panelCreated.PanelName);
@@ -166,14 +159,8 @@ public class PanelBusinessLogicTest
     [TestMethod]
     public void CreatePanel_NonAdminUserInTeam_CreatesPanel()
     {
-        // Arrange
-        PanelDto newPanel = new PanelDto
-            { Name = "Panel Y", Description = "Panel description", TeamName = "Team A", Creator = _user };
+       _panelLogic.CreatePanelToTeam(_panel2, _user);
 
-        // Act
-        _panelLogic.CreatePanelToTeam(newPanel, _user);
-
-        // Assert
         Panel panelCreated = _panelRepository.FindByParameter("Panel Y");
         Assert.IsNotNull(panelCreated);
         Assert.AreEqual("Panel Y", panelCreated.PanelName);
@@ -184,40 +171,15 @@ public class PanelBusinessLogicTest
     [ExpectedException(typeof(PanelLogicException))]
     public void CreatePanel_NonAdminUserNotInTeam_ThrowsException()
     {
-        // Arrange
-        User nonTeamUser = new User
-        {
-            Name = "NonTeamUser",
-            LastName = "Doe",
-            EmailAddress = "nonteamuser@domain.com",
-            DateOfBirth = new DateTime(1990, 1, 1),
-            Password = "Passw-123",
-            Rol = "user"
-        };
-        _userRepository.Add(nonTeamUser);
-        PanelDto newPanel = new PanelDto
-        {
-            Name = "Panel Z",
-            Description = "Panel description",
-            TeamName = "Team A",
-            Creator = nonTeamUser
-        };
-
-        // Act
-        _panelLogic.CreatePanelToTeam(newPanel, nonTeamUser);
+        _panelLogic.CreatePanelToTeam(_panel3, _user2);
     }
 
     [TestMethod]
     public void DeletePanel_AdminUser_DeletesPanel()
     {
-        // Arrange
-        PanelDto panelToDelete = new PanelDto { Name = "panel", TeamName = "Team A", Creator = _admin };
-
-        // Act
-        _panelLogic.DeletePanelFromTeam(_admin, panelToDelete);
-
-        // Assert
-        Panel panelDeleted = _panelRepository.FindByParameter("panel");
+        _panelLogic.CreatePanelToTeam(_panel, _admin);
+        _panelLogic.DeletePanelFromTeam(_admin, _panel);
+        Panel panelDeleted = _panelRepository.FindByParameter("Panel X");
         Assert.IsNull(panelDeleted);
     }
 
@@ -225,13 +187,11 @@ public class PanelBusinessLogicTest
     [ExpectedException(typeof(PanelLogicException))]
     public void DeletePanel_WithTasks_ThrowsException()
     {
-        // Arrange
-        Panel panel = _panelRepository.FindByParameter("panel");
+        _panelLogic.CreatePanelToTeam(_panel, _admin);
+        Panel panel = _panelRepository.FindByParameter("Panel X");
         PanelTask task = new PanelTask { TaskTitle = "Task 1", Panel = panel };
         _taskRepository.Add(task);
-        PanelDto panelToDelete = new PanelDto { Name = "panel", TeamName = "Team A", Creator = _admin };
-
-        // Act
+        PanelDto panelToDelete = new PanelDto { Name = "Panel X", TeamName = "Team A", Creator = _admin };
         _panelLogic.DeletePanelFromTeam(_admin, panelToDelete);
     }
 
@@ -239,48 +199,44 @@ public class PanelBusinessLogicTest
     [ExpectedException(typeof(PanelLogicException))]
     public void DeletePanelFromTeamTeamDoesNotExistThrowsException()
     {
-        User admin = new User { Rol = "administrator" };
         PanelDto panelDto = new PanelDto
-            { Name = "Panel A", TeamName = "NonExistingTeam", Description = "Panel description", Creator = admin };
+            { Name = "Panel A", TeamName = "NonExistingTeam", Description = "Panel description", Creator = _admin };
 
-        _panelLogic.DeletePanelFromTeam(admin, panelDto); // Debe lanzar excepción
+        _panelLogic.DeletePanelFromTeam(_admin, panelDto);
     }
         
     [TestMethod]
     [ExpectedException(typeof(PanelLogicException))]
     public void CreatePanel_DuplicatePanelName_ThrowsException()
     {
-        // Arrange
+        _panelLogic.CreatePanelToTeam(_panel, _admin);
         PanelDto duplicatePanel = new PanelDto
         {
-            Name = "panel", // Nombre duplicado
+            Name = "Panel X",
             Description = "Duplicate panel description",
             TeamName = "Team A",
             Creator = _admin
         };
-
-        // Act
+        
         _panelLogic.CreatePanelToTeam(duplicatePanel, _admin);
     }
 
     [TestMethod]
     public void GetAllPanelsForUserDto_AdminUser_ReturnsAllPanels()
     {
-        // Act
+        _panelLogic.CreatePanelToTeam(_panel, _admin);
+        _panelLogic.CreatePanelToTeam(_panelH, _admin);
         List<PanelDto> panels = _panelLogic.GetAllPanelsForUserDto(_admin);
-
-        // Assert
+        
         Assert.IsNotNull(panels);
-        Assert.AreEqual(1, panels.Count); // Ya que solo hay un panel creado en el Setup
+        Assert.AreEqual(2, panels.Count);
     }
 
     [TestMethod]
     public void GetAllPanelsForUserDto_NonAdminUser_ReturnsUserPanels()
     {
-        // Act
+        _panelLogic.CreatePanelToTeam(_panel2, _user);
         List<PanelDto> panels = _panelLogic.GetAllPanelsForUserDto(_user);
-
-        // Assert
         Assert.IsNotNull(panels);
         Assert.AreEqual(1, panels.Count);
     }
@@ -302,9 +258,10 @@ public class PanelBusinessLogicTest
     [TestMethod]
     public void GetPanel_ExistingPanel_ReturnsPanelDto()
     {
-        PanelDto panelDto = _panelLogic.GetPanel("panel", "Team A");
+        _panelLogic.CreatePanelToTeam(_panel, _admin);
+        PanelDto panelDto = _panelLogic.GetPanel("Panel X", "Team A");
         Assert.IsNotNull(panelDto);
-        Assert.AreEqual("panel", panelDto.Name);
+        Assert.AreEqual("Panel X", panelDto.Name);
         Assert.AreEqual("Team A", panelDto.TeamName);
     }
 
@@ -319,10 +276,7 @@ public class PanelBusinessLogicTest
     [ExpectedException(typeof(PanelLogicException))]
     public void CreatePanel_TeamNotFound_ThrowsException()
     {
-        // Arrange
         PanelDto newPanel = new PanelDto { Name = "Panel X", TeamName = "NonExistentTeam", Creator = _admin };
-
-        // Act
         _panelLogic.CreatePanelToTeam(newPanel, _admin);
     }
     
@@ -330,21 +284,16 @@ public class PanelBusinessLogicTest
     [ExpectedException(typeof(PanelLogicException))]
     public void CreatePanel_CreatorUserNotFound_ThrowsException()
     {
-        // Arrange
         PanelDto newPanel = new PanelDto { Name = "Panel X", TeamName = "Team A" };
         User nonExistentUser = new User { EmailAddress = "nonexistent@domain.com" };
 
-        // Act
         _panelLogic.CreatePanelToTeam(newPanel, nonExistentUser);
     }
     [TestMethod]
     [ExpectedException(typeof(PanelLogicException))]
     public void CreatePanel_UserWithoutPermissions_ThrowsException()
     {
-        // Arrange
         PanelDto newPanel = new PanelDto { Name = "Panel X", TeamName = "Team A", Creator = _user2 };
-
-        // Act
         _panelLogic.CreatePanelToTeam(newPanel, _user2);
     }
     
@@ -359,10 +308,7 @@ public class PanelBusinessLogicTest
     [ExpectedException(typeof(PanelLogicException))]
     public void DeletePanel_PanelNotFound_ThrowsException()
     {
-        // Arrange
         PanelDto nonExistentPanel = new PanelDto { Name = "NonExistentPanel", TeamName = "Team A" };
-
-        // Act
         _panelLogic.DeletePanelFromTeam(_admin, nonExistentPanel);
     }
     
@@ -370,10 +316,7 @@ public class PanelBusinessLogicTest
     [ExpectedException(typeof(PanelLogicException))]
     public void DeletePanel_UserWithoutPermissions_ThrowsException()
     {
-        // Arrange
         PanelDto panelToDelete = new PanelDto { Name = "panel", TeamName = "Team A", Creator = _admin };
-
-        // Act
         _panelLogic.DeletePanelFromTeam(_user, panelToDelete);
     }
     
@@ -381,41 +324,19 @@ public class PanelBusinessLogicTest
     [ExpectedException(typeof(UnauthorizedAccessException))]
     public void ModifyPanels_UserWithoutPermissions_ThrowsException()
     {
-        // Arrange
         PanelDto updatedPanel = new PanelDto 
         { 
             Name = "Updated Panel", 
             TeamName = "Team A", 
             Description = "Valid description"
         };
-
-        // Act
         _panelLogic.ModifyPanels(updatedPanel, _user2, "Team A", "panel");
     }
     [TestMethod]
     [ExpectedException(typeof(PanelLogicException))]
     public void ModifyPanels_PanelNotFound_ThrowsException()
     {
-        // Arrange
         PanelDto updatedPanel = new PanelDto { Name = "Updated Panel", TeamName = "Team A" };
-
-        // Act
         _panelLogic.ModifyPanels(updatedPanel, _admin, "Team A", "NonExistentPanel");
     }
-
-    /*[TestMethod]
-    public void ModifyPanels_ValidUpdate_UpdatesPanel()
-    {
-        // Arrange
-        PanelDto updatedPanel = new PanelDto { Name = "Updated Panel", TeamName = "Team A", Description = "New Description" };
-
-        // Act
-        _panelLogic.ModifyPanels(updatedPanel, _admin, "Team A", "panel");
-
-        // Assert
-        Panel modifiedPanel = _panelRepository.FindByParameter("Updated Panel");
-        Assert.IsNotNull(modifiedPanel);
-        Assert.AreEqual("Updated Panel", modifiedPanel.PanelName);
-        Assert.AreEqual("New Description", modifiedPanel.PanelDescription);
-    }*/
 }
