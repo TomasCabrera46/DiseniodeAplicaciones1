@@ -63,7 +63,7 @@ public class CommentBusinessLogic
 
         var creatorUser =
             _userRepository.FindByParameter(user
-                .EmailAddress); // Asegúrate de que `FindByParameter` obtenga el usuario desde la DB
+                .EmailAddress); 
         newComment.CreatorComment = creatorUser;
         Comment comment = ConvertToDomain(newComment, taskPanel);
         _commentRepository.Add(comment);

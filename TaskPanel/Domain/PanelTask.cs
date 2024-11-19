@@ -15,32 +15,13 @@ public class PanelTask
     private int _estimatedEffort; // hacer el resto de las cosas
     private int _realEffort;// lo  mismo
     private Match? _matchTaskTitle;
-    private string? _taskDescription;
-    private DateTime _taskExpirationDate;
-    private string? _taskPriority;
-    private string? _taskStatus;
-    private string? _taskTitle;
-
-    public PanelTask()
-    {
-    }
-
-    public PanelTask(string taskTitle, string taskPriority, string taskDescription, DateTime taskExpirationDate,
-        Panel panel, string taskStatus)
-    {
-        TaskTitle = taskTitle;
-        TaskPriority = taskPriority;
-        TaskDescription = taskDescription;
-        Panel = panel;
-        TaskExpirationDate = taskExpirationDate;
-        TaskStatus = taskStatus;
-    }
+    private static readonly Regex RegexTaskTitle = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
 
 
-    public int Id { get; set; }
-
-    public int PanelId { get; set; }
-
+    public int Id { get; set; }    
+    
+    public int PanelId {get; set;}
+    
     public virtual Panel Panel { get; set; }
     public int? EpicId { get; set; }
     public virtual Epic? Epic { get; set; }
@@ -48,7 +29,7 @@ public class PanelTask
     public virtual List<Comment> Comments { get; set; }
 
     public int? BinId { get; set; }
-
+    
     public virtual Bin? bin { get; set; }
     
     public Boolean Finished
@@ -58,7 +39,7 @@ public class PanelTask
     }
     public string? TaskTitle
     {
-        get => _taskTitle;
+        get { return _taskTitle; }
         set
         {
             if (value == null)
@@ -70,7 +51,7 @@ public class PanelTask
 
     public string? TaskPriority
     {
-        get => _taskPriority;
+        get { return _taskPriority; }
         set
         {
             if (value == null)
@@ -82,7 +63,7 @@ public class PanelTask
 
     public string? TaskDescription
     {
-        get => _taskDescription;
+        get { return _taskDescription; }
         set
         {
             if (value == null)
@@ -94,7 +75,7 @@ public class PanelTask
 
     public DateTime TaskExpirationDate
     {
-        get => _taskExpirationDate;
+        get { return (DateTime)_taskExpirationDate; }
         set
         {
             if (value < DateTime.Now)
@@ -111,7 +92,7 @@ public class PanelTask
 
     public string? TaskStatus
     {
-        get => _taskStatus;
+        get { return _taskStatus; }
         set
         {
             if (value == null)
@@ -120,7 +101,7 @@ public class PanelTask
             _taskStatus = value.ToLower();
         }
     }
-
+    
     /*public Panel Panel
         {
             get {
@@ -133,6 +114,11 @@ public class PanelTask
     
     public int EstimateTime { get; set; }
     public int RealTime { get; set; }
+
+        public PanelTask()
+        {
+            
+    }
 
         public PanelTask(string taskTitle, string taskPriority, string taskDescription, DateTime taskExpirationDate,
             Panel panel, string taskStatus,int estimateTime, int realTime)
@@ -155,25 +141,29 @@ public class PanelTask
         if (taskTitle == "") throw new TaskException("The task title can not be empty");
     }
 
-    private void ValidateTaskPriority(string taskPriority)
+    private void ValidateTaskPriority(String taskPriority)
     {
         var lowerValue = taskPriority.ToLower();
 
         if (lowerValue != "high" && lowerValue != "medium" && lowerValue != "low")
+        {
             throw new TaskException("The role must be 'high' or 'medium' or 'low'");
+        }
     }
 
-    private void ValidateTaskDescription(string taskDescription)
+    private void ValidateTaskDescription(String taskDescription)
     {
         if (taskDescription == "") throw new TaskException("The task description can not be empty");
     }
 
-    private void ValidateTaskStatus(string taskStatus)
+    private void ValidateTaskStatus(String taskStatus)
     {
         var lowerValue = taskStatus.ToLower();
 
         if (lowerValue != "active" && lowerValue != "expired")
+        {
             throw new TaskException("The status must be 'active' or 'expired'");
+        }
     }
 
     public bool IsExpired()
@@ -183,6 +173,9 @@ public class PanelTask
 
     public void UpdateStatusPanelTask()
     {
-        if (IsExpired()) _taskStatus = "expired";
+        if (IsExpired())
+        {
+            _taskStatus = "expired";
+        }
     }
 }

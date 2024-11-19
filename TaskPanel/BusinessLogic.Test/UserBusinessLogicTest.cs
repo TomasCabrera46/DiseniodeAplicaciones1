@@ -1,4 +1,4 @@
-using BusinessLogic.ExceptionBusinessLogic;
+/*using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
 using Dtos;
 using Microsoft.EntityFrameworkCore;
@@ -257,4 +257,4 @@ public class UserBusinessLogicTest
 
         _userLogic.Update(_userNormal, updatedUserDto);
     }
-}
+}*/

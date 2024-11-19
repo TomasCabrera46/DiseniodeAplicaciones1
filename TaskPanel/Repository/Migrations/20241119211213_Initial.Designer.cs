@@ -12,13 +12,8 @@ using Repository;
 namespace Repository.Migrations
 {
     [DbContext(typeof(SqlContext))]
-<<<<<<<< HEAD:TaskPanel/Repository/Migrations/20241117220939_Initial.Designer.cs
-    [Migration("20241117220939_Initial")]
+    [Migration("20241119211213_Initial")]
     partial class Initial
-========
-    [Migration("20241119191927_Test1")]
-    partial class Test1
->>>>>>>> origin/feature/start-epicas:TaskPanel/Repository/Migrations/20241119191927_Test1.Designer.cs
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
