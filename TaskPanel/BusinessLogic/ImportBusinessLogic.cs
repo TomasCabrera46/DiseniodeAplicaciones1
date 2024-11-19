@@ -20,6 +20,11 @@ public class ImportBusinessLogic
 
     public async Task ImportTasks(Stream fileStream, string fileExtension, User loggedUser)
     {
+        if (fileStream.Length == 0)
+        {
+            throw new ImportLogicException("The file is empty and cannot be processed.");
+        }
+        
         var projectDirectory = Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName;
         var logFileName = $"ErroresImport-{loggedUser.Name}.txt";
         var logFilePath = Path.Combine(projectDirectory, logFileName);

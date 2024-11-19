@@ -42,6 +42,13 @@ public class SessionBusinessLogicTest
 
         _userRepository.Add(_admin);
     }
+    
+    [TestCleanup]
+    public void Cleanup()
+    {
+        _context.Database.EnsureDeleted();
+        _context.Dispose();
+    }
 
     [TestMethod]
     public void Login()

@@ -1,4 +1,0 @@
-Error en 'Fila 1': Formato de fecha inválido
-Error en 'Fila 2': Formato de fecha inválido
-Error en 'Fila 3': Formato de fecha inválido
-Error en 'Fila 4': Formato de fecha inválido
