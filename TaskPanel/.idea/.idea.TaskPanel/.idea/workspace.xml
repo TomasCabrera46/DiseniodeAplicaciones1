@@ -12,9 +12,11 @@
   <component name="ChangeListManager">
     <list default="true" id="450b1b4c-dcb5-4488-9694-26fe861a131b" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241119211213_Initial.Designer.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/Migrations/20241119211213_Initial.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/Migrations/SqlContextModelSnapshot.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/CsvTest/ValidFile.csv" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/CsvTest/ValidFile.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic/EpicBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/EpicBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic/ImportBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/ImportBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic/PanelTasksBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/PanelTasksBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/Pages/epics/Add.razor" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/Pages/epics/Add.razor" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,7 +24,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="DpaMonitoringSettings">
-    <option name="autoShow" value="false" />
+    <option name="firstShow" value="false" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
@@ -97,7 +99,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    ".NET Launch Settings Profile.TaskPanel: BlazorApp1.executor": "Debug",
+    ".NET Launch Settings Profile.TaskPanel: BlazorApp1.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "a384082b-9f74-4318-a1a1-8593263ed1f6.executor": "Debug",
     "a7329d01-96f5-4273-bb1e-baab75bed843.executor": "Debug",
@@ -198,31 +200,31 @@
       <expand>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 0% 6069/6069" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 6096/6096" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 0% 6069/6069" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 0% 969/969" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 6096/6096" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 999/999" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 0% 6069/6069" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 0% 969/969" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 0% 969/969" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 6096/6096" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 999/999" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 999/999" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 0% 6069/6069" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 0% 969/969" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 0% 969/969" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 6096/6096" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 999/999" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 999/999" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
           <item name="BinBusinessLogic 0% 115/115" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 0% 6069/6069" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 0% 969/969" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 0% 969/969" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 0% 6096/6096" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 999/999" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="BusinessLogic 0% 999/999" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
           <item name="NotificationBusinessLogic 0% 52/52" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
       </expand>
@@ -263,14 +265,7 @@
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/BusinessLogic/CommentBusinessLogic.cs</url>
           <line>122</line>
-          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\BusinessLogic\CommentBusinessLogic.cs" containingFunctionPresentation="Method 'ResolvedComment'">
-            <startOffsets>
-              <option value="4248" />
-            </startOffsets>
-            <endOffsets>
-              <option value="4400" />
-            </endOffsets>
-          </properties>
+          <properties documentPath="C:\Users\59892\RiderProjects\272016_287003_255957\TaskPanel\BusinessLogic\CommentBusinessLogic.cs" containingFunctionPresentation="Method 'ResolvedComment'" />
           <option name="timeStamp" value="67" />
         </line-breakpoint>
       </breakpoints>

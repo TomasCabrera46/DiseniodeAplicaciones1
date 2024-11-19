@@ -107,10 +107,10 @@ public class PanelTasksBusinessLogic
 
     public List<PanelTask> FindByIds(List<int> ids)
     {
-        if (ids == null || !ids.Any())
+        /*if (ids == null || !ids.Any())
         {
             throw new ArgumentException("The list of IDs cannot be null or empty.", nameof(ids));
-        }
+        }*/
 
         return _taskrepository.GetList()
             .Where(task => ids.Contains(task.Id) && !task.IsInBin && task.TaskExpirationDate >= DateTime.Now.Date)

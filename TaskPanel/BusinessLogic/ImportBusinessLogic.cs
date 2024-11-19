@@ -10,12 +10,14 @@ public class ImportBusinessLogic
 {
     private readonly IRepository<Panel, string> _panelRepository;
     private readonly IRepository<PanelTask, string> _panelTaskRepository;
+    private readonly IRepository<Epic, int> _epicRepository;
 
     public ImportBusinessLogic(IRepository<Panel, string> panelRepository,
-        IRepository<PanelTask, string> panelTaskRepository)
+        IRepository<PanelTask, string> panelTaskRepository, IRepository<Epic, int> epicRepository)
     {
         _panelRepository = panelRepository;
         _panelTaskRepository = panelTaskRepository;
+        _epicRepository = epicRepository;
     }
 
     public async Task ImportTasks(Stream fileStream, string fileExtension, User loggedUser)
@@ -77,7 +79,7 @@ public class ImportBusinessLogic
         {
             var columns = lines[i].Split(',');
 
-            if (columns.Length < 6)
+            if (columns.Length < 7)
             {
                 LogError(lines[i], "Wrong number of columns", logFilePath);
                 errorCount++;
@@ -89,13 +91,20 @@ public class ImportBusinessLogic
             var expirationDateText = columns[2].Trim();
             var panelName = columns[3].Trim();
             var teamName = columns[4].Trim();
-            int estimatedTime = int.Parse(columns[5].Trim());
-            //int epicId = columns[6].Trim();
+            var estimatedTimeText = columns[5].Trim(); 
+            var epicIdText = columns[6].Trim();
 
             if (!DateTime.TryParseExact(expirationDateText, "yyyy-MM-dd", CultureInfo.InvariantCulture,
                     DateTimeStyles.None, out var expirationDate))
             {
                 LogError(lines[i], "Invalid date format", logFilePath);
+                errorCount++;
+                continue;
+            }
+            
+            if (!int.TryParse(estimatedTimeText, out var estimatedTime))
+            {
+                LogError(lines[i], "Invalid estimated time format", logFilePath);
                 errorCount++;
                 continue;
             }
@@ -108,17 +117,17 @@ public class ImportBusinessLogic
                 continue;
             }
 
-            /*Epic epic = null;
+            Epic epic = null;
             if (!string.IsNullOrEmpty(epicIdText) && int.TryParse(epicIdText, out int epicId))
             {
-                epic = FindEpicById(epicId);
+                epic = _epicRepository.FindById(epicId);
                 if (epic == null)
                 {
                     LogError(line, $"Epic with ID {epicId} not found", logFilePath);
                     errorCount++;
                     continue;
                 }
-            }*/
+            }
 
             var task = new PanelTask
             {
@@ -129,7 +138,7 @@ public class ImportBusinessLogic
                 TaskExpirationDate = expirationDate,
                 TaskStatus = "active",
                 EstimateTime = estimatedTime,
-                //Epic = epic
+                Epic = epic
             };
 
             _panelTaskRepository.Add(task);
@@ -160,29 +169,35 @@ public class ImportBusinessLogic
             var expirationDateText = worksheet.Cells[row, 3].Text.Trim();
             var panelName = worksheet.Cells[row, 4].Text.Trim();
             var teamName = worksheet.Cells[row, 5].Text.Trim();
-            int estimatedTime = int.Parse(worksheet.Cells[row, 6].Text.Trim());
-            //int epicId = int.Parse(worksheet.Cells[row, 7].Text.Trim());
+            var estimatedTimeText = worksheet.Cells[row, 6].Text.Trim();
+            var epicIdText = worksheet.Cells[row, 7].Text.Trim();
 
             if (!DateTime.TryParseExact(expirationDateText, "yyyy-MM-dd", CultureInfo.InvariantCulture,
                     DateTimeStyles.None, out var expirationDate))
             {
-                LogError($"Fila {row}", 
-                    "Invalid date format", logFilePath);
+                LogError($"Fila {row}", "Invalid date format", logFilePath);
+                errorCount++;
+                continue;
+            }
+            
+            if (!int.TryParse(estimatedTimeText, out var estimatedTime))
+            {
+                LogError($"Row {row}", "Invalid estimated time format", logFilePath);
                 errorCount++;
                 continue;
             }
 
-            /*Epic epic = null;
+            Epic epic = null;
             if (!string.IsNullOrEmpty(epicIdText) && int.TryParse(epicIdText, out int epicId))
             {
-                epic = FindEpicById(epicId);
+                epic = _epicRepository.FindById(epicId);
                 if (epic == null)
                 {
                     LogError($"Row {row}", $"Epic with ID {epicId} not found", logFilePath);
                     errorCount++;
                     continue;
                 }
-            }*/
+            }
             var panel = FindByTwoParameters(teamName, panelName);
             if (panel == null)
             {
@@ -201,7 +216,7 @@ public class ImportBusinessLogic
                 TaskExpirationDate = expirationDate,
                 TaskStatus = "active",
                 EstimateTime = estimatedTime,
-                //Epic = epic
+                Epic = epic
             };
 
             _panelTaskRepository.Add(task);
