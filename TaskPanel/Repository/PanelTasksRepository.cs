@@ -93,7 +93,6 @@ public class PanelTasksRepositoryMemory : IRepository<PanelTask, string>
 
     public void Update(PanelTask item)
     {
-        // Buscar el item existente en la base de datos
         var existingItem = FindByParameter(item.TaskTitle);
     
         if (existingItem != null)

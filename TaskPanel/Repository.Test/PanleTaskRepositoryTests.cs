@@ -25,7 +25,6 @@ namespace Repository.Test
         [TestMethod]
         public void Add_Task_Should_Add_Task_To_Repository()
         {
-            // Arrange
             var team = new Team { TeamName = "Team A" };
             _context.Teams.Add(team);
             _context.SaveChanges();
@@ -45,11 +44,9 @@ namespace Repository.Test
                 TaskDescription = "Description A",
                 Panel = panel
             };
-
-            // Act
+            
             var result = _tasksRepository.Add(task);
-
-            // Assert
+            
             Assert.IsTrue(_tasksRepository.GetList().Contains(task), "Task not found in repository.");
             Assert.AreEqual(task, result, "Returned task does not match the added task.");
         }
@@ -64,7 +61,6 @@ namespace Repository.Test
         [TestMethod]
         public void Remove_Task_Should_Remove_Task_From_Repository()
         {
-            // Arrange
             var team = new Team { TeamName = "Team A" };
             _context.Teams.Add(team);
             _context.SaveChanges();
@@ -85,11 +81,9 @@ namespace Repository.Test
                 Panel = panel
             };
             _tasksRepository.Add(task);
-
-            // Act
+            
             _tasksRepository.Remove(task);
-
-            // Assert
+            
             Assert.IsFalse(_tasksRepository.GetList().Contains(task), "Task was not removed from the repository.");
         }
 
@@ -103,7 +97,6 @@ namespace Repository.Test
         [TestMethod]
         public void FindByParameter_Should_Return_Correct_Task_By_Title()
         {
-            // Arrange
             var team = new Team { TeamName = "Team A" };
             _context.Teams.Add(team);
             _context.SaveChanges();
@@ -125,10 +118,8 @@ namespace Repository.Test
             };
             _tasksRepository.Add(task);
 
-            // Act
             var result = _tasksRepository.FindByParameter("Task A");
 
-            // Assert
             Assert.IsNotNull(result, "Task not found in repository.");
             Assert.AreEqual(task.TaskTitle, result.TaskTitle, "Task titles do not match.");
         }
@@ -150,7 +141,6 @@ namespace Repository.Test
         [TestMethod]
         public void GetList_Should_Return_All_Tasks()
         {
-            // Arrange
             var team = new Team { TeamName = "Team A" };
             _context.Teams.Add(team);
             _context.SaveChanges();
@@ -181,10 +171,8 @@ namespace Repository.Test
             _tasksRepository.Add(task1);
             _tasksRepository.Add(task2);
 
-            // Act
             var result = _tasksRepository.GetList();
 
-            // Assert
             Assert.IsTrue(result.Contains(task1), "Task A not found in repository.");
             Assert.IsTrue(result.Contains(task2), "Task B not found in repository.");
         }
@@ -192,11 +180,9 @@ namespace Repository.Test
         [TestMethod]
         public void Exists_Should_Return_True_If_Task_Exists()
         {
-            // Arrange
             var task = new PanelTask { TaskTitle = "Task A" };
             _tasksRepository.Add(task);
 
-            // Act
             var result = _tasksRepository.Exists("Task A");
 
             // Assert
