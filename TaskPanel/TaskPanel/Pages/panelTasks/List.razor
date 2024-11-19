@@ -45,7 +45,7 @@ else
                 <td>@epic.Priority</td>
                 <td>@epic.ExpirationDate.ToString()</td>
                 <td>
-                    <button class="btn btn-primary" @onclick="() => NavigateToEpic(_detail,epic.Id)">Detail</button>
+                    <button class="btn btn-primary" @onclick="() => NavigateToEpic(_detail, epic.Id)">Detail</button>
                 </td>
                 <td>
                     <button class="btn btn-primary mx-1" @onclick="() => NavigateToEpic(_editEpic, epic.Id)">Edit</button><button class="btn btn-danger" @onclick="() => DeleteEpic(epic.Id)">Delete</button>
@@ -149,10 +149,57 @@ else
     </table>
 }
 
+<h1>Completed Tasks</h1>
+
+@if (_panelTasksFinished == null)
+{
+    <p>
+        <em>No Completed Tasks found</em>
+    </p>
+}
+else
+{
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Priority</th>
+            <th>Expiration Date</th>
+            <th>Estimate Time</th>
+            <th>Real Time</th>
+            <th>Comments</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var task in _panelTasksFinished)
+        {
+            <tr>
+                <td>@task.Title</td>
+                <td>@task.Description</td>
+                <td>@task.Priority</td>
+                <td>@task.ExpirationDate.ToString("yyyy-MM-dd")</td>
+                <td>@task.EstimateTime</td>
+                <td>@task.RealTime</td>
+                <td>
+                    <button class="btn btn-primary" @onclick="() => NavigateTo(task.Id, _comments)">Comments</button>
+                </td>
+                <td>
+                    <button class="btn btn-primary mx-1" @onclick="() => NavigateTo(task.Id, _edit)">Reactivate</button>
+                    <button class="btn btn-danger" @onclick="() => DeleteTask(task)">Delete</button>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
 @code {
     private List<EpicDto>? _epics = new List<EpicDto>();
     private List<PanelTaskDto>? _panelTasks = new List<PanelTaskDto>();
     private List<PanelTaskDto>? _panelTasksExpired = new List<PanelTaskDto>();
+    private List<PanelTaskDto>? _panelTasksFinished = new List<PanelTaskDto>();
     private string _edit = "panelTasks/edit";
     private string _editEpic = "epic/edit";
     private string _detail = "epic/detail";
@@ -177,7 +224,7 @@ else
         catch (Exception ex)
         {
             _errorMessage = $"Error getting Tasks for Panel {PanelId} : {ex.Message}";
-            Console.WriteLine(ex); 
+            Console.WriteLine(ex);
         }
     }
 
@@ -187,12 +234,13 @@ else
         {
             _panelTasks = PanelTasksBusinessLogic.GetTasksForPanel(_panelId);
             _panelTasksExpired = PanelTasksBusinessLogic.GetExpiredTasksForPanel(_panelId);
-            StateHasChanged(); 
+            _panelTasksFinished = PanelTasksBusinessLogic.GetFinishedTasksForPanel(_panelId);
+            StateHasChanged();
         }
         catch (Exception ex)
         {
             _errorMessage = $"Error getting Tasks for Panel {PanelId} : {ex.Message}";
-            Console.WriteLine(ex); 
+            Console.WriteLine(ex);
         }
     }
 
@@ -204,7 +252,7 @@ else
             try
             {
                 PanelTasksBusinessLogic.DeletePanelTask(_panelId, confirmed);
-                LoadTasks(); 
+                LoadTasks();
             }
             catch (Exception ex)
             {
@@ -214,20 +262,20 @@ else
                     if (confirmed)
                     {
                         PanelTasksBusinessLogic.DeletePanelTask(_panelId, confirmed);
-                        LoadTasks(); 
+                        LoadTasks();
                     }
                 }
                 else
                 {
                     _errorMessage = $"Error deleting task {dto.Title}: {ex.Message}";
-                    Console.WriteLine(ex); 
+                    Console.WriteLine(ex);
                 }
             }
         }
         catch (Exception ex)
         {
             _errorMessage = $"Error deleting task {dto.Title}: {ex.Message}";
-            Console.WriteLine(ex); 
+            Console.WriteLine(ex);
         }
     }
 
@@ -239,7 +287,7 @@ else
             if (confirmed)
             {
                 EpicBusinessLogic.DeleteEpicFromPanel(id ?? 0);
-                LoadEpics(); 
+                LoadEpics();
             }
         }
         catch (Exception ex)
@@ -254,7 +302,7 @@ else
         NavigationManager.NavigateTo($"/{route}/{id}");
     }
 
-    private void NavigateToEpic(string route,int? id)
+    private void NavigateToEpic(string route, int? id)
     {
         NavigationManager.NavigateTo($"/{route}/{id}");
     }
