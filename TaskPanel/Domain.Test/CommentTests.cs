@@ -1,4 +1,4 @@
-/*namespace Domain.Test;
+namespace Domain.Test;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Domain;
 using ExceptionsDomain;
@@ -199,5 +199,5 @@ public class CommentTests
     }
 
 
-}*/
+}
 
