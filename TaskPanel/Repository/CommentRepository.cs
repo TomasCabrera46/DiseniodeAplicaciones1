@@ -34,7 +34,7 @@ public class CommentRepositoryMemory : IRepository<Comment, string>
     public Comment FindByParameter(string t)
     {
         if (string.IsNullOrWhiteSpace(t))
-            throw new ArgumentException("El titulo del comentario no puede estar vacío o nulo.", nameof(t));
+            throw new ArgumentException("The comment title cannot be empty or null.", nameof(t));
 
         return _context.Comments
             .FirstOrDefault(u => u.CommentTitle.ToLower().Equals(t.ToLower(), StringComparison.OrdinalIgnoreCase));

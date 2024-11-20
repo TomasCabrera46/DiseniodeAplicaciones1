@@ -140,7 +140,6 @@ namespace Repository.Test
         [TestMethod]
         public void GetList_Should_Return_All_Panels()
         {
-            // Arrange
             var team = new Team { TeamName = "Team A" };
             _context.Teams.Add(team);
             _context.SaveChanges();
@@ -167,10 +166,8 @@ namespace Repository.Test
             _panelRepository.Add(panel1);
             _panelRepository.Add(panel2);
 
-            // Act
             var result = _panelRepository.GetList();
 
-            // Assert
             Assert.IsTrue(result.Contains(panel1), "Panel A not found in repository.");
             Assert.IsTrue(result.Contains(panel2), "Panel B not found in repository.");
         }
@@ -178,7 +175,6 @@ namespace Repository.Test
         [TestMethod]
         public void Update_Panel_Should_Update_Existing_Panel()
         {
-            // Arrange
             var team = new Team { TeamName = "Team A" };
             _context.Teams.Add(team);
             _context.SaveChanges();
@@ -197,7 +193,7 @@ namespace Repository.Test
 
             var updatedPanel = new Panel
             {
-                Id = panel.Id, // Asegura que se use el Id del panel existente
+                Id = panel.Id,
                 PanelName = "Panel A",
                 PanelDescription = "Updated Description A",
                 TeamId = panel.TeamId

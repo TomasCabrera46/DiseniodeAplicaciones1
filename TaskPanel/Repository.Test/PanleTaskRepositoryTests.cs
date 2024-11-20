@@ -234,10 +234,8 @@ namespace Repository.Test
                 TaskExpirationDate = new DateTime(2026, 12, 31),
             };
 
-            // Act
             _tasksRepository.Update(updatedTask);
 
-            // Assert
             var result = _tasksRepository.FindByParameter("Task A");
             Assert.IsNotNull(result, "Updated task not found.");
             Assert.AreEqual("Updated Task A", result.TaskDescription, "Task description was not updated.");

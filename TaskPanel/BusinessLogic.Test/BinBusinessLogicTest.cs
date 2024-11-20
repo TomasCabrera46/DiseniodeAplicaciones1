@@ -10,12 +10,12 @@ namespace BusinessLogic.Test;
 [TestClass]
 public class BinBusinessLogicTest
 {
-
     private BinRepositoryMemory _binRepository;
     private BinBusinessLogic _binLogic;
     private PanelTasksRepositoryMemory _tasksRepository;
     private IRepository<Bin, string> _binrepository;
     private IRepository<User, string> _userRepository;
+    private PanelRepositoryMemory _panelRepository;
     private SqlContext _context;
     private User _admin;
 
@@ -27,15 +27,17 @@ public class BinBusinessLogicTest
             .Options;
 
         _context = new SqlContext(options);
-        
+
         _binRepository = new BinRepositoryMemory(_context);
         _tasksRepository = new PanelTasksRepositoryMemory(_context);
         _userRepository = new UserRepositoryMemory(_context);
-        _binLogic = new BinBusinessLogic(_tasksRepository, _binRepository, new SessionBusinessLogic(_userRepository, new SessionRepository()));
-        
+        _binLogic = new BinBusinessLogic(_tasksRepository, _binRepository,
+            new SessionBusinessLogic(_userRepository, new SessionRepository()));
+        _panelRepository = new PanelRepositoryMemory(_context);
+
         _context.Database.EnsureDeleted();
         _context.Database.EnsureCreated();
-        
+
         _admin = new User
         {
             Name = "Juan",
@@ -44,7 +46,8 @@ public class BinBusinessLogicTest
             DateOfBirth = new DateTime(1990, 1, 1),
             Password = "Passw-123",
             Rol = "administrator",
-            binUser = new Bin{
+            binUser = new Bin
+            {
                 Id = -1,
                 CantMax = 10,
                 CantAct = 2,
@@ -114,21 +117,21 @@ public class BinBusinessLogicTest
 
         Assert.IsTrue(result);
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(BinLogicException))]
     public void GetUserBinTasksNullUserThrowsException()
     {
         _binLogic.GetUserBinTasks(null);
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(BinLogicException))]
     public void DeleteAllTasksNullUserThrowsException()
     {
         _binLogic.DeleteAllTasks(null);
     }
-    
+
     [TestMethod]
     public void ConvertListToDtoValidListReturnsDtoList()
     {
@@ -148,14 +151,12 @@ public class BinBusinessLogicTest
     }
 
 
-
     [TestMethod]
     [ExpectedException(typeof(BinLogicException))]
     public void ConvertListToDtoNullListThrowsException()
     {
         _binLogic.ConvertListToDto(null);
     }
-
 
 
     [TestMethod]
@@ -189,8 +190,5 @@ public class BinBusinessLogicTest
     {
         _binLogic.ConvertToDto(null);
     }
-    
-
 
 }
-

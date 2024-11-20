@@ -47,24 +47,6 @@ public class Panel
             _panelDescription = value;
         }
     }
-
-    /*public User CreatorUser
-    {
-        get { return _creatorUser; }
-        set
-        {
-            if (value == null)
-                throw new PanelException("The panel must have a creator user");
-            ValidatePanelCreator(value);
-            _creatorUser = value;
-        }
-    }*/
-    
-    /*public Team PanelTeam
-    {
-        get { return Team; }
-        set => Team = value ?? throw new PanelException("The panel must have a team associated");
-    }*/
     
 
     public Panel()

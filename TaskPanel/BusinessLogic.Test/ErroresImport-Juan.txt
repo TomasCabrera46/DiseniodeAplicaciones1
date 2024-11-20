@@ -1,2 +1,0 @@
-Error en 'Task 1,Description 1,2024-12-31,Panel X,Team A,8': Wrong number of columns
-Error en 'Task 1,Description 1,2024-12-31,Panel X,Team A, 8': Wrong number of columns

@@ -1,4 +1,0 @@
-Error en '': Panel with name 'PanelCsv' and team 'TeamCsv' not found
-Error en '': Panel with name 'PanelCsv' and team 'TeamCsv' not found
-Error en '': Panel with name 'PanelCsv' and team 'TeamCsv' not found
-Error en '': Panel with name 'PanelCsv' and team 'TeamCsv' not found
