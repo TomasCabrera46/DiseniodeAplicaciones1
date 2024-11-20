@@ -14,11 +14,11 @@ public class PanelTasksBusinessLogic
 
 
     public PanelTasksBusinessLogic(IRepository<PanelTask, String> panelTaskRepository,
-        IRepository<Panel, String> panelrepository, BinBusinessLogic binBusinessLogic,
+        IRepository<Panel, String> panelRepository, BinBusinessLogic binBusinessLogic,
         SessionBusinessLogic sessionBusinessLogic)
     {
         _taskrepository = panelTaskRepository;
-        _panelrepository = panelrepository;
+        _panelrepository = panelRepository;
         _binBusinessLogic = binBusinessLogic;
         _sessionBusinessLogic = sessionBusinessLogic;
     }
@@ -54,12 +54,9 @@ public class PanelTasksBusinessLogic
 
     public void MoveTaskToBin(int id, User loggedUser)
     {
-        Console.WriteLine($"Attempting to move task with id: {id} to bin");
-
         var task = _taskrepository.FindById(id);
         if (task == null)
         {
-            Console.WriteLine($"Task with id: {id} not found in repository");
             throw new PanelTaskLogicException("Task not found.");
         }
 
@@ -70,14 +67,11 @@ public class PanelTasksBusinessLogic
 
     public void ReactiveTask(string taskTitle, User loggedUser)
     {
-        Console.WriteLine($"Attempting to reactive task with title: {taskTitle} from bin");
         var task = _taskrepository.FindByParameter(taskTitle);
         if (task == null)
         {
-            Console.WriteLine($"Task with title: {taskTitle} not found in repository");
             throw new PanelTaskLogicException("Task not found.");
         }
-
         _binBusinessLogic.RemoveTaskFromBin(task, loggedUser);
         task.IsInBin = false;
         _taskrepository.Update(task);
@@ -98,8 +92,8 @@ public class PanelTasksBusinessLogic
     {
         List<PanelTask> allTasks = GetAllTasksFromPanel(id);
 
-        var activeTasks =
-            allTasks.FindAll(task => !task.IsInBin && task.TaskExpirationDate >= DateTime.Now.Date);
+        List<PanelTask> activeTasks =
+            allTasks.FindAll(task => !task.IsInBin && task.TaskExpirationDate >= DateTime.Now.Date && !task.Finished);
 
         return ConvertListToDto(activeTasks);
     }
@@ -115,7 +109,14 @@ public class PanelTasksBusinessLogic
     public List<PanelTaskDto> GetExpiredTasksForPanel(int id)
     {
         List<PanelTask> allTasks = GetAllTasksFromPanel(id);
-        List<PanelTask> activeTasks = allTasks.FindAll(task => task.TaskExpirationDate < DateTime.Now.Date);
+        List<PanelTask> activeTasks = allTasks.FindAll(task => task.TaskExpirationDate < DateTime.Now.Date && !task.Finished);
+        return ConvertListToDto(activeTasks);
+    }
+    
+    public List<PanelTaskDto> GetFinishedTasksForPanel(int id)
+    {
+        List<PanelTask> allTasks = GetAllTasksFromPanel(id);
+        List<PanelTask> activeTasks = allTasks.FindAll(task => task.Finished);
         return ConvertListToDto(activeTasks);
     }
 

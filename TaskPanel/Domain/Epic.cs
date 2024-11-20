@@ -24,7 +24,7 @@ public class Epic
         {
             if (value == null)
                 throw new EpicException("The title can not be null");
-            ValidateTaskTitle(value);
+            ValidateEpicTitle(value);
             _title = value;
         }
     }
@@ -36,7 +36,7 @@ public class Epic
         {
             if (value == null)
                 throw new EpicException("The Priority can not be null");
-            ValidateTaskPriority(value);
+            ValidateEpicPriority(value);
             _priority = value;
         }
     }
@@ -48,7 +48,7 @@ public class Epic
         {
             if (value == null)
                 throw new EpicException("The description can not be null");
-            ValidateTaskDescription(value);
+            ValidateEpicDescription(value);
             _description = value;
         }
     }
@@ -71,13 +71,13 @@ public class Epic
         }
     }
 
-    private void ValidateTaskTitle(String title)
+    private void ValidateEpicTitle(String title)
     {
         _matchEpicTitle = RegexEpicTitle.Match(title);
         if (title == "") throw new EpicException("The task title can not be empty");
     }
 
-    private void ValidateTaskPriority(String taskPriority)
+    private void ValidateEpicPriority(String taskPriority)
     {
         if (string.IsNullOrWhiteSpace(taskPriority))
             throw new EpicException("The priority can not be empty.");
@@ -86,7 +86,7 @@ public class Epic
             throw new EpicException("The priority must be 'high' or 'medium' or 'low'.");
     }
 
-    private void ValidateTaskDescription(String taskDescription)
+    private void ValidateEpicDescription(String taskDescription)
     {
         if (string.IsNullOrWhiteSpace(taskDescription))
             throw new EpicException("The description can not be empty.");

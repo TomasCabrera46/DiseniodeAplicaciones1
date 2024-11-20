@@ -14,9 +14,8 @@ public class PanelBusinessLogic
     private readonly UsersBusinessLogic _userBusinessLogic;
     private readonly IRepository<User, string> _userrepository;
 
-
-    public PanelBusinessLogic(IRepository<Panel, string> panelRepository, UsersBusinessLogic userBusinessLogic,
-        IRepository<Team, string> teamRepository,
+    public PanelBusinessLogic(IRepository<Panel, String> panelRepository, UsersBusinessLogic userBusinessLogic,
+        IRepository<Team, String> teamRepository,
         TeamsBusinessLogic teamBusinessLogic, IRepository<User, string> usersRepository)
     {
         _panelrepository = panelRepository;

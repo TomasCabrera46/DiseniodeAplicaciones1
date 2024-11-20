@@ -18,25 +18,26 @@ public class PanelTask
     private static readonly Regex RegexTaskTitle = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
 
 
-    public int Id { get; set; }    
-    
-    public int PanelId {get; set;}
-    
+    public int Id { get; set; }
+
+    public int PanelId { get; set; }
+
     public virtual Panel Panel { get; set; }
     public int? EpicId { get; set; }
     public virtual Epic? Epic { get; set; }
-    
+
     public virtual List<Comment> Comments { get; set; }
 
     public int? BinId { get; set; }
-    
+
     public virtual Bin? bin { get; set; }
-    
+
     public Boolean Finished
     {
         get { return _finished; }
         set { _finished = value; }
     }
+
     public string? TaskTitle
     {
         get { return _taskTitle; }
@@ -102,8 +103,8 @@ public class PanelTask
         }
     }
 
-    public bool IsInBin { get; set; } = false; 
-    
+    public bool IsInBin { get; set; } = false;
+
     public int EstimateTime { get; set; }
     public int RealTime { get; set; }
 
