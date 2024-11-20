@@ -1,0 +1,196 @@
+CREATE TABLE Oblig2New.dbo.Users (
+	Id int IDENTITY(1,1) NOT NULL,
+	Name nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	LastName nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	EmailAddress nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	DateOfBirth datetime2 NOT NULL,
+	Password nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	Rol nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	CONSTRAINT PK_Users PRIMARY KEY (Id)
+);
+
+-- Oblig2New.dbo.Bin definition
+
+-- Drop table
+
+-- DROP TABLE Oblig2New.dbo.Bin;
+
+CREATE TABLE Oblig2New.dbo.Bin (
+	Id int IDENTITY(1,1) NOT NULL,
+	UserId int NULL,
+	CantMax int NOT NULL,
+	CantAct int NOT NULL,
+	CONSTRAINT PK_Bin PRIMARY KEY (Id)
+);
+ CREATE  UNIQUE NONCLUSTERED INDEX IX_Bin_UserId ON dbo.Bin (  UserId ASC  )  
+	 WHERE  ([UserId] IS NOT NULL)
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+
+
+-- Oblig2New.dbo.Bin foreign keys
+
+ALTER TABLE Oblig2New.dbo.Bin ADD CONSTRAINT FK_Bin_Users_UserId FOREIGN KEY (UserId) REFERENCES Oblig2New.dbo.Users(Id) ON DELETE CASCADE;
+
+CREATE TABLE Oblig2New.dbo.Teams (
+	Id int IDENTITY(1,1) NOT NULL,
+	TeamName nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	CreationDate datetime2 NOT NULL,
+	TeamDescription nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	MaxUsers int NOT NULL,
+	CONSTRAINT PK_Teams PRIMARY KEY (Id)
+);
+
+
+CREATE TABLE Oblig2New.dbo.TeamUser (
+	TeamsId int NOT NULL,
+	UsersId int NOT NULL,
+	CONSTRAINT PK_TeamUser PRIMARY KEY (TeamsId,UsersId)
+);
+ CREATE NONCLUSTERED INDEX IX_TeamUser_UsersId ON dbo.TeamUser (  UsersId ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+
+
+-- Oblig2New.dbo.TeamUser foreign keys
+
+ALTER TABLE Oblig2New.dbo.TeamUser ADD CONSTRAINT FK_TeamUser_Teams_TeamsId FOREIGN KEY (TeamsId) REFERENCES Oblig2New.dbo.Teams(Id) ON DELETE CASCADE;
+ALTER TABLE Oblig2New.dbo.TeamUser ADD CONSTRAINT FK_TeamUser_Users_UsersId FOREIGN KEY (UsersId) REFERENCES Oblig2New.dbo.Users(Id) ON DELETE CASCADE;
+
+
+
+CREATE TABLE Oblig2New.dbo.Panels (
+	Id int IDENTITY(1,1) NOT NULL,
+	TeamId int NOT NULL,
+	CreatorUserId int NULL,
+	PanelName nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	PanelDescription nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	CONSTRAINT PK_Panels PRIMARY KEY (Id)
+);
+ CREATE NONCLUSTERED INDEX IX_Panels_CreatorUserId ON dbo.Panels (  CreatorUserId ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+ CREATE NONCLUSTERED INDEX IX_Panels_TeamId ON dbo.Panels (  TeamId ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+
+
+-- Oblig2New.dbo.Panels foreign keys
+
+ALTER TABLE Oblig2New.dbo.Panels ADD CONSTRAINT FK_Panels_Teams_TeamId FOREIGN KEY (TeamId) REFERENCES Oblig2New.dbo.Teams(Id);
+ALTER TABLE Oblig2New.dbo.Panels ADD CONSTRAINT FK_Panels_Users_CreatorUserId FOREIGN KEY (CreatorUserId) REFERENCES Oblig2New.dbo.Users(Id) ON DELETE SET NULL;
+
+
+
+CREATE TABLE Oblig2New.dbo.Epics (
+	Id int IDENTITY(1,1) NOT NULL,
+	PanelId int NOT NULL,
+	Title nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Priority nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Description nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	ExpirationDate datetime2 NOT NULL,
+	CONSTRAINT PK_Epics PRIMARY KEY (Id)
+);
+ CREATE NONCLUSTERED INDEX IX_Epics_PanelId ON dbo.Epics (  PanelId ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+
+
+-- Oblig2New.dbo.Epics foreign keys
+
+ALTER TABLE Oblig2New.dbo.Epics ADD CONSTRAINT FK_Epics_Panels_PanelId FOREIGN KEY (PanelId) REFERENCES Oblig2New.dbo.Panels(Id);
+
+
+
+
+
+
+CREATE TABLE Oblig2New.dbo.PanelTasks (
+	Id int IDENTITY(1,1) NOT NULL,
+	PanelId int NOT NULL,
+	EpicId int NULL,
+	BinId int NULL,
+	Finished bit NOT NULL,
+	TaskTitle nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	TaskPriority nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	TaskDescription nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	TaskExpirationDate datetime2 NOT NULL,
+	TaskStatus nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	IsInBin bit NOT NULL,
+	EstimateTime int NOT NULL,
+	RealTime int NOT NULL,
+	CONSTRAINT PK_PanelTasks PRIMARY KEY (Id)
+);
+ CREATE NONCLUSTERED INDEX IX_PanelTasks_BinId ON dbo.PanelTasks (  BinId ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+ CREATE NONCLUSTERED INDEX IX_PanelTasks_EpicId ON dbo.PanelTasks (  EpicId ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+ CREATE NONCLUSTERED INDEX IX_PanelTasks_PanelId ON dbo.PanelTasks (  PanelId ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+
+
+-- Oblig2New.dbo.PanelTasks foreign keys
+
+ALTER TABLE Oblig2New.dbo.PanelTasks ADD CONSTRAINT FK_PanelTasks_Bin_BinId FOREIGN KEY (BinId) REFERENCES Oblig2New.dbo.Bin(Id);
+ALTER TABLE Oblig2New.dbo.PanelTasks ADD CONSTRAINT FK_PanelTasks_Epics_EpicId FOREIGN KEY (EpicId) REFERENCES Oblig2New.dbo.Epics(Id);
+ALTER TABLE Oblig2New.dbo.PanelTasks ADD CONSTRAINT FK_PanelTasks_Panels_PanelId FOREIGN KEY (PanelId) REFERENCES Oblig2New.dbo.Panels(Id);
+
+
+
+
+
+
+
+CREATE TABLE Oblig2New.dbo.Comments (
+	Id int IDENTITY(1,1) NOT NULL,
+	PanelTaskId int NOT NULL,
+	CreatorUserId int NOT NULL,
+	CommentTitle nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	CommentBody nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	CommentDate datetime2 NOT NULL,
+	CommentResolved bit NOT NULL,
+	CommentResolvedById int NULL,
+	CommentResolvedDate datetime2 NULL,
+	CONSTRAINT PK_Comments PRIMARY KEY (Id)
+);
+ CREATE NONCLUSTERED INDEX IX_Comments_CommentResolvedById ON dbo.Comments (  CommentResolvedById ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+ CREATE NONCLUSTERED INDEX IX_Comments_CreatorUserId ON dbo.Comments (  CreatorUserId ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+ CREATE NONCLUSTERED INDEX IX_Comments_PanelTaskId ON dbo.Comments (  PanelTaskId ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+
+
+-- Oblig2New.dbo.Comments foreign keys
+
+ALTER TABLE Oblig2New.dbo.Comments ADD CONSTRAINT FK_Comments_PanelTasks_PanelTaskId FOREIGN KEY (PanelTaskId) REFERENCES Oblig2New.dbo.PanelTasks(Id) ON DELETE CASCADE;
+ALTER TABLE Oblig2New.dbo.Comments ADD CONSTRAINT FK_Comments_Users_CommentResolvedById FOREIGN KEY (CommentResolvedById) REFERENCES Oblig2New.dbo.Users(Id);
+ALTER TABLE Oblig2New.dbo.Comments ADD CONSTRAINT FK_Comments_Users_CreatorUserId FOREIGN KEY (CreatorUserId) REFERENCES Oblig2New.dbo.Users(Id) ON DELETE CASCADE;
+
+
+CREATE TABLE Oblig2New.dbo.Notifications (
+	Id int IDENTITY(1,1) NOT NULL,
+	UserId int NOT NULL,
+	Message nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	CONSTRAINT PK_Notifications PRIMARY KEY (Id)
+);
+ CREATE NONCLUSTERED INDEX IX_Notifications_UserId ON dbo.Notifications (  UserId ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+
+
+-- Oblig2New.dbo.Notifications foreign keys
+
+ALTER TABLE Oblig2New.dbo.Notifications ADD CONSTRAINT FK_Notifications_Users_UserId FOREIGN KEY (UserId) REFERENCES Oblig2New.dbo.Users(Id) ON DELETE CASCADE;
+
+
+
+
+
+

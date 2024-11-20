@@ -1,0 +1,358 @@
+CREATE TABLE Oblig2New.dbo.Users (
+	Id int IDENTITY(1,1) NOT NULL,
+	Name nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	LastName nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	EmailAddress nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	DateOfBirth datetime2 NOT NULL,
+	Password nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	Rol nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	CONSTRAINT PK_Users PRIMARY KEY (Id)
+);
+
+-- Oblig2New.dbo.Bin definition
+
+-- Drop table
+
+-- DROP TABLE Oblig2New.dbo.Bin;
+
+CREATE TABLE Oblig2New.dbo.Bin (
+	Id int IDENTITY(1,1) NOT NULL,
+	UserId int NULL,
+	CantMax int NOT NULL,
+	CantAct int NOT NULL,
+	CONSTRAINT PK_Bin PRIMARY KEY (Id)
+);
+ CREATE  UNIQUE NONCLUSTERED INDEX IX_Bin_UserId ON dbo.Bin (  UserId ASC  )  
+	 WHERE  ([UserId] IS NOT NULL)
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+
+
+-- Oblig2New.dbo.Bin foreign keys
+
+ALTER TABLE Oblig2New.dbo.Bin ADD CONSTRAINT FK_Bin_Users_UserId FOREIGN KEY (UserId) REFERENCES Oblig2New.dbo.Users(Id) ON DELETE CASCADE;
+
+CREATE TABLE Oblig2New.dbo.Teams (
+	Id int IDENTITY(1,1) NOT NULL,
+	TeamName nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	CreationDate datetime2 NOT NULL,
+	TeamDescription nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	MaxUsers int NOT NULL,
+	CONSTRAINT PK_Teams PRIMARY KEY (Id)
+);
+
+
+CREATE TABLE Oblig2New.dbo.TeamUser (
+	TeamsId int NOT NULL,
+	UsersId int NOT NULL,
+	CONSTRAINT PK_TeamUser PRIMARY KEY (TeamsId,UsersId)
+);
+ CREATE NONCLUSTERED INDEX IX_TeamUser_UsersId ON dbo.TeamUser (  UsersId ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+
+
+-- Oblig2New.dbo.TeamUser foreign keys
+
+ALTER TABLE Oblig2New.dbo.TeamUser ADD CONSTRAINT FK_TeamUser_Teams_TeamsId FOREIGN KEY (TeamsId) REFERENCES Oblig2New.dbo.Teams(Id) ON DELETE CASCADE;
+ALTER TABLE Oblig2New.dbo.TeamUser ADD CONSTRAINT FK_TeamUser_Users_UsersId FOREIGN KEY (UsersId) REFERENCES Oblig2New.dbo.Users(Id) ON DELETE CASCADE;
+
+
+
+CREATE TABLE Oblig2New.dbo.Panels (
+	Id int IDENTITY(1,1) NOT NULL,
+	TeamId int NOT NULL,
+	CreatorUserId int NULL,
+	PanelName nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	PanelDescription nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	CONSTRAINT PK_Panels PRIMARY KEY (Id)
+);
+ CREATE NONCLUSTERED INDEX IX_Panels_CreatorUserId ON dbo.Panels (  CreatorUserId ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+ CREATE NONCLUSTERED INDEX IX_Panels_TeamId ON dbo.Panels (  TeamId ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+
+
+-- Oblig2New.dbo.Panels foreign keys
+
+ALTER TABLE Oblig2New.dbo.Panels ADD CONSTRAINT FK_Panels_Teams_TeamId FOREIGN KEY (TeamId) REFERENCES Oblig2New.dbo.Teams(Id);
+ALTER TABLE Oblig2New.dbo.Panels ADD CONSTRAINT FK_Panels_Users_CreatorUserId FOREIGN KEY (CreatorUserId) REFERENCES Oblig2New.dbo.Users(Id) ON DELETE SET NULL;
+
+
+
+CREATE TABLE Oblig2New.dbo.Epics (
+	Id int IDENTITY(1,1) NOT NULL,
+	PanelId int NOT NULL,
+	Title nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Priority nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Description nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	ExpirationDate datetime2 NOT NULL,
+	CONSTRAINT PK_Epics PRIMARY KEY (Id)
+);
+ CREATE NONCLUSTERED INDEX IX_Epics_PanelId ON dbo.Epics (  PanelId ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+
+
+-- Oblig2New.dbo.Epics foreign keys
+
+ALTER TABLE Oblig2New.dbo.Epics ADD CONSTRAINT FK_Epics_Panels_PanelId FOREIGN KEY (PanelId) REFERENCES Oblig2New.dbo.Panels(Id);
+
+
+
+
+
+
+CREATE TABLE Oblig2New.dbo.PanelTasks (
+	Id int IDENTITY(1,1) NOT NULL,
+	PanelId int NOT NULL,
+	EpicId int NULL,
+	BinId int NULL,
+	Finished bit NOT NULL,
+	TaskTitle nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	TaskPriority nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	TaskDescription nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	TaskExpirationDate datetime2 NOT NULL,
+	TaskStatus nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	IsInBin bit NOT NULL,
+	EstimateTime int NOT NULL,
+	RealTime int NOT NULL,
+	CONSTRAINT PK_PanelTasks PRIMARY KEY (Id)
+);
+ CREATE NONCLUSTERED INDEX IX_PanelTasks_BinId ON dbo.PanelTasks (  BinId ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+ CREATE NONCLUSTERED INDEX IX_PanelTasks_EpicId ON dbo.PanelTasks (  EpicId ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+ CREATE NONCLUSTERED INDEX IX_PanelTasks_PanelId ON dbo.PanelTasks (  PanelId ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+
+
+-- Oblig2New.dbo.PanelTasks foreign keys
+
+ALTER TABLE Oblig2New.dbo.PanelTasks ADD CONSTRAINT FK_PanelTasks_Bin_BinId FOREIGN KEY (BinId) REFERENCES Oblig2New.dbo.Bin(Id);
+ALTER TABLE Oblig2New.dbo.PanelTasks ADD CONSTRAINT FK_PanelTasks_Epics_EpicId FOREIGN KEY (EpicId) REFERENCES Oblig2New.dbo.Epics(Id);
+ALTER TABLE Oblig2New.dbo.PanelTasks ADD CONSTRAINT FK_PanelTasks_Panels_PanelId FOREIGN KEY (PanelId) REFERENCES Oblig2New.dbo.Panels(Id);
+
+
+
+
+
+
+
+CREATE TABLE Oblig2New.dbo.Comments (
+	Id int IDENTITY(1,1) NOT NULL,
+	PanelTaskId int NOT NULL,
+	CreatorUserId int NOT NULL,
+	CommentTitle nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	CommentBody nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	CommentDate datetime2 NOT NULL,
+	CommentResolved bit NOT NULL,
+	CommentResolvedById int NULL,
+	CommentResolvedDate datetime2 NULL,
+	CONSTRAINT PK_Comments PRIMARY KEY (Id)
+);
+ CREATE NONCLUSTERED INDEX IX_Comments_CommentResolvedById ON dbo.Comments (  CommentResolvedById ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+ CREATE NONCLUSTERED INDEX IX_Comments_CreatorUserId ON dbo.Comments (  CreatorUserId ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+ CREATE NONCLUSTERED INDEX IX_Comments_PanelTaskId ON dbo.Comments (  PanelTaskId ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+
+
+-- Oblig2New.dbo.Comments foreign keys
+
+ALTER TABLE Oblig2New.dbo.Comments ADD CONSTRAINT FK_Comments_PanelTasks_PanelTaskId FOREIGN KEY (PanelTaskId) REFERENCES Oblig2New.dbo.PanelTasks(Id) ON DELETE CASCADE;
+ALTER TABLE Oblig2New.dbo.Comments ADD CONSTRAINT FK_Comments_Users_CommentResolvedById FOREIGN KEY (CommentResolvedById) REFERENCES Oblig2New.dbo.Users(Id);
+ALTER TABLE Oblig2New.dbo.Comments ADD CONSTRAINT FK_Comments_Users_CreatorUserId FOREIGN KEY (CreatorUserId) REFERENCES Oblig2New.dbo.Users(Id) ON DELETE CASCADE;
+
+
+CREATE TABLE Oblig2New.dbo.Notifications (
+	Id int IDENTITY(1,1) NOT NULL,
+	UserId int NOT NULL,
+	Message nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	CONSTRAINT PK_Notifications PRIMARY KEY (Id)
+);
+ CREATE NONCLUSTERED INDEX IX_Notifications_UserId ON dbo.Notifications (  UserId ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+
+
+-- Oblig2New.dbo.Notifications foreign keys
+
+ALTER TABLE Oblig2New.dbo.Notifications ADD CONSTRAINT FK_Notifications_Users_UserId FOREIGN KEY (UserId) REFERENCES Oblig2New.dbo.Users(Id) ON DELETE CASCADE;
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO Oblig2New.dbo.Users (Name, LastName, EmailAddress, DateOfBirth, Password, Rol)
+VALUES 
+('Luis', 'Suarez', 'luis.suarez@example.com', '1990-01-01', 'Password123!', 'administrator'),
+('Ignacio', 'Azaretto', 'ignacio.azaretto@example.com', '1985-06-15', 'Password123!', 'administrator'),
+('Martin', 'Radovitzky', 'martin.radovitzky@example.com', '1992-03-22', 'Password123!', 'administrator'),
+('Diego', 'Balbi', 'diego.balbi@example.com', '1994-11-08', 'Password123!', 'administrator'),
+('Gonzalo', 'Perez', 'gonzalo.perez@example.com', '1988-07-19', 'Password123!', 'administrator'),
+('Iñaqui', 'Dartayete', 'iñaqui.dartayete@example.com', '1995-02-10', 'Password123!', 'User'),
+('Tomas', 'Cabrera', 'tomas.cabrera@example.com', '1991-09-25', 'Password123!', 'User'),
+('Chat', 'Gpt', 'chat.gpt@example.com', '1987-04-05', 'Password123!', 'User'),
+('No', 'Se', 'no.se@example.com', '1993-08-14', 'Password123!', 'User'),
+('Que', 'Pongo', 'que.pongo@example.com', '1989-12-31', 'Password123!', 'User');
+
+
+INSERT INTO Oblig2New.dbo.Bin (UserId, CantMax, CantAct)
+SELECT Id, 10, 0
+FROM Oblig2New.dbo.Users;
+
+
+INSERT INTO Oblig2New.dbo.Teams (TeamName, CreationDate, TeamDescription, MaxUsers)
+VALUES 
+('Import', '2024-11-01', 'Import', 10),
+('Nacional', '2024-11-02', 'Nacional', 8),
+('Liverpool', '2024-11-03', 'Liverpool', 5),
+('Danubio', '2024-11-04', 'Danubio', 7),
+('Fenix', '2024-11-05', 'Fenix', 6),
+('Rampla Juniors', '2024-11-06', 'Rampla Juniors', 12),
+('Defensor', '2024-11-07', 'Defensor', 4),
+('Albion', '2024-11-08', 'Albion', 6),
+('Racing', '2024-11-09', 'Racing', 5),
+('Torque', '2024-11-10', 'Torque', 9);
+
+
+INSERT INTO Oblig2New.dbo.TeamUser (TeamsId, UsersId)
+VALUES 
+(1, 1), -- Usuario con ID 1
+(1, 2); -- Usuario con ID 2
+
+INSERT INTO Oblig2New.dbo.TeamUser (TeamsId, UsersId)
+VALUES 
+(2, 3), -- Usuario con ID 3
+(2, 4); -- Usuario con ID 4
+
+INSERT INTO Oblig2New.dbo.TeamUser (TeamsId, UsersId)
+VALUES 
+(3, 5), -- Usuario con ID 5
+(3, 6); -- Usuario con ID 6
+
+INSERT INTO Oblig2New.dbo.TeamUser (TeamsId, UsersId)
+VALUES 
+(4, 7), -- Usuario con ID 7
+(4, 8); -- Usuario con ID 8
+
+INSERT INTO Oblig2New.dbo.TeamUser (TeamsId, UsersId)
+VALUES 
+(5, 9), -- Usuario con ID 9
+(5, 10); -- Usuario con ID 10
+
+INSERT INTO Oblig2New.dbo.TeamUser (TeamsId, UsersId)
+VALUES 
+(6, 1), -- Usuario con ID 1
+(6, 2); -- Usuario con ID 2
+
+INSERT INTO Oblig2New.dbo.TeamUser (TeamsId, UsersId)
+VALUES 
+(7, 3), -- Usuario con ID 3
+(7, 4); -- Usuario con ID 4
+
+INSERT INTO Oblig2New.dbo.TeamUser (TeamsId, UsersId)
+VALUES 
+(8, 5), -- Usuario con ID 5
+(8, 6); -- Usuario con ID 6
+
+INSERT INTO Oblig2New.dbo.TeamUser (TeamsId, UsersId)
+VALUES 
+(9, 7), -- Usuario con ID 7
+(9, 8); -- Usuario con ID 8
+
+INSERT INTO Oblig2New.dbo.TeamUser (TeamsId, UsersId)
+VALUES 
+(10, 9), -- Usuario con ID 9
+(10, 10); -- Usuario con ID 10
+
+
+INSERT INTO Oblig2New.dbo.Panels (TeamId, CreatorUserId, PanelName, PanelDescription)
+VALUES 
+(1, 1, 'PanelCSV', 'CSV'),
+(1, 1, 'PanelXLSX', 'XLSX'),
+(1, 2, 'PanelTest1', 'Test1'),
+(2, 3, 'PanelTest2', 'Test2'),
+(3, 4, 'PanelTest3', 'Test3'),
+(4, 5, 'PanelTest4', 'Test4'),
+(5, 1, 'PanelTest5', 'Test5');
+
+
+
+INSERT INTO Oblig2New.dbo.Epics (PanelId, Title, Priority, Description, ExpirationDate)
+VALUES 
+(1, 'EpicaCSV', 'High', 'EpicaTest1', '2024-12-01'),
+(2, 'EpicaXLSX', 'Medium', 'EpicaTest2', '2024-11-30'),
+(3, 'EpicaTest3', 'High', 'EpicaTest3', '2024-12-15');
+
+-- Insertar 20 tareas en PanelTasks
+INSERT INTO Oblig2New.dbo.PanelTasks 
+(PanelId, EpicId, BinId, Finished, TaskTitle, TaskPriority, TaskDescription, TaskExpirationDate, TaskStatus, IsInBin, EstimateTime, RealTime)
+VALUES 
+(1, 1, NULL, 0, 'TaskTest1', 'High', 'TaskTest1', '2024-11-25', 'active', 0, 10, 0),
+(1, 1, NULL, 1, 'TaskTest2', 'Medium', 'TaskTest2', '2024-11-30', 'active', 0, 8, 8),
+(1, 1, NULL, 0, 'TaskTest3', 'High', 'TaskTest3', '2024-12-02', 'active', 0, 12, 0),
+
+(2, 2, NULL, 0, 'TaskTest4', 'High', 'TaskTest4', '2024-12-05', 'active', 0, 12, 0),
+(2, 2, NULL, 0, 'TaskTest5', 'Medium', 'TaskTest5', '2024-12-10', 'active', 0, 10, 0),
+(2, 2, NULL, 1, 'TaskTest6', 'Low', 'TaskTest6', '2024-11-28', 'active', 0, 6, 6),
+
+(3, 3, NULL, 0, 'TaskTest7', 'Low', 'TaskTest7', '2024-12-15', 'active', 0, 15, 0),
+(3, 3, NULL, 0, 'TaskTest8', 'High', 'TaskTest8', '2024-12-20', 'active', 0, 10, 0),
+(3, 3, NULL, 0, 'TaskTest9', 'Medium', 'TaskTest9', '2024-12-25', 'active', 0, 8, 0),
+
+(4, NULL, NULL, 0, 'TaskTest10', 'Medium', 'TaskTest10', '2024-11-28', 'active', 0, 8, 0),
+(5, NULL, NULL, 0, 'TaskTest11', 'High', 'TaskTest11', '2024-11-20', 'active', 0, 6, 0),
+(5, NULL, NULL, 1, 'TaskTest12', 'Medium', 'TaskTest12', '2024-11-22', 'active', 0, 5, 5),
+(6, NULL, NULL, 0, 'TaskTest13', 'Low', 'TaskTest13', '2024-12-20', 'active', 0, 20, 0),
+(6, NULL, NULL, 0, 'TaskTest14', 'High', 'TaskTest14', '2024-12-18', 'active', 0, 15, 0),
+(4, NULL, NULL, 0, 'TaskTest15', 'Medium', 'TaskTest15', '2024-12-01', 'active', 0, 10, 0),
+
+(4, NULL, NULL, 0, 'TaskTest16', 'Low', 'TaskTest16', '2024-11-26', 'active', 0, 5, 0),
+(5, NULL, NULL, 0, 'TaskTest17', 'High', 'TaskTest17', '2024-12-02', 'active', 0, 12, 0),
+(6, NULL, NULL, 0, 'TaskTest18', 'High', 'TaskTest18', '2024-12-10', 'active', 0, 15, 0),
+(1, NULL, NULL, 1, 'TaskTest19', 'Medium', 'TaskTest19', '2024-11-18', 'expired', 0, 6, 6),
+(1, NULL, NULL, 0, 'TaskTest20', 'Low', 'TaskTest20', '2024-12-12', 'active', 0, 8, 0);
+
+
+
+INSERT INTO Oblig2New.dbo.Comments 
+(PanelTaskId, CreatorUserId, CommentTitle, CommentBody, CommentDate, CommentResolved, CommentResolvedById, CommentResolvedDate)
+VALUES
+(1, 1, 'CommentTest1', 'CommentTest1', '2024-11-18', 0, NULL, NULL),
+(1, 2, 'CommentTest2', 'CommentTest2', '2024-11-19', 0, NULL, NULL),
+(2, 1, 'CommentTest3', 'CommentTest3', '2024-11-16', 1, 1, '2024-11-18'),
+(3, 4, 'CommentTest4', 'CommentTest4', '2024-11-21', 0, NULL, NULL),
+(4, 5, 'CommentTest5', 'CommentTest5', '2024-11-22', 0, NULL, NULL),
+(5, 6, 'CommentTest6', 'CommentTest6', '2024-11-23', 0, NULL, NULL),
+(6, 7, 'CommentTest7', 'CommentTest7', '2024-11-24', 0, NULL, NULL),
+(7, 8, 'CommentTest8', 'CommentTest8', '2024-11-25', 0, NULL, NULL),
+(8, 9, 'CommentTest9', 'CommentTest9', '2024-11-26', 0, NULL, NULL),
+(9, 10, 'CommentTest10', 'CommentTest10', '2024-11-27', 0, NULL, NULL);
+
+
+-- Insertar una notificación para el primer usuario
+INSERT INTO Oblig2New.dbo.Notifications (UserId, Message)
+VALUES 
+(1, 'Your comment ''CommentTest3'' has been resolved by Luis Suarez.');
+
+
+
