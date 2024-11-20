@@ -1,29 +1,26 @@
-using Repository;
 using Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace Repository;
 
 public class TeamsRepositoryMemory : IRepository<Team, string>
 {
-    private readonly List<Team> _teams;
+    private readonly SqlContext _context;
 
-    public static List<Team> teamsPreLoad = new List<Team>()
-    {
-        new Team("Team1", UserRepositoryMemory.userPreLoad[0], DateTime.Today, "Team loaded in preload.", 10, UserRepositoryMemory.userPreLoad)
-    };
+ 
     
-    public TeamsRepositoryMemory()
+    public TeamsRepositoryMemory(SqlContext context)
     {
-        _teams = new List<Team>(teamsPreLoad);
+        _context = context;
     }
-
+    
     public Team Add(Team team)
     {
-        var x = UserRepositoryMemory.userPreLoad.FirstOrDefault();
         if (team == null)
             throw new ArgumentNullException(nameof(team));
 
-        _teams.Add(team);
+        _context.Teams.Add(team);
+        _context.SaveChanges();
         return team;
     }
 
@@ -32,37 +29,76 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
         if (team == null)
             throw new ArgumentNullException(nameof(team));
 
-        _teams.Remove(team);
+        _context.Teams.Remove(team);
+        _context.SaveChanges();
     }
 
     public Team FindByParameter(string teamName)
     {
         if (string.IsNullOrWhiteSpace(teamName))
+            throw new ArgumentException("The team name cannot be empty or null.", nameof(teamName));
+
+        return _context.Teams.FirstOrDefault(t => t.TeamName.ToLower() == teamName.ToLower());
+    }
+    
+    public Team FindById(int id)
+    {
+        
+        if (id < 1)
         {
-            throw new ArgumentException("El nombre del equipo no puede estar vacío o nulo.", nameof(teamName));
+            throw new ArgumentException("Id must be at least 1.", nameof(id));
         }
 
-        return _teams.FirstOrDefault(u =>
-            u.TeamName.ToLower().Equals(teamName.ToLower(), StringComparison.OrdinalIgnoreCase));
+        return _context.Teams.FirstOrDefault(t => t.Id == id);
+
     }
 
     public bool Exists(string teamName)
     {
-        return _teams.Any(t => t.TeamName.ToLower().Equals(teamName.ToLower(), StringComparison.OrdinalIgnoreCase));
+        if (string.IsNullOrWhiteSpace(teamName))
+            throw new ArgumentException("The team name cannot be empty or null.", nameof(teamName));
+
+        return _context.Teams.Any(t => t.TeamName.ToLower() == teamName.ToLower());
     }
 
     public IList<Team> GetList()
     {
-        return _teams;
+        return _context.Teams.Include(t => t.Users).ToList();
     }
 
     public void Update(Team team)
     {
-        var existingItem = FindByParameter(team.TeamName);
-        if (existingItem != null)
+        var existingItem = _context.Teams
+            .Include(t => t.Users)    
+            .Include(t => t.Panels)   
+            .FirstOrDefault(t => t.Id == team.Id);
+
+        if (existingItem == null)
         {
-            _teams.Remove(existingItem);
-            _teams.Add(team);
+            throw new ArgumentException($"The team with the ID was not found '{team.Id}'.");
         }
+
+        existingItem.TeamName = team.TeamName;
+        existingItem.TeamDescription = team.TeamDescription;
+        existingItem.MaxUsers = team.MaxUsers;
+        existingItem.Users = team.Users;
+
+        try
+        {
+            _context.Teams.Update(existingItem);
+            _context.SaveChanges();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error updating team: {ex.Message}");
+            throw new InvalidOperationException("There was a problem updating the team.", ex);
+        }
+        
+        
+    }
+    public void Clear()
+    {
+        _context.Users.RemoveRange(_context.Users);
+        _context.SaveChanges();
     }
 }

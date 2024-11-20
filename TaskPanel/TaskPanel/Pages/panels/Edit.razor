@@ -1,11 +1,10 @@
 ﻿@page "/panels/edit/{Name}/{TeamName}"
-
+@using BusinessLogic
 @using Dtos
-@using BusinessLogic;
 
-@inject BusinessLogic.TeamsBusinessLogic TeamsBusinessLogic
-@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
-@inject BusinessLogic.PanelBusinessLogic PanelBusinessLogic
+@inject TeamsBusinessLogic TeamsBusinessLogic
+@inject SessionBusinessLogic SessionBusinessLogic
+@inject PanelBusinessLogic PanelBusinessLogic
 @inject NavigationManager NavigationManager
 
 
@@ -13,18 +12,18 @@
 
 <form class="w-75 bg-white p-3 d-flex flex-column justify-content-between">
     <div class="form w-75 d-flex flex-column justify-content-between ">
-        <div class="title">Team:</div>
+        <div class="title">Panel:</div>
         <div class=" w-75 d-flex flex-column px-3 py-3">
             <label for="Name">Name:</label>
             <input type="text" name="Name" id="name" @bind="_panel.Name"/>
         </div>
         <div class=" w-75 d-flex flex-column px-3 py-3">
-            <label for="LastName">Description:</label>
-            <input type="text" name="LastName" id="lastName" @bind="_panel.Description"/>
+            <label for="description">Description:</label>
+            <input type="text" id="description" @bind="_panel.Description"/>
         </div>
         <div class=" w-75 d-flex flex-column px-3 py-3">
-            <label for="Rol">Users:</label>
-            <select name="" id="Rol" @bind="_panel.TeamName">
+            <label for="teams">Teams:</label>
+            <select name="" id="teams" @bind="_panel.TeamName">
                 <option disabled="" selected="" >Select a team</option>
                 @foreach (var team in _teams)
                 {
@@ -39,10 +38,10 @@
 </form>
 
 @code {
-    private PanelDto? _panel = new PanelDto();
-    private List<TeamDto>? _teams = new List<TeamDto>();
-    private String? _successMessage = string.Empty;
-    private String? _errorMessage = string.Empty;
+    private PanelDto? _panel = new();
+    private List<TeamDto>? _teams = new();
+    private string? _successMessage = string.Empty;
+    private string? _errorMessage = string.Empty;
     [Parameter] public string? Name { get; set; }
     [Parameter] public string? TeamName { get; set; }
 
@@ -75,7 +74,7 @@
             _errorMessage = string.Empty;
             _successMessage = $"Panel {_panel.Name} updated successfully";
             await Task.Delay(1000);
-            NavigationManager.NavigateTo($"/panels/list");
+            NavigationManager.NavigateTo("/panels/list");
         }
         catch (Exception ex)
         {

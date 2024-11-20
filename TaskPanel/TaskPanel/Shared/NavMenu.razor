@@ -1,8 +1,7 @@
 ﻿@using BusinessLogic
 @using Dtos
-
-@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
-@inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
+@inject SessionBusinessLogic SessionBusinessLogic
+@inject UsersBusinessLogic UsersBusinessLogic
 @inject NavigationManager NavigationManager
 
 
@@ -54,6 +53,11 @@
                 </NavLink>
             </div>
             <div class="nav-item px-3">
+                <NavLink class="nav-link" href="notifications/list" Match="NavLinkMatch.All">
+                    <span class="oi oi-bell" aria-hidden="true"></span> Notifications
+                </NavLink>
+            </div>
+            <div class="nav-item px-3">
                 <button class="btn btn-primary" @onclick="Logout">Logout</button>
             </div>
         }
@@ -62,7 +66,7 @@
 
 @code {
     private bool _collapseNavMenu = true;
-    private UserDto loggedUser = new UserDto();
+    private UserDto loggedUser = new();
     private string? NavMenuCssClass => _collapseNavMenu ? "collapse" : null;
 
     protected override async Task OnInitializedAsync()
@@ -71,7 +75,6 @@
         {
             var user = SessionBusinessLogic.GetSessionUser();
             loggedUser = UsersBusinessLogic.ConvertToDto(user);
-
         }
         catch (Exception e)
         {
@@ -79,7 +82,7 @@
             throw;
         }
     }
-    
+
     private void ToggleNavMenu()
     {
         _collapseNavMenu = !_collapseNavMenu;
@@ -90,7 +93,7 @@
         try
         {
             SessionBusinessLogic.Logout();
-            NavigationManager.NavigateTo("/users/login", true);
+            NavigationManager.NavigateTo("/users/login", false);
         }
         catch (Exception e)
         {

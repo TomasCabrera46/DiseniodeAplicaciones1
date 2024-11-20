@@ -1,223 +1,189 @@
 
-using BusinessLogic;
+using System.Text;
 using Domain;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Repository;
-using System;
-using System.IO;
-using System.Linq;
 using BusinessLogic.ExceptionBusinessLogic;
-using System.Collections.Generic;
-using Microsoft.VisualBasic.FileIO;
+using Dtos;
+using Microsoft.EntityFrameworkCore;
+using OfficeOpenXml;
 
-namespace BusinessLogic.Test
+
+namespace BusinessLogic.Test;
+
+[TestClass]
+public class ImportBusinessLogicTest
 {
-    [TestClass]
-    public class ImportBusinessLogicTest
+    private ImportBusinessLogic _importLogic;
+    private IRepository<Panel, string> _panelRepository;
+    private IRepository<PanelTask, string> _panelTaskRepository;
+    private IRepository<User, string> _userRepository;
+    private IRepository<Team, string> _teamRepository;
+    private IRepository<Bin, string> _binRepository;
+    private IRepository<Epic, int> _epicRepository;
+
+    private PanelBusinessLogic _panelLogic;
+    private UsersBusinessLogic _usersLogic;
+    private TeamsBusinessLogic _teamLogic;
+    private SqlContext _context;
+
+    private User _admin;
+    private TeamDto _team;
+    private PanelDto _panel;
+
+
+    [TestInitialize]
+    public void Setup()
     {
-        private ImportBusinessLogic _importLogic;
-        private IRepository<Panel, string> _panelRepository;
-        private IRepository<PanelTask, string> _panelTaskRepository;
-        private IRepository<User, string> _userRepository;
-        private IRepository<Team, string> _teamRepository;
-        private PanelBusinessLogic _panelLogic;
-        private UsersBusinessLogic _usersLogic;
-        private TeamsBusinessLogic _teamsLogic;
-        private User _loggedUser;
+        var options = new DbContextOptionsBuilder<SqlContext>()
+            .UseInMemoryDatabase("TestDatabase")
+            .Options;
+
+        _context = new SqlContext(options);
+
+        _panelRepository = new PanelRepositoryMemory(_context);
+        _panelTaskRepository = new PanelTasksRepositoryMemory(_context);
+        _userRepository = new UserRepositoryMemory(_context);
+        _teamRepository = new TeamsRepositoryMemory(_context);
+        _binRepository = new BinRepositoryMemory(_context);
+        _epicRepository = new EpicRepositoryMemory(_context);
+
+        _usersLogic = new UsersBusinessLogic(_userRepository, _binRepository);
+        _teamLogic = new TeamsBusinessLogic(_teamRepository, _usersLogic, _panelRepository);
+        _panelLogic = new PanelBusinessLogic(_panelRepository, _usersLogic, _teamRepository, _teamLogic,
+            _userRepository);
+        _importLogic = new ImportBusinessLogic(_panelRepository, _panelTaskRepository, _epicRepository);
 
 
-        [TestInitialize]
-        public void Setup()
+        _admin = new User
         {
-            _panelRepository = new PanelRepositoryMemory();
-            _panelTaskRepository = new PanelTasksRepositoryMemory();
-            _userRepository = new UserRepositoryMemory();
-            _teamRepository = new TeamsRepositoryMemory();
-            _usersLogic = new UsersBusinessLogic(_userRepository);
-            _teamsLogic = new TeamsBusinessLogic(_teamRepository, _usersLogic, _panelRepository);
-            _panelLogic = new PanelBusinessLogic(_panelRepository, _usersLogic, _teamRepository, _teamsLogic);
-            _importLogic = new ImportBusinessLogic(_panelRepository, _panelTaskRepository, _panelLogic);
+            Name = "Juan",
+            LastName = "Smith",
+            EmailAddress = "juan.smith@domain.com",
+            DateOfBirth = new DateTime(1990, 1, 1),
+            Password = "Passw-123",
+            Rol = "administrator"
+        };
+        _userRepository.Add(_admin);
 
+        _team = new TeamDto
+        {
+            Name = "Team A",
+            CreationDate = DateTime.Now,
+            Description = "Description",
+            MaxUsers = 5,
+        };
+        List<string> members = new List<string> { "juan.smith@domain.com" };
+        _teamLogic.CreateTeamToRepo(_admin, _team, members);
 
-            var team = new Team { TeamName = "Team1" };
-            _teamRepository.Add(team);
+        _panel = new PanelDto
+        {
+            Name = "Panel X",
+            Team = new TeamDto { Name = "Team A" },
+            Creator = _admin,
+            Description = "description",
+            TeamName = "Team A"
+        };
 
-            var initialPanel = new Panel
-            {
-                PanelName = "Panel1",
-                PanelTeam = team,
-                ListPanelTask = new List<PanelTask>()
-            };
-            _panelRepository.Add(initialPanel);
+        _panelLogic.CreatePanelToTeam(_panel, _admin);
 
-            _loggedUser = new User { Name = "TestUser" };
+        var epic = new Epic
+        {
+            Id = 1,
+            Title = "Epic 1",
+            Description = "Test Epic"
+        };
+        _epicRepository.Add(epic);
+    }
+
+    [TestCleanup]
+    public void Cleanup()
+    {
+        _context.Database.EnsureDeleted();
+        _context.Dispose();
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ImportLogicException))]
+    public async Task ImportTasks_EmptyFileThrowsException()
+    {
+        var csvContent = string.Empty;
+        var csvStream = new MemoryStream(Encoding.UTF8.GetBytes(csvContent));
+
+        await _importLogic.ImportTasks(csvStream, ".csv", _admin);
+    }
+
+    [TestMethod]
+    public async Task ImportTasks_InvalidDateInCsv_LogsError()
+    {
+        var csvContent = "Task 1,Description 1,INVALID_DATE,Panel X,Team A,5,1";
+        var csvStream = new MemoryStream(Encoding.UTF8.GetBytes(csvContent));
+
+        await Assert.ThrowsExceptionAsync<ImportLogicException>(() =>
+            _importLogic.ImportTasks(csvStream, ".csv", _admin));
+
+        var projectDirectory = Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName;
+        var logFilePath = Path.Combine(projectDirectory, $"ErroresImport-{_admin.Name}.txt");
+        Assert.IsTrue(File.Exists(logFilePath));
+
+        var logContent = File.ReadAllText(logFilePath);
+        Assert.IsTrue(logContent.Contains("Invalid date format"));
+    }
+
+    [TestMethod]
+    public async Task ImportTasks_UnsupportedFileFormat_ThrowsException()
+    {
+        var invalidStream = new MemoryStream(Encoding.UTF8.GetBytes("Invalid file content"));
+
+        await Assert.ThrowsExceptionAsync<ImportLogicException>(() =>
+            _importLogic.ImportTasks(invalidStream, ".txt", _admin));
+    }
+
+    [TestMethod]
+    public async Task ImportTasks_TaskForNonexistentPanel_LogsError()
+    {
+        var csvContent = "Task 1,Description 1,2024-12-31,Nonexistent Panel,Team A,5,";
+        var csvStream = new MemoryStream(Encoding.UTF8.GetBytes(csvContent));
+
+        await Assert.ThrowsExceptionAsync<ImportLogicException>(() =>
+            _importLogic.ImportTasks(csvStream, ".csv", _admin));
+
+        var projectDirectory = Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName;
+        var logFilePath = Path.Combine(projectDirectory, $"ErroresImport-{_admin.Name}.txt");
+        Assert.IsTrue(File.Exists(logFilePath));
+
+        var logContent = File.ReadAllText(logFilePath);
+        Assert.IsTrue(logContent.Contains("Panel with name 'Nonexistent Panel' and team 'Team A' not found"));
+    }
+
+    [TestMethod]
+    public async Task ImportTasks_ExcelWithInvalidEpicId_LogsError()
+    {
+        var excelStream = new MemoryStream();
+
+        ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
+        using (var package = new ExcelPackage())
+        {
+            var worksheet = package.Workbook.Worksheets.Add("Sheet1");
+            worksheet.Cells[1, 1].Value = "Task 1";
+            worksheet.Cells[1, 2].Value = "Description 1";
+            worksheet.Cells[1, 3].Value = "2024-12-31";
+            worksheet.Cells[1, 4].Value = "Panel X";
+            worksheet.Cells[1, 5].Value = "Team A";
+            worksheet.Cells[1, 6].Value = "5";
+            worksheet.Cells[1, 7].Value = "999"; // Nonexistent Epic ID
+            package.SaveAs(excelStream);
         }
 
-        [TestMethod]
-        public void ImportTasksImportSuccessfullyWhenDataIsValid()
-        {
-            string[] lines = new string[]
-            {
-                "Task 1,Description 1,2024-12-31,Panel1,Team1"
-            };
+        excelStream.Position = 0;
 
-            _importLogic.ImportTasks(lines, _loggedUser);
+        await Assert.ThrowsExceptionAsync<ImportLogicException>(() =>
+            _importLogic.ImportTasks(excelStream, ".xlsx", _admin));
 
-            var panel = _panelRepository.FindByParameter("Panel1");
-            Assert.IsNotNull(panel);
-            Assert.IsNotNull(panel.ListPanelTask);
-            Assert.AreEqual(1, panel.ListPanelTask.Count);
-            Assert.AreEqual("Task 1", panel.ListPanelTask.First().TaskTitle);
-        }
+        var projectDirectory = Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName;
+        var logFilePath = Path.Combine(projectDirectory, $"ErroresImport-{_admin.Name}.txt");
+        Assert.IsTrue(File.Exists(logFilePath));
 
-        [TestMethod]
-        [ExpectedException(typeof(ImportLogicException))]
-        public void ImportTasksThrowExceptionWhenFileIsEmpty()
-        {
-
-            string[] lines = Array.Empty<string>();
-
-            _importLogic.ImportTasks(lines, _loggedUser);
-        }
-
-        [TestMethod]
-        public void ImportTasksLogErrorWhenLineHasIncorrectNumberOfColumns()
-        {
-            string[] lines = new string[]
-            {
-                "Task 1,Description 1,2024-12-31,Panel1"
-            };
-
-            var logFileName = $"ErrorsImport-{_loggedUser.Name}.txt";
-            var logFilePath =
-                Path.Combine(Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName,
-                    logFileName);
-
-            if (File.Exists(logFilePath))
-            {
-                File.Delete(logFilePath);
-            }
-
-            try
-            {
-                _importLogic.ImportTasks(lines, _loggedUser);
-            }
-            catch (ImportLogicException ex)
-            {
-                Assert.IsTrue(ex.Message.Contains("errors were logged"),
-                    $"The exception message was: {ex.Message}");
-            }
-
-            var panel = _panelRepository.FindByParameter("Panel1");
-            Assert.AreEqual(1, panel.ListPanelTask.Count);
-
-            Assert.IsTrue(File.Exists(logFilePath), "The log file was not created.");
-
-            var logContent = File.ReadAllText(logFilePath);
-            Assert.IsTrue(logContent.Contains("Wrong number of columns"),
-                $"The content of the log was: {logContent}");
-        }
-
-        [TestMethod]
-        public void ImportTasksLogErrorWhenDateFormatIsInvalid()
-        {
-            string[] lines = new string[]
-            {
-                "Task 1,Description 1,invalid-date,Panel1,Team1"
-            };
-
-            var logFileName = $"ErrorsImport-{_loggedUser.Name}.txt";
-            var logFilePath =
-                Path.Combine(Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName,
-                    logFileName);
-
-            if (File.Exists(logFilePath))
-            {
-                File.Delete(logFilePath);
-            }
-
-            try
-            {
-                _importLogic.ImportTasks(lines, _loggedUser);
-            }
-            catch (ImportLogicException ex)
-            {
-                Assert.IsTrue(ex.Message.Contains("errors were logged"),
-                    $"The exception message was: {ex.Message}");
-            }
-
-            var panel = _panelRepository.FindByParameter("Panel1");
-            Assert.AreEqual(1, panel.ListPanelTask.Count, "No tasks should have been added to the dashboard.");
-
-            Assert.IsTrue(File.Exists(logFilePath), "The log file was not created.");
-
-            var logContent = File.ReadAllText(logFilePath);
-            Assert.IsTrue(logContent.Contains("Invalid date format"),
-                $"The content of the log was: {logContent}");
-        }
-
-
-
-        [TestMethod]
-        public void ImportTasksLogErrorWhenPanelNotFound()
-        {
-            string[] lines = new string[]
-            {
-                "Task 1,Description 1,2024-12-31,NonExistentPanel,Team1"
-            };
-
-            var logFileName = $"ErrorsImport-{_loggedUser.Name}.txt";
-            var logFilePath =
-                Path.Combine(Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName,
-                    logFileName);
-
-            if (File.Exists(logFilePath))
-            {
-                File.Delete(logFilePath);
-            }
-
-            try
-            {
-                _importLogic.ImportTasks(lines, _loggedUser);
-            }
-            catch (ImportLogicException ex)
-            {
-                Assert.IsTrue(ex.Message.Contains("errors were logged"),
-                    $"The exception message was: {ex.Message}");
-            }
-
-            var panel = _panelRepository.FindByParameter("NonExistentPanel");
-            Assert.IsNull(panel, "The non-existent panel should not have been found.");
-
-            Assert.IsTrue(File.Exists(logFilePath), "The log file was not created.");
-
-            var logContent = File.ReadAllText(logFilePath);
-            Assert.IsTrue(logContent.Contains("Panel 'NonExistentPanel' not found"),
-                $"The content of the log was: {logContent}");
-        }
-
-
-        [TestMethod]
-        public void ImportTasksLogErrorWhenTaskAlreadyExistsInPanel()
-        {
-            string[] lines = new string[]
-            {
-                "Task 1,Description 1,2024-12-31,Panel1,Team1"
-            };
-
-            try
-            {
-                _importLogic.ImportTasks(lines, _loggedUser);
-            }
-            catch (ImportLogicException ex)
-            {
-                Assert.IsTrue(ex.Message.Contains("A task with title 'Task 1' already exists in panel 'Panel1'"));
-            }
-
-            var panel = _panelRepository.FindByParameter("Panel1");
-            Assert.AreEqual(1, panel.ListPanelTask.Count);
-        }
-
+        var logContent = File.ReadAllText(logFilePath);
+        Assert.IsTrue(logContent.Contains("Epic with ID 999 not found"));
     }
 }
-

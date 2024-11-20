@@ -1,11 +1,9 @@
 ﻿@page "/users/login"
-
-@using TaskPanel.Data
+@using BusinessLogic
 @using Dtos
-@using BusinessLogic;
 
-@inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
-@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject UsersBusinessLogic UsersBusinessLogic
+@inject SessionBusinessLogic SessionBusinessLogic
 @inject NavigationManager NavigationManager
 
 
@@ -31,7 +29,7 @@
 </div>
 
 @code {
-    private UserDto? _user = new UserDto();
+    private readonly UserDto? _user = new();
 
     private string? _errorMessage;
 
@@ -44,13 +42,12 @@
         try
         {
             SessionBusinessLogic.Login(_user);
-            NavigationManager.NavigateTo("/",  true);
+            NavigationManager.NavigateTo("/", true);
         }
         catch (Exception ex)
         {
             _errorMessage = $"Could not login: {ex.Message}";
         }
-
     }
 
 }

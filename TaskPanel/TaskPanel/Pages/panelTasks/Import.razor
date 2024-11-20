@@ -1,10 +1,101 @@
 ﻿@page "/panelTasks/import"
+@using BusinessLogic
+
+@inject SessionBusinessLogic SessionBusinessLogic
+@inject ImportBusinessLogic ImportBusinessLogic
+@inject NavigationManager NavigationManager
+
+<h3>Import Tasks</h3>
+
+<InputFile OnChange="OnInputFileChange" accept=".csv, .xlsx"/>
+<button class="btn btn-primary" @onclick="ProcessFile" disabled="@(!_fileLoaded)">Process File</button>
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <div class="alert alert-danger">@_errorMessage</div>
+}
+
+@if (!string.IsNullOrEmpty(_successMessage))
+{
+    <div class="alert alert-success">@_successMessage</div>
+}
+
+@code {
+    private string? _errorMessage = string.Empty;
+    private string? _successMessage = string.Empty;
+    private bool _fileLoaded; // Para habilitar el botón
+    private Stream? _fileStream; // Para almacenar el stream del archivo cargado
+    private string? _fileExtension; // Para almacenar la extensión del archivo cargado
+
+    private async Task OnInputFileChange(InputFileChangeEventArgs e)
+    {
+        try
+        {
+            var file = e.File;
+            if (file == null)
+            {
+                _errorMessage = "No file was uploaded.";
+                _fileLoaded = false;
+                return;
+            }
+
+            _fileExtension = Path.GetExtension(file.Name).ToLower();
+            if (_fileExtension != ".csv" && _fileExtension != ".xlsx")
+            {
+                _errorMessage = "Formato de archivo no soportado. Solo se permiten archivos .csv y .xlsx.";
+                _fileLoaded = false;
+                return;
+            }
+
+            _fileStream = file.OpenReadStream(); // Guarda el stream del archivo en memoria
+            _fileLoaded = true;
+            _errorMessage = string.Empty;
+            Console.WriteLine("File loaded successfully.");
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"{ex.Message}";
+            _fileLoaded = false;
+            Console.WriteLine($"Error loading file: {ex.Message}");
+        }
+    }
+
+    private async Task ProcessFile()
+    {
+        if (_fileStream == null || string.IsNullOrEmpty(_fileExtension))
+        {
+            _errorMessage = "Please load a file.";
+            return;
+        }
+
+        try
+        {
+            var loggedUser = SessionBusinessLogic.GetSessionUser();
+            await ImportBusinessLogic.ImportTasks(_fileStream, _fileExtension, loggedUser);
+            _successMessage = "Tasks imported successfully.";
+            _errorMessage = string.Empty;
+            Console.WriteLine("Tasks imported successfully.");
+        }
+        catch (Exception ex)
+        {
+            _successMessage = string.Empty;
+            _errorMessage = ex.Message;
+            Console.WriteLine($"Error importing tasks: {ex.Message}");
+        }
+    }
+
+}
+
+
+@*@page "/panelTasks/import"
 @using BusinessLogic;
 @using Domain
+
 
 @inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
 @inject BusinessLogic.ImportBusinessLogic ImportBusinessLogic
 @inject NavigationManager NavigationManager
+
 
 <h3>Import Tasks</h3>
 
@@ -78,4 +169,4 @@
             _errorMessage = ex.Message;
         }
     }
-}
+}*@

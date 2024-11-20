@@ -1,11 +1,10 @@
 ﻿@page "/panels/add"
-
+@using BusinessLogic
 @using Dtos
-@using BusinessLogic;
 
-@inject BusinessLogic.TeamsBusinessLogic TeamsBusinessLogic
-@inject BusinessLogic.PanelBusinessLogic PanelBusinessLogic
-@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject TeamsBusinessLogic TeamsBusinessLogic
+@inject PanelBusinessLogic PanelBusinessLogic
+@inject SessionBusinessLogic SessionBusinessLogic
 @inject NavigationManager NavigationManager
 
 <h1>Create Panel</h1>
@@ -38,10 +37,10 @@
 </form>
 
 @code {
-    private PanelDto _panel = new PanelDto();
-    private List<TeamDto>? _teams = new List<TeamDto>();
-    private String? _successMessage = string.Empty;
-    private String? _errorMessage = string.Empty;
+    private readonly PanelDto _panel = new();
+    private List<TeamDto>? _teams = new();
+    private string? _successMessage = string.Empty;
+    private string? _errorMessage = string.Empty;
 
     protected override async Task OnInitializedAsync()
     {
@@ -66,7 +65,7 @@
             _errorMessage = string.Empty;
             _successMessage = $"Panel {_panel.Name} created successfully";
             await Task.Delay(1000);
-            NavigationManager.NavigateTo($"/panels/list");
+            NavigationManager.NavigateTo("/panels/list");
         }
         catch (Exception ex)
         {

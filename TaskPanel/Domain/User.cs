@@ -5,17 +5,17 @@ namespace Domain;
  
  public class User
  {
+     private int _idUser;
      private String? _name;
      private String? _lastName;
      private String? _email;
      private DateTime _dateOfBirth;
      private String? _password;
      private String? _rol;
-     private List<Bin> _binUser = new List<Bin>(10);
      private static readonly Regex RegexName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
      private static readonly Regex RegexLastName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
      private static readonly Regex RegexEmail = new Regex(@"^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$");
-     private static readonly Regex RegexPassword = new Regex(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$.,-])");
+     private static readonly Regex RegexPassword = new Regex(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$.,\-!]).{8,}$");
      private static readonly Regex RegexRole = new Regex(@"^[a-zA-Z]+$");
      private Match? _matchName;
      private Match? _matchLastName;
@@ -24,9 +24,21 @@ namespace Domain;
      private Match? _matchRole;
      private const int maxCaractersOfEmail = 80;
      private const int minCaractersOfPassword = 8;
-
+     
+     
+     public int Id { get; set; }
      
 
+     public virtual List<Team> Teams { get; set; } = new List<Team>();
+    public virtual Bin? binUser { get; set; }
+
+    public virtual List<Notification> Notifications { get; set; } = new List<Notification>();
+    
+    public virtual List<Panel> Panels { get; set; } = new List<Panel>();
+
+
+
+     
      public string? Name
      {
          get { return _name; }
@@ -117,12 +129,11 @@ namespace Domain;
      
      public bool IsAdmin => Rol.ToLower() == "administrator";
      
-     public Bin BinUser { get; set; }
 
 
      public User()
      {
-         BinUser = new Bin(10); 
+         binUser = new Bin(10); 
 
      }
    
@@ -134,11 +145,9 @@ namespace Domain;
          DateOfBirth = dateOfBirth;
          Password = password;
          Rol = rol;
-         BinUser = new Bin(10);
+         binUser = new Bin(10);
      }
      
-     
-     // VALIDATES
      private void ValidateName(String name)
      {
          _matchName = RegexName.Match(name);

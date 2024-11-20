@@ -1,11 +1,10 @@
 ﻿@page "/teams/add"
-
+@using BusinessLogic
 @using Dtos
-@using BusinessLogic;
 
-@inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
-@inject BusinessLogic.TeamsBusinessLogic TeamsBusinessLogic
-@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject UsersBusinessLogic UsersBusinessLogic
+@inject TeamsBusinessLogic TeamsBusinessLogic
+@inject SessionBusinessLogic SessionBusinessLogic
 @inject NavigationManager NavigationManager
 
 
@@ -24,7 +23,7 @@
         </div>
         <div class=" w-75 d-flex flex-column px-3 py-3">
             <label for="MaxUsers">Max Users:</label>
-            <input type="number" min="1" name="MaxUsers"  @bind="_team.MaxUsers"/>
+            <input type="number" min="1" name="MaxUsers" @bind="_team.MaxUsers"/>
         </div>
         <div class=" w-75 d-flex flex-column px-3 py-3">
             <label for="Rol">Users:</label>
@@ -42,18 +41,18 @@
 </form>
 
 @code {
-    private readonly TeamDto  _team = new TeamDto();
-    private List<UserDto> ? _users;
-    private List<string>  _members = new List<string>();
+    private readonly TeamDto _team = new();
+    private List<UserDto>? _users;
+    private List<string> _members = new();
 
-    private String? _errorMessage;
-    private String? _successMessage;
+    private string? _errorMessage;
+    private string? _successMessage;
 
     protected override async Task OnInitializedAsync()
     {
-        _users =  UsersBusinessLogic.ConvertListToDto(UsersBusinessLogic.GetListUsers(SessionBusinessLogic.GetSessionUser()).ToList());
+        _users = UsersBusinessLogic.ConvertListToDto(UsersBusinessLogic.GetListUsers(SessionBusinessLogic.GetSessionUser()).ToList());
     }
-    
+
     private void OnUsersChanged(ChangeEventArgs e)
     {
         var selectedOptions = e.Value as IEnumerable<string>;

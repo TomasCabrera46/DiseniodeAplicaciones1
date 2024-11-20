@@ -2,5 +2,7 @@ namespace Domain.ExceptionsDomain;
 
 public class CommentException : Exception
 {
-    public CommentException(String message) : base(message){}
+    public CommentException(string message) : base(message)
+    {
+    }
 }

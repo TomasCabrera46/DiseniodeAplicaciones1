@@ -1,16 +1,16 @@
 using Domain;
-using Dtos;
+using Microsoft.EntityFrameworkCore;
 
 namespace Repository;
 
-public class PanelTasksRepositoryMemory : IRepository<PanelTask,string>
+public class PanelTasksRepositoryMemory : IRepository<PanelTask, string>
 {
-    private readonly List<PanelTask> _tasks;
+    private readonly SqlContext _context;
 
-    
-    public PanelTasksRepositoryMemory()
+
+    public PanelTasksRepositoryMemory(SqlContext context)
     {
-        _tasks = new List<PanelTask>();
+        _context = context;
     }
 
 
@@ -19,7 +19,9 @@ public class PanelTasksRepositoryMemory : IRepository<PanelTask,string>
         if (item == null)
             throw new ArgumentNullException(nameof(item));
 
-        _tasks.Add(item);
+        item.BinId ??= null;
+        _context.PanelTasks.Add(item);
+        _context.SaveChanges();
         return item;
     }
 
@@ -28,36 +30,105 @@ public class PanelTasksRepositoryMemory : IRepository<PanelTask,string>
         if (item == null)
             throw new ArgumentNullException(nameof(item));
 
-        _tasks.Remove(item);     }
+        var taskToRemove = _context.PanelTasks
+            .Include(t => t.Panel)
+            .Include(t => t.bin)
+            .FirstOrDefault(t => t.Id == item.Id);
 
-    public PanelTask FindByParameter(string t)
+        if (taskToRemove == null)
+            throw new InvalidOperationException("The task does not exist in the database.");
+
+        _context.PanelTasks.Remove(taskToRemove);
+        _context.SaveChanges();
+    }
+
+    public PanelTask FindByParameter(string taskTitle)
     {
-        if (string.IsNullOrWhiteSpace(t))
+        if (string.IsNullOrWhiteSpace(taskTitle))
+            throw new ArgumentException("The task title cannot be empty or null.", nameof(taskTitle));
+
+        taskTitle = taskTitle.Trim().ToLower();
+
+        Console.WriteLine($"Looking for task with title:'{taskTitle}'");
+
+        var allTasks = _context.PanelTasks
+            .Include(pt => pt.Panel)
+            .ThenInclude(p => p.Team)
+            .Include(pt => pt.bin)
+            .Where(pt => pt.Panel != null && pt.Panel.Team != null)
+            .ToList();
+
+        Console.WriteLine("All tasks in context before search:");
+        foreach (var t in allTasks)
+            Console.WriteLine(
+                $"Task: '{t.TaskTitle}', Panel: '{t.Panel?.PanelName}', Team: '{t.Panel?.Team?.TeamName}'");
+
+        var task = allTasks
+            .FirstOrDefault(t => string.Equals(t.TaskTitle.Trim(), taskTitle, StringComparison.OrdinalIgnoreCase));
+
+        if (task == null)
+            Console.WriteLine($"No task found with the title: '{taskTitle}'");
+        else
+            Console.WriteLine(
+                $"Task not found: '{task.TaskTitle}' in the panel: '{task.Panel?.PanelName}' and team: '{task.Panel?.Team?.TeamName}'");
+
+        return task;
+    }
+    
+    public PanelTask FindById(int id)
+    {
+        if (id < 1)
         {
-            throw new ArgumentException("The panel name cannot be empty or null.", nameof(t));
+            throw new ArgumentException("Panel Task Id must be at least 1.", nameof(id));
         }
 
-        return _tasks.FirstOrDefault(u => u.TaskTitle.ToLower().Equals(t.ToLower(), StringComparison.OrdinalIgnoreCase));    }
+        PanelTask task = _context.PanelTasks
+            .Include(pt => pt.Panel)
+            .ThenInclude(p => p.Team)
+            .Include(pt => pt.bin) 
+            .FirstOrDefault(pt => pt.Id == id); 
+        return task;
+    }
 
     public IList<PanelTask> GetList()
     {
-        return _tasks;
+        return _context.PanelTasks
+            .Include(pt => pt.Panel)
+            .ThenInclude(p => p.Team)
+            .Include(pt => pt.bin)
+            .ToList();
     }
+
 
     public bool Exists(string key)
     {
-        throw new NotImplementedException();
+        return _context.PanelTasks.Any(t => t.TaskTitle.Equals(key, StringComparison.OrdinalIgnoreCase));
     }
 
     public void Update(PanelTask item)
     {
         var existingItem = FindByParameter(item.TaskTitle);
+    
         if (existingItem != null)
         {
-            _tasks.Remove(existingItem);
-            _tasks.Add(item);
-        }    
+            existingItem.TaskTitle = item.TaskTitle;
+            existingItem.TaskDescription = item.TaskDescription;
+            existingItem.TaskPriority = item.TaskPriority;
+            existingItem.TaskStatus = item.TaskStatus;
+            existingItem.TaskExpirationDate = item.TaskExpirationDate;
+            existingItem.EstimateTime = item.EstimateTime;
+            existingItem.RealTime = item.RealTime;
+            existingItem.Panel = item.Panel;
+            existingItem.BinId = item.BinId;
+            existingItem.IsInBin = item.IsInBin;
+
+            _context.SaveChanges();
+        }
+        else
+        {
+            throw new InvalidOperationException("The item to update was not found in the database.");
+        }
     }
-    
-    
+
+
 }

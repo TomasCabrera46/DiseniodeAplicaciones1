@@ -1,41 +1,99 @@
+using Microsoft.EntityFrameworkCore;
+
 namespace Repository;
 
 public class BinRepositoryMemory : IRepository<Bin, string>
 {
-    private readonly List<Bin> _bins;
-    
+    private readonly SqlContext _context;
+
+    public BinRepositoryMemory(SqlContext context)
+    {
+        _context = context;
+    }
+
     public BinRepositoryMemory()
     {
-        _bins = new List<Bin>();
+        throw new NotImplementedException();
     }
 
     public Bin Add(Bin item)
     {
-        throw new NotImplementedException();
+        if (item == null)
+            throw new ArgumentNullException(nameof(item));
+
+        _context.Bin.Add(item);
+        _context.SaveChanges();
+        return item;
     }
 
     public void Remove(Bin item)
     {
-        throw new NotImplementedException();
+        if (item == null)
+            throw new ArgumentNullException(nameof(item));
+
+        _context.Bin.Remove(item);
+        _context.SaveChanges();
     }
 
-    public Bin FindByParameter(string t)
+    public Bin FindByParameter(string email)
     {
-        throw new NotImplementedException();
-    }
+        if (string.IsNullOrWhiteSpace(email))
+            throw new ArgumentException("The parameter cannot be empty or null.", nameof(email));
 
+        var loweredEmail = email.ToLower();
+
+        return _context.Bin
+            .Include(b => b.Tasks)
+            .Include(b => b.userBin)
+            .FirstOrDefault(b => b.userBin.EmailAddress.ToLower() == loweredEmail);
+    }
+    
+    public Bin FindById(int id)
+    {
+        if (id < 1)
+        {
+            throw new ArgumentException("Id must be at least 1.", nameof(id));
+        }
+
+        return _context.Bin
+            .Include(b => b.Tasks)
+            .Include(b => b.userBin)
+            .FirstOrDefault(b => b.Id == id);
+    }
+    
     public IList<Bin> GetList()
     {
-        throw new NotImplementedException();
+        return _context.Bin.Include(b => b.Tasks).ToList();
     }
 
-    public bool Exists(string key)
+    public bool Exists(string binId)
     {
-        throw new NotImplementedException();
+        if (int.TryParse(binId, out var parsedBinId)) return _context.Bin.Any(b => b.Id == parsedBinId);
+
+        throw new ArgumentException("The binId provided is invalid.");
     }
 
     public void Update(Bin item)
     {
-        throw new NotImplementedException();
+        if (item == null)
+            throw new ArgumentNullException(nameof(item));
+
+        var existingItem = _context.Bin.Include(b => b.Tasks).FirstOrDefault(b => b.Id == item.Id);
+
+        if (existingItem != null)
+        {
+            existingItem.CantAct = item.CantAct;
+            existingItem.CantMax = item.CantMax;
+            existingItem.UserId = item.UserId;
+
+            _context.SaveChanges();
+        }
+    }
+
+
+    public void Clear()
+    {
+        _context.Bin.RemoveRange(_context.Bin);
+        _context.SaveChanges();
     }
 }

@@ -1,10 +1,9 @@
 ﻿@page "/users/add"
-
+@using BusinessLogic
 @using Dtos
-@using BusinessLogic;
 
-@inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
-@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject UsersBusinessLogic UsersBusinessLogic
+@inject SessionBusinessLogic SessionBusinessLogic
 @inject NavigationManager NavigationManager
 
 <h1>Create User</h1>
@@ -47,10 +46,10 @@
 </form>
 
 @code {
-    private UserDto? user = new UserDto();
+    private readonly UserDto? user = new();
 
-    private String? _errorMessage = string.Empty;
-    private String? _successMessage = string.Empty;
+    private string? _errorMessage = string.Empty;
+    private string? _successMessage = string.Empty;
 
     protected override async Task OnInitializedAsync()
     {
@@ -66,12 +65,12 @@
             _errorMessage = string.Empty;
             _successMessage = $"User {user.Name + " " + user.LastName} created successfully";
             await Task.Delay(1000);
-            NavigationManager.NavigateTo($"/users/list");
+            NavigationManager.NavigateTo("/users/list");
         }
         catch (Exception ex)
         {
             _successMessage = string.Empty;
-            _errorMessage = $"Error updating user {user.Name + " " + user.LastName}: {ex.Message}";
+            _errorMessage = $"Error creating user {user.Name + " " + user.LastName}: {ex.Message}";
         }
     }
 

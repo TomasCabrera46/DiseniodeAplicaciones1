@@ -7,90 +7,159 @@ namespace BusinessLogic;
 
 public class BinBusinessLogic
 {
-    public BinBusinessLogic()
+    private readonly IRepository<Bin, string> _binrepository;
+    private readonly SessionBusinessLogic _sessionBusinessLogic;
+    private readonly IRepository<PanelTask, string> _taskrepository;
+
+    public BinBusinessLogic(IRepository<PanelTask, string> taskrepository, IRepository<Bin, string> binrepository,
+        SessionBusinessLogic sessionBusinessLogic)
     {
+        _taskrepository = taskrepository;
+        _binrepository = binrepository;
+        _sessionBusinessLogic = sessionBusinessLogic;
     }
 
     public bool IsBinFull(User user)
     {
-        return user.BinUser.CantAct >= user.BinUser.CantMax;
+        if (user == null) throw new ArgumentNullException(nameof(user), "User cannot be null.");
+
+        if (user.binUser == null) throw new InvalidOperationException("User's bin is not initialized.");
+
+        return user.binUser.CantAct >= user.binUser.CantMax;
     }
 
     public void AddTaskToBin(PanelTask task, User user)
     {
-        task.IsInBin = true;
-        if (user.BinUser.CantAct >= 10)
-        {
-            throw new BinLogicException("Papelera llena");
-        }
+        if (user == null) throw new ArgumentNullException(nameof(user), "User cannot be null.");
 
-        user.BinUser.AddTask(task);
-        user.BinUser.CantAct++;
+        var userBin = _binrepository.FindByParameter(user.EmailAddress);
+
+        if (userBin == null) throw new InvalidOperationException("The user's Bin does not exist in the repository.");
+
+        if (userBin.CantAct >= userBin.CantMax)
+            throw new BinLogicException("The bin is full.");
+
+        task.BinId = userBin.Id;
+        task.IsInBin = true;
+        _taskrepository.Update(task);
+
+        userBin.CantAct++;
+        _binrepository.Update(userBin);
+        _sessionBusinessLogic.RefreshSessionUser();
     }
 
-    public void DeleteTask(PanelTaskDto task, User loggedUser)
+
+    public void RemoveTaskFromBin(PanelTask task, User user)
     {
-        PanelTask taskInBin = loggedUser.BinUser.Tasks.FirstOrDefault(t =>
-            t.TaskTitle.ToLower().Equals(task.Title.ToLower(), StringComparison.Ordinal) &&
-            t.Panel.PanelName.ToLower().Equals(task.PanelName.ToLower(), StringComparison.Ordinal));
+        if (user == null)
+        {
+            throw new ArgumentNullException(nameof(user), "User cannot be null.");
+        }
+
+        var userBin = _binrepository.FindByParameter(user.EmailAddress);
+
+        if (userBin == null)
+        {
+            throw new InvalidOperationException("The user's Bin does not exist in the repository.");
+        }
+
+        if (task.BinId != userBin.Id)
+            throw new BinLogicException("The task is not in the user's bin.");
+
+        task.BinId = null;
+        task.IsInBin = false;
+        _taskrepository.Update(task);
+
+        userBin.CantAct--;
+        _binrepository.Update(userBin);
+        _sessionBusinessLogic.RefreshSessionUser();
+    }
+
+
+    public void DeleteTask(PanelTaskDto taskDto, User loggedUser)
+    {
+        if (loggedUser == null) throw new BinLogicException("Invalid user.");
+
+        var userBin = _binrepository.FindByParameter(loggedUser.EmailAddress);
+        if (userBin == null || userBin.Tasks == null)
+            throw new BinLogicException("The user's bin does not contain any tasks.");
+
+        var taskInBin = userBin.Tasks.FirstOrDefault(t =>
+            t.TaskTitle != null &&
+            string.Equals(t.TaskTitle, taskDto.Title, StringComparison.OrdinalIgnoreCase) &&
+            t.Panel?.PanelName == taskDto.PanelName);
+
         if (taskInBin != null)
         {
-            loggedUser.BinUser.RemoveTask(taskInBin);
-            loggedUser.BinUser.CantAct--;
+            userBin.RemoveTask(taskInBin);
+            userBin.CantAct--;
+
+            _binrepository.Update(userBin);
+            _taskrepository.Remove(taskInBin);
+
+            _sessionBusinessLogic.RefreshSessionUser();
         }
         else
         {
-            throw new BinLogicException("Task not found in the recycle bin.");
+            throw new BinLogicException("Task not found in the trash.");
         }
     }
+
 
     public List<PanelTaskDto> GetUserBinTasks(User loggedUser)
     {
-        if (loggedUser == null)
-        {
-            throw new BinLogicException("Please sign in.");
-        }
+        if (loggedUser == null) throw new BinLogicException("Please sign in.");
 
-        if (loggedUser.BinUser == null)
-        {
-            throw new BinLogicException("The Bin is null.");
-        }
+        _sessionBusinessLogic.RefreshSessionUser();
+        List<PanelTask> taskss = _taskrepository.GetList().ToList();
+            var tasks = taskss
+            .Where(t => t.IsInBin && t.BinId == loggedUser.binUser.Id)
+            .ToList();
 
-        if (loggedUser.BinUser.Tasks == null)
-        {
-            throw new BinLogicException("The Bin tasks is null.");
-        }
-
-        if (loggedUser.BinUser.Tasks.Count == 0)
+        if (!tasks.Any())
         {
             throw new BinLogicException("The Bin is empty.");
         }
-
-        return ConvertListToDto(loggedUser.BinUser.Tasks.ToList());
+        return ConvertListToDto(tasks);
     }
 
-    public void DeleteAllTasks(User loogedUser)
+
+    public void DeleteAllTasks(User loggedUser)
     {
-        if (loogedUser == null)
+        if (loggedUser == null) throw new BinLogicException("Invalid user.");
+        
+        var userBin = _binrepository.FindByParameter(loggedUser.EmailAddress);
+        if (userBin == null || userBin.Tasks == null || !userBin.Tasks.Any())
+            throw new BinLogicException("The user's trash contains no tasks.");
+
+        var tasksToDelete = new List<PanelTask>(userBin.Tasks);
+
+        foreach (var task in tasksToDelete)
         {
-            throw new BinLogicException("Please login to delete bin.");
+            var taskDto = new PanelTaskDto
+            {
+                Title = task.TaskTitle,
+                PanelName = task.Panel?.PanelName
+            };
+
+            DeleteTask(taskDto, loggedUser);
         }
 
-        loogedUser.BinUser.Tasks = new List<PanelTask>();
-        loogedUser.BinUser.CantAct = 0;
+        userBin.Tasks.Clear();
+        userBin.CantAct = 0;
+
+        _binrepository.Update(userBin);
+        _sessionBusinessLogic.RefreshSessionUser();
     }
 
     public List<PanelTaskDto> ConvertListToDto(List<PanelTask> list)
     {
-        if (list == null)
-        {
-            throw new BinLogicException("Bin is null.");
-        }
+        if (list == null) throw new BinLogicException("Bin is null.");
 
-        List<PanelTaskDto> dtos = new List<PanelTaskDto>();
+        var dtos = new List<PanelTaskDto>();
         foreach (var panelTask in list)
         {
-            PanelTaskDto panelTaskDto = ConvertToDto(panelTask);
+            var panelTaskDto = ConvertToDto(panelTask);
             dtos.Add(panelTaskDto);
         }
 
@@ -99,20 +168,17 @@ public class BinBusinessLogic
 
     public PanelTaskDto ConvertToDto(PanelTask task)
     {
-        if (task == null)
-        {
-            throw new ArgumentNullException(nameof(task), "TeamDto can not be null.");
-        }
+        if (task == null) throw new ArgumentNullException(nameof(task), "TeamDto can not be null.");
 
-        return new PanelTaskDto()
+        return new PanelTaskDto
         {
-            Title = task?.TaskTitle ?? "Task title", 
+            Title = task?.TaskTitle ?? "Task title",
             Description = task?.TaskDescription ?? "Task Description",
             Status = task?.TaskStatus ?? string.Empty,
             Priority = task?.TaskPriority ?? "low",
             ExpirationDate = task?.TaskExpirationDate ?? DateTime.MinValue,
             PanelName = task?.Panel?.PanelName ?? "Panel Name",
-            PanelTeam = task?.Panel?.PanelTeam?.TeamName ?? "Team Name"
+            PanelTeam = task?.Panel?.Team?.TeamName ?? "Team Name"
         };
     }
 }

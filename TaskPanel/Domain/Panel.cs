@@ -7,12 +7,23 @@ public class Panel
 {
     private String? _panelName;
     private String? _panelDescription;
-    private User? _creatorUser;
-    private Team? _panelTeam;
     private Match? _matchPanelName;
     private Match? _matchPanelDescription;
     private static readonly Regex RegexPanelName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
 
+    public int Id { get; set; }
+    
+    public int TeamId { get; set; }
+    public virtual Team Team { get; set; }
+    
+    public int? CreatorUserId { get; set; }
+    
+    public virtual User? CreatorUser { get; set; }
+    
+    public virtual List<PanelTask> Tasks { get; set; }
+    public virtual List<Epic> Epics { get; set; }
+
+    
     public string? PanelName
     {
         get {return _panelName;}
@@ -36,40 +47,23 @@ public class Panel
             _panelDescription = value;
         }
     }
-
-    public User CreatorUser
-    {
-        get { return _creatorUser; }
-        set
-        {
-            if (value == null)
-                throw new PanelException("The panel must have a creator user");
-            ValidatePanelCreator(value);
-            _creatorUser = value;
-        }
-    }
     
-    public Team PanelTeam
-    {
-        get { return _panelTeam; }
-        set => _panelTeam = value ?? throw new PanelException("The panel must have a team associated");
-    }
-    
-    public List<PanelTask> ListPanelTask { get; set; } = new List<PanelTask>();
 
     public Panel()
     {
-        
+        Tasks = new List<PanelTask>();
+
     }
     
     public Panel(string panelName, string panelDescription, User creatorPanelUser, Team panelTeam,List<PanelTask> panelTasks)
     {
         PanelName = panelName;
         PanelDescription = panelDescription;
-        PanelTeam = panelTeam;
         ValidatePanelCreator(creatorPanelUser);
         CreatorUser = creatorPanelUser;
-        ListPanelTask = panelTasks;
+        Tasks = new List<PanelTask>();
+
+        
     }
     
     private void ValidatePanelName(String panelName)
@@ -89,7 +83,7 @@ public class Panel
     private void ValidatePanelCreator(User creatorUser)
     {
 
-        if (_panelTeam != null && (!_panelTeam.ListUser.Contains(creatorUser) && creatorUser.Rol != "administrator"))
+        if (Team != null && (!Team.Users.Contains(creatorUser) && creatorUser.Rol != "administrator"))
         {
            throw new PanelException("The creator user does not belong to the assigned team.");
         }

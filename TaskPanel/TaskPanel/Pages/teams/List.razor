@@ -1,12 +1,11 @@
 ﻿@page "/teams/list"
+@using BusinessLogic
+@using Dtos
 
 <PageTitle>List Teams</PageTitle>
 
-@using Dtos
-@using BusinessLogic;
-
-@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
-@inject BusinessLogic.TeamsBusinessLogic TeamsBusinessLogic
+@inject SessionBusinessLogic SessionBusinessLogic
+@inject TeamsBusinessLogic TeamsBusinessLogic
 @inject NavigationManager NavigationManager
 
 <h1>List Teams</h1>
@@ -33,13 +32,15 @@ else
         </thead>
         <tbody>
         @foreach (var team in _teams)
-        { 
+        {
             <tr>
                 <td>@team.Name</td>
                 <td>@team.CreationDate.ToShortDateString()</td>
                 <td>@team.Description</td>
                 <td>@team.MaxUsers</td>
-                <td><button class="btn btn-primary mx-1" @onclick="() => NavigateToUser(team)">Edit</button><button class="btn btn-danger" @onclick="() => DeleteTeam(team)">Delete</button></td>
+                <td>
+                    <button class="btn btn-primary mx-1" @onclick="() => NavigateToUser(team)">Edit</button><button class="btn btn-danger" @onclick="() => DeleteTeam(team)">Delete</button>
+                </td>
             </tr>
         }
         </tbody>
@@ -47,14 +48,14 @@ else
 }
 
 @code {
-    private List<TeamDto>? _teams = new List<TeamDto>();
-    
-    private String? _errorMessage = string.Empty;
+    private List<TeamDto>? _teams = new();
+
+    private string? _errorMessage = string.Empty;
 
 
     protected override async Task OnInitializedAsync()
     {
-        LoadTeams();    
+        LoadTeams();
     }
 
     private void LoadTeams()
@@ -69,7 +70,7 @@ else
             _errorMessage = $"Error getting teams: {ex.Message}";
         }
     }
-    
+
     private void DeleteTeam(TeamDto teamDto)
     {
         try
@@ -80,13 +81,14 @@ else
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Error deleting team {teamDto.Name}: {ex.Message}";;
+            _errorMessage = $"Error deleting team {teamDto.Name}: {ex.Message}";
+            ;
         }
     }
-    
+
     private void NavigateToUser(TeamDto teamDto)
     {
-        string encodedName = Uri.EscapeDataString(teamDto.Name);
+        var encodedName = Uri.EscapeDataString(teamDto.Name);
         NavigationManager.NavigateTo($"/teams/edit/{encodedName}");
     }
 

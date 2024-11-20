@@ -1,51 +1,49 @@
+using System.ComponentModel.DataAnnotations.Schema;
 using Domain;
 
 public class Bin
 {
-    private List<PanelTask> _tasks = new List<PanelTask>();
-    private int _cantMax;
-    private int _cantAct;
-
-    public List<PanelTask> Tasks
-    {
-        get { return _tasks; }
-        set { _tasks = value;}
-    }
-
-    public int CantMax
-    {
-        get { return _cantMax; }
-        set { _cantMax = value; }
-    }
-
-    public int CantAct
-    {
-        get { return _cantAct; }
-        set => _cantAct = value;
-    }
-
-
     public Bin()
     {
         CantMax = 10;
-
+        CantAct = 0;
+        Tasks = new List<PanelTask>();
     }
 
     public Bin(int cantMax)
     {
-        _tasks = new List<PanelTask>();
-        _cantMax = 10;
-        _cantAct = 0;
+        CantMax = cantMax;
+        CantAct = 0;
+        Tasks = new List<PanelTask>();
     }
+
+    public virtual List<PanelTask> Tasks { get; set; }
+
+    public int Id { get; set; }
+
+    public virtual User? userBin { get; set; }
+
+    [ForeignKey("User")] public int? UserId { get; set; }
+
+    public int CantMax { get; set; }
+
+    public int CantAct { get; set; }
 
     public void RemoveTask(PanelTask task)
     {
+        if (task == null) throw new ArgumentNullException(nameof(task), "The task cannot be null.");
+
+        if (!Tasks.Contains(task))
+            throw new InvalidOperationException("The task is not found in the task list.");
+
         Tasks.Remove(task);
     }
 
-
     public void AddTask(PanelTask task)
     {
+        if (task == null) throw new ArgumentNullException(nameof(task), "The task cannot be null.");
+
+        task.BinId = Id;
         Tasks.Add(task);
     }
 }

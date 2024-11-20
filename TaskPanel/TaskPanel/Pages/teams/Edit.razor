@@ -1,11 +1,10 @@
 ﻿@page "/teams/edit/{Name}"
-
+@using BusinessLogic
 @using Dtos
-@using BusinessLogic;
 
-@inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
-@inject  BusinessLogic.TeamsBusinessLogic TeamsBusinessLogic
-@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject UsersBusinessLogic UsersBusinessLogic
+@inject  TeamsBusinessLogic TeamsBusinessLogic
+@inject SessionBusinessLogic SessionBusinessLogic
 @inject NavigationManager NavigationManager
 
 
@@ -38,12 +37,12 @@
 </form>
 
 @code {
-    private TeamDto? _team = new TeamDto();
+    private TeamDto? _team = new();
     private List<UserDto>? _users;
-    private List<string> _members = new List<string>();
+    private List<string> _members = new();
 
-    private String? _errorMessage;
-    private String? _successMessage;
+    private string? _errorMessage;
+    private string? _successMessage;
 
     [Parameter] public string Name { get; set; }
 
@@ -63,10 +62,9 @@
     {
         try
         {
-            var result = TeamsBusinessLogic.getTeamForFront(Name);
+            var result = TeamsBusinessLogic.GetTeamForFront(Name);
             _team = result.Item1;
             _members = result.Item2;
-
         }
         catch (Exception ex)
         {
