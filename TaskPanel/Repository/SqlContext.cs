@@ -72,6 +72,7 @@ public class SqlContext : DbContext
             .WithOne(p => p.Epic)
             .HasForeignKey(p => p.EpicId)
             .OnDelete(DeleteBehavior.NoAction);
+        
         modelBuilder.Entity<User>()
             .HasMany(t => t.Notifications)
             .WithOne(p => p.User)

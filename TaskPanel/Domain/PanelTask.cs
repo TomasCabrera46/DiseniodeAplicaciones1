@@ -12,31 +12,32 @@ public class PanelTask
     private String? _taskStatus;
     private List<Comment> _listComents;
     private bool _finished;
-    private int _estimatedEffort; // hacer el resto de las cosas
-    private int _realEffort;// lo  mismo
+    private int _estimatedEffort;
+    private int _realEffort;
     private Match? _matchTaskTitle;
     private static readonly Regex RegexTaskTitle = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
 
 
-    public int Id { get; set; }    
-    
-    public int PanelId {get; set;}
-    
+    public int Id { get; set; }
+
+    public int PanelId { get; set; }
+
     public virtual Panel Panel { get; set; }
     public int? EpicId { get; set; }
     public virtual Epic? Epic { get; set; }
-    
+
     public virtual List<Comment> Comments { get; set; }
 
     public int? BinId { get; set; }
-    
+
     public virtual Bin? bin { get; set; }
-    
+
     public Boolean Finished
     {
         get { return _finished; }
         set { _finished = value; }
     }
+
     public string? TaskTitle
     {
         get { return _taskTitle; }
@@ -101,7 +102,7 @@ public class PanelTask
             _taskStatus = value.ToLower();
         }
     }
-    
+
     /*public Panel Panel
         {
             get {
@@ -110,29 +111,28 @@ public class PanelTask
             set => _panel = value ?? throw new PanelException("The panelTask must have a panel associated");
         }*/
 
-    public bool IsInBin { get; set; } = false; 
-    
+    public bool IsInBin { get; set; } = false;
+
     public int EstimateTime { get; set; }
     public int RealTime { get; set; }
 
-        public PanelTask()
-        {
-            
+    public PanelTask()
+    {
     }
 
-        public PanelTask(string taskTitle, string taskPriority, string taskDescription, DateTime taskExpirationDate,
-            Panel panel, string taskStatus,int estimateTime, int realTime)
-        {
-            TaskTitle = taskTitle;
-            TaskPriority = taskPriority;
-            TaskDescription = taskDescription;
-            Panel = panel;
-            TaskExpirationDate = taskExpirationDate;
-            EstimateTime = estimateTime;
-            RealTime = 0;
-            TaskStatus = taskStatus;
-            Finished = false;
-        }
+    public PanelTask(string taskTitle, string taskPriority, string taskDescription, DateTime taskExpirationDate,
+        Panel panel, string taskStatus, int estimateTime, int realTime)
+    {
+        TaskTitle = taskTitle;
+        TaskPriority = taskPriority;
+        TaskDescription = taskDescription;
+        Panel = panel;
+        TaskExpirationDate = taskExpirationDate;
+        EstimateTime = estimateTime;
+        RealTime = 0;
+        TaskStatus = taskStatus;
+        Finished = false;
+    }
 
     private void ValidateTaskTitle(String taskTitle)
     {
