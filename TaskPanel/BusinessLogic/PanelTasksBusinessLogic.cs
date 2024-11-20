@@ -56,7 +56,6 @@ public class PanelTasksBusinessLogic
     {
         Console.WriteLine($"Attempting to move task with id: {id} to bin");
 
-        // Llama a GetTask con los nombres del panel y equipo si están disponibles
         var task = _taskrepository.FindById(id);
         if (task == null)
         {
@@ -107,11 +106,6 @@ public class PanelTasksBusinessLogic
 
     public List<PanelTask> FindByIds(List<int> ids)
     {
-        /*if (ids == null || !ids.Any())
-        {
-            throw new ArgumentException("The list of IDs cannot be null or empty.", nameof(ids));
-        }*/
-
         return _taskrepository.GetList()
             .Where(task => ids.Contains(task.Id) && !task.IsInBin && task.TaskExpirationDate >= DateTime.Now.Date)
             .ToList();

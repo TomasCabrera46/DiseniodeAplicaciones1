@@ -1,4 +1,5 @@
-/*using System.Text;
+/*
+using System.Text;
 using Domain;
 using Repository;
 using BusinessLogic.ExceptionBusinessLogic;
@@ -17,6 +18,7 @@ namespace BusinessLogic.Test;
         private IRepository<User, string> _userRepository;
         private IRepository<Team, string> _teamRepository;
         private IRepository<Bin, string> _binRepository;
+        private IRepository<Epic, int> _epicRepository;
         
         private PanelBusinessLogic _panelLogic;
         private UsersBusinessLogic _usersLogic;
@@ -42,11 +44,12 @@ namespace BusinessLogic.Test;
             _userRepository = new UserRepositoryMemory(_context);
             _teamRepository = new TeamsRepositoryMemory(_context);
             _binRepository = new BinRepositoryMemory(_context);
+            _epicRepository = new EpicRepositoryMemory(_context);
             
             _usersLogic = new UsersBusinessLogic(_userRepository, _binRepository);
             _teamLogic = new TeamsBusinessLogic(_teamRepository, _usersLogic, _panelRepository);
             _panelLogic = new PanelBusinessLogic(_panelRepository, _usersLogic, _teamRepository, _teamLogic, _userRepository);
-            _importLogic = new ImportBusinessLogic(_panelRepository, _panelTaskRepository);
+            _importLogic = new ImportBusinessLogic(_panelRepository, _panelTaskRepository,_epicRepository);
             
             
             _admin = new User
@@ -255,6 +258,6 @@ namespace BusinessLogic.Test;
         }
 
     }
+    */
 
-*/
 

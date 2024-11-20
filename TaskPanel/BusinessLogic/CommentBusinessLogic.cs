@@ -48,6 +48,14 @@ public class CommentBusinessLogic
         }
 
         User user = _sessionBusinessLogic.GetSessionUser();
+        if (user == null)
+        {
+            throw new CommentLogicException("No user is currently logged in.");
+        }
+        if (taskPanel.Panel == null || taskPanel.Panel.Team == null || taskPanel.Panel.Team.Users == null)
+        {
+            throw new CommentLogicException("The panel, team, or users list is not properly initialized.");
+        }
 
         if (!taskPanel.Panel.Team.Users.Contains(user) && !user.IsAdmin)
         {
@@ -61,9 +69,11 @@ public class CommentBusinessLogic
             throw new CommentLogicException(
                 $"There is already a comment by this title in this task:'{newComment.Title}' .");
 
-        var creatorUser =
-            _userRepository.FindByParameter(user
-                .EmailAddress); 
+        var creatorUser = _userRepository.FindByParameter(user.EmailAddress); 
+        if (creatorUser == null)
+        {
+            throw new CommentLogicException("The user could not be found in the repository.");
+        }
         newComment.CreatorComment = creatorUser;
         Comment comment = ConvertToDomain(newComment, taskPanel);
         _commentRepository.Add(comment);

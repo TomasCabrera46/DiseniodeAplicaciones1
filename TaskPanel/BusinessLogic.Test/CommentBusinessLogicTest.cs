@@ -1,4 +1,4 @@
-/*
+
 using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
 using Dtos;
@@ -16,18 +16,21 @@ public class CommentBusinessLogicTest
     private CommentRepositoryMemory _commentRepository;
     private UserRepositoryMemory _userRepository;
     private BinRepositoryMemory _binRepository;
+    private SessionRepository _sessionRepository;
     
-    private PanelBusinessLogic _panelLogic;
     private PanelTasksBusinessLogic _tasksLogic;
     private CommentBusinessLogic _commentLogic;
     private UsersBusinessLogic _userLogic;
     private BinBusinessLogic _binLogic;
     private TeamsBusinessLogic _teamsLogic;
+    private PanelBusinessLogic _panelLogic;
+    private SessionBusinessLogic _sessionBusinessLogic;
 
     private SqlContext _context;
     private User _admin;
     private User _user;
     private User _userNotInTeam;
+    private UserDto _adminDto;
 
     [TestInitialize]
     public void Setup()
@@ -44,14 +47,15 @@ public class CommentBusinessLogicTest
         _commentRepository = new CommentRepositoryMemory(_context);
         _userRepository = new UserRepositoryMemory(_context);
         _binRepository = new BinRepositoryMemory(_context);
+        _sessionRepository = new SessionRepository();
         
         _userLogic = new UsersBusinessLogic(_userRepository, _binRepository);
         _teamsLogic = new TeamsBusinessLogic(_teamRepository, _userLogic, _panelRepository);
-        _panelLogic = new PanelBusinessLogic(_panelRepository, _userLogic, _teamRepository, _teamsLogic, _userRepository);
-        _binLogic = new BinBusinessLogic(_tasksRepository, _binRepository, new SessionBusinessLogic(_userRepository, new SessionRepository()));
-        _tasksLogic = new PanelTasksBusinessLogic(_tasksRepository, _panelLogic, _panelRepository,
-            _teamRepository , _binLogic, _userRepository);
-        _commentLogic = new CommentBusinessLogic(_commentRepository,_userRepository, _teamRepository, _userLogic, _tasksLogic);
+        _sessionBusinessLogic = new SessionBusinessLogic(_userRepository, _sessionRepository);
+        _panelLogic = new PanelBusinessLogic(_panelRepository, _userLogic, _teamRepository ,_teamsLogic, _userRepository);
+        _binLogic = new BinBusinessLogic(_tasksRepository, _binRepository, _sessionBusinessLogic);
+        _tasksLogic = new PanelTasksBusinessLogic(_tasksRepository, _panelRepository, _binLogic, _sessionBusinessLogic);
+        _commentLogic = new CommentBusinessLogic(_commentRepository,_userRepository, _teamRepository, _tasksLogic, _sessionBusinessLogic);
         
         _context.Database.EnsureDeleted();
         _context.Database.EnsureCreated();
@@ -86,17 +90,36 @@ public class CommentBusinessLogicTest
             Rol = "user"
         };
         
+        _adminDto = new UserDto()
+        {
+            Name = "Javier",
+            LastName = "Gonazalez",
+            Email = "javier@domain.com",
+            DateOfBirth = new DateTime(1990, 1, 1),
+            Password = "Passw-123",
+            Rol = "administrator"
+        };
+        
         _userRepository.Add(_admin);
         _userRepository.Add(_user);
         _userRepository.Add(_userNotInTeam);
+        _userLogic.AddUser(_admin, _adminDto);
+        _sessionBusinessLogic.Login(_adminDto);
         
+    }
+    
+    [TestCleanup]
+    public void Cleanup()
+    {
+        _context.Database.EnsureDeleted();
+        _context.Dispose();
     }
 
     [TestMethod]
     public void GetCommentsFromTasksValidTaskReturnsComments()
     {
         Panel panel = new Panel { PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
-        PanelTask task= new PanelTask { TaskTitle = "Task 3", Panel = panel };
+        PanelTask task= new PanelTask { Id = 1, TaskTitle = "Task 3", Panel = panel };
         Comment comment1 = new Comment("Comment 1", "Body 1", task, _admin);
         Comment comment2 = new Comment("Comment 2", "Body 2", task, _admin);
 
@@ -105,7 +128,7 @@ public class CommentBusinessLogicTest
         _commentRepository.Add(comment1);
         _commentRepository.Add(comment2);
 
-        List<CommentDto> result = _commentLogic.GetCommentsFromTasks("Panel A", "Team A", "Task 3");
+        List<CommentDto> result = _commentLogic.GetCommentsFromTasks(1);
 
         Assert.AreEqual(2, result.Count);
         Assert.AreEqual("Comment 1", result[0].Title);
@@ -117,7 +140,7 @@ public class CommentBusinessLogicTest
     public void GetCommentsFromTasksTaskNotFoundReturnsEmptyList()
     {
 
-        List<CommentDto> result = _commentLogic.GetCommentsFromTasks("Nonexistent Panel", "Nonexistent Team", "Nonexistent Task");
+        List<CommentDto> result = _commentLogic.GetCommentsFromTasks(1);
 
         Assert.AreEqual(0, result.Count);
     }
@@ -127,35 +150,14 @@ public class CommentBusinessLogicTest
     public void GetCommentsFromTasksTaskWithoutCommentsReturnsEmptyList()
     {
         Panel panel = new Panel { PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
-        PanelTask task= new PanelTask { TaskTitle = "Task 3", Panel = panel };
+        PanelTask task= new PanelTask { Id = 1, TaskTitle = "Task 3", Panel = panel };
 
         _panelRepository.Add(panel);
         _tasksRepository.Add(task);
 
-        List<CommentDto> result = _commentLogic.GetCommentsFromTasks("Panel A", "Team A", "Task 3");
+        List<CommentDto> result = _commentLogic.GetCommentsFromTasks(1);
 
         Assert.AreEqual(0, result.Count);
-    }
-
-
-    [TestMethod]
-    public void CreateCommentToPanelTaskValidCommentAddsCommentToRepository()
-    {
-        Panel panel = new Panel { PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
-        PanelTask task= new PanelTask { TaskTitle = "Task 3", Panel = panel };
-        Team team = new Team { TeamName = "Team A", MaxUsers = 10, Users = new List<User> { _user } };
-        CommentDto commentDto = new CommentDto { Title = "Comment 1", Body = "This is a comment" };
-
-        _teamRepository.Add(team);
-        _panelRepository.Add(panel);
-        _tasksRepository.Add(task);
-
-        _commentLogic.CreateCommentToPanelTask(commentDto, _user, "Panel A", "Team A", "Task 3");
-
-        Comment comment = _commentRepository.GetList().FirstOrDefault();
-        Assert.IsNotNull(comment);
-        Assert.AreEqual("Comment 1", comment.CommentTitle);
-        Assert.AreEqual("This is a comment", comment.CommentBody);
     }
 
 
@@ -163,9 +165,9 @@ public class CommentBusinessLogicTest
     [ExpectedException(typeof(CommentLogicException))]
     public void CreateCommentToPanelTaskDuplicateCommentTitleThrowsException()
     {
-        Panel panel = new Panel { PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
-        PanelTask task= new PanelTask { TaskTitle = "Task 3", Panel = panel };
         Team team = new Team { TeamName = "Team A", MaxUsers = 10, Users = new List<User> { _user } };
+        Panel panel = new Panel { PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
+        PanelTask task= new PanelTask { Id = 1, TaskTitle = "Task 3", Panel = panel };
         CommentDto commentDto = new CommentDto { Title = "Comment 1", Body = "This is a comment" };
 
         _teamRepository.Add(team);
@@ -173,7 +175,7 @@ public class CommentBusinessLogicTest
         _tasksRepository.Add(task);
         _commentRepository.Add(new Comment("Comment 1", "Existing comment", task, _admin));
 
-        _commentLogic.CreateCommentToPanelTask(commentDto, _user, "Panel A", "Team A", "Task 3");
+        _commentLogic.CreateCommentToPanelTask(commentDto, task.Id);
     }
 
 
@@ -181,54 +183,79 @@ public class CommentBusinessLogicTest
     [ExpectedException(typeof(CommentLogicException))]
     public void CreateCommentToPanelTaskUserNotInTeamThrowsException()
     {
-        Team team = new Team { TeamName = "Team A", MaxUsers = 10, Users = new List<User> { _user } };
+        Team team = new Team { TeamName = "Team A", MaxUsers = 10, Users = new List<User> { } };
         _teamRepository.Add(team);
         Panel panel = new Panel { PanelName = "Panel A", Team = team };
         _panelRepository.Add(panel);
-        PanelTask task = new PanelTask { TaskTitle = "Task 3", Panel = panel };
+        PanelTask task = new PanelTask { Id = 1, TaskTitle = "Task 3", Panel = panel };
         _tasksRepository.Add(task);
         CommentDto commentDto = new CommentDto { Title = "Comment 1", Body = "This is a comment" };
+        _sessionRepository.LoggedUser = _userNotInTeam;
+
         
-        _commentLogic.CreateCommentToPanelTask(commentDto, _userNotInTeam, "Panel A", "Team A", "Task 3");
+        _commentLogic.CreateCommentToPanelTask(commentDto, task.Id);
     }
-
-
+    
     [TestMethod]
     public void CreateCommentToPanelTaskAdminUserAddsCommentToRepository()
     {
-        Team team = new Team{TeamName = "Team A", TeamDescription = "team a", MaxUsers = 10 };
+
+        Team team = new Team
+        {
+            TeamName = "Team A",
+            TeamDescription = "team a",
+            MaxUsers = 10
+        };
         _teamRepository.Add(team);
-        Panel panel = new Panel { PanelName = "Panel A", Team = team, PanelDescription = "panel a" , CreatorUser = _admin, Tasks = new List<PanelTask>()};
-        PanelTask task= new PanelTask { TaskTitle = "Task 3", Panel = panel };
-        CommentDto commentDto = new CommentDto { Title = "Admin Comment", Body = "This is an admin comment" };
-        
-        PanelDto panelDto = _panelLogic.ConvertToDto(panel);
-        _panelLogic.CreatePanelToTeam(panelDto, _admin);
+
+        Panel panel = new Panel
+        {
+            PanelName = "Panel A",
+            Team = team,
+            PanelDescription = "panel a",
+            CreatorUser = _admin,
+            Tasks = new List<PanelTask>()
+        };
+        _panelRepository.Add(panel);
+
+        PanelTask task = new PanelTask
+        {
+            TaskTitle = "Task 3",
+            Panel = panel
+        };
         _tasksRepository.Add(task);
-        
-        _commentLogic.CreateCommentToPanelTask(commentDto, _admin, "Panel A", "Team A", "Task 3");
+
+        CommentDto commentDto = new CommentDto
+        {
+            Title = "Admin Comment",
+            Body = "This is an admin comment"
+        };
+
+        _sessionBusinessLogic.Login(_adminDto);
+
+        _commentLogic.CreateCommentToPanelTask(commentDto, task.Id);
 
         Comment comment = _commentRepository.GetList().FirstOrDefault();
-        Assert.IsNotNull(comment);
-        Assert.AreEqual("Admin Comment", comment.CommentTitle);
-        Assert.AreEqual("This is an admin comment", comment.CommentBody);
+        Assert.IsNotNull(comment, "The comment was not added to the repository.");
+        Assert.AreEqual("Admin Comment", comment.CommentTitle, "The comment title does not match.");
+        Assert.AreEqual("This is an admin comment", comment.CommentBody, "The comment body does not match.");
     }
 
 
     [TestMethod]
     public void DeleteCommentFromPanelTaskValidCommentDeletesComment()
     {
-        Panel panel = new Panel { PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
-        PanelTask task= new PanelTask { TaskTitle = "Task 3", Panel = panel };
         Team team = new Team { TeamName = "Team A", MaxUsers = 10, Users = new List<User> { _user } };
-        Comment comment = new Comment("Comment 1", "Body", task, _admin);
+        Panel panel = new Panel { PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
+        PanelTask task = new PanelTask { Id = 1, TaskTitle = "Task 3", Panel = panel };
+        Comment comment = new Comment{Id = 1, CommentTitle = "Comment 1", CommentBody = "Body", Task = task, CreatorUser = _admin};
 
         _teamRepository.Add(team);
         _panelRepository.Add(panel);
         _tasksRepository.Add(task);
         _commentRepository.Add(comment);
 
-        _commentLogic.DeleteCommentFromPanelTask(_user, "Panel A", "Team A", "Task 3", "Comment 1");
+        _commentLogic.DeleteCommentFromPanelTask(comment.Id);
 
         Comment deletedComment = _commentRepository.GetList().FirstOrDefault();
         Assert.IsNull(deletedComment);
@@ -240,55 +267,57 @@ public class CommentBusinessLogicTest
     public void DeleteCommentFromPanelTaskUserWithoutPermissionThrowsException()
     {
 
+        Team team = new Team { TeamName = "Team A", MaxUsers = 10, Users = new List<User> { _user } };
         Panel panel = new Panel { PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
         PanelTask task= new PanelTask { TaskTitle = "Task 3", Panel = panel };
-        Team team = new Team { TeamName = "Team A", MaxUsers = 10, Users = new List<User> { _user } };
-        Comment comment = new Comment("Comment 1", "Body", task, _admin);
+        Comment comment = new Comment{Id = 1, CommentTitle = "Comment 1", CommentBody = "Body", Task = task, CreatorUser = _user};
 
         _teamRepository.Add(team);
         _panelRepository.Add(panel);
         _tasksRepository.Add(task);
         _commentRepository.Add(comment);
+        _sessionRepository.LoggedUser = _userNotInTeam;
 
-        _commentLogic.DeleteCommentFromPanelTask(_userNotInTeam, "Panel A", "Team A", "Task 3", "Comment 1");
+        _commentLogic.DeleteCommentFromPanelTask(comment.Id);
     }
 
     [TestMethod]
     [ExpectedException(typeof(CommentLogicException))]
     public void DeleteCommentFromPanelTaskCommentNotFoundThrowsException()
     {
+        Team team = new Team { TeamName = "Team A", MaxUsers = 10, Users = new List<User> { _user } };
         Panel panel = new Panel { PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
         PanelTask task= new PanelTask { TaskTitle = "Task 3", Panel = panel };
-        Team team = new Team { TeamName = "Team A", MaxUsers = 10, Users = new List<User> { _user } };
 
         _teamRepository.Add(team);
         _panelRepository.Add(panel);
         _tasksRepository.Add(task);
+        int commentId = 1;
 
 
-        _commentLogic.DeleteCommentFromPanelTask(_user, "Panel A", "Team A", "Task 3", "Nonexistent Comment");
+        _commentLogic.DeleteCommentFromPanelTask(commentId);
     }
 
-
+//
     [TestMethod]
     public void ResolvedCommentValidCommentResolvesComment()
     {
+        Team team = new Team { TeamName = "Team A", MaxUsers = 10, Users = new List<User> { _user } };
         Panel panel = new Panel { PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
         PanelTask task= new PanelTask { TaskTitle = "Task 3", Panel = panel };
-        Team team = new Team { TeamName = "Team A", MaxUsers = 10, Users = new List<User> { _user } };
-        Comment comment = new Comment("Comment 1", "Body", task, _admin) { CommentResolved = false };
+        Comment comment = new Comment{Id = 1, CommentTitle = "Comment 1", CommentBody = "Body", Task = task, CreatorUser = _user};
 
         _teamRepository.Add(team);
         _panelRepository.Add(panel);
         _tasksRepository.Add(task);
         _commentRepository.Add(comment);
+        _sessionRepository.LoggedUser = _admin;
 
-
-        _commentLogic.ResolvedComment(_user, "Panel A", "Team A", "Task 3", "Comment 1");
+        _commentLogic.ResolvedComment(comment.Id);
 
 
         Assert.IsTrue(comment.CommentResolved);
-        Assert.AreEqual(_user, comment.CommentResolvedBy);
+        Assert.AreEqual(_admin, comment.CommentResolvedBy);
         Assert.IsNotNull(comment.CommentResolvedDate);
     }
 
@@ -297,17 +326,19 @@ public class CommentBusinessLogicTest
     [ExpectedException(typeof(CommentLogicException))]
     public void ResolvedCommentUserWithoutPermissionThrowsException()
     {
+        Team team = new Team { TeamName = "Team A", MaxUsers = 10, Users = new List<User> { _user } };
         Panel panel = new Panel { PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
         PanelTask task= new PanelTask { TaskTitle = "Task 3", Panel = panel };
-        Team team = new Team { TeamName = "Team A", MaxUsers = 10, Users = new List<User> { _user } };
-        Comment comment = new Comment("Comment 1", "Body", task, _admin) { CommentResolved = false };
+        Comment comment = new Comment{Id = 1, CommentTitle = "Comment 1", CommentBody = "Body", Task = task, CreatorUser = _admin};
 
         _teamRepository.Add(team);
         _panelRepository.Add(panel);
         _tasksRepository.Add(task);
         _commentRepository.Add(comment);
+        _sessionRepository.LoggedUser = _userNotInTeam;
+        
 
-        _commentLogic.ResolvedComment(_userNotInTeam, "Panel A", "Team A", "Task 3", "Comment 1");
+        _commentLogic.ResolvedComment(comment.Id);
     }
 
 
@@ -394,5 +425,5 @@ public class CommentBusinessLogicTest
     }
 
 }
-*/
+
 

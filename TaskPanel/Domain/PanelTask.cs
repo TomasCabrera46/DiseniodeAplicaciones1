@@ -107,24 +107,23 @@ public class PanelTask
     public int EstimateTime { get; set; }
     public int RealTime { get; set; }
 
-        public PanelTask()
-        {
-            
+    public PanelTask()
+    {
     }
 
-        public PanelTask(string taskTitle, string taskPriority, string taskDescription, DateTime taskExpirationDate,
-            Panel panel, string taskStatus,int estimateTime, int realTime)
-        {
-            TaskTitle = taskTitle;
-            TaskPriority = taskPriority;
-            TaskDescription = taskDescription;
-            Panel = panel;
-            TaskExpirationDate = taskExpirationDate;
-            EstimateTime = estimateTime;
-            RealTime = 0;
-            TaskStatus = taskStatus;
-            Finished = false;
-        }
+    public PanelTask(string taskTitle, string taskPriority, string taskDescription, DateTime taskExpirationDate,
+        Panel panel, string taskStatus, int estimateTime, int realTime)
+    {
+        TaskTitle = taskTitle;
+        TaskPriority = taskPriority;
+        TaskDescription = taskDescription;
+        Panel = panel;
+        TaskExpirationDate = taskExpirationDate;
+        EstimateTime = estimateTime;
+        RealTime = 0;
+        TaskStatus = taskStatus;
+        Finished = false;
+    }
 
     private void ValidateTaskTitle(String taskTitle)
     {
