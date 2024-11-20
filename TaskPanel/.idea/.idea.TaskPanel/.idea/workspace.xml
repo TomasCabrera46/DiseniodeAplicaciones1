@@ -11,9 +11,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="450b1b4c-dcb5-4488-9694-26fe861a131b" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain.Test/EpicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain.Test/EpicTest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Epic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Epic.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Domain.Test/NotificationTests.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
