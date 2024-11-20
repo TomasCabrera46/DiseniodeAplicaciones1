@@ -5,6 +5,7 @@
 @using Dtos
 @using BusinessLogic;
 
+@inject IJSRuntime JS
 @inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
 @inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
 @inject NavigationManager NavigationManager
@@ -44,7 +45,7 @@ else
                 <td>@user.DateOfBirth.ToShortDateString()</td>
                 <td>
                     <button class="btn btn-primary mx-1" @onclick="() => NavigateToUser(user.Email)">Edit</button>
-                    @if (IsAdmin())
+                    @if (IsAdmin() && user.Email != SessionBusinessLogic.GetSessionUser()?.EmailAddress)
                     {
                         <button class="btn btn-danger" @onclick="() => DeleteUser(user.Email)">Delete</button>
                     }
@@ -75,7 +76,16 @@ else
         string encodedEmail = Uri.EscapeDataString(email);
         NavigationManager.NavigateTo($"/users/edit/{encodedEmail}");
     }
-
+    
+    private async Task ConfirmUserDelete(string email)
+    {
+        bool confirmed = await JS.InvokeAsync<bool>("confirm", $"¿Are you sure you want to delete user: {email}?");
+        if (confirmed)
+        {
+            DeleteUser(email);
+        }
+    }
+    
     private void DeleteUser(string email)
     {
         try
@@ -87,7 +97,6 @@ else
         catch (Exception ex)
         {
             _errorMessage = $"Error deleting user {email}: {ex.Message}";
-            ;
         }
     }
 

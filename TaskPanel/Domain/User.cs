@@ -16,7 +16,7 @@ namespace Domain;
      private static readonly Regex RegexName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
      private static readonly Regex RegexLastName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");
      private static readonly Regex RegexEmail = new Regex(@"^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$");
-     private static readonly Regex RegexPassword = new Regex(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$.,-])");
+     private static readonly Regex RegexPassword = new Regex(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$.,\-!])");
      private static readonly Regex RegexRole = new Regex(@"^[a-zA-Z]+$");
      private Match? _matchName;
      private Match? _matchLastName;
@@ -35,6 +35,8 @@ namespace Domain;
 
     public virtual List<Notification> Notifications { get; set; } = new List<Notification>();
     
+    public virtual List<Panel> Panels { get; set; } = new List<Panel>();
+
 
 
      

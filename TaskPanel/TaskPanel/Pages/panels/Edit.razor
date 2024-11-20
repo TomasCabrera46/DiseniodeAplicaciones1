@@ -19,12 +19,12 @@
             <input type="text" name="Name" id="name" @bind="_panel.Name"/>
         </div>
         <div class=" w-75 d-flex flex-column px-3 py-3">
-            <label for="LastName">Description:</label>
-            <input type="text" name="LastName" id="lastName" @bind="_panel.Description"/>
+            <label for="description">Description:</label>
+            <input type="text" id="description" @bind="_panel.Description"/>
         </div>
         <div class=" w-75 d-flex flex-column px-3 py-3">
-            <label for="Rol">Users:</label>
-            <select name="" id="Rol" @bind="_panel.TeamName">
+            <label for="teams">Teams:</label>
+            <select name="" id="teams" @bind="_panel.TeamName">
                 <option disabled="" selected="" >Select a team</option>
                 @foreach (var team in _teams)
                 {

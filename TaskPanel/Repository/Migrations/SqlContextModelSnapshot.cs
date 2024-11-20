@@ -80,9 +80,6 @@ namespace Repository.Migrations
                     b.Property<int>("PanelTaskId")
                         .HasColumnType("int");
 
-                    b.Property<int>("TaskId")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
                     b.HasIndex("CommentResolvedById");
@@ -91,9 +88,37 @@ namespace Repository.Migrations
 
                     b.HasIndex("PanelTaskId");
 
-                    b.HasIndex("TaskId");
-
                     b.ToTable("Comments");
+                });
+
+            modelBuilder.Entity("Domain.Epic", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("ExpirationDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("PanelId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Priority")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Title")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PanelId");
+
+                    b.ToTable("Epics");
                 });
 
             modelBuilder.Entity("Domain.Notification", b =>
@@ -125,7 +150,7 @@ namespace Repository.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
 
-                    b.Property<int>("CreatorUserId")
+                    b.Property<int?>("CreatorUserId")
                         .HasColumnType("int");
 
                     b.Property<string>("PanelDescription")
@@ -157,8 +182,14 @@ namespace Repository.Migrations
                     b.Property<int?>("BinId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("EpicId")
+                        .HasColumnType("int");
+
                     b.Property<int>("EstimateTime")
                         .HasColumnType("int");
+
+                    b.Property<bool>("Finished")
+                        .HasColumnType("bit");
 
                     b.Property<bool>("IsInBin")
                         .HasColumnType("bit");
@@ -187,6 +218,8 @@ namespace Repository.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("BinId");
+
+                    b.HasIndex("EpicId");
 
                     b.HasIndex("PanelId");
 
@@ -290,15 +323,9 @@ namespace Repository.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Domain.PanelTask", "PanelTask")
+                    b.HasOne("Domain.PanelTask", "Task")
                         .WithMany("Comments")
                         .HasForeignKey("PanelTaskId")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
-
-                    b.HasOne("Domain.PanelTask", "Task")
-                        .WithMany()
-                        .HasForeignKey("TaskId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -306,9 +333,18 @@ namespace Repository.Migrations
 
                     b.Navigation("CreatorUser");
 
-                    b.Navigation("PanelTask");
-
                     b.Navigation("Task");
+                });
+
+            modelBuilder.Entity("Domain.Epic", b =>
+                {
+                    b.HasOne("Domain.Panel", "Panel")
+                        .WithMany("Epics")
+                        .HasForeignKey("PanelId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Panel");
                 });
 
             modelBuilder.Entity("Domain.Notification", b =>
@@ -316,7 +352,7 @@ namespace Repository.Migrations
                     b.HasOne("Domain.User", "User")
                         .WithMany("Notifications")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.NoAction)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("User");
@@ -325,10 +361,9 @@ namespace Repository.Migrations
             modelBuilder.Entity("Domain.Panel", b =>
                 {
                     b.HasOne("Domain.User", "CreatorUser")
-                        .WithMany()
+                        .WithMany("Panels")
                         .HasForeignKey("CreatorUserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Domain.Team", "Team")
                         .WithMany("Panels")
@@ -348,11 +383,18 @@ namespace Repository.Migrations
                         .HasForeignKey("BinId")
                         .OnDelete(DeleteBehavior.NoAction);
 
+                    b.HasOne("Domain.Epic", "Epic")
+                        .WithMany("PanelTasks")
+                        .HasForeignKey("EpicId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
                     b.HasOne("Domain.Panel", "Panel")
                         .WithMany("Tasks")
                         .HasForeignKey("PanelId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
+
+                    b.Navigation("Epic");
 
                     b.Navigation("Panel");
 
@@ -379,8 +421,15 @@ namespace Repository.Migrations
                     b.Navigation("Tasks");
                 });
 
+            modelBuilder.Entity("Domain.Epic", b =>
+                {
+                    b.Navigation("PanelTasks");
+                });
+
             modelBuilder.Entity("Domain.Panel", b =>
                 {
+                    b.Navigation("Epics");
+
                     b.Navigation("Tasks");
                 });
 
@@ -397,6 +446,8 @@ namespace Repository.Migrations
             modelBuilder.Entity("Domain.User", b =>
                 {
                     b.Navigation("Notifications");
+
+                    b.Navigation("Panels");
 
                     b.Navigation("binUser");
                 });

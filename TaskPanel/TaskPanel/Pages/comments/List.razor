@@ -1,18 +1,16 @@
-﻿@page "/comments/list/{PanelName}/{TeamName}/{TaskTitle}"
+﻿@page "/comments/list/{TaskId}"
 
-<PageTitle>@TaskTitle</PageTitle>
+<PageTitle>Comments</PageTitle>
 
 @using Dtos
 @using BusinessLogic;
 
-@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
-@inject BusinessLogic.PanelTasksBusinessLogic PanelTasksBusinessLogic
 @inject BusinessLogic.CommentBusinessLogic CommentBusinessLogic
 @inject NavigationManager NavigationManager
 
 <h1>Comment</h1>
 
-<a href="comments/add/@PanelName/@TeamName/@TaskTitle" class="btn btn-success btn-sm" style="float: right;margin-right: 40px;">Add +</a>
+<a href="comments/add/@TaskId" class="btn btn-success btn-sm" style="float: right;margin-right: 40px;">Add +</a>
 
 @if (_comments == null)
 {
@@ -48,13 +46,13 @@ else
                 else
                 {
                     <td>
-                        <button class="btn btn-primary" @onclick="() => ResolveComment(comment.Title)">Resolve</button>
+                        <button class="btn btn-primary" @onclick="() => ResolveComment(comment.Id)">Resolve</button>
                     </td>
                     <td>-</td>
                     <td>-</td>
                 }
                 <td>
-                    <button class="btn btn-primary" @onclick="() => DeleteComment(comment.Title)">Delete</button>
+                    <button class="btn btn-primary" @onclick="() => DeleteComment(comment.Id)">Delete</button>
                 </td>
             </tr>
         }
@@ -67,56 +65,68 @@ else
     private List<CommentDto>? _comments = new List<CommentDto>();
 
     private String? _errorMessage = string.Empty;
-
-    [Parameter] public string? PanelName { get; set; }
-    [Parameter] public string? TeamName { get; set; }
-    [Parameter] public string? TaskTitle { get; set; }
+    
+    [Parameter] public string? TaskId { get; set; }
+    private int _taskIdenfier;
 
     protected override async Task OnInitializedAsync()
     {
-        updateComments();
+        try
+        {
+            if (int.TryParse(TaskId, out _taskIdenfier))
+            {
+                updateComments();
+            }
+            else
+            {
+                throw new Exception("Invalid EpicId.");
+            }
+            _errorMessage = string.Empty;
+
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"Error updating Epic Id {_taskIdenfier}: {ex.Message}";
+        }
     }
 
     private void updateComments()
     {
         try
         {
-            _comments = CommentBusinessLogic.GetCommentsFromTasks(PanelName, TeamName, TaskTitle);
-            StateHasChanged(); // Forzar actualización
-
+            _comments = CommentBusinessLogic.GetCommentsFromTasks(_taskIdenfier);
+            StateHasChanged();
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Error getting comments for Tasks {TaskTitle} : {ex.Message}";
+            _errorMessage = $"Error getting comments for Tasks {TaskId} : {ex.Message}";
         }
     }
 
-    protected void ResolveComment(string title)
+    protected void ResolveComment(int commentId)
     {
         try
         {
-            var loggedUser = SessionBusinessLogic.GetSessionUser();
-            CommentBusinessLogic.ResolvedComment(loggedUser, PanelName, TeamName, TaskTitle, title);
+            CommentBusinessLogic.ResolvedComment(commentId);
             updateComments();
-            StateHasChanged(); // Forzar actualización
+            StateHasChanged(); 
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Error resolving Comment: {title}: {ex.Message}";
+            _errorMessage = $"Error resolving Comment: {commentId}: {ex.Message}";
         }
     }
 
-    private void DeleteComment(string title)
+    private void DeleteComment(int commentId)
     {
         try
         {
-            var loggedUser = SessionBusinessLogic.GetSessionUser();
-            CommentBusinessLogic.DeleteCommentFromPanelTask(loggedUser, PanelName, TeamName, TaskTitle, title);
+            CommentBusinessLogic.DeleteCommentFromPanelTask(commentId);
             updateComments();
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Error deleting panel {PanelName}: {ex.Message}";
+            _errorMessage = $"Error deleting panel {commentId}: {ex.Message}";
         }
     }
 

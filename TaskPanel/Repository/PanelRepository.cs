@@ -76,6 +76,46 @@ public class PanelRepositoryMemory : IRepository<Panel,string>
 
         return panel;
     }
+    
+    public Panel FindByParameter(int panelId)
+    {
+        if (panelId <= 0)
+        {
+            throw new ArgumentException("El id del panel no puede ser menor o igual a cero.", nameof(panelId));
+        }
+
+        var panel = _context.Panels
+            .Include(p => p.Team)
+            .Include(p => p.Tasks)
+            .FirstOrDefault(p => p.Id == panelId);
+
+        if (panel == null)
+        {
+            Console.WriteLine($"Could not find panel by id: '{panelId}'.");
+        }
+        return panel;
+    }
+    
+    public Panel FindById(int id)
+    {
+        if (id < 1)
+        {
+            throw new ArgumentException("Panel Id must be at least 1.", nameof(id));
+        }
+        
+        Panel panel = _context.Panels
+            .Include(p => p.Team)
+            .Include(p => p.Tasks)
+            .FirstOrDefault(p => p.Id == id);
+
+        if (panel == null)
+        {
+            Console.WriteLine($"Could not find panel by id: '{id}'.");
+        }
+        return panel;
+    }
+    
+
 
 
     public Panel FindByTwoParameters(string teamOriginal, string nameOriginal)

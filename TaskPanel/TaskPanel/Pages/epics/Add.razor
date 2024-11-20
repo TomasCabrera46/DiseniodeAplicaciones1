@@ -1,0 +1,127 @@
+﻿@page "/epics/add/{PanelId}"
+
+@using Dtos
+@using BusinessLogic;
+
+@inject BusinessLogic.EpicBusinessLogic EpicBusinessLogic
+@inject BusinessLogic.PanelTasksBusinessLogic PanelTasksBusinessLogic
+@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject NavigationManager NavigationManager
+
+<h1>Create Epic</h1>
+
+<form class="w-75 bg-white p-3 d-flex flex-column justify-content-between">
+    <div class="form w-75 d-flex flex-column justify-content-between ">
+        <div class="title">Epic:</div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="title">Title:</label>
+            <input type="text" name="Name" id="title" @bind="_epic.Title"/>
+        </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="description">Description:</label>
+            <input type="text" id="description" @bind="_epic.Description"/>
+        </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="priority">Priority:</label>
+            <select name="priority" id="priority" @bind="_epic.Priority">
+                <option disabled="" selected="">Select a Priority</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+            </select>
+        </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="expirationDate">Expiration Date:</label>
+            <input type="date" min="@_today.ToString("yyyy-MM-dd")" name="expirationDate" id="expirationDate" @bind="_epic.ExpirationDate"/>
+        </div>
+        <div class=" w-75 d-flex flex-column px-3 py-3">
+            <label for="tasks">Tasks:</label>
+            <select name="" id="tasks" multiple="" @onchange="OnTasksChanged">
+                @foreach (var task in _tasks)
+                {
+                    <option value="@task.Id">@task.Title</option>
+                }
+            </select>
+        </div>
+    </div>
+    <div class="d-flex justify-content-end pd-2">
+        <button class="btn btn-primary" type="button" @onclick="CreateEpic">Create</button>
+    </div>
+</form>
+
+@code {
+    private EpicDto _epic = new EpicDto();
+    private DateTime _today = DateTime.Today;
+    private List<PanelTaskDto>? _tasks = new List<PanelTaskDto>();
+    private String? _successMessage = string.Empty;
+    private String? _errorMessage = string.Empty;
+    private int _panelId;
+    [Parameter] public string? PanelId { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            if (int.TryParse(PanelId, out _panelId))
+            {
+                _epic.PanelId = _panelId;
+                _tasks = EpicBusinessLogic.GetTasksForEpic(_panelId, false);
+            }
+            else
+            {
+                throw new Exception("PanelId is not a number");
+            }
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"Error getting panel Id: {ex.Message}";
+        }
+    }
+
+    private void OnTasksChanged(ChangeEventArgs e)
+    {
+        _epic.PanelTasksIds = (e.Value as string[])?
+            .Select(int.Parse)
+            .ToList() ?? new List<int>();
+    }
+    
+    
+
+    private async Task CreateEpic()
+    {
+        try
+        {
+            if (_epic.PanelTasksIds == null || _epic.PanelTasksIds.Count < 1)
+            {
+                throw new Exception("You must select at least one task");
+            }
+            if (_epic.PanelId < 1)
+                throw new Exception("PanelId is not valid");
+            EpicBusinessLogic.CreateEpic(_epic);
+            _errorMessage = string.Empty;
+            _successMessage = $"Epic {_epic.Title} created successfully";
+            await Task.Delay(1000);
+            NavigationManager.NavigateTo($"/panelTasks/list/{_epic.PanelId}");
+        }
+        catch (Exception ex)
+        {
+            _successMessage = string.Empty;
+            _errorMessage = $"Error creating Epic {_epic.Title}: {ex.Message}";
+        }
+    }
+
+}
+
+@if (!string.IsNullOrEmpty(_successMessage))
+{
+    <div class="alert alert-success">
+        @_successMessage
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <div class="alert alert-danger">
+        @_errorMessage
+    </div>
+}
