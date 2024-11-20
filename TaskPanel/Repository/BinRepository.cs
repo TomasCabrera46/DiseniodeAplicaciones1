@@ -1,4 +1,3 @@
-using Domain;
 using Microsoft.EntityFrameworkCore;
 
 namespace Repository;
@@ -10,6 +9,11 @@ public class BinRepositoryMemory : IRepository<Bin, string>
     public BinRepositoryMemory(SqlContext context)
     {
         _context = context;
+    }
+
+    public BinRepositoryMemory()
+    {
+        throw new NotImplementedException();
     }
 
     public Bin Add(Bin item)
@@ -34,9 +38,7 @@ public class BinRepositoryMemory : IRepository<Bin, string>
     public Bin FindByParameter(string email)
     {
         if (string.IsNullOrWhiteSpace(email))
-        {
             throw new ArgumentException("The parameter cannot be empty or null.", nameof(email));
-        }
 
         var loweredEmail = email.ToLower();
 
@@ -66,11 +68,8 @@ public class BinRepositoryMemory : IRepository<Bin, string>
 
     public bool Exists(string binId)
     {
-        if (int.TryParse(binId, out int parsedBinId))
-        {
-            return _context.Bin.Any(b => b.Id == parsedBinId);
-        }
-    
+        if (int.TryParse(binId, out var parsedBinId)) return _context.Bin.Any(b => b.Id == parsedBinId);
+
         throw new ArgumentException("El binId proporcionado no es válido.");
     }
 
@@ -91,50 +90,10 @@ public class BinRepositoryMemory : IRepository<Bin, string>
         }
     }
 
-    
-    
+
+    public void Clear()
+    {
+        _context.Bin.RemoveRange(_context.Bin);
+        _context.SaveChanges();
+    }
 }
-
-
-
-/*namespace Repository;
-
-public class BinRepositoryMemory : IRepository<Bin, string>
-{
-    private readonly List<Bin> _bins;
-    
-    public BinRepositoryMemory()
-    {
-        _bins = new List<Bin>();
-    }
-
-    public Bin Add(Bin item)
-    {
-        throw new NotImplementedException();
-    }
-
-    public void Remove(Bin item)
-    {
-        throw new NotImplementedException();
-    }
-
-    public Bin FindByParameter(string t)
-    {
-        throw new NotImplementedException();
-    }
-
-    public IList<Bin> GetList()
-    {
-        throw new NotImplementedException();
-    }
-
-    public bool Exists(string key)
-    {
-        throw new NotImplementedException();
-    }
-
-    public void Update(Bin item)
-    {
-        throw new NotImplementedException();
-    }
-}*/

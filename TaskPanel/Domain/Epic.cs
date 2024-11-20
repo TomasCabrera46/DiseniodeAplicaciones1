@@ -55,15 +55,17 @@ public class Epic
 
     public DateTime ExpirationDate
     {
-        get { return (DateTime)_expirationDate; }
+        get { return _expirationDate; }
         set
         {
-            if (value < DateTime.Now)
+            if (value == default)
+                throw new EpicException("The expiration date can not be null");
+            if (value.Date < DateTime.Today)
                 throw new EpicException("The expiration date can not be in the past");
-            if (value > new DateTime(2200, 5, 14))
-                throw new EpicException("The expiration date is too far ahead");
-            if (value == DateTime.Now)
+            if (value.Date == DateTime.Today)
                 throw new EpicException("The expiration can not be today");
+            if (value.Date > new DateTime(2200, 5, 14))
+                throw new EpicException("The expiration date is too far ahead");
 
             _expirationDate = value;
         }
@@ -77,18 +79,18 @@ public class Epic
 
     private void ValidateEpicPriority(String taskPriority)
     {
+        if (string.IsNullOrWhiteSpace(taskPriority))
+            throw new EpicException("The priority can not be empty.");
         var lowerValue = taskPriority.ToLower();
-
         if (lowerValue != "high" && lowerValue != "medium" && lowerValue != "low")
-        {
-            throw new EpicException("The priority must be 'high' or 'medium' or 'low'");
-        }
+            throw new EpicException("The priority must be 'high' or 'medium' or 'low'.");
     }
 
     private void ValidateEpicDescription(String taskDescription)
     {
+        if (string.IsNullOrWhiteSpace(taskDescription))
+            throw new EpicException("The description can not be empty.");
         _matchEpicDescription = RegexEpicTitle.Match(taskDescription);
-        if (taskDescription == "") throw new EpicException("The description can not be empty");
     }
 
     public Epic(string title, string priority, string description, DateTime expirationDate, Panel panel)
@@ -97,6 +99,7 @@ public class Epic
         Priority = priority;
         Description = description;
         ExpirationDate = expirationDate;
+        Panel = panel ?? throw new EpicException("The panel can not be null");
         PanelTasks = new List<PanelTask>();
         
     }

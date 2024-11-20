@@ -103,14 +103,6 @@ public class PanelTask
         }
     }
 
-    /*public Panel Panel
-        {
-            get {
-                return _panel;
-            }
-            set => _panel = value ?? throw new PanelException("The panelTask must have a panel associated");
-        }*/
-
     public bool IsInBin { get; set; } = false;
 
     public int EstimateTime { get; set; }

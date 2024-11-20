@@ -94,20 +94,14 @@ public class NotificationBusinessLogic
         {
             throw new ArgumentNullException(nameof(user), "User cannot be null.");
         }
-
-        // Obtener todas las notificaciones
+        
         List<Notification> allNotifications = _notificationRepository.GetList().ToList();
-
-        // Filtrar por usuario
+        
         List<Notification> userNotifications = allNotifications
             .Where(n => n.User != null && 
-                        n.User.Id == user.Id) // Asegurar que la notificación pertenece al usuario
+                        n.User.Id == user.Id)
             .ToList();
-
-        // Convertir a DTOs
+        
         return ConvertListToDto(userNotifications);
     }
-
-
-    
 }

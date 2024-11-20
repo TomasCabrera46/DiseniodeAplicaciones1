@@ -107,8 +107,7 @@ public class EpicBusinessLogic
         {
             throw new EpicLogicException("Only administrator or team members can delete an epic.");
         }
-
-        //desasociar tareas
+        
         _epicRepository.Remove(epic);
     }
 

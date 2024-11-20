@@ -1,4 +1,3 @@
-using Dtos;
 namespace Dtos;
 
 public class PanelTaskDto
@@ -19,5 +18,5 @@ public class PanelTaskDto
  public int EstimateTime { get; set; }
  
  public int RealTime { get; set; }
-
+ 
 }

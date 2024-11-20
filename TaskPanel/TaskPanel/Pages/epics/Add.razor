@@ -91,10 +91,10 @@
     {
         try
         {
-            if (_epic.PanelTasksIds == null || _epic.PanelTasksIds.Count < 1)
+            /*if (_epic.PanelTasksIds == null || _epic.PanelTasksIds.Count < 1)
             {
                 throw new Exception("You must select at least one task");
-            }
+            }*/
             if (_epic.PanelId < 1)
                 throw new Exception("PanelId is not valid");
             EpicBusinessLogic.CreateEpic(_epic);

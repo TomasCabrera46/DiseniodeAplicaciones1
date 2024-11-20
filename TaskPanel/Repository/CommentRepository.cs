@@ -34,9 +34,7 @@ public class CommentRepositoryMemory : IRepository<Comment, string>
     public Comment FindByParameter(string t)
     {
         if (string.IsNullOrWhiteSpace(t))
-        {
             throw new ArgumentException("El titulo del comentario no puede estar vacío o nulo.", nameof(t));
-        }
 
         return _context.Comments
             .FirstOrDefault(u => u.CommentTitle.ToLower().Equals(t.ToLower(), StringComparison.OrdinalIgnoreCase));
@@ -56,9 +54,9 @@ public class CommentRepositoryMemory : IRepository<Comment, string>
     public IList<Comment> GetList()
     {
         return _context.Comments
-            .Include(c => c.Task) // Incluye la relación con PanelTask
-            .ThenInclude(pt => pt.Panel) // Incluye la relación anidada con Panel
-            .ThenInclude(p => p.Team) // Incluye la relación anidada con Team
+            .Include(c => c.Task)
+            .ThenInclude(pt => pt.Panel)
+            .ThenInclude(p => p.Team) 
             .ToList();
     }
 
@@ -70,27 +68,23 @@ public class CommentRepositoryMemory : IRepository<Comment, string>
 
     public void Update(Comment item)
     {
-        // Validar que el elemento tiene un Id válido
         if (item == null || item.Id <= 0)
         {
             throw new ArgumentException("The comment to update is invalid.");
         }
 
-        // Buscar el comentario en la base de datos por Id
         var existingItem = _context.Comments.FirstOrDefault(c => c.Id == item.Id);
         if (existingItem == null)
         {
             throw new InvalidOperationException("The comment to update does not exist.");
         }
 
-        // Actualizar únicamente las propiedades necesarias
         existingItem.CommentTitle = item.CommentTitle;
         existingItem.CommentBody = item.CommentBody;
         existingItem.CommentResolved = item.CommentResolved;
         existingItem.CommentResolvedDate = item.CommentResolvedDate;
         existingItem.CommentResolvedBy = item.CommentResolvedBy;
 
-        // Guardar los cambios
         _context.Comments.Update(existingItem);
         _context.SaveChanges();
     }

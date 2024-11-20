@@ -1,4 +1,4 @@
-/*
+using Microsoft.EntityFrameworkCore;
 using Domain;
 
 namespace Repository.Test
@@ -7,21 +7,58 @@ namespace Repository.Test
     public class PanelRepositoryMemoryTests
     {
         private PanelRepositoryMemory _panelRepository;
+        private SqlContext _context;
+        private User _user;
 
         [TestInitialize]
         public void Setup()
         {
-            _panelRepository = new PanelRepositoryMemory();
+            var options = new DbContextOptionsBuilder<SqlContext>()
+                .UseInMemoryDatabase("TestDatabase")
+                .Options;
+
+            _context = new SqlContext(options);
+            _panelRepository = new PanelRepositoryMemory(_context);
+            
+            _context.Database.EnsureDeleted();
+            _context.Database.EnsureCreated();
+            
+            _user = new User
+            {
+                Id = -1,
+                Name = "John",
+                LastName = "Doe",
+                EmailAddress = "john.doe@example.com",
+                Password = "Passw_@123",
+                Rol = "administrator",
+                DateOfBirth = new DateTime(1990, 1, 1)
+            };
+            
         }
 
         [TestMethod]
         public void Add_Panel_Should_Add_Panel_To_Repository()
         {
-            var panel = new Panel { PanelName = "Panel A" };
+            var team = new Team { TeamName = "Team A" };
+            _context.Teams.Add(team);
+            _context.SaveChanges();
+            
+            _context.Users.Add(_user);
+            _context.SaveChanges();
+            var panel = new Panel
+            {
+                PanelName = "Panel A",
+                PanelDescription = "Description A",
+                CreatorUser = _user,
+                Team = team
+            };
             var result = _panelRepository.Add(panel);
-            Assert.IsTrue(_panelRepository.GetList().Contains(panel));
-            Assert.AreEqual(panel, result);
+            var retrievedPanel = _panelRepository.GetList().FirstOrDefault(p => p.PanelName == panel.PanelName);
+            Assert.IsNotNull(retrievedPanel, "Panel not found in repository.");
+            Assert.AreEqual(panel.PanelName, retrievedPanel?.PanelName, "Panel names do not match.");
+            Assert.AreEqual(panel.PanelName, result.PanelName, "Returned panel does not match the added panel.");
         }
+
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentNullException))]
@@ -49,10 +86,24 @@ namespace Repository.Test
         [TestMethod]
         public void FindByParameter_Should_Return_Correct_Panel_By_Name()
         {
-            var panel = new Panel { PanelName = "Panel A" };
+            var team = new Team { TeamName = "Team A" };
+            _context.Teams.Add(team);
+            _context.SaveChanges();
+            
+            _context.Users.Add(_user);
+            _context.SaveChanges();
+
+            var panel = new Panel
+            {
+                PanelName = "Panel A",
+                PanelDescription = "Description A",
+                CreatorUser = _user,
+                Team = team
+            };
             _panelRepository.Add(panel);
             var result = _panelRepository.FindByParameter("Panel A");
-            Assert.AreEqual(panel, result);
+            Assert.IsNotNull(result, "Panel not found in repository.");
+            Assert.AreEqual(panel.PanelName, result.PanelName, "Panel names do not match.");
         }
 
         [TestMethod]
@@ -84,28 +135,83 @@ namespace Repository.Test
             var result = _panelRepository.Exists("Nonexistent Panel");
             Assert.IsFalse(result);
         }
+        
+        
         [TestMethod]
         public void GetList_Should_Return_All_Panels()
         {
-            var panel1 = new Panel { PanelName = "Panel A" };
-            var panel2 = new Panel { PanelName = "Panel B" };
+            // Arrange
+            var team = new Team { TeamName = "Team A" };
+            _context.Teams.Add(team);
+            _context.SaveChanges();
+            
+            _context.Users.Add(_user);
+            _context.SaveChanges();
+
+            var panel1 = new Panel
+            {
+                PanelName = "Panel A",
+                PanelDescription = "Description A",
+                CreatorUser = _user,
+                Team = team
+            };
+
+            var panel2 = new Panel
+            {
+                PanelName = "Panel B",
+                PanelDescription = "Description B",
+                CreatorUser = _user,
+                Team = team
+            };
+
             _panelRepository.Add(panel1);
             _panelRepository.Add(panel2);
+
+            // Act
             var result = _panelRepository.GetList();
-            Assert.IsTrue(result.Contains(panel1));
-            Assert.IsTrue(result.Contains(panel2));
+
+            // Assert
+            Assert.IsTrue(result.Contains(panel1), "Panel A not found in repository.");
+            Assert.IsTrue(result.Contains(panel2), "Panel B not found in repository.");
         }
 
         [TestMethod]
         public void Update_Panel_Should_Update_Existing_Panel()
         {
-            var panel = new Panel { PanelName = "Panel A" };
+            // Arrange
+            var team = new Team { TeamName = "Team A" };
+            _context.Teams.Add(team);
+            _context.SaveChanges();
+            
+            _context.Users.Add(_user);
+            _context.SaveChanges();
+
+            var panel = new Panel
+            {
+                PanelName = "Panel A",
+                PanelDescription = "Description A",
+                CreatorUser = _user,
+                Team = team
+            };
             _panelRepository.Add(panel);
-            var updatedPanel = new Panel { PanelName = "Panel A", PanelDescription = "Updated Panel A" };
+
+            var updatedPanel = new Panel
+            {
+                Id = panel.Id, // Asegura que se use el Id del panel existente
+                PanelName = "Panel A",
+                PanelDescription = "Updated Description A",
+                TeamId = panel.TeamId
+            };
+
+            // Act
             _panelRepository.Update(updatedPanel);
+
+            // Assert
             var result = _panelRepository.FindByParameter("Panel A");
-            Assert.AreEqual("Updated Panel A", result.PanelDescription);
+            Assert.IsNotNull(result, "Updated panel not found.");
+            Assert.AreEqual("Updated Description A", result.PanelDescription, "Panel description was not updated.");
         }
     }
 }
-*/
+
+

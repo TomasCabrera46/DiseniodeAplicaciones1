@@ -1,7 +1,7 @@
 using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
-using Repository;
 using Dtos;
+using Repository;
 
 namespace BusinessLogic;
 
@@ -48,6 +48,14 @@ public class CommentBusinessLogic
         }
 
         User user = _sessionBusinessLogic.GetSessionUser();
+        if (user == null)
+        {
+            throw new CommentLogicException("No user is currently logged in.");
+        }
+        if (taskPanel.Panel == null || taskPanel.Panel.Team == null || taskPanel.Panel.Team.Users == null)
+        {
+            throw new CommentLogicException("The panel, team, or users list is not properly initialized.");
+        }
 
         if (!taskPanel.Panel.Team.Users.Contains(user) && !user.IsAdmin)
         {
@@ -58,14 +66,14 @@ public class CommentBusinessLogic
         List<CommentDto> comments = GetCommentsFromTasks(taskId);
         if (comments.Any(c =>
                 c.Title.ToLower().Equals(newComment.Title.ToLower(), StringComparison.OrdinalIgnoreCase)))
-        {
             throw new CommentLogicException(
                 $"There is already a comment by this title in this task:'{newComment.Title}' .");
-        }
 
-        var creatorUser =
-            _userRepository.FindByParameter(user
-                .EmailAddress); // Asegúrate de que `FindByParameter` obtenga el usuario desde la DB
+        var creatorUser = _userRepository.FindByParameter(user.EmailAddress); 
+        if (creatorUser == null)
+        {
+            throw new CommentLogicException("The user could not be found in the repository.");
+        }
         newComment.CreatorComment = creatorUser;
         Comment comment = ConvertToDomain(newComment, taskPanel);
         _commentRepository.Add(comment);
@@ -154,7 +162,7 @@ public class CommentBusinessLogic
 
     public List<CommentDto> ConvertListToDto(List<Comment> coments)
     {
-        List<CommentDto> comentsDtos = new List<CommentDto>();
+        var comentsDtos = new List<CommentDto>();
         foreach (var comment in coments)
         {
             var dto = ConvertToDto(comment);
@@ -166,12 +174,9 @@ public class CommentBusinessLogic
 
     public CommentDto ConvertToDto(Comment comment)
     {
-        if (comment == null)
-        {
-            throw new CommentLogicException("Comment can not be null");
-        }
+        if (comment == null) throw new CommentLogicException("Comment can not be null");
 
-        return new CommentDto()
+        return new CommentDto
         {
             Title = comment.CommentTitle ?? "Unknown Title",
             Body = comment.CommentBody ?? "Unknown Body",
@@ -191,10 +196,7 @@ public class CommentBusinessLogic
     public Comment ConvertToDomain(CommentDto commentDto, PanelTask
         taskPanel)
     {
-        if (commentDto == null)
-        {
-            throw new CommentLogicException("Comment can not be null");
-        }
+        if (commentDto == null) throw new CommentLogicException("Comment can not be null");
 
         return new Comment(commentDto.Title, commentDto.Body, taskPanel, commentDto.CreatorComment);
     }

@@ -37,7 +37,7 @@ else
             <tr>
                 <td>@comment.Title</td>
                 <td>@comment.Body</td>
-                @if (@comment.Resolved)
+                @if (comment.Resolved)
                 {
                     <td>Resolved</td>
                     <td>@comment.UserResolvedEmail</td>
@@ -62,7 +62,7 @@ else
 
 
 @code {
-    private List<CommentDto>? _comments = new List<CommentDto>();
+    private List<CommentDto>? _comments = new();
 
     private String? _errorMessage = string.Empty;
     

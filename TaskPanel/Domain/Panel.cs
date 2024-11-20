@@ -7,8 +7,6 @@ public class Panel
 {
     private String? _panelName;
     private String? _panelDescription;
-  //  private User? _creatorUser;
-   // private Team? _panelTeam;
     private Match? _matchPanelName;
     private Match? _matchPanelDescription;
     private static readonly Regex RegexPanelName = new Regex(@"^(?=.{1,100}$)[a-zA-ZÀ-ÿ][a-zA-ZÀ-ÿ\s]*$");

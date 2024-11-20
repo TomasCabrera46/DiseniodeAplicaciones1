@@ -1,11 +1,9 @@
 ﻿@page "/trash/list"
+@using BusinessLogic
+@using Domain
+@using Dtos
 
 <PageTitle>Bin</PageTitle>
-
-@using Dtos
-@using BusinessLogic;
-@using Repository
-@using Domain
 
 @inject IJSRuntime JS
 @inject BusinessLogic.BinBusinessLogic BinBusinessLogic
@@ -55,7 +53,7 @@
 
 
 @code {
-    private List<PanelTaskDto>? _panelTasks = new List<PanelTaskDto>();
+    private List<PanelTaskDto>? _panelTasks = new();
     private string? _errorMessage = string.Empty;
     private string? _successMessage = string.Empty;
 
@@ -87,7 +85,7 @@
             else
             {
                 _successMessage = string.Empty;
-                _errorMessage = $"Error getting panel tasks bin: {ex.Message}";    
+                _errorMessage = $"Error getting panel tasks bin: {ex.Message}";
             }
         }
     }
@@ -156,7 +154,7 @@
         try
         {
             var loggedUser = ChechSession();
-           BinBusinessLogic.DeleteAllTasks(loggedUser);
+            BinBusinessLogic.DeleteAllTasks(loggedUser);
             LoadDeletedTasks();
         }
         catch (Exception ex)

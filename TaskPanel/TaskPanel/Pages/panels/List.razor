@@ -1,13 +1,12 @@
 ﻿@page "/Panels/list"
+@using BusinessLogic
+@using Dtos
 
 <PageTitle>List Panels</PageTitle>
 
-@using Dtos
-@using BusinessLogic;
-
-@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic 
-@inject BusinessLogic.PanelBusinessLogic PanelBusinessLogic
-@inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
+@inject SessionBusinessLogic SessionBusinessLogic 
+@inject PanelBusinessLogic PanelBusinessLogic
+@inject UsersBusinessLogic UsersBusinessLogic
 @inject NavigationManager NavigationManager
 
 <h1>List Panels</h1>
@@ -56,9 +55,9 @@ else
 }
 
 @code {
-    private List<PanelDto>? _panels = new List<PanelDto>();
+    private List<PanelDto>? _panels = new();
 
-    private String? _errorMessage = string.Empty;
+    private string? _errorMessage = string.Empty;
 
     private readonly string _edit = "panels/edit/";
     private readonly string _panelTasks = "panelTasks/list/";
@@ -112,8 +111,8 @@ else
 
     private void NavigateToEdit(string route, string name, string teamName)
     {
-        string encodedName = Uri.EscapeDataString(name);
-        string encodedTeamName = Uri.EscapeDataString(teamName);
+        var encodedName = Uri.EscapeDataString(name);
+        var encodedTeamName = Uri.EscapeDataString(teamName);
         NavigationManager.NavigateTo($"/{route}{encodedName}/{encodedTeamName}");
     }
 

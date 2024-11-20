@@ -1,10 +1,9 @@
 using Domain;
 using Microsoft.EntityFrameworkCore;
 
-
 namespace Repository;
 
-public class PanelRepositoryMemory : IRepository<Panel,string>
+public class PanelRepositoryMemory : IRepository<Panel, string>
 
 {
     private readonly SqlContext _context;
@@ -13,12 +12,12 @@ public class PanelRepositoryMemory : IRepository<Panel,string>
     {
         _context = context;
     }
-    
+
     public Panel Add(Panel item)
     {
         if (item == null)
             throw new ArgumentNullException(nameof(item));
-        
+
         _context.Panels.Add(item);
         _context.SaveChanges();
         return item;
@@ -30,7 +29,7 @@ public class PanelRepositoryMemory : IRepository<Panel,string>
             throw new ArgumentNullException(nameof(item));
 
         _context.Panels.Remove(item);
-        _context.SaveChanges();    
+        _context.SaveChanges();
     }
 
    
@@ -131,9 +130,10 @@ public class PanelRepositoryMemory : IRepository<Panel,string>
     public IList<Panel> GetList()
     {
         return _context.Panels
-        .Include(p => p.Team)
-        .Include(p => p.CreatorUser) 
-        .ToList();    }
+            .Include(p => p.Team)
+            .Include(p => p.CreatorUser)
+            .ToList();
+    }
 
     public bool Exists(string key)
     {
@@ -164,6 +164,5 @@ public class PanelRepositoryMemory : IRepository<Panel,string>
             throw new InvalidOperationException("El panel a actualizar no se encontró en la base de datos.");
         }
     }
-
 
 }

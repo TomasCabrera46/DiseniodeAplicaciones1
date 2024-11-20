@@ -250,8 +250,8 @@ else
             bool confirmed = false;
             try
             {
-                PanelTasksBusinessLogic.DeletePanelTask(_panelId, confirmed);
-                LoadTasks();
+                PanelTasksBusinessLogic.DeletePanelTask(dto.Id, confirmed);
+                LoadTasks(); 
             }
             catch (Exception ex)
             {

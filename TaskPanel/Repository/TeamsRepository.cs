@@ -1,7 +1,5 @@
-using Repository;
 using Domain;
 using Microsoft.EntityFrameworkCore;
-
 
 namespace Repository;
 
@@ -15,7 +13,7 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
     {
         _context = context;
     }
-
+    
     public Team Add(Team team)
     {
         if (team == null)
@@ -38,12 +36,9 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
     public Team FindByParameter(string teamName)
     {
         if (string.IsNullOrWhiteSpace(teamName))
-        {
             throw new ArgumentException("El nombre del equipo no puede estar vacío o nulo.", nameof(teamName));
-        }
 
         return _context.Teams.FirstOrDefault(t => t.TeamName.ToLower() == teamName.ToLower());
-
     }
     
     public Team FindById(int id)
@@ -61,11 +56,10 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
     public bool Exists(string teamName)
     {
         if (string.IsNullOrWhiteSpace(teamName))
-        {
             throw new ArgumentException("The team name cannot be empty or null.", nameof(teamName));
-        }
 
-        return _context.Teams.Any(t => t.TeamName.ToLower() == teamName.ToLower());    }
+        return _context.Teams.Any(t => t.TeamName.ToLower() == teamName.ToLower());
+    }
 
     public IList<Team> GetList()
     {
@@ -99,8 +93,12 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
             Console.WriteLine($"Error al actualizar el equipo: {ex.Message}");
             throw new InvalidOperationException("Hubo un problema al actualizar el equipo.", ex);
         }
+        
+        
     }
-
-
-
+    public void Clear()
+    {
+        _context.Users.RemoveRange(_context.Users);
+        _context.SaveChanges();
+    }
 }

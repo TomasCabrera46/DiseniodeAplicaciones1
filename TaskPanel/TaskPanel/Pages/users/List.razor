@@ -1,4 +1,6 @@
 ﻿@page "/users/list"
+@using BusinessLogic
+@using Dtos
 
 <PageTitle>List users</PageTitle>
 
@@ -58,7 +60,7 @@ else
 
 @code {
     private List<UserDto>? _users;
-    private String? _errorMessage = string.Empty;
+    private string? _errorMessage = string.Empty;
 
     protected override async Task OnInitializedAsync()
     {
@@ -73,7 +75,7 @@ else
 
     private void NavigateToUser(string email)
     {
-        string encodedEmail = Uri.EscapeDataString(email);
+        var encodedEmail = Uri.EscapeDataString(email);
         NavigationManager.NavigateTo($"/users/edit/{encodedEmail}");
     }
     

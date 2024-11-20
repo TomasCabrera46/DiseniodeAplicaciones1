@@ -1,18 +1,14 @@
-
 /*
-using BusinessLogic;
+using System.Text;
 using Domain;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Repository;
-using System;
-using System.IO;
-using System.Linq;
 using BusinessLogic.ExceptionBusinessLogic;
-using System.Collections.Generic;
-using Microsoft.VisualBasic.FileIO;
+using Dtos;
+using Microsoft.EntityFrameworkCore;
 
-namespace BusinessLogic.Test
-{
+
+namespace BusinessLogic.Test;
+
     [TestClass]
     public class ImportBusinessLogicTest
     {
@@ -21,87 +17,129 @@ namespace BusinessLogic.Test
         private IRepository<PanelTask, string> _panelTaskRepository;
         private IRepository<User, string> _userRepository;
         private IRepository<Team, string> _teamRepository;
+        private IRepository<Bin, string> _binRepository;
+        private IRepository<Epic, int> _epicRepository;
+        
         private PanelBusinessLogic _panelLogic;
         private UsersBusinessLogic _usersLogic;
-        private TeamsBusinessLogic _teamsLogic;
-        private User _loggedUser;
+        private TeamsBusinessLogic _teamLogic;
+        private SqlContext _context;
+        
+        private User _admin;
+        private TeamDto _team;
+        private PanelDto _panel;
 
 
         [TestInitialize]
         public void Setup()
         {
-            _panelRepository = new PanelRepositoryMemory();
-            _panelTaskRepository = new PanelTasksRepositoryMemory();
-            _userRepository = new UserRepositoryMemory();
-            _teamRepository = new TeamsRepositoryMemory();
-            _usersLogic = new UsersBusinessLogic(_userRepository);
-            _teamsLogic = new TeamsBusinessLogic(_teamRepository, _usersLogic, _panelRepository);
-            _panelLogic = new PanelBusinessLogic(_panelRepository, _usersLogic, _teamRepository, _teamsLogic);
-            _importLogic = new ImportBusinessLogic(_panelRepository, _panelTaskRepository, _panelLogic);
+            var options = new DbContextOptionsBuilder<SqlContext>()
+                .UseInMemoryDatabase("TestDatabase")
+                .Options;
 
-
-            var team = new Team { TeamName = "Team1" };
-            _teamRepository.Add(team);
-
-            var initialPanel = new Panel
+            _context = new SqlContext(options);
+            
+            _panelRepository = new PanelRepositoryMemory(_context);
+            _panelTaskRepository = new PanelTasksRepositoryMemory(_context);
+            _userRepository = new UserRepositoryMemory(_context);
+            _teamRepository = new TeamsRepositoryMemory(_context);
+            _binRepository = new BinRepositoryMemory(_context);
+            _epicRepository = new EpicRepositoryMemory(_context);
+            
+            _usersLogic = new UsersBusinessLogic(_userRepository, _binRepository);
+            _teamLogic = new TeamsBusinessLogic(_teamRepository, _usersLogic, _panelRepository);
+            _panelLogic = new PanelBusinessLogic(_panelRepository, _usersLogic, _teamRepository, _teamLogic, _userRepository);
+            _importLogic = new ImportBusinessLogic(_panelRepository, _panelTaskRepository,_epicRepository);
+            
+            
+            _admin = new User
             {
-                PanelName = "Panel1",
-                PanelTeam = team,
-                ListPanelTask = new List<PanelTask>()
+                Name = "Juan",
+                LastName = "Smith",
+                EmailAddress = "juan.smith@domain.com",
+                DateOfBirth = new DateTime(1990, 1, 1),
+                Password = "Passw-123",
+                Rol = "administrator"
             };
-            _panelRepository.Add(initialPanel);
-
-            _loggedUser = new User { Name = "TestUser" };
+            _userRepository.Add(_admin);
+            
+            _team = new TeamDto
+            {
+                Name = "Team A",
+                CreationDate = DateTime.Now,
+                Description = "Description",
+                MaxUsers = 5,
+            };
+            List<string> members = new List<string> { "juan.smith@domain.com"};
+            _teamLogic.CreateTeamToRepo(_admin, _team, members);
+            
+            _panel = new PanelDto
+            {
+                Name = "Panel X",
+                Team = new TeamDto { Name = "Team A" },
+                Creator = _admin,
+                Description = "description",
+                TeamName = "Team A"
+            };
+            
+            _panelLogic.CreatePanelToTeam(_panel, _admin);
+        }
+        
+        [TestCleanup]
+        public void Cleanup()
+        {
+            _context.Database.EnsureDeleted();
+            _context.Dispose();
         }
 
         [TestMethod]
-        public void ImportTasksImportSuccessfullyWhenDataIsValid()
+        public async Task ImportTasks_StreamCsvImportSuccess()
         {
-            string[] lines = new string[]
-            {
-                "Task 1,Description 1,2024-12-31,Panel1,Team1"
-            };
+            var csvContent = "Task 1,Description 1,2024-12-31,Panel X,Team A,8";
+            var csvStream = new MemoryStream(Encoding.UTF8.GetBytes(csvContent));
 
-            _importLogic.ImportTasks(lines, _loggedUser);
+            await _importLogic.ImportTasks(csvStream, ".csv", _admin);
 
-            var panel = _panelRepository.FindByParameter("Panel1");
-            Assert.IsNotNull(panel);
-            Assert.IsNotNull(panel.ListPanelTask);
-            Assert.AreEqual(1, panel.ListPanelTask.Count);
-            Assert.AreEqual("Task 1", panel.ListPanelTask.First().TaskTitle);
+            var panel = _panelRepository.FindByParameter("Panel X");
+            Assert.IsNotNull(panel, "The panel should have been created.");
+            Assert.AreEqual(1, panel.Tasks.Count, "One task should have been added to the panel.");
+            Assert.AreEqual("Task 1", panel.Tasks.First().TaskTitle, "The task title does not match.");
         }
 
         [TestMethod]
         [ExpectedException(typeof(ImportLogicException))]
-        public void ImportTasksThrowExceptionWhenFileIsEmpty()
+        public async Task ImportTasks_EmptyFileThrowsException()
         {
+            var csvContent = string.Empty;
+            var csvStream = new MemoryStream(Encoding.UTF8.GetBytes(csvContent));
 
-            string[] lines = Array.Empty<string>();
-
-            _importLogic.ImportTasks(lines, _loggedUser);
+            await _importLogic.ImportTasks(csvStream, ".csv", _admin);
         }
 
         [TestMethod]
-        public void ImportTasksLogErrorWhenLineHasIncorrectNumberOfColumns()
+        public async Task ImportTasksLogErrorWhenLineHasIncorrectNumberOfColumns()
         {
             string[] lines = new string[]
             {
-                "Task 1,Description 1,2024-12-31,Panel1"
+                "Task 1,Description 1,2024-12-31,Panel X,Team A, 8"
             };
 
-            var logFileName = $"ErrorsImport-{_loggedUser.Name}.txt";
-            var logFilePath =
-                Path.Combine(Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName,
-                    logFileName);
+            var logFileName = $"ErrorsImport-{_admin.Name}.txt";
+            var logFilePath = Path.Combine(
+                Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName ?? string.Empty,
+                logFileName);
 
             if (File.Exists(logFilePath))
             {
                 File.Delete(logFilePath);
             }
 
+            var csvContent = string.Join(Environment.NewLine, lines);
+            var csvStream = new MemoryStream(Encoding.UTF8.GetBytes(csvContent));
+
             try
             {
-                _importLogic.ImportTasks(lines, _loggedUser);
+                await _importLogic.ImportTasks(csvStream, ".csv", _admin);
             }
             catch (ImportLogicException ex)
             {
@@ -109,8 +147,8 @@ namespace BusinessLogic.Test
                     $"The exception message was: {ex.Message}");
             }
 
-            var panel = _panelRepository.FindByParameter("Panel1");
-            Assert.AreEqual(1, panel.ListPanelTask.Count);
+            var panel = _panelRepository.FindByParameter("Panel X");
+            Assert.IsNull(panel, "The panel should not have been created due to the invalid line.");
 
             Assert.IsTrue(File.Exists(logFilePath), "The log file was not created.");
 
@@ -127,7 +165,7 @@ namespace BusinessLogic.Test
                 "Task 1,Description 1,invalid-date,Panel1,Team1"
             };
 
-            var logFileName = $"ErrorsImport-{_loggedUser.Name}.txt";
+            var logFileName = $"ErrorsImport-{_admin.Name}.txt";
             var logFilePath =
                 Path.Combine(Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName,
                     logFileName);
@@ -139,7 +177,7 @@ namespace BusinessLogic.Test
 
             try
             {
-                _importLogic.ImportTasks(lines, _loggedUser);
+                //_importLogic.ImportTasks(lines, _admin);
             }
             catch (ImportLogicException ex)
             {
@@ -148,7 +186,7 @@ namespace BusinessLogic.Test
             }
 
             var panel = _panelRepository.FindByParameter("Panel1");
-            Assert.AreEqual(1, panel.ListPanelTask.Count, "No tasks should have been added to the dashboard.");
+            Assert.AreEqual(1, panel.Tasks.Count, "No tasks should have been added to the dashboard.");
 
             Assert.IsTrue(File.Exists(logFilePath), "The log file was not created.");
 
@@ -167,7 +205,7 @@ namespace BusinessLogic.Test
                 "Task 1,Description 1,2024-12-31,NonExistentPanel,Team1"
             };
 
-            var logFileName = $"ErrorsImport-{_loggedUser.Name}.txt";
+            var logFileName = $"ErrorsImport-{_admin.Name}.txt";
             var logFilePath =
                 Path.Combine(Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName,
                     logFileName);
@@ -179,7 +217,7 @@ namespace BusinessLogic.Test
 
             try
             {
-                _importLogic.ImportTasks(lines, _loggedUser);
+                //_importLogic.ImportTasks(lines, _admin);
             }
             catch (ImportLogicException ex)
             {
@@ -208,7 +246,7 @@ namespace BusinessLogic.Test
 
             try
             {
-                _importLogic.ImportTasks(lines, _loggedUser);
+                //_importLogic.ImportTasks(lines, _admin);
             }
             catch (ImportLogicException ex)
             {
@@ -216,10 +254,10 @@ namespace BusinessLogic.Test
             }
 
             var panel = _panelRepository.FindByParameter("Panel1");
-            Assert.AreEqual(1, panel.ListPanelTask.Count);
+            Assert.AreEqual(1, panel.Tasks.Count);
         }
 
     }
-}
-*/
+    */
+
 

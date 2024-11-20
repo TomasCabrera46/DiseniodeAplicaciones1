@@ -11,5 +11,4 @@ public interface IRepository<T, Tkey>
 
     bool Exists(Tkey key);
     void Update(T item);
-
 }

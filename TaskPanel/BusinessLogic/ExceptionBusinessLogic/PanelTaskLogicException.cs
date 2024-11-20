@@ -2,5 +2,7 @@ namespace BusinessLogic.ExceptionBusinessLogic;
 
 public class PanelTaskLogicException : Exception
 {
-    public PanelTaskLogicException(String message) :base(message){}
+    public PanelTaskLogicException(string message) : base(message)
+    {
+    }
 }

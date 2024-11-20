@@ -34,7 +34,7 @@ public class SqlContext : DbContext
             .OnDelete(DeleteBehavior.Cascade);
 
         modelBuilder.Entity<Team>()
-            .HasMany<User>(x => x.Users)
+            .HasMany(x => x.Users)
             .WithMany(x => x.Teams);
 
         modelBuilder.Entity<Panel>()

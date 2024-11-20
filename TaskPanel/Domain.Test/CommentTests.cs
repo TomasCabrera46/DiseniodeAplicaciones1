@@ -1,4 +1,4 @@
-/*namespace Domain.Test;
+namespace Domain.Test;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Domain;
 using ExceptionsDomain;
@@ -194,9 +194,10 @@ public class CommentTests
         Comment comment = new Comment();
         comment.CommentResolved = true;
         comment.CommentDate = DateTime.Now;
-        
+
         comment.CommentResolvedDate = comment.CommentDate.AddDays(-1);
     }
-    
 
-}*/
+
+}
+

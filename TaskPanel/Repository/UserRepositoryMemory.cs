@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Repository;
 
-public class UserRepositoryMemory : IRepository<User,string>
+public class UserRepositoryMemory : IRepository<User, string>
 {
     private readonly SqlContext _context;
     
@@ -12,8 +12,6 @@ public class UserRepositoryMemory : IRepository<User,string>
     {
         _context = context;
     }
-
-   
 
     public User Add(User u)
     {
@@ -28,11 +26,6 @@ public class UserRepositoryMemory : IRepository<User,string>
         _context.SaveChanges();
     }
 
-    public User FindByName(string id)
-    {
-        throw new NotImplementedException();
-    }
-
     public IList<User> GetList()
     {
         return _context.Users.ToList();
@@ -40,20 +33,19 @@ public class UserRepositoryMemory : IRepository<User,string>
 
     public bool Exists(string key)
     {
-        throw new NotImplementedException();
+    if (string.IsNullOrEmpty(key)) throw new ArgumentException("Key cannot be null or empty.", nameof(key));
+
+    return _context.Users.Any(u => u.EmailAddress.Equals(key, StringComparison.OrdinalIgnoreCase));
     }
 
 
     public User FindByParameter(string email)
     {
-        if (string.IsNullOrEmpty(email))
-        {
-            throw new ArgumentException("Email cannot be null or empty", nameof(email));
-        }
+        if (string.IsNullOrEmpty(email)) throw new ArgumentException("Email cannot be null or empty", nameof(email));
 
             var user = _context.Users
             .Include(u => u.binUser)
-            .ThenInclude(b=>b.Tasks)
+            .ThenInclude(b => b.Tasks)
             .FirstOrDefault(u => u.EmailAddress.ToLower() == email.ToLower());
         return user;
     }
@@ -110,6 +102,7 @@ public class UserRepositoryMemory : IRepository<User,string>
     
     public void Clear()
     {
-        
+        _context.Users.RemoveRange(_context.Users);
+        _context.SaveChanges();
     }
 }

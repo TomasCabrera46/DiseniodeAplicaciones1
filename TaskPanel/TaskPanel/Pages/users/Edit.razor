@@ -1,10 +1,9 @@
 ﻿@page "/users/edit/{email}"
-
+@using BusinessLogic
 @using Dtos
-@using BusinessLogic;
 
-@inject BusinessLogic.UsersBusinessLogic UsersBusinessLogic
-@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
+@inject UsersBusinessLogic UsersBusinessLogic
+@inject SessionBusinessLogic SessionBusinessLogic
 @inject NavigationManager NavigationManager
 
 <h1>Create User</h1>
@@ -46,11 +45,11 @@
 </form>
 
 @code {
-    private UserDto? user = new UserDto();
+    private UserDto? user = new();
 
-    private String? errorMessage;
+    private string? errorMessage;
 
-    private String? successMessage = string.Empty;
+    private string? successMessage = string.Empty;
 
     [Parameter] public string email { get; set; }
 
@@ -62,7 +61,7 @@
 
     private void LoadUser()
     {
-        UserDto test = UsersBusinessLogic.ConvertToDto(UsersBusinessLogic.FindUserByEmail(email));
+        var test = UsersBusinessLogic.ConvertToDto(UsersBusinessLogic.FindUserByEmail(email));
         if (test != null)
             user = test;
     }
@@ -75,7 +74,7 @@
             successMessage = $"User {user.Name + " " + user.LastName} updated correctly";
             errorMessage = string.Empty;
             await Task.Delay(1000);
-            NavigationManager.NavigateTo($"/users/list", true);
+            NavigationManager.NavigateTo("/users/list", true);
         }
         catch (Exception e)
         {

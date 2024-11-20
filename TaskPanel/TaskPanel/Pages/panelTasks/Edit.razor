@@ -1,8 +1,6 @@
 ﻿@page "/panelTasks/edit/{TaskId}"
 
 @using Dtos
-@using BusinessLogic;
-@using Domain
 
 @inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
 @inject BusinessLogic.PanelTasksBusinessLogic PanelTasksBusinessLogic
@@ -61,7 +59,7 @@
 </form>
 
 @code {
-    private PanelTaskDto _task = new PanelTaskDto();
+    private PanelTaskDto _task = new();
     private DateTime _today = DateTime.Today;
     private String? _errorMessage = string.Empty;
     private String? _successMessage = string.Empty;

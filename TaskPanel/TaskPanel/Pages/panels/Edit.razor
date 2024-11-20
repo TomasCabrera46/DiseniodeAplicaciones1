@@ -1,11 +1,10 @@
 ﻿@page "/panels/edit/{Name}/{TeamName}"
-
+@using BusinessLogic
 @using Dtos
-@using BusinessLogic;
 
-@inject BusinessLogic.TeamsBusinessLogic TeamsBusinessLogic
-@inject BusinessLogic.SessionBusinessLogic SessionBusinessLogic
-@inject BusinessLogic.PanelBusinessLogic PanelBusinessLogic
+@inject TeamsBusinessLogic TeamsBusinessLogic
+@inject SessionBusinessLogic SessionBusinessLogic
+@inject PanelBusinessLogic PanelBusinessLogic
 @inject NavigationManager NavigationManager
 
 
@@ -39,10 +38,10 @@
 </form>
 
 @code {
-    private PanelDto? _panel = new PanelDto();
-    private List<TeamDto>? _teams = new List<TeamDto>();
-    private String? _successMessage = string.Empty;
-    private String? _errorMessage = string.Empty;
+    private PanelDto? _panel = new();
+    private List<TeamDto>? _teams = new();
+    private string? _successMessage = string.Empty;
+    private string? _errorMessage = string.Empty;
     [Parameter] public string? Name { get; set; }
     [Parameter] public string? TeamName { get; set; }
 
@@ -75,7 +74,7 @@
             _errorMessage = string.Empty;
             _successMessage = $"Panel {_panel.Name} updated successfully";
             await Task.Delay(1000);
-            NavigationManager.NavigateTo($"/panels/list");
+            NavigationManager.NavigateTo("/panels/list");
         }
         catch (Exception ex)
         {
