@@ -6,13 +6,15 @@ public class Bin
     public Bin()
     {
         CantMax = 10;
+        CantAct = 0;
+        Tasks = new List<PanelTask>();
     }
 
     public Bin(int cantMax)
     {
-        Tasks = new List<PanelTask>();
-        CantMax = 10;
+        CantMax = cantMax;
         CantAct = 0;
+        Tasks = new List<PanelTask>();
     }
 
     public virtual List<PanelTask> Tasks { get; set; }
@@ -23,33 +25,25 @@ public class Bin
 
     [ForeignKey("User")] public int? UserId { get; set; }
 
-    /*
-    public List<PanelTask> Tasks
-    {
-        get { return _tasks; }
-        set { _tasks = value;}
-    }
-    */
-
     public int CantMax { get; set; }
 
     public int CantAct { get; set; }
 
     public void RemoveTask(PanelTask task)
     {
-        if (task == null) throw new ArgumentNullException(nameof(task), "La tarea no puede ser nula.");
+        if (task == null) throw new ArgumentNullException(nameof(task), "The task cannot be null.");
 
         if (!Tasks.Contains(task))
-            throw new InvalidOperationException("La tarea no se encuentra en la lista de tareas.");
+            throw new InvalidOperationException("The task is not found in the task list.");
 
         Tasks.Remove(task);
     }
 
     public void AddTask(PanelTask task)
     {
-        if (task == null) throw new ArgumentNullException(nameof(task), "La tarea no puede ser nula.");
+        if (task == null) throw new ArgumentNullException(nameof(task), "The task cannot be null.");
 
-        task.BinId = Id; // Asigna el BinId a la tarea
+        task.BinId = Id;
         Tasks.Add(task);
     }
 }
