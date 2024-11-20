@@ -79,6 +79,22 @@ namespace Repository.Test
         {
             _teamsRepository.FindByParameter(null);
         }
+        
+        [TestMethod]
+        public void FindById_Should_Return_Correct_Team_By_Name()
+        {
+            var team = new Team {Id = 1 ,TeamName = "Team A" };
+            _teamsRepository.Add(team);
+            var result = _teamsRepository.FindById(1);
+            Assert.AreEqual(team, result);
+        }
+    
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentException))]
+        public void FindById_Should_Throw_ArgumentException_When_Id_Less_One()
+        {
+            _teamsRepository.FindById(0);
+        }
     
         [TestMethod]
         public void Exists_Should_Return_True_If_Team_Exists()

@@ -154,6 +154,29 @@ public class NotificationRepositoryMemoryTests
     }
     
     [TestMethod]
+    public void FindById_Should_Return_Null_When_id_Does_Not_Exist()
+    {
+        var result = _notificationRepository.FindById(99);
+        
+        Assert.IsNull(result, "The result should be null for a nonexistent message.");
+    }
+    
+    [TestMethod]
+    public void FindById_Should_Return_Correct()
+    {
+        var notification = new Notification
+        {
+            Id = 1,
+            Message = "Notification 1",
+            User = _user
+        };
+        _notificationRepository.Add(notification);
+        var result = _notificationRepository.FindById(1);
+        
+        Assert.AreEqual(result, notification);
+    }
+    
+    [TestMethod]
     public void Add_Notification_Should_Maintain_User_Relationship()
     {
         var notification = new Notification

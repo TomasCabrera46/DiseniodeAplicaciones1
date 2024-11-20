@@ -95,5 +95,38 @@ namespace Repository.Test
             Assert.IsTrue(exists);
         }
         
+        [TestMethod]
+        public void ExistsInt_ShouldReturnTrueIfEpicExistsByName()
+        {
+            var epic = new Epic
+            {
+                Id = 4,
+                Title = "Existing Epic",
+                Panel = new Panel { Id = 1, PanelName = "Exists Panel" }
+            };
+
+            _epicRepository.Add(epic);
+            
+            var exists = _epicRepository.Exists(4);
+
+            Assert.IsTrue(exists);
+        }
+        
+        [TestMethod]
+        public void FindByParameter_NotNull()
+        {
+            var epic = new Epic
+            {
+                Id = 4,
+                Title = "Existing Epic",
+                Panel = new Panel { Id = 1, PanelName = "Exists Panel" }
+            };
+
+            _epicRepository.Add(epic);
+            
+            Epic epicBack = _epicRepository.FindByParameter(4);
+            Assert.IsNotNull(epicBack);
+        }
+        
     }
 }
