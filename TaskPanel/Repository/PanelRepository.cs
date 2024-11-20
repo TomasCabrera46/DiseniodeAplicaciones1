@@ -38,16 +38,13 @@ public class PanelRepositoryMemory : IRepository<Panel, string>
     {
         if (string.IsNullOrWhiteSpace(panelName))
         {
-            throw new ArgumentException("El nombre del panel no puede estar vacío o nulo.", nameof(panelName));
+            throw new ArgumentException("The panel name cannot be empty or null.", nameof(panelName));
         }
 
-        // Ajuste de entrada
         panelName = panelName.ToLower();
 
-        // Log detallado para ver si el nombre que buscamos coincide con los almacenados
-        Console.WriteLine($"Buscando Panel con nombre: '{panelName}'");
+        Console.WriteLine($"Searching Panel with name: '{panelName}'");
 
-        // Incluir Team y Tasks para cargar datos relacionados
         var panel = _context.Panels
             .Include(p => p.Team)
             .Include(p => p.Tasks)
@@ -56,7 +53,7 @@ public class PanelRepositoryMemory : IRepository<Panel, string>
         if (panel == null)
         {
             var allPanelNames = _context.Panels.Select(p => p.PanelName.ToLower()).ToList();
-            Console.WriteLine("Nombres de paneles en la base de datos:");
+            Console.WriteLine("Names of panels in the database:");
             foreach (var name in allPanelNames)
             {
                 Console.WriteLine(name);
@@ -66,11 +63,11 @@ public class PanelRepositoryMemory : IRepository<Panel, string>
         
         if (panel == null)
         {
-            Console.WriteLine($"No se encontró el panel con nombre: '{panelName}' en la base de datos.");
+            Console.WriteLine($"Panel with name: '{panelName}' was not found in the database.");
         }
         else
         {
-            Console.WriteLine($"Panel encontrado: '{panel.PanelName}' para el equipo '{panel.Team.TeamName}'");
+            Console.WriteLine($"Panel found: '{panel.PanelName}' for team '{panel.Team.TeamName}'");
         }
 
         return panel;
@@ -80,7 +77,7 @@ public class PanelRepositoryMemory : IRepository<Panel, string>
     {
         if (panelId <= 0)
         {
-            throw new ArgumentException("El id del panel no puede ser menor o igual a cero.", nameof(panelId));
+            throw new ArgumentException("The panel id cannot be less than or equal to zero.", nameof(panelId));
         }
 
         var panel = _context.Panels
@@ -113,9 +110,6 @@ public class PanelRepositoryMemory : IRepository<Panel, string>
         }
         return panel;
     }
-    
-
-
 
     public Panel FindByTwoParameters(string teamOriginal, string nameOriginal)
     {
@@ -143,25 +137,22 @@ public class PanelRepositoryMemory : IRepository<Panel, string>
     public void Update(Panel updatedPanel)
     {
         var existingPanel = _context.Panels
-            .Include(p => p.Team)  // Incluir Team si es necesario
-            .FirstOrDefault(p => p.Id == updatedPanel.Id);  // Buscar por clave primaria
+            .Include(p => p.Team) 
+            .FirstOrDefault(p => p.Id == updatedPanel.Id);
 
         if (existingPanel != null)
         {
-            // Actualizamos los valores del Panel existente
             existingPanel.PanelName = updatedPanel.PanelName;
             existingPanel.PanelDescription = updatedPanel.PanelDescription;
             existingPanel.TeamId = updatedPanel.TeamId;
 
-            // Opcional: forzar estado a 'Modified' si fuera necesario
             _context.Entry(existingPanel).State = EntityState.Modified;
 
-            // Guardamos cambios
             _context.SaveChanges();
         }
         else
         {
-            throw new InvalidOperationException("El panel a actualizar no se encontró en la base de datos.");
+            throw new InvalidOperationException("The panel to be updated was not found in the database.");
         }
     }
 

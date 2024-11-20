@@ -36,7 +36,7 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
     public Team FindByParameter(string teamName)
     {
         if (string.IsNullOrWhiteSpace(teamName))
-            throw new ArgumentException("El nombre del equipo no puede estar vacío o nulo.", nameof(teamName));
+            throw new ArgumentException("The team name cannot be empty or null.", nameof(teamName));
 
         return _context.Teams.FirstOrDefault(t => t.TeamName.ToLower() == teamName.ToLower());
     }
@@ -75,7 +75,7 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
 
         if (existingItem == null)
         {
-            throw new ArgumentException($"No se encontró el equipo con el Id '{team.Id}'.");
+            throw new ArgumentException($"The team with the ID was not found '{team.Id}'.");
         }
 
         existingItem.TeamName = team.TeamName;
@@ -90,8 +90,8 @@ public class TeamsRepositoryMemory : IRepository<Team, string>
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Error al actualizar el equipo: {ex.Message}");
-            throw new InvalidOperationException("Hubo un problema al actualizar el equipo.", ex);
+            Console.WriteLine($"Error updating team: {ex.Message}");
+            throw new InvalidOperationException("There was a problem updating the team.", ex);
         }
         
         

@@ -36,7 +36,7 @@ public class PanelTasksRepositoryMemory : IRepository<PanelTask, string>
             .FirstOrDefault(t => t.Id == item.Id);
 
         if (taskToRemove == null)
-            throw new InvalidOperationException("La tarea no existe en la base de datos.");
+            throw new InvalidOperationException("The task does not exist in the database.");
 
         _context.PanelTasks.Remove(taskToRemove);
         _context.SaveChanges();
@@ -45,11 +45,11 @@ public class PanelTasksRepositoryMemory : IRepository<PanelTask, string>
     public PanelTask FindByParameter(string taskTitle)
     {
         if (string.IsNullOrWhiteSpace(taskTitle))
-            throw new ArgumentException("El título de la tarea no puede estar vacío o ser nulo.", nameof(taskTitle));
+            throw new ArgumentException("The task title cannot be empty or null.", nameof(taskTitle));
 
         taskTitle = taskTitle.Trim().ToLower();
 
-        Console.WriteLine($"Buscando tarea con título: '{taskTitle}'");
+        Console.WriteLine($"Looking for task with title:'{taskTitle}'");
 
         var allTasks = _context.PanelTasks
             .Include(pt => pt.Panel)
@@ -58,19 +58,19 @@ public class PanelTasksRepositoryMemory : IRepository<PanelTask, string>
             .Where(pt => pt.Panel != null && pt.Panel.Team != null)
             .ToList();
 
-        Console.WriteLine("Todas las tareas en el contexto antes de la búsqueda:");
+        Console.WriteLine("All tasks in context before search:");
         foreach (var t in allTasks)
             Console.WriteLine(
-                $"Tarea: '{t.TaskTitle}', Panel: '{t.Panel?.PanelName}', Equipo: '{t.Panel?.Team?.TeamName}'");
+                $"Task: '{t.TaskTitle}', Panel: '{t.Panel?.PanelName}', Team: '{t.Panel?.Team?.TeamName}'");
 
         var task = allTasks
             .FirstOrDefault(t => string.Equals(t.TaskTitle.Trim(), taskTitle, StringComparison.OrdinalIgnoreCase));
 
         if (task == null)
-            Console.WriteLine($"No se encontró ninguna tarea con el título: '{taskTitle}'");
+            Console.WriteLine($"No task found with the title: '{taskTitle}'");
         else
             Console.WriteLine(
-                $"Tarea encontrada: '{task.TaskTitle}' en el panel: '{task.Panel?.PanelName}' y equipo: '{task.Panel?.Team?.TeamName}'");
+                $"Task not found: '{task.TaskTitle}' in the panel: '{task.Panel?.PanelName}' and team: '{task.Panel?.Team?.TeamName}'");
 
         return task;
     }

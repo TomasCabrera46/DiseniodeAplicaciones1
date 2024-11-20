@@ -78,7 +78,7 @@ public class UserRepositoryMemory : IRepository<User, string>
 
         if (existingUser == null)
         {
-            throw new ArgumentException($"No se encontró el usuario con el Id '{user.Id}'.");
+            throw new ArgumentException($"User with ID not found '{user.Id}'.");
         }
 
         existingUser.Name = user.Name;
@@ -95,8 +95,8 @@ public class UserRepositoryMemory : IRepository<User, string>
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Error al actualizar el usuario: {ex.Message}");
-            throw new InvalidOperationException("Hubo un problema al actualizar el usuario.", ex);
+            Console.WriteLine($"Error updating user: {ex.Message}");
+            throw new InvalidOperationException("There was a problem updating the user.", ex);
         }
     }
     

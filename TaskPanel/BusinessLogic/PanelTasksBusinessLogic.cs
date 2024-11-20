@@ -144,8 +144,7 @@ public class PanelTasksBusinessLogic
         _taskrepository.Update(taskToModify);
     }
 
-    public void DeletePanelTask(int id,
-        bool confirmed)
+    public void DeletePanelTask(int id, bool confirmed)
     {
         PanelTask panelTask = GetTask(id);
         User user = _sessionBusinessLogic.GetSessionUser();

@@ -40,9 +40,8 @@ public class NotificationRepositoryMemory : IRepository<Notification, string>
             throw new ArgumentException("Message parameter cannot be null or empty.", nameof(message));
         }
 
-        // Buscar la notificación por mensaje e incluir al usuario asociado
         return _context.Set<Notification>()
-            .Include(n => n.User) // Incluye la relación con el usuario
+            .Include(n => n.User) 
             .FirstOrDefault(n => n.Message == message);
     }
     
@@ -53,7 +52,6 @@ public class NotificationRepositoryMemory : IRepository<Notification, string>
             throw new ArgumentException("Id must be at least 1.", nameof(id));
         }
 
-        // Buscar la notificación por mensaje e incluir al usuario asociado
         return _context.Set<Notification>()
             .Include(n => n.User) // Incluye la relación con el usuario
             .FirstOrDefault(n => n.Id == id);
@@ -62,7 +60,7 @@ public class NotificationRepositoryMemory : IRepository<Notification, string>
     public IList<Notification> GetList()
     {
         return _context.Notifications
-            .Include(n => n.User) // Incluye la relación con el usuario
+            .Include(n => n.User)
             .ToList();
     }
 

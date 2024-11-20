@@ -70,7 +70,7 @@ public class BinRepositoryMemory : IRepository<Bin, string>
     {
         if (int.TryParse(binId, out var parsedBinId)) return _context.Bin.Any(b => b.Id == parsedBinId);
 
-        throw new ArgumentException("El binId proporcionado no es válido.");
+        throw new ArgumentException("The binId provided is invalid.");
     }
 
     public void Update(Bin item)

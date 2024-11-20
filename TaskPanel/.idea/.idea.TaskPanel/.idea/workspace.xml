@@ -11,13 +11,28 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="450b1b4c-dcb5-4488-9694-26fe861a131b" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/BusinessLogic.Test/EpicBusinessLogicTest.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskPanel/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/CommentBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/CommentBusinessLogicTest.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/CsvTest/ValidFile.csv" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/CsvTest/ValidFile.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/ErroresImport-Juan.txt" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/ErroresImport-Juan.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/ImportBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/ImportBusinessLogicTest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/UserBusinessLogicTest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BusinessLogic/CommentBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/CommentBusinessLogic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BusinessLogic.Test/PanelTaskBusinessLogicTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic.Test/PanelTaskBusinessLogicTest.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BusinessLogic/PanelTasksBusinessLogic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BusinessLogic/PanelTasksBusinessLogic.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/PanelTask.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/PanelTask.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Comment.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Comment.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Panel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Panel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/User.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/User.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository.Test/CommentRepositoryTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository.Test/CommentRepositoryTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository.Test/EpicRepositoryTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository.Test/EpicRepositoryTest.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository.Test/PanleRepositoryTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository.Test/PanleRepositoryTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository.Test/PanleTaskRepositoryTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository.Test/PanleTaskRepositoryTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/BinRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/BinRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/CommentRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/CommentRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/NotificationRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/NotificationRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/PanelRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/PanelRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/PanelTasksRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/PanelTasksRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/TeamsRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/TeamsRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/UserRepositoryMemory.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/UserRepositoryMemory.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskPanel/ErroresImport-Admin.txt" beforeDir="false" afterPath="$PROJECT_DIR$/TaskPanel/ErroresImport-Admin.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -49,6 +64,7 @@
 }</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/ef3dd66cb7df469480c673010598f1bd11778/4a/49be7bb6/Assert.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/bad27a288fa986391ec44df5a9f7ae9f182e72d3b84127749f8ad88ffadf423/EntityGraphAttacher.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/c6ad457575d35dcbff26c9a5e3fb1d92f1d3c55f25ef6ebf475367b5d8/List.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/efd3e9c4749621d4a53b45d7117d2a581e02a265c444a040f1387a155db/Dictionary.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/BusinessLogic.Test/bin/Debug/net6.0/BusinessLogic.Test.deps.json" root0="SKIP_HIGHLIGHTING" />
@@ -87,6 +103,13 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     ".NET Launch Settings Profile.TaskPanel: BlazorApp1.executor": "Run",
+    "0599cd23-d770-46fa-85c0-d4ea7b6c9210.executor": "Debug",
+    "1007eef0-cb30-4975-8279-e8143d82bec0.executor": "Debug",
+    "12e3f9aa-bba3-4866-8947-6708e2076c31.executor": "Debug",
+    "36e71281-7861-40db-b0af-ce2e2669a7a0.executor": "Debug",
+    "3ee8b2e2-1450-49d5-b8ef-6304481b9986.executor": "Debug",
+    "4bcc57ca-06ee-4e2a-9e6b-5a63b7b798e4.executor": "Debug",
+    "8d6d2f0f-9c19-43b8-8f5c-0a9e1ba81dbf.executor": "Debug",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "a384082b-9f74-4318-a1a1-8593263ed1f6.executor": "Debug",
     "a7329d01-96f5-4273-bb1e-baab75bed843.executor": "Debug",
@@ -113,7 +136,7 @@
     "f51463e6-b439-4aa2-a38e-ad52c1502657.executor": "Debug",
     "fe277c81-de62-4d75-9e1a-944ac6ea80cc.executor": "Debug",
     "ff94dda4-2536-4792-947b-ebddb193e261.executor": "Debug",
-    "git-widget-placeholder": "feature/fix__tests",
+    "git-widget-placeholder": "feature/fix__Imports",
     "ignore.virus.scanning.warn.message": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -123,7 +146,7 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager">
+  <component name="RunManager" selected=".NET Launch Settings Profile.TaskPanel: BlazorApp1">
     <configuration name="TaskPanel: BlazorApp1" type="LaunchSettings" factoryName=".NET Launch Settings Profile" temporary="true">
       <option name="LAUNCH_PROFILE_PROJECT_FILE_PATH" value="$PROJECT_DIR$/TaskPanel/TaskPanel.csproj" />
       <option name="LAUNCH_PROFILE_TFM" value="net6.0" />
@@ -181,40 +204,33 @@
     <option name="version" value="3" />
   </component>
   <component name="UnitTestsCoverage.Settings">
-    <option name="coveragePercentColumnWidth" value="122" />
+    <option name="coveragePercentColumnWidth" value="76" />
     <option name="sortOrder" value="DESCENDING" />
     <option name="sortedColumn" value="1" />
-    <option name="symbolColumnWidth" value="544" />
+    <option name="symbolColumnWidth" value="318" />
     <coverage-tree-state>
       <expand>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 0% 6521/6521" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 80% 446/2192" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 0% 6521/6521" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 0% 1008/1008" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 80% 446/2192" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository 76% 123/508" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 0% 6521/6521" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 0% 1008/1008" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 0% 1008/1008" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 80% 446/2192" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository 76% 123/508" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository 76% 123/508" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
         <path>
           <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 0% 6521/6521" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 0% 1008/1008" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 0% 1008/1008" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BinBusinessLogic 0% 115/115" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-        </path>
-        <path>
-          <item name="rootNode" type="c53c71d1:RiderDotCoverCoverageTreeModel$RootNode" />
-          <item name="Total 0% 6521/6521" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 0% 1008/1008" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="BusinessLogic 0% 1008/1008" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
-          <item name="NotificationBusinessLogic 0% 52/52" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Total 80% 446/2192" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository 76% 123/508" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="Repository 76% 123/508" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
+          <item name="EpicRepositoryMemory 40% 31/52" type="8b8fad3a:RiderDotCoverCoverageTreeNode" />
         </path>
       </expand>
       <select />
@@ -231,32 +247,6 @@
             <option name="multiMethodBreakpoint" value="true" />
           </properties>
           <option name="timeStamp" value="63" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Repository/UserRepositoryMemory.cs</url>
-          <line>87</line>
-          <properties documentPath="C:\Users\gonza\RiderProjects\272016_287003_255957\TaskPanel\Repository\UserRepositoryMemory.cs" containingFunctionPresentation="Method 'Update'">
-            <startOffsets>
-              <option value="2251" />
-            </startOffsets>
-            <endOffsets>
-              <option value="2289" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="66" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Domain.Test/TeamTests.cs</url>
-          <line>17</line>
-          <properties documentPath="C:\Users\gonza\RiderProjects\272016_287003_255957\TaskPanel\Domain.Test\TeamTests.cs" containingFunctionPresentation="Method 'CreateTeamWithAllParametersValid'">
-            <startOffsets>
-              <option value="295" />
-            </startOffsets>
-            <endOffsets>
-              <option value="296" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="70" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

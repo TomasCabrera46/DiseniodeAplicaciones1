@@ -44,7 +44,7 @@ namespace Repository.Test
             var commentsInRepo = _context.Comments.ToList();
 
             Assert.IsNotNull(result);
-            Assert.IsTrue(commentsInRepo.Contains(comment), "El comentario no fue agregado al repositorio.");
+            Assert.IsTrue(commentsInRepo.Contains(comment), "The comment was not added to the repository.");
             Assert.AreEqual(comment.CommentTitle, result.CommentTitle);
         }
 
@@ -124,7 +124,7 @@ namespace Repository.Test
 
             var result = _commentRepository.GetList();
 
-            Assert.AreEqual(2, result.Count, "El número de comentarios devueltos es incorrecto.");
+            Assert.AreEqual(2, result.Count, "The number of comments returned is incorrect.");
             Assert.IsTrue(result.Any(c => c.CommentTitle == "Comment A"));
             Assert.IsTrue(result.Any(c => c.CommentTitle == "Comment B"));
         }
@@ -137,7 +137,7 @@ namespace Repository.Test
             
             var exists = _commentRepository.Exists("Comment A");
             
-            Assert.IsTrue(exists, "El método Exists debería devolver true para comentarios existentes.");
+            Assert.IsTrue(exists, "The Exists method should return true for existing comments.");
         }
 
         [TestMethod]
@@ -145,19 +145,10 @@ namespace Repository.Test
         {
             var exists = _commentRepository.Exists("Nonexistent Comment");
 
-            Assert.IsFalse(exists, "El método Exists debería devolver false para comentarios no existentes.");
+            Assert.IsFalse(exists, "The Exists method should return false for non-existing comments.");
         }
 
-        /*[TestMethod]
-        public void Update_Comment_Should_Update_Existing_Comment()
-        {
-            var comment = new Comment { CommentTitle = "Comment A" };
-            _commentRepository.Add(comment);
-            var updatedComment = new Comment { CommentTitle = "Comment A", CommentBody = "Updated Comment A" };
-            _commentRepository.Update(updatedComment);
-            var result = _commentRepository.FindByParameter("Comment A");
-            Assert.AreEqual("Updated Comment A", result.CommentBody);
-        }*/
+        
     }
 }
 

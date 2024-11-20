@@ -1,4 +1,3 @@
-/*
 using BusinessLogic.ExceptionBusinessLogic;
 using Domain;
 using Dtos;
@@ -11,22 +10,25 @@ namespace BusinessLogic.Test;
 [TestClass]
 public class PanelTaskBusinessLogicTest
 {
-    private IRepository<PanelTask, string> _taskRepository;
+    private PanelTasksRepositoryMemory _taskRepository;
     private IRepository<Panel, string> _panelRepository;
     private IRepository<Team, string> _teamRepository;
     private IRepository<User, string> _userRepository;
     private BinRepositoryMemory _binRepository;
+    private SessionRepository _sessionRepository;
     
     private BinBusinessLogic _binLogic;
     private PanelBusinessLogic _panelLogic;
     private UsersBusinessLogic _usersLogic;
     private TeamsBusinessLogic _teamLogic;
     private PanelTasksBusinessLogic _tasksLogic;
+    private SessionBusinessLogic _sessionBusinessLogic;
     
     private SqlContext _context;
     private User _admin;
     private User _user;
     private User _userNotInTeam;
+    private UserDto _userDto;
 
 
     [TestInitialize]
@@ -43,14 +45,15 @@ public class PanelTaskBusinessLogicTest
         _teamRepository = new TeamsRepositoryMemory(_context);
         _userRepository = new UserRepositoryMemory(_context);
         _binRepository = new BinRepositoryMemory(_context);
+        _sessionRepository = new SessionRepository();
 
         
         _binLogic = new BinBusinessLogic(_taskRepository, _binRepository, new SessionBusinessLogic(_userRepository, new SessionRepository()));
         _usersLogic = new UsersBusinessLogic(_userRepository, _binRepository);
         _teamLogic = new TeamsBusinessLogic(_teamRepository, _usersLogic, _panelRepository);
         _panelLogic = new PanelBusinessLogic(_panelRepository, _usersLogic, _teamRepository, _teamLogic, _userRepository);
-        _tasksLogic = new PanelTasksBusinessLogic(_taskRepository, _panelLogic, _panelRepository,
-            _teamRepository , _binLogic, _userRepository);
+        _sessionBusinessLogic = new SessionBusinessLogic(_userRepository, _sessionRepository);
+        _tasksLogic = new PanelTasksBusinessLogic(_taskRepository, _panelRepository, _binLogic, _sessionBusinessLogic);
         
         _context.Database.EnsureDeleted();
         _context.Database.EnsureCreated();
@@ -62,9 +65,16 @@ public class PanelTaskBusinessLogicTest
             EmailAddress = "juan.smith@domain.com",
             DateOfBirth = new DateTime(1990, 1, 1),
             Password = "Passw-123",
-            Rol = "administrator"
+            Rol = "administrator",
+            binUser = new Bin
+            {
+                Id = 1,
+                CantAct = 0,
+                CantMax = 10,
+                Tasks = new List<PanelTask>()
+            }
         };
-        
+
         _user = new User
         {
             Name = "Rafael",
@@ -72,24 +82,50 @@ public class PanelTaskBusinessLogicTest
             EmailAddress = "rafael@domain.com",
             DateOfBirth = new DateTime(1990, 1, 1),
             Password = "Passw-123",
-            Rol = "user"
+            Rol = "user",
+            binUser = new Bin
+            {
+                Id = 2,
+                CantAct = 0,
+                CantMax = 10,
+                Tasks = new List<PanelTask>()
+            }
+        };
+
+        _userDto = new UserDto
+        {
+            Name = "Tomas",
+            LastName = "Gonazalez",
+            Email = "Tomas@domain.com",
+            DateOfBirth = new DateTime(1990, 1, 1),
+            Password = "Passw-123",
+            Rol = "administrator"
         };
         
         _userRepository.Add(_admin);
         _userRepository.Add(_user);
+        _usersLogic.AddUser(_admin, _userDto);
+        _sessionBusinessLogic.Login(_userDto);
 
 
+    }
+    
+    [TestCleanup]
+    public void Cleanup()
+    {
+        _context.Database.EnsureDeleted();
+        _context.Dispose();
     }
 
     [TestMethod]
     public void CreatePanelTaskToPanelValidTaskAddsTaskToRepository()
     {
-        PanelTaskDto taskDto = new PanelTaskDto { Title = "Task 3", Description = "Description", Priority = "Low", ExpirationDate = DateTime.Now.AddDays(5) };
+        PanelTaskDto taskDto = new PanelTaskDto { Title = "Task 3", Description = "Description", Priority = "Low", ExpirationDate = DateTime.Now.AddDays(5), PanelId = 99};
         Team team = new Team { TeamName = "Team A" };
-        Panel panel = new Panel { PanelName = "Panel A", Team = team };
+        Panel panel = new Panel { Id = 99, PanelName = "Panel A", Team = team };
         _panelRepository.Add(panel);
 
-        _tasksLogic.CreatePanelTaskToPanel(taskDto, "Panel A", "Team A");
+        _tasksLogic.CreatePanelTaskToPanel(taskDto);
 
         PanelTask createdTask = _taskRepository.FindByParameter("Task 3");
         Assert.IsNotNull(createdTask);
@@ -104,9 +140,9 @@ public class PanelTaskBusinessLogicTest
         Panel panel = new Panel { PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
         _panelRepository.Add(panel);
         PanelTaskDto taskDto = new PanelTaskDto { Title = "Task 3", Description = "Description", Priority = "High", ExpirationDate = DateTime.Now.AddDays(5) };
-        _tasksLogic.CreatePanelTaskToPanel(taskDto, "Panel A", "Team A");
+        _tasksLogic.CreatePanelTaskToPanel(taskDto);
 
-        _tasksLogic.CreatePanelTaskToPanel(taskDto, "Panel A", "Team A");
+        _tasksLogic.CreatePanelTaskToPanel(taskDto);
     }
     
 
@@ -116,19 +152,19 @@ public class PanelTaskBusinessLogicTest
     {
         User user = new User { Name = "User " };
 
-        _tasksLogic.MoveTaskToBin("Nonexistent Task", user);
+        _tasksLogic.MoveTaskToBin(99, _user);
     }
 
     [TestMethod]
     public void GetAllTasksFromPanelExistingTasksReturnsTasks()
     {
 
-        Panel panel = new Panel { PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
+        Panel panel = new Panel { Id = 1, PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
         _panelRepository.Add(panel);
         _taskRepository.Add(new PanelTask { TaskTitle = "Task 3", Panel = panel });
         _taskRepository.Add(new PanelTask { TaskTitle = "Task 2", Panel = panel });
 
-        List<PanelTask> tasks = _tasksLogic.GetAllTasksFromPanel("Panel A", "Team A");
+        List<PanelTask> tasks = _tasksLogic.GetAllTasksFromPanel(panel.Id);
 
         Assert.AreEqual(2, tasks.Count);
     }
@@ -136,12 +172,12 @@ public class PanelTaskBusinessLogicTest
     [TestMethod]
     public void GetTasksForPanelActiveTasksReturnsActiveTasks()
     {
-        Panel panel = new Panel { PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
+        Panel panel = new Panel { Id = 1, PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
         _panelRepository.Add(panel);
         _taskRepository.Add(new PanelTask { TaskTitle = "Task 3", Panel = panel, IsInBin = false, TaskExpirationDate = DateTime.Now.AddDays(2) });
         _taskRepository.Add(new PanelTask { TaskTitle = "Task 2", Panel = panel, IsInBin = true, TaskExpirationDate = DateTime.Now.AddDays(2) });
 
-        List<PanelTaskDto> tasks = _tasksLogic.GetTasksForPanel("Panel A", "Team A");
+        List<PanelTaskDto> tasks = _tasksLogic.GetTasksForPanel(panel.Id);
 
         Assert.AreEqual(1, tasks.Count);
     }
@@ -255,12 +291,12 @@ public class PanelTaskBusinessLogicTest
     [TestMethod]
     public void GetExpiredTasksForPanelExpiredTasksReturnsExpiredTasks()
     {
-        Panel panel = new Panel { PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
+        Panel panel = new Panel { Id = 1, PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
         _panelRepository.Add(panel);
         _taskRepository.Add(new PanelTask { TaskTitle = "Task 3", TaskExpirationDate = DateTime.Now.AddDays(1), Panel = panel });
         _taskRepository.Add(new PanelTask { TaskTitle = "Task 2", TaskExpirationDate = DateTime.Now.AddDays(1), Panel = panel });
 
-        List<PanelTaskDto> expiredTasks = _tasksLogic.GetExpiredTasksForPanel("Panel A", "Team A");
+        List<PanelTaskDto> expiredTasks = _tasksLogic.GetExpiredTasksForPanel(panel.Id);
 
 
         Assert.AreEqual(0, expiredTasks.Count);
@@ -269,12 +305,12 @@ public class PanelTaskBusinessLogicTest
     [TestMethod]
     public void GetExpiredTasksForPanelNoExpiredTasksReturnsEmptyList()
     {
-        Panel panel = new Panel { PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
+        Panel panel = new Panel { Id = 1, PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
         _panelRepository.Add(panel);
         _taskRepository.Add(new PanelTask { TaskTitle = "Task 3", TaskExpirationDate = DateTime.Now.AddDays(5), Panel = panel });
 
 
-        List<PanelTaskDto> expiredTasks = _tasksLogic.GetExpiredTasksForPanel("Panel A", "Team A");
+        List<PanelTaskDto> expiredTasks = _tasksLogic.GetExpiredTasksForPanel(panel.Id);
 
         Assert.AreEqual(0, expiredTasks.Count);
     }
@@ -284,12 +320,14 @@ public class PanelTaskBusinessLogicTest
     {
         var panel = new Panel
         {
+            Id = 1,
             PanelName = "Panel A",
             Team = new Team { TeamName = "Team A" }
         };
 
         var originalTask = new PanelTask
         {
+            Id = 3,
             TaskTitle = "Task 3",
             TaskDescription = "Description",
             TaskPriority = "Low",
@@ -309,7 +347,7 @@ public class PanelTaskBusinessLogicTest
             ExpirationDate = DateTime.Now.AddDays(5)
         };
 
-        _tasksLogic.ModifyPanelTask(_admin, updatedTaskDto, "Panel A", "Team A", "Task 3");
+        _tasksLogic.ModifyPanelTask(_admin, updatedTaskDto, originalTask.Id);
         
         var modifiedTask = _taskRepository.FindByParameter("Updated Task");
         Assert.IsNotNull(modifiedTask, "The task should have been modified.");
@@ -324,95 +362,93 @@ public class PanelTaskBusinessLogicTest
     {
         Panel panel = new Panel { PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
         _panelRepository.Add(panel);
-        _taskRepository.Add(new PanelTask { TaskTitle = "Task 3", TaskDescription = "Description", Panel = panel });
-        _taskRepository.Add(new PanelTask { TaskTitle = "Task 2", TaskDescription = "Another Task", Panel = panel });
+        _taskRepository.Add(new PanelTask { Id = 1, TaskTitle = "Task 3", TaskDescription = "Description", Panel = panel });
+        _taskRepository.Add(new PanelTask { Id = 2, TaskTitle = "Task 2", TaskDescription = "Another Task", Panel = panel });
 
         PanelTaskDto taskDto = new PanelTaskDto { Title = "Task 2", Description = "Updated Description", Priority = "Low", ExpirationDate = DateTime.Now.AddDays(5) };
 
-        _tasksLogic.ModifyPanelTask(new User(), taskDto, "Panel A", "Team A", "Task 3");
+        _tasksLogic.ModifyPanelTask(new User(), taskDto, 1);
     }
 
     [TestMethod]
     [ExpectedException(typeof(PanelTaskLogicException))]
     public void DeletePanelTaskTaskNotFoundThrowsException()
     {
-        _tasksLogic.DeletePanelTask(new User(), "Panel A", "Team A", "Nonexistent Task", true);
+        _tasksLogic.DeletePanelTask(8, true);
     }
-
-    [TestMethod]
-    public void DeletePanelTaskBinFullWithConfirmationRemovesTasks()
-    {
-        User user = new User
-        {
-            Name = "User",
-            binUser = new Bin { CantAct = 10, CantMax = 10 }
-        };
-
-        Panel panel = new Panel { PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
-        _panelRepository.Add(panel);
-
-        for (int i = 1; i <= 10; i++)
-        {
-            PanelTask task = new PanelTask { TaskTitle = $"Task {i}", Panel = panel };
-            _taskRepository.Add(task);
-        }
-
-        for (int i = 1; i <= 10; i++)
-        {
-            _tasksLogic.DeletePanelTask(user, "Panel A", "Team A", $"Task {i}", true);
-        }
-
-        for (int i = 1; i <= 10; i++)
-        {
-            PanelTask deletedTask = _taskRepository.FindByParameter($"Task {i}");
-            Assert.IsNull(deletedTask);
-        }
-    }
-
-
-
-    [TestMethod]
-    [ExpectedException(typeof(PanelTaskLogicException))]
-    public void DeletePanelTaskBinFullWithoutConfirmationThrowsException()
-    {
-        User user = new User
-        {
-            Name = "User",
-            binUser = new Bin { CantAct = 10, CantMax = 10 }
-        };
-
-        Panel panel = new Panel { PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
-        _panelRepository.Add(panel);
-
-        for (int i = 1; i <= 10; i++)
-        {
-            PanelTask task = new PanelTask { TaskTitle = $"Task {i}", Panel = panel };
-            _taskRepository.Add(task);
-        }
-
-        for (int i = 1; i <= 10; i++)
-        {
-            _tasksLogic.DeletePanelTask(user, "Panel A", "Team A", $"Task {i}", false);
-        }
-    }
-
-
+    
     [TestMethod]
     public void GetTaskForFrontValidTaskReturnsCorrectDto()
     {
         Panel panel = new Panel { PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
-        PanelTask task = new PanelTask { TaskTitle = "Task 3", TaskDescription = "Description", Panel = panel };
+        PanelTask task = new PanelTask { Id = 1, TaskTitle = "Task 3", TaskDescription = "Description", Panel = panel };
         _panelRepository.Add(panel);
         _taskRepository.Add(task);
 
-        PanelTaskDto taskDto = _tasksLogic.GetTaskForFront("Panel A", "Team A", "Task 3");
+        PanelTaskDto taskDto = _tasksLogic.GetTaskForFront(task.Id);
 
         Assert.IsNotNull(taskDto);
         Assert.AreEqual("Task 3", taskDto.Title);
         Assert.AreEqual("Description", taskDto.Description);
     }
+    
+    
+    ////////////////////////////////////
+    
+    
+    [TestMethod]
+    public void ReactiveTask_ValidTask_ReactivatesTask()
+    {
+        Panel panel = new Panel { PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
+        PanelTask task = new PanelTask { Id = 1, TaskTitle = "Task 3",TaskDescription = "hi", TaskStatus = "active",TaskPriority = "low"
+            , IsInBin = true, Panel = panel, BinId = 1 , TaskExpirationDate = DateTime.Today.AddDays(5)};
+        _panelRepository.Add(panel);
+        _taskRepository.Add(task);
 
+        _tasksLogic.ReactiveTask(task.TaskTitle, _admin);
 
+        PanelTask reactivatedTask = _taskRepository.FindByParameter(task.TaskTitle);
+        Assert.IsNotNull(reactivatedTask);
+        Assert.AreEqual("active", reactivatedTask.TaskStatus, "The task should be reactivated.");
+        Assert.IsFalse(reactivatedTask.IsInBin, "The task should no longer be in the bin.");
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(PanelTaskLogicException))]
+    public void ReactiveTask_NonExistentTask_ThrowsException()
+    {
+        _tasksLogic.ReactiveTask("NonExistentTask", _admin);
+    }
+    
+    [TestMethod]
+    public void FindByIds_EmptyList_ReturnsEmptyList()
+    {
+        List<PanelTask> tasks = _tasksLogic.FindByIds(new List<int>());
+
+        Assert.AreEqual(0, tasks.Count, "No tasks should be returned for an empty ID list.");
+    }
+    [TestMethod]
+    public void FindByIds_NonExistentId_ReturnsEmptyList()
+    {
+        PanelTask task = new PanelTask { Id = 1, TaskTitle = "Task 1" };
+        _taskRepository.Add(task);
+
+        List<PanelTask> tasks = _tasksLogic.FindByIds(new List<int> { 99 });
+
+        Assert.AreEqual(0, tasks.Count, "No tasks should be returned for a non-existent ID.");
+    }
+    
+    [TestMethod]
+    public void GetFinishedTasksForPanel_NoCompletedTasks_ReturnsEmptyList()
+    {
+        Panel panel = new Panel { Id = 1, PanelName = "Panel A", Team = new Team { TeamName = "Team A" } };
+        _panelRepository.Add(panel);
+
+        List<PanelTaskDto> finishedTasks = _tasksLogic.GetFinishedTasksForPanel(panel.Id);
+
+        Assert.AreEqual(0, finishedTasks.Count, "No completed tasks should be returned.");
+    }
+    
 }
-*/
+
 
